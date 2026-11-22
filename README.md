@@ -207,9 +207,13 @@ To improve data integrity and allow for community contributions, the data was co
 ## Deployments
 
 CloudFlare Pages is used for hosting and continuous deployment.
+It builds from git itself; its build settings live in the Cloudflare dashboard, not in this repo.
 
 All branches are deployed automatically, to their own subdomains.
 See CloudFlare Pages' [documentation](https://developers.cloudflare.com/pages/configuration/preview-deployments/) for more information about preview deployments.
+
+The GitHub Pages deploy in [`deploy.yml`](.github/workflows/deploy.yml) is only a backup copy on github.io.
+It is not production: don't point the site's domain at it in the repository settings.
 
 ## License
 
