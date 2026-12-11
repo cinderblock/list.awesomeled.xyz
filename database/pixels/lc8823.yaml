@@ -12,6 +12,9 @@ data:
   backup_line: false
 datasheet:
   url: http://addressable-led.com/UploadFile/upi/file/20190724/LC8823-LED.pdf
+  version: Rev 02
+  language: en
+  date: '2018-07-09'
   mirror:
     url: https://assets.awesomeled.xyz/datasheets/pixels/lc8823-d9d9cc24.pdf
     sha256: d9d9cc24c323341c0778b79778d6cef2cb30138bf6225acdaa57200052c35388

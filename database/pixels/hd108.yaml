@@ -26,6 +26,9 @@ data:
   backup_line: false
 datasheet:
   url: https://www.rose-lighting.com/wp-content/uploads/sites/53/2021/03/HD108-5050-LED-Specificaion-V1.1.0-Rose-Lighting.pdf
+  version: V1.1.0
+  language: en
+  date: '2020-11-22'
   mirror:
     url: https://assets.awesomeled.xyz/datasheets/pixels/hd108-28a938b7.pdf
     sha256: 28a938b7badad5c077dce08e29c4df907cb661d8abe61ba4e187c29aef297edd
@@ -40,6 +43,8 @@ datasheet:
       host: manufacturer
       notes: Newstar's NS108 spec (SPC/NS108 Rev. 04), from the IC's developer, Wayback capture
     - url: https://voron.ua/files/pdf/led/NS108_5050.pdf
+      version: Rev 04
+      language: en
       host: distributor
       notes: Newstar NS108-5050-16bit spec (Rev. 04), distributor copy (Voron, UA)
   discrepancies:

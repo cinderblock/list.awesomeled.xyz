@@ -23,17 +23,27 @@ data:
   backup_line: false
 datasheet:
   url: https://cdn.enttec.com/pdf/assets/73040/73040_SMART_PXL40_DATASHEET.pdf # ENTTEC SMART PXL40 DOT (73040) datasheet, document updated March 2026, English, ENTTEC's CDN
+  language: en
+  date: '2026-03'
   editions:
     - url: https://cdn.enttec.com/pdf/assets/73050/73050_SMART_PXL_60_DOT_24V_DATASHEET.pdf
+      language: en
+      date: '2026-03'
       host: manufacturer
       notes: SMART PXL60 DOT (24V) datasheet, March 2026
     - url: https://cdn.enttec.com/pdf/assets/73050/73050_SMART_PXL_60_DOT_48V_DATASHEET.pdf
+      language: en
+      date: '2026-03'
       host: manufacturer
       notes: SMART PXL60 DOT (48V) datasheet, March 2026
     - url: https://cdn.enttec.com/pdf/assets/73030/73030_SMART_PXL_100x25_DATASHEET.pdf
+      language: en
+      date: '2026-03'
       host: manufacturer
       notes: SMART PXL100x25 DOT datasheet (24V and 48V), March 2026
     - url: https://cdn.enttec.com/pdf/assets/73010/73010_SMART_PXL_40_DOT_DATASHEET.pdf
+      language: en
+      date: '2025-07'
       host: manufacturer
       notes: Metal SMART PXL40 DOT (73010/73011/73012) datasheet, July 2025
 electrical:

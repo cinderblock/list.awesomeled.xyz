@@ -14,6 +14,7 @@ data:
   backup_line: false
 datasheet:
   url: https://embdev.net/attachment/199047/INK1002_RGB_LED__GEINK1002RGB_.pdf # Greeled 'INK1002 RGB LED (GEINK1002RGB)' (English, 2013); embdev.net forum attachment
+  language: en
   mirror:
     url: https://assets.awesomeled.xyz/datasheets/pixels/ink1002-eba164ec.pdf
     sha256: eba164ec99d9f485ece89ef0b1de0955e1e74aacac64eb1f865e4be9004841cc

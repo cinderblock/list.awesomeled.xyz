@@ -16,6 +16,9 @@ data:
   backup_line: true
 datasheet:
   url: https://datasheet.lcsc.com/datasheet/pdf/b153efab9bc27ebcdabd89857c3357d8.pdf # TCWIN TX1818BJJ-F01 (5050) specification A2 (2023-03-27), Chinese; LCSC's direct file, TCWIN's own site hosts no datasheets
+  version: A2
+  language: zh-CN
+  date: '2023-03-27'
   mirror:
     url: https://assets.awesomeled.xyz/datasheets/pixels/tx1818-49550ef1.pdf
     sha256: 49550ef151dd56a885eb3d167a6747cd4bc8e299d766a3b6a46970114e58c2b8
@@ -27,6 +30,9 @@ datasheet:
       notes: LCSC viewer page for the same TX1818BJJ-F01 file (serves HTML to non-browsers)
   editions:
     - url: https://datasheet.lcsc.com/datasheet/pdf/ccf6c4ce438971261bcd22da2dbd0270.pdf
+      version: A2
+      language: zh-CN
+      date: '2023-03-27'
       host: distributor
       notes: TX1818HLJ-F01 (3535) specification A2, same driver figures, no FDIN pin (LCSC C784557, viewer https://www.lcsc.com/datasheet/C784557.pdf)
 electrical:

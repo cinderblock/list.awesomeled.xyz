@@ -18,6 +18,9 @@ data:
   backup_line: true
 datasheet:
   url: https://www.world-semi.com/downloads/datasheets/en/ws2815b-v1-v1.pdf # current WS2815B-V1 (VIH now 2.7V)
+  version: V2.2
+  language: en
+  date: '2023-03-15'
   mirror:
     url: https://assets.awesomeled.xyz/datasheets/pixels/ws2815-5abda667.pdf
     sha256: 5abda6670b053011fa6d2043c3c6d681077268be35590c603b0e9d28413dde6c
@@ -25,9 +28,15 @@ datasheet:
     source: https://www.world-semi.com/downloads/datasheets/en/ws2815b-v1-v1.pdf
   editions:
     - url: https://www.normandled.com/upload/201808/WS2815%20LED%20Datasheet.pdf
+      version: V1.1
+      language: en
+      date: '2017-10-10'
       host: distributor
       notes: Original 2018 WS2815 datasheet (the 0.7*VDD VIH spec), Normand copy
     - url: https://web.archive.org/web/20210226215913id_/http://www.newstar-ledstrip.com/product/20180125101420006.pdf
+      version: V1.0
+      language: en
+      date: '2017-05-23'
       host: distributor
       notes: Wayback copy of the Newstar-hosted datasheet this entry used to link
   discrepancies:

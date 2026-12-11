@@ -18,6 +18,9 @@ data:
   backup_line: false
 datasheet:
   url: http://newstar-ledstrip.com/product/20190927165451294.pdf
+  version: Rev 04
+  language: en
+  date: '2019-01-12'
   mirror:
     url: https://assets.awesomeled.xyz/datasheets/pixels/sk9826-82d786de.pdf
     sha256: 82d786de1c4474544e11cc2e5bf808ecda65157c24460a598cbefacbea36796e

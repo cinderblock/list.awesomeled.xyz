@@ -25,6 +25,8 @@ data:
   max_per_string_notes: Clock pulse gets shorter by a few ns every pixel. After ~250 pixels, the clock signal can no longer be reliably retrieved.
 datasheet:
   url: https://neon-world.com/uploads/soft/20200310/1583823021.pdf # APA Electronic's APA-102-256 (5050) sheet dated 2018-07-20, from its product page
+  language: en
+  date: '2018-07-20'
   mirror:
     url: https://assets.awesomeled.xyz/datasheets/pixels/apa102-12fc470f.pdf
     sha256: 12fc470f9eda55b7c175d464c77cefb30ee254356418d134d3588cd57c05120d
@@ -36,6 +38,7 @@ datasheet:
       notes: Wayback Machine copy, byte-identical (neon-world.com is slow and sometimes times out)
   editions:
     - url: https://cdn-shop.adafruit.com/datasheets/APA102.pdf
+      language: en
       host: distributor
       notes: iPixel LED (Shiji Lighting) sheet titled APA102C, Adafruit copy
   third_party_testing: https://cpldcpu.com/2014/08/27/apa102/

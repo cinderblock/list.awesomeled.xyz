@@ -19,6 +19,9 @@ data:
   backup_line: false
 datasheet:
   url: https://www.world-semi.com/web/userfiles/productfile/WS2812S_V1.4_EN.pdf # Worldsemi WS2812S V1.4, the later name of the original 6-pin WS2812
+  version: V1.4
+  language: en
+  date: '2018-07-19'
   mirror:
     url: https://assets.awesomeled.xyz/datasheets/pixels/ws2812-4922e64f.pdf
     sha256: 4922e64f210d00937407592822ac0fd60091fbc1a6e4cd2909e22a07f48f681b
@@ -26,6 +29,7 @@ datasheet:
     source: https://www.world-semi.com/web/userfiles/productfile/WS2812S_V1.4_EN.pdf
   editions:
     - url: https://cdn-shop.adafruit.com/datasheets/WS2812.pdf
+      language: en
       host: distributor
       notes: Original WorldSemi WS2812 (6-pin 5050) sheet, 400Hz PWM, Adafruit copy
   discrepancies:

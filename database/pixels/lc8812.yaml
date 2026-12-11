@@ -18,11 +18,20 @@ data:
   backup_line: false
 datasheet:
   url: https://www.led-color.com/upload/202305/LC8812%20EN.pdf # LED Color 'LC8812 Product specification', SPC-TOP-A/20701 version A/20 (2020-9-1), English, maker host
+  version: A/20
+  language: en
+  date: '2020-09-01'
   editions:
     - url: https://www.szledcolor.com/download/LC8812%20LED.pdf
+      version: Rev 01
+      language: en
+      date: '2018-07-09'
       host: manufacturer
       notes: Older 'LC8812 LED Series Specification' rev 01 (2018-07-09), English; has the product naming table (LC8812 / LC8812B / -B)
     - url: https://www.szledcolor.com/Public/editor/attached/file/20240226/LC8812.pdf
+      version: A/20
+      language: zh-CN
+      date: '2020-09-01'
       host: manufacturer
       notes: Chinese edition of the A/20 (2020-9-1) specification
 electrical:

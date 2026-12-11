@@ -16,6 +16,9 @@ data:
   backup_line: true
 datasheet:
   url: https://www.world-semi.com/downloads/datasheets/en/ws2813b-v6-1.0.pdf # current WS2813B-V6 (5050)
+  version: V1.1
+  language: en
+  date: '2026-07-30'
   mirror:
     url: https://assets.awesomeled.xyz/datasheets/pixels/ws2813-2ecb64a0.pdf
     sha256: 2ecb64a08fb5c876b8cb5be0ab035b44ad18d060519249d3bab1c1c91765bd41
@@ -23,9 +26,11 @@ datasheet:
     source: https://www.world-semi.com/downloads/datasheets/en/ws2813b-v6-1.0.pdf
   editions:
     - url: https://www.normandled.com/upload/201605/WS2813%20LED%20Datasheet.pdf
+      language: en
       host: distributor
       notes: Original 2016 WS2813 datasheet, Normand copy
     - url: https://web.archive.org/web/20220216172054id_/http://newstar-ledstrip.com/product/20171208112004735.pdf
+      language: en
       host: distributor
       notes: Wayback copy of the Newstar-hosted datasheet this entry used to link
 electrical:
