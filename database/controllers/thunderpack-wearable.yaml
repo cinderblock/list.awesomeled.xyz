@@ -20,6 +20,9 @@ outputs:
   current:
     max: 2.3 # per high-power PWM channel (1.4 A on the compact version)
   clocked: selectable # addressable LEDs on GPIO via NeoPixel (single-wire) or DotStar (data + clock) libraries
+  driver:
+    buffered: false
+    notes: Addressable LEDs run straight from the STM32's 3.3 V GPIO pins; the four counted outputs are MOSFET PWM channels
 power:
   current:
     max: 10
@@ -80,3 +83,10 @@ sources:
     url: https://github.com/jgillick/ThunderPack
     retrieved: '2026-11-18'
     notes: Readme 'Features' (confirms the existing YAML values; neither is a database entry).
+  outputs.driver:
+    - url: https://github.com/jgillick/ThunderPack/blob/master/hardware/Original/schematic.pdf
+      retrieved: '2026-12-11'
+      notes: "Maker's schematic (Thunder Pack, rev 1.1a2): the STM32 port nets (PA4-PA10, PA13, PA14, PB5-PB7) go straight to the two GPIO headers J3 and J7; the MCU runs from the AP2210N-3.3 regulator (+3V3). The only other ICs are the charger (BQ21040), the flash and a USB ESD array: no buffer or level shifter."
+    - url: https://github.com/jgillick/ThunderPack/blob/master/examples/Arduino/AddressableLEDs/README.md
+      retrieved: '2026-12-11'
+      notes: "The maker's addressable-LED example wires the strip to a GPIO pin: 'Data -> `PA7`'"
