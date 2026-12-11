@@ -274,10 +274,18 @@ datasheet: records in
 in b4389253, f8749eae, 219a1408 (most were already fixed by earlier passes).
 What belongs to other streams is under "Hand-offs from the database review".
 
-**Not yet processed:** stream 5's second pass, after the review above.
+**Processed (2026-12-10 and 2026-12-11):** stream 5's second pass, after the
+review above. Each bullet says what was fixed, what needed no change, and
+what no maker document settles (with what was searched). Plan and findings:
+[plans/data-doubts.md](plans/data-doubts.md).
 
 - **Pixel ICs** ([pass2-pixels-ics.md](plans/assets-research/pass2-pixels-ics.md)):
-  ge1603's Greeled may be its vendor, not its designer.
+  ge1603's Greeled may be its vendor, not its designer. **Left as is:**
+  Greeled's own "GE1603R Mini IC" datasheet (archived, 2023) names only
+  Greeled ("GREELED ELECTRONIC LTD" on its last page) and no IC house, so
+  nothing contradicts the entry and nothing names another designer. Linking
+  that sheet is item 10 of
+  [corrections.md](plans/pixel-protocols/corrections.md).
   - **Fixed:** tm1804. Titan prints both figures: 24 V is the recommended
     maximum, 30 V the feature line and the absolute maximum (V1.9 and V2.3
     alike). The field keeps 24 V with the 30 V in its note, as tm1812 does;
@@ -300,7 +308,19 @@ What belongs to other streams is under "Hand-offs from the database review".
 - **Maker-first datasheet pass, 2026-11-27** (pass 3: values from the makers'
   own sheets that differ from the entries; spec fields not edited):
   - [pass3-vendor-cdn.md](plans/assets-research/pass3-vendor-cdn.md):
-    the LPD entries' `creator: Greeled Electronic` looks doubtful.
+    the LPD entries' `creator: Greeled Electronic` looks doubtful. **Open,
+    needs a decision:** no maker document names the designer of the LPD6803,
+    LPD8803 or LPD8806, so the entries are unchanged. What the documents do
+    show: Greeled's company profile says it "was established in 2010"; the
+    LPD6803 sheet on Adafruit's CDN was created 2008-11-15 and the Chinese
+    LPD880X original 2009-06-08 (PDF metadata), and neither names a company;
+    the English LPD8806 sheet with Greeled's watermark is a 2012 re-typeset.
+    Qiancai is named only by third parties (Advatek). Recommendation: drop
+    `creator` on the three and list Greeled under `vendors`. lpd6803's is
+    also in [corrections.md](plans/pixel-protocols/corrections.md). No
+    creator was found for `pixels/apa106` either: nothing on APA
+    Electronic's site or its archived product pages mentions an APA106 (its
+    archived PDFs were not all opened).
     - **Fixed:** apa102 and apa102c follow APA's own sheets: 18 mA per channel, 20 kHz
       PWM. cpldcpu's 19.2 kHz is now a measurement beside it, and his 2014
       article replaces the APA-109-RGBW page as `third_party_testing`.
@@ -329,6 +349,12 @@ What belongs to other streams is under "Hand-offs from the database review".
   - [pass3-ledyi-superlighting.md](plans/assets-research/pass3-ledyi-superlighting.md):
     tm1934 (14 mA vs 15 mA), lb1908 is probably a relabelled Titan part and
     cs8812 a Genesis part (their sheets carry those makers' disclaimers).
+    tm1934 and cs8812 are in
+    [corrections.md](plans/pixel-protocols/corrections.md). **lb1908 left
+    without a creator:** no maker-hosted LB1908 document exists. Its sheet
+    copies Titan's TM1934 sheet (the same SOP8 pinout and Titan's ESD
+    paragraph word for word) but its current, supply and PWM figures
+    differ, so it may be a Titan variant or a clone.
     - **Fixed:** tm1809 now records `output_voltage: 24V`, the recommended
       maximum in V1.6 and V1.8, with the 30 V feature line and absolute
       maximum in its note (same reading as tm1804).
