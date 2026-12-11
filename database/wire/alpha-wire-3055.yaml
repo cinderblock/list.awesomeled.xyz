@@ -13,6 +13,11 @@ conductors: 1
 datasheet:
   url: https://www.alphawire.com/disteAPI/SpecPDF/DownloadProductSpecPdf?productPartNumber=3055
   language: en
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/wire/alpha-wire-3055-96b0bd07.pdf
+    sha256: 96b0bd0747064737e8b61096039f964c05885ceba3a183e95f4f0b30e985e1f5
+    retrieved: '2026-12-11'
+    source: https://www.alphawire.com/disteAPI/SpecPDF/DownloadProductSpecPdf?productPartNumber=3055
 electrical:
   resistance: 22.97mΩ
   resistance_notes: 'Listed as 7 Ω per 1000 ft at 20 °C, nominal'

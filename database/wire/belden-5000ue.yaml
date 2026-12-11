@@ -21,6 +21,11 @@ datasheet:
   version: Rev 0.520
   language: en
   date: '2026-02-20'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/wire/belden-5000ue-81066800.pdf
+    sha256: 8106680031e17b937fec2d6b1b90ee75dd4efca00f3993b9eed126e6b62017b6
+    retrieved: '2026-12-11'
+    source: https://catalog.belden.com/techdata/EN/5000UE_techdata.pdf
 electrical:
   resistance: 5.249mΩ
   resistance_notes: 'Listed as 1.6 Ω per 1000 ft, nominal; the datasheet gives no temperature'
