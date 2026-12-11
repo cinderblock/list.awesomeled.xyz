@@ -301,13 +301,17 @@ What belongs to other streams is under "Hand-offs from the database review".
 drawing (5abe3867); `pixel-ics/tm1804` and `pixels/tx1818` already had direct
 PDFs from stream 5 (f4c36200).
 
-**New:** `pixel-ics/ns8808`'s `datasheet.url` is an archived HTML product page
-(`web.archive.org/web/20241102023333/http://newstar-ledstrip.com/productshow855.html`,
-set in b4dc7499). The first datasheet mirror run (2026-11-22, PR #3) failed it:
-"not a PDF (starts with "<!DOC")". No Newstar PDF is archived (Wayback CDX for
-`newstar-ledstrip.com/*` lists none for the NS8808). The page is already in
-`other_links`; the `discrepancies` note lives under `datasheet`, so removing the
-block needs a home for it.
+**Fixed (2026-12-11):** `pixel-ics/ns8808`'s `datasheet.url` was an archived
+HTML product page, which the datasheet mirror rejected ("not a PDF"). Newstar
+does publish a PDF, on its second site: the NS8808 LED specification (SPC /
+NS8808 Rev. 02) linked from `ledstrip-newstar.com/download/`. It is the
+url now (`mirror-datasheets --check` passes; the next mirror run adds the
+copy). That sheet contradicts the product page the entry's figures came
+from (9 mA and 10.8-13.2 V against 17.5 mA and 9-15 V) and is itself a
+relabelled LC8808 sheet, so the values stand and the disagreement is in
+`datasheet.discrepancies`. The same PDF is the LED's sheet for
+`pixels/hd8808`, whose "8kHz per the datasheet" note is in
+[corrections.md](plans/pixel-protocols/corrections.md).
 
 ## Connector and diffuser spec corrections (stream 2 or 6)
 
