@@ -1,0 +1,104 @@
+name: DM413
+creator: Silicon Touch Technology
+notes: Clocked 3-channel constant-current driver with 8-bit PWM, up to 100 mA per output. A mode pin adds either a 6-bit global brightness value or 5 bits of correction per colour to each frame.
+color:
+  channel_bits: 8
+  brightness_control:
+    bits: 6
+    scope: global
+    notes: Only in the 14-bit mode (MOD pin low), where it scales the PWM on-time. The 13-bit mode (MOD high) carries 5 correction bits per colour instead; the 8-bit mode has neither
+  pwm_frequency: 400Hz
+  pwm_frequency_notes: 'Free-running refresh from the internal oscillator (about 6.5 MHz); one PWM frame is 16384 oscillator clocks'
+data:
+  clocked: true
+  channels: 3
+  bitrate: 20MHz
+  pixel_size_bits: 24 # 8-bit mode (MOD floating); 32 in the 14-bit mode, 40 in the 13-bit mode
+  backup_line: false
+datasheet:
+  url: https://web.archive.org/web/20250504081117id_/http://www.siti.com.tw/product/spec/LED/SP-DM413-A.003.pdf # SITI DM413 version A.003, 18 pages, English; Wayback copy of Silicon Touch's own file (siti.com.tw doesn't answer)
+  version: A.003
+  language: en
+  date: '2012-09-28'
+  editions:
+    - url: https://web.archive.org/web/20081031090710id_/http://www.siti.com.tw:80/product/spec/LED/SP-DM413-A.002.pdf
+      version: A.002
+      language: en
+      date: '2008-09-23'
+      host: manufacturer
+      notes: Previous version, Wayback copy; gives a 4.5-5.5 V supply range where A.003 gives 3.3-5.5 V
+electrical:
+  output_voltage: 17V
+  output_voltage_notes: 'Driver-off maximum; 1-10 V across the output while driving'
+  supply_voltage: 3.3-5.5V
+  gpio:
+    min: 2V
+    notes: 'TTL/CMOS levels: VIH the lower of 2.0 V and 0.8 x VDD, VIL the higher of 0.8 V and 0.2 x VDD'
+  max_current: 100mA
+  max_current_notes: 'Each channel is set by its own external resistor (RREX, GREX, BREX): Iout in mA is about 0.6 V / REX x 1000'
+  current_programmable: true
+  current_range: 5-100mA
+physical:
+  packages:
+    - SSOP-16
+    - SOP-16
+sources:
+  creator:
+    url: https://web.archive.org/web/20250504081117/http://www.siti.com.tw/product/spec/LED/SP-DM413-A.003.pdf
+    retrieved: '2026-12-11'
+    notes: "Cover: 'SILICON TOUCH TECHNOLOGY INC.', Hsin-Chu, Taiwan; 'DM413', 'Version : A.003', 'Issue Date : 2012/09/28', file SP-DM413-A.003.doc, '3-CHANNEL CONSTANT CURRENT LED DRIVERS WITH PROGRAMMABLE PWM OUTPUTS'"
+  color.channel_bits:
+    url: https://web.archive.org/web/20250504081117/http://www.siti.com.tw/product/spec/LED/SP-DM413-A.003.pdf
+    retrieved: '2026-12-11'
+    notes: "Features: 'Selectable modes for PWM control: 8-bits luminance data with PWM current outputs (8 bits mode); 8-bits luminance data and 6-bits global brightness data (14 bits mode); 8-bits luminance data and 5-bits individual color correction data (13 bits mode)'"
+  color.brightness_control:
+    url: https://web.archive.org/web/20250504081117/http://www.siti.com.tw/product/spec/LED/SP-DM413-A.003.pdf
+    retrieved: '2026-12-11'
+    notes: "Data Format (page 9): '14-bits/4byte mode: Active clocks per frame = Luminance[7:0] x ( Global Level[5:0] + 1 )'; '13-bits/5byte mode: Active clocks per frame = Luminance[7:0] x ( Correction[4:0] + 33 )'; '8-bits/3byte mode: Active clocks per frame = Luminance[7:0] x 64'. Pin Description, MOD: ''H' for 13bits/5byte mode, 'L' for 14bits/4byte mode, 'Floating' for 8bits/3byte mode'"
+  color.pwm_frequency:
+    url: https://web.archive.org/web/20250504081117/http://www.siti.com.tw/product/spec/LED/SP-DM413-A.003.pdf
+    retrieved: '2026-12-11'
+    notes: "Features: 'PWM free-running capability (refresh rate (~ 400 Hz) with internal oscillator (~ 6.5 MHz))'; Data Format: '16384 (2^14) internal clocks' = 1 PWM frame, '16320 (255 x 64) active clocks' at most; FOSC 5.2 / 6.5 / 7.8 MHz"
+  data.clocked:
+    url: https://web.archive.org/web/20250504081117/http://www.siti.com.tw/product/spec/LED/SP-DM413-A.003.pdf
+    retrieved: '2026-12-11'
+    notes: "Pin Description: CKI 'Synchronous clock input terminal for serial data transfer. Data is sampled at the rising edge of CKI', DAI 'Serial data input terminal' (the only data input), DAO, CKO, STB 'Input terminal of data strobe'; 'Built-in buffers for cascading clock and data to next driver'"
+  data.bitrate:
+    url: https://web.archive.org/web/20250504081117/http://www.siti.com.tw/product/spec/LED/SP-DM413-A.003.pdf
+    retrieved: '2026-12-11'
+    notes: "'Maximum serial-in clock frequency: 20 MHz'; Recommended Operating Condition: Input Clock Frequency FCKI, Single Chip Operation, max 20M Hz (absolute maximum 25 MHz)"
+  data.pixel_size_bits:
+    url: https://web.archive.org/web/20250504081117/http://www.siti.com.tw/product/spec/LED/SP-DM413-A.003.pdf
+    retrieved: '2026-12-11'
+    notes: "Data Format figure (page 9, read from a page render): 8-bits/3byte mode = R[7:0] G[7:0] B[7:0]; 14-bits/4byte mode = R, G, B, two don't-care bits, Global Level L[5:0]; 13-bits/5byte mode = R, G, B, Correction r[4:0] g[4:0] b[4:0], one don't-care bit. 'The MSB, R[7], is the first serial input bit in all modes.' Block diagram: '5 x 8-bits Shift Register ... For 14-bits/4byte mode, there are 4 x 8-bits S-Rs. For 8-bits/3byte mode, there are 3 x 8-bits S-Rs.'"
+  electrical.output_voltage:
+    url: https://web.archive.org/web/20250504081117/http://www.siti.com.tw/product/spec/LED/SP-DM413-A.003.pdf
+    retrieved: '2026-12-11'
+    notes: "'Maximum sinking output voltage: 17V'; Recommended Operating Condition: Output Voltage, Driver On 1.0 to 10 V, Driver Off max 17 V"
+  electrical.supply_voltage:
+    url: https://web.archive.org/web/20250504081117/http://www.siti.com.tw/product/spec/LED/SP-DM413-A.003.pdf
+    retrieved: '2026-12-11'
+    notes: 'Recommended Operating Condition: Supply Voltage VDD min 3.3, typ 5.0, max 5.5 V (Maximum Ratings -0.3 ~ 7.0 V)'
+  electrical.gpio:
+    url: https://web.archive.org/web/20250504081117/http://www.siti.com.tw/product/spec/LED/SP-DM413-A.003.pdf
+    retrieved: '2026-12-11'
+    notes: "'TTL/CMOS compatible input'; Input Voltage VIH min{2.0 or 0.8VDD} to VDD, VIL 0.0 to max{0.8 or 0.2VDD}, at VDD = 3.3 V ~ 5.5V"
+  electrical.max_current:
+    url: https://web.archive.org/web/20250504081117/http://www.siti.com.tw/product/spec/LED/SP-DM413-A.003.pdf
+    retrieved: '2026-12-11'
+    notes: "'Maximum constant current outputs: 100mA determined by three external resistors'; Recommended Operating Condition IO OUT (R, G, B) 5 to 100 mA; Constant-Current Output: 'Varying the resistor value can adjust the current scale ranging from 5mA to 100mA', Iout(mA) ~ 0.6 V / REX (ohm) x 1000"
+  physical.packages:
+    url: https://web.archive.org/web/20250504081117/http://www.siti.com.tw/product/spec/LED/SP-DM413-A.003.pdf
+    retrieved: '2026-12-11'
+    notes: "Maximum Ratings: Power Dissipation 0.82 W (SSOP16), 0.86 W (SOP16); 'Package Outline Dimension' pages for SSOP16 and SOP16"
+  technical_notes:
+    url: https://web.archive.org/web/20250504081117/http://www.siti.com.tw/product/spec/LED/SP-DM413-A.003.pdf
+    retrieved: '2026-12-11'
+    notes: "Pin Description: STB ''H' means data is latched, 'L' means data on shift register goes through latch (level latch)'; POL 'PWM current output polarity selection: 'H' for positive polarity, 'L' for negative polarity'; SDO ''H' means data is shifted out on synchronization to falling edge of CKO, 'L' ... rising edge of CKO'; MOD note 'When choosing floating mode, a capacitor (>100pF) should be connected between MOD and GND'. General Description: 'the Output Polarity Reverse function is designed to adapt to more high power LED applications'."
+technical_notes:
+  - 'Frame length follows the MOD pin: floating gives 3 bytes (R, G, B), low gives 4 bytes (R, G, B, then 6-bit global level) and high gives 5 bytes (R, G, B, then 5 correction bits per colour). Red comes first, MSB first, sampled on the rising edge of CKI'
+  - A separate strobe line (STB) latches the shifted data into the outputs; held low, the data passes straight through
+  - 'One PWM frame is 16384 oscillator clocks; at most 16320 (255 x 64) of them are on'
+  - The POL pin reverses the output polarity, which the datasheet offers for high-power LED applications
+  - The SDO pin selects whether data leaves DAO on the falling or the rising edge of CKO
+  - Floating MOD (8-bit mode) needs a capacitor of more than 100 pF from MOD to GND
