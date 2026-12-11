@@ -1,0 +1,86 @@
+name: GS8304
+status: active
+creator: Genesis Systech
+notes: Four-channel single-wire constant-current driver with 16 software-set current steps, gamma-corrected 16-bit output and 48kHz PWM; the GS8304D adds a redundant data input
+aliases:
+  - GS8304S
+color:
+  channel_bits:
+    - 8
+    - 16
+  channel_bits_notes: 8-bit data is gamma-corrected (2.2) to 65,536 output levels; a 16-bit display mode is listed as well
+  pwm_frequency: 48kHz
+data:
+  clocked: false
+  channels: 4
+  bitrate: 3MHz
+  bitrate_notes: Return-to-zero data is accepted from 200kHz to 3MHz
+  backup_line: false
+electrical:
+  output_voltage: 28V
+  supply_voltage: 7.5-30V
+  max_current: 22.7mA
+  current_programmable: true
+  current_range: 3.8-22.7mA in 16 steps
+other_links:
+  - https://www.advateklighting.com/pixel-protocols/gs8304
+  - https://www.enttec.com/pixel-protocols/GS8304
+physical:
+  packages:
+    - SOP-8
+    - SOT-23-8
+sources:
+  status:
+    url: https://www.genesis-systech.com/?page=products&category=serial
+    retrieved: '2026-12-10'
+    notes: "Listed in the maker's current product table, '3 Channel Cascaded Drivers (Return-to-Zero Code)' (the table's data file is https://www.genesis-systech.com/data/catalog-serial-8f62b9d29619ada0.json)"
+  creator:
+    url: https://www.genesis-systech.com/?page=products&category=serial
+    retrieved: '2026-12-10'
+    notes: "Product table on the site of 君略科技 · GENESIS SYSTECH (Shenzhen); Advatek's GS8304 page: 'This pixel protocol was designed by Genesis-Systech in China'"
+  aliases:
+    url: https://www.genesis-systech.com/?page=products&category=serial
+    retrieved: '2026-12-10'
+    notes: "The table's GS8304S row repeats the GS8304 row (4 channels, 7.5-30 V, 16 current settings, 3.8-22.7 mA, 'Single-wire cascade', 200k-3M, 8/16 data bits, 65536 levels, 48 kHz) with package SOT23-8 instead of SOP8"
+  data.clocked:
+    url: https://www.genesis-systech.com/?page=products&category=serial
+    retrieved: '2026-12-10'
+    notes: "GS8304 row: control protocol 'Return-to-zero code' (归零码), transmission method 'Single-wire cascade' (单线级联)"
+  data.channels:
+    url: https://www.genesis-systech.com/?page=products&category=serial
+    retrieved: '2026-12-10'
+    notes: 'GS8304 row: Channels 4'
+  data.bitrate:
+    url: https://www.genesis-systech.com/?page=products&category=serial
+    retrieved: '2026-12-10'
+    notes: "GS8304 row: 'Data rate / Hz: 200k-3M'; special features '3Mhz high data rate'"
+  data.backup_line:
+    url: https://www.genesis-systech.com/?page=products&category=serial
+    retrieved: '2026-12-10'
+    notes: "GS8304 and GS8304S rows: 'Single-wire cascade'; the GS8304D row reads 'Dual-wire redundancy'"
+  color.channel_bits:
+    url: https://www.genesis-systech.com/?page=products&category=serial
+    retrieved: '2026-12-10'
+    notes: "GS8304 row: 'Data bits 8/16', 'Gamma correction 2.2', 'Grayscale levels 65536', special features 'Display-mode control (16bits)'"
+  color.pwm_frequency:
+    url: https://www.genesis-systech.com/?page=products&category=serial
+    retrieved: '2026-12-10'
+    notes: "GS8304 row: 'Output refresh rate / KHz: 48'; '48kHz high refresh rate'"
+  electrical.output_voltage:
+    url: https://www.genesis-systech.com/?page=products&category=serial
+    retrieved: '2026-12-10'
+    notes: "GS8304 row: 'Withstand voltage / V: 28'"
+  electrical.supply_voltage:
+    url: https://www.genesis-systech.com/?page=products&category=serial
+    retrieved: '2026-12-10'
+    notes: "GS8304 row: 'Operating voltage / V: 7.5-30'"
+  electrical.max_current:
+    url: https://www.genesis-systech.com/?page=products&category=serial
+    retrieved: '2026-12-10'
+    notes: "GS8304 row: 'Current settings 16', 'Channel current / mA: 3.8-22.7'"
+  physical.packages:
+    url: https://www.genesis-systech.com/?page=products&category=serial
+    retrieved: '2026-12-10'
+    notes: 'Package column: GS8304 SOP8, GS8304S SOT23-8'
+technical_notes:
+  - "No maker datasheet PDF was found; values are from Genesis Systech's own product table"
