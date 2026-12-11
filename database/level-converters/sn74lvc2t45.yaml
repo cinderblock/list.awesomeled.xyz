@@ -7,6 +7,9 @@ aliases:
   - SN74LVC2T45YZPR
 datasheet:
   url: https://www.ti.com/lit/ds/symlink/sn74lvc2t45.pdf
+  version: Rev N
+  language: en
+  date: '2024-06'
   mirror:
     url: https://assets.awesomeled.xyz/datasheets/level-converters/sn74lvc2t45-f0dc4a7a.pdf
     sha256: f0dc4a7a46a5b2020117e8bec614aec33f4f15784a82ab73dc3fa5f91d5c86bc

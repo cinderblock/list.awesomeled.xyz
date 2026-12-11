@@ -15,6 +15,9 @@ aliases:
   - 74AHCT125N
 datasheet:
   url: https://www.ti.com/lit/ds/symlink/sn74ahct125.pdf
+  version: Rev R
+  language: en
+  date: '2024-02'
   mirror:
     url: https://assets.awesomeled.xyz/datasheets/level-converters/sn74ahct125n-70f4346e.pdf
     sha256: 70f4346e34d9215ebe850d31cd53efe0e8cfda986b90b8219a889a8965898dc6

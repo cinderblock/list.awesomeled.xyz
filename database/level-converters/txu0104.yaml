@@ -8,6 +8,9 @@ aliases:
   - TXU0104DTRR
 datasheet:
   url: https://www.ti.com/lit/ds/symlink/txu0104.pdf
+  version: Rev B
+  language: en
+  date: '2025-02'
   mirror:
     url: https://assets.awesomeled.xyz/datasheets/level-converters/txu0104-f331ba62.pdf
     sha256: f331ba62c302c5921ffdc98082083438ef1c9b6821fdedb5f9be41f23af81545

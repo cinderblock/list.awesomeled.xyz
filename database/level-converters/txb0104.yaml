@@ -16,6 +16,9 @@ aliases:
   - TXB0104DYYR
 datasheet:
   url: https://www.ti.com/lit/ds/symlink/txb0104.pdf
+  version: Rev K
+  language: en
+  date: '2025-03'
   mirror:
     url: https://assets.awesomeled.xyz/datasheets/level-converters/txb0104-9a852f7b.pdf
     sha256: 9a852f7bcc4104df0676d7ee3e4918429c3db2cbd79a5338aca0a1d34471e400

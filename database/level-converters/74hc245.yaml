@@ -12,6 +12,9 @@ aliases:
   - MC74HC245A
 datasheet:
   url: https://www.ti.com/lit/ds/symlink/sn74hc245.pdf
+  version: Rev F
+  language: en
+  date: '2022-08'
   mirror:
     url: https://assets.awesomeled.xyz/datasheets/level-converters/74hc245-6f4f3d56.pdf
     sha256: 6f4f3d56774daf593fb28abc7fe9c745d8cd0ac0438434601fafeb07068ab8c2

@@ -17,6 +17,9 @@ aliases:
   - SN74HCT245DGSR
 datasheet:
   url: https://www.ti.com/lit/ds/symlink/sn74hct245.pdf
+  version: Rev H
+  language: en
+  date: '2022-12'
   mirror:
     url: https://assets.awesomeled.xyz/datasheets/level-converters/sn74hct245-7b48b14b.pdf
     sha256: 7b48b14b34db864ed921932c20bd7dd69b53f7c7eeaf9147a5860a75948e1a41

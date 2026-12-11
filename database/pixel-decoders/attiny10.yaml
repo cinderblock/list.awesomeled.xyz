@@ -11,6 +11,8 @@ outputs:
   connector: Solder pads / breakout
 datasheet:
   url: https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/DataSheets/ATtiny4-5-9-10-Data-Sheet-DS40002060A.pdf
+  version: Rev A
+  language: en
   mirror:
     url: https://assets.awesomeled.xyz/datasheets/pixel-decoders/attiny10-1aafc112.pdf
     sha256: 1aafc112ec3faedd00f1a5a81c057f37939170042e902fbdc4814d6972e1bfbd

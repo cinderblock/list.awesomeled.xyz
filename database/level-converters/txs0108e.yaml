@@ -9,6 +9,9 @@ aliases:
   - TXS0108ERKSR
 datasheet:
   url: https://www.ti.com/lit/ds/symlink/txs0108e.pdf
+  version: Rev L
+  language: en
+  date: '2024-11'
   mirror:
     url: https://assets.awesomeled.xyz/datasheets/level-converters/txs0108e-55d31ed7.pdf
     sha256: 55d31ed7b22e7a188c96b52a4320bf85f81ce03f408dff9378e1432d7722a53d

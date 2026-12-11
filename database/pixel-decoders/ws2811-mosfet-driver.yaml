@@ -12,6 +12,9 @@ outputs:
     - pwm
 datasheet:
   url: https://www.nledshop.com/downloads/datasheets/nled-ws2811fet-datasheet.pdf
+  version: Rev 1a
+  language: en
+  date: '2019-07-03'
   mirror:
     url: https://assets.awesomeled.xyz/datasheets/pixel-decoders/ws2811-mosfet-driver-49ae145c.pdf
     sha256: 49ae145c9938c80db663b0653796bd859fbe4e75dc684e65c64a1a6f2a4e168c
