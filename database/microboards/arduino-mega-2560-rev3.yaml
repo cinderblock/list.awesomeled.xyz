@@ -7,6 +7,7 @@ power:
   voltage:
     min: 6V
     max: 20V
+  gpio_voltage: 5V
 aliases:
   - Arduino Mega 2560
   - Mega 2560 Rev3
@@ -53,3 +54,7 @@ sources:
     url: https://docs.arduino.cc/hardware/mega-2560/
     retrieved: '2026-11-18'
     notes: product description; page title/breadcrumb is 'Mega 2560 Rev3'; downloads are named A000067-* (SKU)
+  power.gpio_voltage:
+    url: https://store-usa.arduino.cc/products/arduino-mega-2560-rev3
+    retrieved: '2026-12-11'
+    notes: "'Each of the 54 digital pins on the Mega can be used as an input or output, using pinMode(), digitalWrite(), and digitalRead() functions. They operate at 5 volts.'"
