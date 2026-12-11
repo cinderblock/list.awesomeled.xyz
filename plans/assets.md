@@ -92,15 +92,15 @@ so the entry page shows them (see Plan step 4).
     - Rule: if the maker publishes the same document (or a newer revision of the same part/variant), its URL becomes `url` and the old link moves to `sources` with its `host`; otherwise keep the link and log why. Wayback captures of the maker's own file count as the maker.
     - Three agents (effort `high`): chip sheets on vendor CDNs + connectors/boards; aggregators + distributors + forums; LEDYi/Superlighting. Logs: `plans/assets-research/pass3-*.md`.
 
-14. [ ] Datasheet editions (Cameron's yes, 2026-12-10; thread `t3/datasheet-editions`). ← current
+14. [x] Datasheet editions (Cameron's yes, 2026-12-10; thread `t3/datasheet-editions`). Done 2026-12-11.
     - [x] Schema: `version`, `language` (BCP 47, one tag or a list for a bilingual sheet), `date` (day, month or year, as printed) on `datasheet`; `datasheet.editions[]` = `{url, version, language, date, host, notes}`. `sources` stays "the same file on another host".
     - [x] Validator (`app/lib/datasheet.ts` `checkDatasheet`, shared with the page): an edition is not also the primary, the mirror or a source; it says how it differs; languages have a name on the site; dates are real and not in the future.
     - [x] Entry page: the Datasheet section lists the editions, primary first ("V1.52 · English · 2026-07-28", host, our copy, notes). A translation into a language the primary isn't in gets its own hero link ("Datasheet (English)"); a non-English primary is labelled ("Datasheet (Chinese)"). Tables unchanged; version/language/date are pickable columns (CSV), JSON/YAML carry the block.
     - [x] Mirror: editions are never a fallback and never uploaded (tests); a new mirror block goes after version/language/date.
     - [x] Migration `scripts/migrations/2026-12-10-datasheet-editions.ts` (+ `.data.ts`, the audit): moves named `sources` links to `editions`. Commits that run it carry a `Not-A-Review:` trailer instead of an `IGNORED_COMMITS` entry.
     - [x] First batch: six Titan parts (tm1803/09/12/14, tm1914/34) and ws2811, moved and given version/language/date from the documents.
-    - [ ] Audit every other `datasheet.sources` list (99 entries) and move the other documents.
-    - [ ] Version/language/date for the remaining primaries, pixels and pixel ICs first.
+    - [x] Audit every other `datasheet.sources` list and move the other documents: 64 entries now carry 99 editions; three manuals and notes went to `other_links` instead (an edition is the same datasheet in another revision or language). Entries other threads add with old-style `sources` are listed by the migration as "added since the audit": audit them, add them to its data file, re-run.
+    - [x] Version/language/date read from each document, every category: 323 of 352 datasheets carry a language, 166 a version, 175 a date. Left alone: documents that would not download (LCSC and alldatasheet viewer pages; Hirose, Molex, Phoenix Contact, Analog Devices and Littelfuse block bots; the cut-off NS108 capture; the Orange Pi manuals) and the scanned SP13/SP17 sheets. No fuse datasheet downloaded.
 
 ## Working method (two worktrees)
 
@@ -189,6 +189,12 @@ pattern drivers.
 - Several LCSC `datasheet.url` values added by other streams serve HTML to bots (logged in ISSUES.md). LCSC's direct-file form (`datasheet.lcsc.com/datasheet/pdf/<hash>.pdf`) works.
 - **File names lie about versions.** WorldSemi's `ws2811-2.5.pdf` prints V1.52 (2026-07-28) on every page and in its "Modify Records" table. Version, language and date come from the document, never from the URL or the PDF's metadata.
 - **Reading scanned sheets without poppler:** this machine has `pdftotext` but no `pdftoppm`, so the Read tool can't render PDF pages. Scanned sheets (WorldSemi's newer ones are a full-page image per page) are read by pulling the page images out with pypdf + Pillow.
+- **`pdftotext -layout` scrambles revision tables**: it showed WS2815's history ending at V1.4 when the table ends at V2.2. `pdftotext -raw` keeps each row together; read revision tables from that, or from the page image.
+- **More file names that lie:** `ws2813b-v6-1.0.pdf` prints V1.1, `ws2815b-rgbw-v1-1.0.pdf` prints V1.3, and `WS2811_V1.5_EN.pdf` has V1.4 in its footers and V1.5 in its table (the table wins).
+- **What counts as a printed date:** the title page, else the last row of the revision table, else a dated footer (Mean Well's `File Name:LRS-350-SPEC 2025-09-12`). Sheets generated on download (Neutrik, Rean, Harting, Alpha Wire) print today's date: not a document date, left out.
+- **Versions are kept in the maker's own form:** `V1.4`, `Rev C`, TI's literature suffix as `Rev F`, Atmel's `Rev 2586Q`, Belden's `Rev 0.520`, Advatek's `V20260429`, Sunmoon's whole document code (`IBZOZIV1.5`).
+- **Other threads push while this one rebases:** never chain `git push` after `git rebase` with `;`. A rebase that stops on a conflict leaves HEAD mid-way and the push still runs. Use `&&`.
+- **A trailer only counts in the last paragraph of the message.** A blank line between `Not-A-Review:` and `Co-Authored-By:` makes git ignore the first; check with `git log --format='%(trailers:key=Not-A-Review)'` before pushing.
 - **The Wayback Machine refuses connections after a burst** (~8 parallel downloads, 2026-12-10): `curl: (7) Failed to connect to web.archive.org:443` for hours afterwards. Fetch Wayback copies one at a time.
 - **`scripts/mirror-datasheets.ts` `download()` can throw on a slow body**: the 60 s `AbortSignal.timeout` also covers `res.arrayBuffer()`, which is outside the `try`, so a stalled download ends the whole run with `TimeoutError` instead of falling back to curl or the next source (seen on media.ledyi.com). Logged in ISSUES.md; not changed here.
 - Titan Micro's own TM18xx/TM19xx PDFs (`titanmec.com/index/article/download.html?file=…`) download only with a `titanmec.com` Referer, otherwise a 439-byte 404. Not worth teaching the mirror: entry-page links are `rel="noopener noreferrer"`, so visitors would get the 404 too. Keep the community copies (Lumikit, LEDYi).
@@ -227,6 +233,10 @@ pattern drivers.
 1. ~~R2 mirror setup~~: answered 2026-11-22 ("go for it", as staged); see step 11.
 2. **Borderline image calls** worth a glance (details in `plans/assets-research/`): neopixelbooster recorded as CC BY-NC-SA 4.0 (README) though its LICENCE file says CC BY-SA 4.0; LED-strip sellers (LEDYi, Superlighting) as `community` datasheet hosts for Titan/UCS ICs whose makers publish none; a few retailer photos for generic diffusers (Screwfix, eplastics).
 3. ~~Keep both editions, with version metadata~~: answered 2026-12-10 (yes, as proposed); built in step 14. (Cameron, 2026-11-27: "can we keep both? having translations (and the modern version) are both valuable. we could even mark things like version number"). The proposal was: `version`, `language`, `date` on `datasheet`; a new `datasheet.editions[]` (`{url, version, language, date, host, notes}`) for other revisions and translations, listed under the datasheet link on entry pages; `sources` stays "the same file on another host" (the mirror's fallback), so the Titan English copies, ws2811's original Adafruit sheet and similar move from `sources` to `editions`. Editions not mirrored at first. Primary stays the maker's newest.
+4. **Mirror the editions to R2 too?** They are links to other hosts today, so an old revision disappears when its host does. Recommendation: yes, as a follow-up; 99 documents, well inside the 1 GB budget.
+5. **One edition on several hosts** shows as several rows. Recommendation: give an edition its own `sources`, as the primary has, when that follow-up happens; leave as is until then.
+6. **Two primaries are not the best copy:** `pixel-ics/ns108` links a cut-off PDF (the complete Voron copy is known), and `microboards/teensy-plus-plus-2-0` links PJRC's 7593K while Microchip's 7593L is listed as an edition. Recommendation: swap both (ISSUES.md has the details).
+7. **Sunmoon versions are recorded as the whole printed code** (`IBZOZIV1.5`), since the sheet prints nothing else. Recommendation: keep; say if plain `V1.5` reads better.
 
 ## Things not to do
 

@@ -624,6 +624,11 @@ and date.
 - **`microboards/teensy-plus-plus-2-0`'s primary is not the newest
   edition.** PJRC's copy of the AT90USB1286 datasheet is revision 7593K
   (11/09); Microchip's own (`doc7593.pdf`, now an edition) is 7593L (09/12).
+- **The WT32-ETH01 datasheet disagrees with itself about its version.**
+  `microboards/wt32-eth01`'s `datasheet.url` prints "Version 1.3" and
+  "23 October, 2019" on its title page, while its revision history ends at
+  "V1.4 … Jan.30,2023". The entry records `version: V1.3` (the title page)
+  and no date. To reproduce: open the datasheet, pages 1 and 2.
 
 ## Power supplies, fuses and wire: schema notes (2026-12-11, designer power-parts thread)
 
