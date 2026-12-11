@@ -18,6 +18,11 @@ inputs:
     USB: USB-C # 5 V / 3 A power input and UART firmware flashing
     Microphone: true # PDM; WLED AudioReactive, Generic I2S PDM (SD GPIO32, WS GPIO15)
     buttons: 1 # function button on GPIO17
+  protocols:
+    - sACN
+    - Art-Net
+    - DDP
+    - TPM2.net
   standalone: true # runs WLED
 outputs:
   count: 4 # data on GPIO16, GPIO12, GPIO4 and GPIO2
@@ -121,6 +126,10 @@ sources:
     url: https://github.com/GLEDOPTO/WLED/releases
     retrieved: '2026-11-18'
     notes: GLEDOPTO's WLED builds ship as GL-C-618WL_<version>_ESP32_Ethernet.bin
+  inputs.protocols:
+    url: https://github.com/GLEDOPTO/WLED/blob/main/readme.md
+    retrieved: '2026-12-11'
+    notes: "Readme of GLEDOPTO's own WLED build, which the GL-C-618WL product page links for firmware: 'E1.31, Art-Net, DDP and TPM2.net for DMX/professional lighting control'. It also lists 'Adalight / TPM2 (PC ambilight via serial)'. The product page and manual name no control protocol"
 technical_notes:
   - 'Manual: "Recommended 1600 IC Max" (it does not say whether per output or in total)'
   - 'Supported chips (manual): WS2805, WS2811, WS2811F, WS2812B, WS2814A, WS2815, SK6812, SM16703, SM16703SP3, FL19038, FW1935, UCS2903B; the product page adds WS2813, GS8208 and TM1814'

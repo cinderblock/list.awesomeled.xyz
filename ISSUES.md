@@ -197,8 +197,33 @@ Filling any of these makes its checks sharper with no code change:
   maker's schematic alone (orange-pi-zero, orange-pi-lts) and one on the
   fitted module's datasheet (t-eth-lite), since those makers state no logic
   level in words.
-- `inputs.protocols` is missing on about half of the controllers, which makes
-  every pattern source "verify" for them.
+- `inputs.protocols` was missing on 24 controllers, which makes every pattern
+  source "verify" for them. **2026-12-11:** checked all 24 against the
+  makers' documents. Two filled (elite-2d-exmu, elite-4d-exmu, from GLEDOPTO's
+  WLED build). The other 22 stay without the field:
+  - 19 accept none of the protocols the field can name, so absent is right
+    as the schema stands: an SD card, the maker's own app, remote or
+    software, video, or a private serial / USB format (blink-tape-controller,
+    digiled-strip-dmx-wav-sd-micro-player, electromage-8x-driver,
+    electromage-pro-8x-driver, fadecandy, lightboard-mini, lightbox, luminaxa,
+    pixblasters-ms1, protopixel-1-channel-ethernet,
+    protopixel-8-channel-controller, replay, sp102e, sp105e, sp107e, sp108e,
+    sp608e, t1000s, thunderpack-wearable). The field has no way to say
+    "checked, takes none"; an empty list reads the same as a missing one.
+  - pixelblaze-v3: ElectroMage lists "Art-Net, E1.31 (sACN)" as control
+    protocols, but its DMX page says "Pixelblaze does not accept raw pixel
+    data over DMX": a console can only set dimmer, speed, playlist and
+    pattern controls. Recording them would make the designer offer it as a
+    pixel receiver, so the field stays absent. Needs a decision.
+  - fadecandy: the board takes only its own USB protocol; the project's
+    bundled fcserver is what speaks OPC. Needs a decision on whether a
+    maker's host program counts.
+  - luminaxa: the regular Luminxa's page names no protocol; the maker's Pro
+    page says the Pro "has all features of Regular Luminxa + E1.31 sACN".
+    The entry is the regular one.
+  - eth032f-pixel-breakout (go3d.fr is gone and its product page was never
+    archived) and pixpoe (EMP Designs' page names no protocol and links no
+    manual): no maker document found.
 - Connectors: 34 of 45 families now carry a representative-SKU price
   (2026-11-18); binder-720, chogori, eventcon, hirschmann-ca, ld16-20-28,
   socapex, sp13, sp17, teeplug, wago-221 and wieland-rst still have none.
