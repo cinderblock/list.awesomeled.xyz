@@ -246,8 +246,7 @@ What belongs to other streams is under "Hand-offs from the database review".
 - **Maker-first datasheet pass, 2026-11-27** (pass 3: values from the makers'
   own sheets that differ from the entries; spec fields not edited):
   - [pass3-vendor-cdn.md](plans/assets-research/pass3-vendor-cdn.md):
-    sk9822 (~4.6 kHz PWM vs 1.2 kHz, uncertain),
-    and the LPD entries' `creator: Greeled Electronic` looks doubtful.
+    the LPD entries' `creator: Greeled Electronic` looks doubtful.
     - **Fixed:** apa102 and apa102c follow APA's own sheets: 18 mA per channel, 20 kHz
       PWM. cpldcpu's 19.2 kHz is now a measurement beside it, and his 2014
       article replaces the APA-109-RGBW page as `third_party_testing`.
@@ -256,6 +255,10 @@ What belongs to other streams is under "Hand-offs from the database review".
       the original) and 0.6 mA quiescent. The entry's "current set by an
       external resistor, 3-60 mA" was wrong: neither sheet has a
       current-setting pin.
+    - **Fixed:** sk9822's PWM is 4.6 kHz in the linked rev 07 sheet (p5, a
+      clean table in the PDF's text layer); rev 01's 1.2 kHz stays in the
+      note. cpldcpu's 4.7 kHz measurement agrees with rev 07. Its wattage
+      follows rev 07 too (0.3 W; rev 01 said 0.2 W).
     - **Fixed:** ws2812's `channel_current` is the WS2812S V1.4 sheet's
       16.5 mA (18.5 mA was the original WS2812 sheet's figure, kept in the
       note).
