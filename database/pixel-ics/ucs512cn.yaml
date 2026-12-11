@@ -1,0 +1,88 @@
+name: UCS512CN
+status: active
+creator: Lianxinke Microelectronics
+notes: 4-channel (RGBW) constant-current DMX512 decoder and driver with a differential A/B input that maps each 8-bit DMX512 field to 16-bit (65536-level) output with gamma 2.2
+color:
+  channel_bits: 8
+  channel_bits_notes: One 8-bit DMX512 field per channel, output at 16-bit (65536 levels) with enhanced gamma 2.2 correction
+  pwm_frequency: 2kHz
+  pwm_frequency_notes: Drops to 250Hz when the PWM pin selects reversed output polarity (for external transistors or drivers)
+data:
+  clocked: false
+  channels: 4
+  bitrate: 750kHz
+  bitrate_notes: Self-adapting 200-750 kbps (standard DMX512 is 250 kbps)
+electrical:
+  output_voltage: 30V
+  supply_voltage: 5V
+  supply_voltage_notes: Built-in 5V regulator; stable down to 2.6V
+  max_current: 80mA
+  max_current_notes: Per channel, set by one external resistor
+  current_programmable: true
+  current_range: 3-80mA
+other_links:
+  - https://cn.made-in-china.com/gongying/szucs1-oSNQrgIzCLhv.html
+  - http://szucs.cn/page151
+physical:
+  packages:
+    - SOP-16
+    - SSOP-16
+sources:
+  status:
+    url: https://cn.made-in-china.com/gongying/szucs1-oSNQrgIzCLhv.html
+    retrieved: '2026-12-10'
+    notes: "The maker's own listing (seller 深圳联芯科微电子有限公司): '是否有现货：是' (in stock: yes), 型号 Ucs512cn. Also in the product table on the maker's site (http://szucs.cn/page151)."
+  creator:
+    url: http://szucs.cn/page151
+    retrieved: '2026-12-10'
+    notes: "深圳联芯科微电子有限公司 (Shenzhen Lianxinke Microelectronics, www.szucs.cn) product table 'DMX512 差分并联 IC -65536 级' lists UCS512CN"
+  color.channel_bits:
+    - url: https://cn.made-in-china.com/gongying/szucs1-oSNQrgIzCLhv.html
+      retrieved: '2026-12-10'
+      notes: "'UCS512CN是512差分并联协议LED驱动芯片，灰度等级16位，伽马校正2.2增强型'; 'RGBW输出端口灰度级别： 16位。采用伽马校正 2.2增强型'; '支持1/2/3/4组字段(slot)数据读取模式' (at most four DMX512 slots for the four channels)"
+    - url: https://www.digidot.eu/web/content/111291
+      retrieved: '2026-12-10'
+      notes: "DiGidot Performance Guide v3.0.1-2: 'UCS512XX (16 bit upscaling) - UCS512C1, UCS512CN, UCS512D, UCS512H4, UCS512H5, UCS512G4, UCS512G6'"
+  color.pwm_frequency:
+    - url: https://cn.made-in-china.com/gongying/szucs1-oSNQrgIzCLhv.html
+      retrieved: '2026-12-10'
+      notes: "'端口刷新频率高达2K'; 'PWM 选择端可选择反极性降频功能，降频后端口刷新率为250HZ'"
+    - url: http://szucs.cn/page151
+      retrieved: '2026-12-10'
+      notes: 'Maker product table: UCS512CN, 端口刷新率（KHZ） 2'
+  data.channels:
+    url: http://szucs.cn/page151
+    retrieved: '2026-12-10'
+    notes: "Maker product table: UCS512CN, 通道数 4. Listing: 'UCS512CN高灰度4通道DMX512差分并联解码驱动IC', 'R/G/B/W 四位恒流輸出通道'"
+  data.clocked:
+    url: https://cn.made-in-china.com/gongying/szucs1-oSNQrgIzCLhv.html
+    retrieved: '2026-12-10'
+    notes: "'控制方式：差分并联，最大支持4096个通道'; '内置485模块': asynchronous DMX512 on an RS-485 A/B pair, no clock"
+  data.bitrate:
+    url: https://cn.made-in-china.com/gongying/szucs1-oSNQrgIzCLhv.html
+    retrieved: '2026-12-10'
+    notes: "'对信号传输速率200K ~750kbps的DMX512信号可 自适应解码'"
+  electrical.output_voltage:
+    url: https://cn.made-in-china.com/gongying/szucs1-oSNQrgIzCLhv.html
+    retrieved: '2026-12-10'
+    notes: "'内置5V稳压管，输出端口耐压30V'"
+  electrical.supply_voltage:
+    url: https://cn.made-in-china.com/gongying/szucs1-oSNQrgIzCLhv.html
+    retrieved: '2026-12-10'
+    notes: "'内置5V稳压管'; '低压增强功能，可在2.6V电压下稳定工作，大大提高5V供电系统稳定性'"
+  electrical.max_current:
+    - url: https://cn.made-in-china.com/gongying/szucs1-oSNQrgIzCLhv.html
+      retrieved: '2026-12-10'
+      notes: "'外置输出恒流可调电阻，每通道电流范围3~80mA'; '芯片提供4个耐压30V以上的最高可达80毫安的高精度恒流输出通道，并且藉由1个外接电阻来设定电流的输出大小'. The listing's parameter table says 输出电流 60mA."
+    - url: http://szucs.cn/page151
+      retrieved: '2026-12-10'
+      notes: 'Maker product table: UCS512CN, 电流最大值（MA） 80'
+  physical.packages:
+    url: http://szucs.cn/page151
+    retrieved: '2026-12-10'
+    notes: "Maker product table: UCS512CN, 封装 'SOP16/SSOP16'"
+technical_notes:
+  - 'Addressing: up to 4096 channels; the address is written over the A/B lines into dual-backup EEPROM, and the write protocol is the same as the UCS512C'
+  - 'Field modes 1, 2, 3 or 4: how many DMX512 fields the chip reads for its four outputs'
+  - 'Stored parameters: the power-on colour (any grey combination of the four outputs; factory default blue at 22%) and whether to hold the last frame or return to the power-on colour after 1.5 s without signal'
+  - "No maker datasheet PDF was found; values are from the maker's own made-in-china.com listing (titled UCS512CNB, model UCS512CN) and the product table on its site"
