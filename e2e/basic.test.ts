@@ -9,7 +9,7 @@ test.describe('Basic functionality', () => {
 
     // Check that category cards are rendered
     const categoryCards = page.locator('.category-card');
-    await expect(categoryCards).toHaveCount(12);
+    await expect(categoryCards).toHaveCount(15);
 
     // Check first card has entry count
     await expect(categoryCards.first()).toContainText('entries');

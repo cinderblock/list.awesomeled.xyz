@@ -47,7 +47,7 @@ test.describe('Contributing', () => {
   test('the contribute page has a field reference for every category', async ({ page }) => {
     await gotoReady(page, '/contribute');
     await expect(page.locator('h1')).toHaveText('Contribute');
-    await expect(page.locator('details.contribute-category')).toHaveCount(12);
+    await expect(page.locator('details.contribute-category')).toHaveCount(15);
 
     const controllers = page.locator('details#controllers');
     await controllers.locator('summary').click();

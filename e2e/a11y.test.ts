@@ -16,6 +16,13 @@ const PAGES = [
   '/pixels',
   '/controllers/falcon-f16v5',
   '/microboards/beaglebone-black',
+  // The power categories sit 15° apart on the color wheel: each hue is checked
+  '/power-supplies',
+  '/fuses',
+  '/wire',
+  '/power-supplies/mean-well-lrs-350-5',
+  '/fuses/blue-sea-5026',
+  '/wire/belden-5300ue',
   '/search?q=falcon',
   '/compare?e=controllers/falcon-f16v5,controllers/pixlite-16-mk2-eco',
   '/contribute',

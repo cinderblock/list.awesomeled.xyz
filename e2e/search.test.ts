@@ -48,7 +48,7 @@ test.describe('Search everything', () => {
     await gotoReady(page, '/');
     await page.keyboard.press('Control+k');
     const dialog = palette(page);
-    await expect(dialog.getByRole('option')).toHaveCount(12 + 4);
+    await expect(dialog.getByRole('option')).toHaveCount(15 + 4);
     await dialog.getByRole('option', { name: /^Pixel ICs/ }).click();
     await expect(page).toHaveURL(/\/pixel-ics$/);
   });
@@ -124,7 +124,7 @@ test.describe('Search page', () => {
       await request.get('/search-index.json')
     ).json();
     expect(docs.length).toBeGreaterThan(400);
-    expect(new Set(docs.map((d) => d.c)).size).toBe(12);
+    expect(new Set(docs.map((d) => d.c)).size).toBe(15);
     expect(docs.every((d) => d.i && d.n)).toBe(true);
   });
 });
