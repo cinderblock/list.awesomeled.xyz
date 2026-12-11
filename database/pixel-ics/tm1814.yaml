@@ -1,6 +1,8 @@
 name: TM1814
 status: active
 creator: Titan Micro Electronics
+aliases:
+  - TM1814RGBW
 color:
   channel_bits: 8
   pwm_frequency: 1kHz
@@ -67,3 +69,10 @@ sources:
     url: https://www.lcsc.com/datasheet/C62614.pdf
     retrieved: '2026-11-18'
     notes: Titan Micro TM1814 datasheet V1.0 (LCSC C62614), 功能说明 + 时序特性.
+  aliases:
+    - url: https://rc4wireless.com/shop/rc4magic-s3/dmxpix/
+      retrieved: '2026-12-10'
+      notes: "TM1814RGBW is RC4 Wireless's spelling: Product Specifications, 'Pixel String Compatibility: WS2811/WS2812*, WS2801, SK6812RGBW*, UCS8904RGBW*, TM1814RGBW, APA102, APA104 (RGB, RGBW), ...' (it writes 4-channel string types with an RGBW suffix). No Titan document uses this spelling."
+    - url: https://web.archive.org/web/20221004065449id_/http://titanmec.com/index.php/en/project/download/id/665.html
+      retrieved: '2026-12-10'
+      notes: "Titan's TM1814 is the 4-channel W/R/G/B part the suffix describes: '4通道LED恒流驱动专用电路 TM1814', outputs OUTW, OUTR, OUTG, OUTB, 32-bit packets W7-W0 R7-R0 G7-G0 B7-B0"
