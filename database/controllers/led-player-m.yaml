@@ -30,6 +30,8 @@ outputs:
     - APA102
     - LPD8803
     - LPD8806
+  driver:
+    buffered: true
 power:
   voltage:
     min: 5 # USB or the +5V terminal; never more than 5 V
@@ -118,6 +120,10 @@ sources:
     url: https://www.led-genial.de/mediafiles/Sonstiges/LED-Player-M_Anleitung.pdf
     retrieved: '2026-11-18'
     notes: micro-SD slot for TPM2 files; SD and SDHC up to 32 GB, SDXC not readable
+  outputs.driver.buffered:
+    url: https://www.diamex-shop.de/mediafiles/LG/LED-Player-M_Anleitung.pdf
+    retrieved: '2026-12-11'
+    notes: "Manual p2, Technische Daten: 'Ausgangspegel: 5 Volt' (output level 5 V), on a board whose logic runs at 3.3 V (p7: 'Die Schalteingänge haben integrierte Pullup-Widerstände gegen +3,3V'). The manual names no driver IC."
 technical_notes:
   - 'LED types: WS2811/WS2812 (UCS1903, PL9823 compatible), APA106, WS2821, WS2801, APA102, LPD8803/LPD8806'
   - ARM Cortex-M4 microcontroller at 96 MHz; 5 V data output level
