@@ -1,0 +1,104 @@
+name: TLC59711
+status: active
+release_year: 2011
+creator:
+  name: Texas Instruments
+  url: https://www.ti.com
+  page: https://www.ti.com/product/TLC59711
+notes: 12-channel (four RGB groups), 16-bit constant-current driver on a clock + data interface, with a 7-bit current setting per colour group and a 3.3V regulator for supplies up to 17V
+color:
+  channel_bits: 16
+  brightness_control:
+    bits: 7
+    method: current
+    scope: per_channel
+    notes: One 7-bit value per colour group (red, green, blue), shared by that colour's four outputs
+data:
+  clocked: true
+  channels: 12
+  bitrate: 10MHz
+  bitrate_notes: SCKI 0.007-10MHz
+  pixel_size_bits: 56
+  backup_line: false
+datasheet:
+  url: https://www.ti.com/lit/ds/symlink/tlc59711.pdf # Texas Instruments TLC59711 datasheet SBVS181A (October 2011, revised July 2012), English, ti.com
+electrical:
+  output_voltage: 17V
+  supply_voltage: 3-17V
+  supply_voltage_notes: 4-17V on VCC through the internal 3.3V linear regulator, or 3.0-5.5V with VREG tied to VCC
+  gpio:
+    notes: 'VIH 0.7 x VREG, VIL 0.3 x VREG (VREG is 3.3V from the internal regulator)'
+  max_current: 60mA
+  max_current_notes: Per channel; one resistor on IREF sets the maximum for all outputs (2-60mA), the 7-bit brightness control scales each colour group below it
+  current_programmable: true
+  current_range: 2-60mA
+physical:
+  packages:
+    - HTSSOP-20
+sources:
+  status:
+    url: https://www.ti.com/lit/ds/symlink/tlc59711.pdf
+    retrieved: '2026-12-10'
+    notes: "Package option addendum at the end of the datasheet: TLC59711PWP and TLC59711PWPR 'Active', 'Production'; ti.com/product/TLC59711 also shows ACTIVE"
+  release_year:
+    url: https://www.ti.com/lit/ds/symlink/tlc59711.pdf
+    retrieved: '2026-12-10'
+    notes: "'SBVS181A - OCTOBER 2011 - REVISED JULY 2012'"
+  creator:
+    url: https://www.ti.com/lit/ds/symlink/tlc59711.pdf
+    retrieved: '2026-12-10'
+    notes: "'Copyright © 2011-2012, Texas Instruments Incorporated'"
+  color.channel_bits:
+    url: https://www.ti.com/lit/ds/symlink/tlc59711.pdf
+    retrieved: '2026-12-10'
+    notes: "'Grayscale (GS) Control with Enhanced Spectrum PWM: 16-bit (65536 steps)'"
+  color.brightness_control:
+    url: https://www.ti.com/lit/ds/symlink/tlc59711.pdf
+    retrieved: '2026-12-10'
+    notes: "'Global Brightness Control (BC): 7-bit (128 steps) for each color group'; 'each color group can be controlled by 128 constant-current sink steps'; IOUT = IOLCMax x BC / 127"
+  data.clocked:
+    url: https://www.ti.com/lit/ds/symlink/tlc59711.pdf
+    retrieved: '2026-12-10'
+    notes: "'GS control and BC are accessible via a two-wire signal interface' (SDTI data, SCKI clock; SDTO and SCKO to the next device)"
+  data.channels:
+    url: https://www.ti.com/lit/ds/symlink/tlc59711.pdf
+    retrieved: '2026-12-10'
+    notes: "'12 Constant-Current Sink Output Channels' (OUTR0-3, OUTG0-3, OUTB0-3)"
+  data.bitrate:
+    url: https://www.ti.com/lit/ds/symlink/tlc59711.pdf
+    retrieved: '2026-12-10'
+    notes: "'Data Transfer Rate: 10 MHz (cascading)'; recommended operating conditions, fCLK (SCKI) 0.007-10 MHz"
+  data.pixel_size_bits:
+    url: https://www.ti.com/lit/ds/symlink/tlc59711.pdf
+    retrieved: '2026-12-10'
+    notes: 'One 224-bit packet per device (6-bit write command + 218-bit data latch: 5 function-control bits, 3 x 7-bit BC, 12 x 16-bit GS) drives four RGB groups, so 56 bits per RGB pixel; 48 of them are grayscale'
+  data.backup_line:
+    url: https://www.ti.com/lit/ds/symlink/tlc59711.pdf
+    retrieved: '2026-12-10'
+    notes: 'Pin functions (HTSSOP-20): one data input (SDTI) and one clock input (SCKI), SDTO and SCKO outputs; no second data input'
+  electrical.output_voltage:
+    url: https://www.ti.com/lit/ds/symlink/tlc59711.pdf
+    retrieved: '2026-12-10'
+    notes: "'LED Supply Voltage: Up to 17 V'; recommended operating conditions, voltage applied to output 17 V max (absolute maximum 18 V)"
+  electrical.supply_voltage:
+    url: https://www.ti.com/lit/ds/symlink/tlc59711.pdf
+    retrieved: '2026-12-10'
+    notes: "'Power-Supply Voltage Range: Internal linear regulator: 4.0 V to 17 V, Direct power supply: 3.0 V to 5.5 V'; 'Linear Voltage Regulator: 3.3 V'"
+  electrical.gpio:
+    url: https://www.ti.com/lit/ds/symlink/tlc59711.pdf
+    retrieved: '2026-12-10'
+    notes: 'Recommended operating conditions: VIH (SDTI, SCKI) 0.7 x VREG to VREG, VIL GND to 0.3 x VREG'
+  electrical.max_current:
+    url: https://www.ti.com/lit/ds/symlink/tlc59711.pdf
+    retrieved: '2026-12-10'
+    notes: "'Current Capability: 60 mA per channel'; 'The maximum current value for each channel is set by a single external resistor'; 'IOLCMax = 2 mA to 60 mA'"
+  physical.packages:
+    url: https://www.ti.com/lit/ds/symlink/tlc59711.pdf
+    retrieved: '2026-12-10'
+    notes: "Ordering information: 'HTSSOP-20 PowerPAD', package designator PWP (TLC59711PWP, TLC59711PWPR)"
+technical_notes:
+  - 'Protocol: each device takes a 224-bit packet, MSB first, sampled on the SCKI rising edge: a 6-bit write command 25h, five function-control bits (OUTTMG, EXTGCK, TMGRST, DSPRPT, BLANK), 7-bit brightness for blue, green and red, then 16-bit grayscale for OUTB3, OUTG3, OUTR3 down to OUTR0. The packet for the last device in the chain is sent first'
+  - 'There is no latch pin: data latch in every device when SCKI stops for 8 times its last period, and the next packet must wait at least 1.34 ms after that'
+  - 'Enhanced Spectrum PWM spreads the on-time of each 65536-clock display period over 128 segments; the grayscale clock is the internal oscillator (10MHz typ) or SCKI, chosen by the EXTGCK bit'
+  - 'With SCKI as the grayscale clock, a watchdog turns all outputs off if the clock stops; thermal shutdown restarts by itself'
+  - 'Auto display repeat (DSPRPT) keeps the PWM cycling without new data, and the display timing reset (TMGRST) restarts the PWM cycle at each latch'
