@@ -55,15 +55,18 @@ scripts/check-links.ts --prices` lists undated/stale prices
   were never archived. `bun run coverage:assets --missing` lists them
 - The CHECK list in the rolling link-rot issue #2 (mostly distributor bot
   walls: Digi-Key, Mouser, Farnell, RS, eBay) needs a human with a browser
-- Cross-links long tail (2026-11-18 pass: 86–100% of names resolve; see
-  `plans/cross-links.md`): `bun run validate` lists the 195 names hardware
-  entries use that match no entry. Next new-entry candidates: LPD1101 ×13,
-  UCS6912 ×9, GS8304, GW6205, TLS3002 ×8, LC8812 ×7, APA101, CY3005, LPD1882
-  ×6, and WorldSemi's WS2813A–D / WS2818M variants. Some need a source first
-  (no maker document found yet: APA101, CY3005, GW6205, LPD1882) and some
-  have no source equating them with a part ("UCS512", "DMX512-D", "NS107",
-  "ChamSys"). Controllers' `outputs.driver.IC` is still empty everywhere;
-  buffer ICs are linked through `related: uses` instead
+- Cross-links long tail (see `plans/cross-links.md`): `bun run validate`
+  lists the names hardware entries use that match no entry. The 2026-12-11
+  missing-parts pass (`plans/missing-parts.md`) took that list from 191 names
+  (475 uses) to 81 (170 uses) with 64 new part entries and sourced aliases and
+  variants on 22 existing ones. What is left has no maker document yet
+  (TLS3002 ×8, SC6803, LX1203 ×5, WS2852, TM1825, TM1826, SM16715, LPD8809,
+  LPD6813, HC1816, D707, D708, Brightek VF1212VGBCHN1 ×4), no source saying
+  which part the name means (SM15055, PD9823 ×4, WES9412, WES943), or is a
+  protocol, series or wildcard name ("DMX512-D", "UCS512" ×6, "TM180x") or
+  software ("ChamSys" ×6); the plan lists each with what was searched.
+  Controllers' `outputs.driver.IC` is still empty everywhere; buffer ICs are
+  linked through `related: uses` instead
 - Connector refs: several controllers and decoders describe fixed screw
   terminals in free text (QuinLED Dig-Octa, K16000S, SP10xE, PiPixel, Plasma
   2040, …); each needs checking fixed vs. pluggable before pointing it at

@@ -31,9 +31,9 @@ tail").
 1. [x] Read conventions; baseline (below).
 2. [x] Research wave 1: twelve agents, one per part family (effort high). All twelve were cut off after ~21 minutes by the account's weekly rate limit (2026-12-10 ~9:55 PM PST), before any wrote a report. They left 14 draft entries, one alias edit and ~1,800 evidence files (the documents they fetched, as PDF + text).
 3. [x] Wave 1 drafts reviewed against the saved evidence (quoted passages grepped in the documents' text, values read against the quotes), fixed, committed one per entry, pushed.
-4. [ ] Research wave 2: fresh agents per family, in small waves, starting from the saved evidence; each writes its report as it goes. ← current
-5. [ ] Review, commit per entry, ship after each wave.
-6. [ ] After-count, ROADMAP data-backlog line, final CI check.
+4. [x] Research waves 2 and 3: fresh agents per family (4, then 8), starting from the saved evidence; each wrote its report as it went.
+5. [x] Review, commit per entry, ship after each wave (pushed `7ef24a23`, `52868dd6`, `d315536f`).
+6. [x] After-count, ROADMAP data-backlog line, side issues logged in ISSUES.md, final CI check.
 
 ## Baseline (2026-12-10, `ac3840f0`)
 
@@ -42,6 +42,8 @@ tail").
 After wave 1 (2026-12-11): **175 distinct, 426 uses**; 623 entries valid.
 
 After wave 2 (2026-12-11): **138 distinct, 311 uses**; 643 entries valid.
+
+After wave 3 (2026-12-11): **81 distinct, 170 uses**; 753 entries valid (other threads added entries meanwhile). About 30 of the 81 are software, hosts, logic chips and wildcards that no part entry can answer.
 
 ## Per-name disposition
 
@@ -89,6 +91,48 @@ After wave 2 (2026-12-11): **138 distinct, 311 uses**; 643 entries valid.
 
 Left for want of a source (searches in the agents' reports, summarized under Names left): LX1203, HC1816, GS8207, GS1903, SC6803, D707, D708, LPD6813, LPD8809, TM1825, TM1826, TM1814A, TM1834, WS2852, the bare 1101 / 6909 / 6912.
 
+### Wave 3 (committed)
+
+| Name                                         | Disposition                                                               | Source                                                                                          |
+| -------------------------------------------- | ------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| LC8805B, LC8822, LC8806B, LC8816E            | new `pixels/lc8805b`, `lc8822`, `lc8806b`, `lc8816e`                      | LED Color specifications (A/20, A01) and product pages                                          |
+| LC8812B                                      | variant on `pixels/lc8812` (plus its -2020, -3535, -4020, -3210 packages) | LED Color naming table: the LC8812 "without capacitor"                                          |
+| CS8812B                                      | variant on `pixels/cs8812`                                                | Witop product page: version B has no built-in programme                                         |
+| OSTW2020C1E                                  | new `pixels/ostw2020c1e`                                                  | OptoSupply datasheet VER A.1.0                                                                  |
+| SK9816, SK6808, SK5812, SK6112               | new `pixels/sk9816`, `sk6808`, `sk5812`, `sk6112`                         | Opsco specifications (Normand editions, LCSC)                                                   |
+| SK6812-RGB, SK6812GRB                        | aliases on `pixels/sk6812`                                                | HolidayCoro and SmartShow lists (their spellings)                                               |
+| SKC6812, SK6812HV-4P, SK6812RGBP8            | variants on `pixels/sk6812`                                               | Opsco specifications SKC6812RV, SK6812HV-4P, SK6812RGBP8                                        |
+| SK6812GRBW, SK6812RGBWP8                     | alias and variant on `pixels/sk6812-rgbw`                                 | SmartShow list; Opsco specification                                                             |
+| SK6805-EC15                                  | variant on `pixels/sk6805`                                                | Opsco specification SK6805-EC15                                                                 |
+| UCS3903, UCS5903, UCS7009, UCS8603, UCS1903B | new `pixel-ics/ucs3903`, `ucs5903`, `ucs7009`, `ucs8603`, `ucs1903b`      | Maker datasheets on icdemi.com and SuntechLite                                                  |
+| UCS2904B, UCS8904RGBW, UCS9812S              | aliases on `pixel-ics/ucs2904`, `ucs8904`, `ucs9812`                      | Datasheet title; RC4's RGBW suffix; maker's two tables (inferred, note says so)                 |
+| APA101, APA 101, APA-101                     | new `pixel-ics/apa101`                                                    | APA Electronic datasheet (Wayback)                                                              |
+| CYT3005, CY3005                              | new `pixel-ics/cyt3005`, CY3005 as alias                                  | CYT datasheet V1.2 (Wayback); Falcon's spelling (inferred from the Falcon and SanDevices lists) |
+| TLS3008, DM413                               | new `pixel-ics/tls3008`, `dm413`                                          | Teralane V1.0; Silicon Touch A.003 (Wayback)                                                    |
+| NS107                                        | alias on `pixels/apa107`                                                  | Newstar listing titled "APA107 HD107 NS107"                                                     |
+| NS107SA, HDS107S                             | variants (NS107S-SA, NS107SA) and alias on `pixels/hd107s`                | Newstar NS107S-SA specification; Deskontrol list; Lightkraken strip table                       |
+| P9816, DMS9813                               | aliases on `pixel-ics/p9813`                                              | P9813 datasheet pin map (P9816-SSOP16); GLP's spelling (inferred)                               |
+| UCS512C1, UCS512H4, UCS512B3                 | new `pixel-ics/ucs512c1`, `ucs512h4`, `ucs512b3`                          | Maker datasheets (SuntechLite copies), maker listings                                           |
+| UCS512H5, UCS512B4, SM18512                  | aliases of new `pixel-ics/ucs512h5l`, `ucs512b4l`, `sm18512p`             | The maker has no part of the bare name; the alias notes say so                                  |
+| DMX TTL                                      | alias on `pixel-ics/dmx512`                                               | DiGidot Performance Guide: DMX512 on one logic-level wire                                       |
+| 16716                                        | alias on `pixel-ics/sm16716`                                              | Scenex PP4 manual (bare numbers) + SanDevices E682 manual (same sentence, prefixed list)        |
+| TX1813N1                                     | variant of new `pixels/tx1813`                                            | TCWIN specifications on LCSC                                                                    |
+| BS0815                                       | new `pixel-ics/bs0815`                                                    | Ningbo Dongli datasheet as shown on Alldatasheet                                                |
+| 9PDOT, AHL003                                | new `pixels/9pdot`, AHL003 as alias                                       | ENTTEC product and protocol pages (Wayback), DIN PIXIE API                                      |
+| P9823                                        | alias on `pixels/pl9823`                                                  | Datasheet titled P9823-F8/F5 with a drawing stamped PL9823-F5                                   |
+| GE Color Effects, GE ColorEffects, GECE      | new `pixels/ge-color-effects-g35`                                         | GE Holiday Lighting pages (Wayback); protocol from deepdarc.com, labeled third party            |
+| DycoLED PB3, PC5XS301V0500                   | new `pixels/dycoled-pb3`, `dycoled-pc5`                                   | KIRRON light components "Data & facts" page (Wayback)                                           |
+
+### Names left (no source, or not a part)
+
+What was searched for each, and what came back: [missing-parts-searches.md](missing-parts-searches.md). The short reasons:
+
+- No maker document found: TLS3002 ×8, SC6803 ×5, LX1203 ×5, WS2852 ×4 (TME's PDF answers 403), TM1825 ×4, TM1826 ×4, SM16715 ×4, LPD8809 ×4, LPD6813 ×4, HC1816 ×4, D707 ×4, D708 ×4, Brightek VF1212VGBCHN1 ×4 (only Advatek's protocol page describes it), UCS2905 ×3, TM1814A ×3, BS0901 ×3, UCS8812 ×2 (probably Falcon's slip for LPD8812), SK6815 ×2, CX808 ×2, VS17822, DS189, BS0902, GS8207, GS1903, HX512A, MagiarLED III flex, DycoLED PB5 (KIRRON lists PB3, PC4 and PC5 only).
+- Named, but the identity is not stated anywhere: SM15055 ×4 (Sunmoon has no such part; Advatek's figures fit both SM15155E and SM16825E), PD9823 ×4 (only a blog calls the PL9823's controller that), WES9412 / WES943 ×2 each (specs fit P9412 / P943, no source links them), TM1834 (Titan's TM1834 has no data pins), bare 6818, 9813, 9883, 1903, 1101, 6909, 6912.
+- Protocol or series names: DMX512-D ×6, UCS512 ×6, APA 8192 ×2, MY994X.
+- Wildcards and brand prefixes: TM180x, PB3-4-5xxx, PB3xxxxxx, PC4xxxxxx, PC5xxxxxx, P981x, LPD880x, UCS19xx, UCS290x, WS28xx, WS, SK, APA, NeoPixels.
+- Not parts (software, hosts, logic chips): ChamSys ×6, ArtRender, BiblioPixel, Fadecandy, Resolume Arena 6, MA Lighting, 74HC541, and the like.
+
 ## Findings / gotchas
 
 - **`datasheet.sources[].host` is `manufacturer | distributor | community`** (not "maker").
@@ -98,10 +142,19 @@ Left for want of a source (searches in the agents' reports, summarized under Nam
 - Sunmoon publishes one-page briefs for most landscape-lighting chips ("full datasheet not public"); the frame layout is then unknown and `data.type` / `pixel_size_bits` stay out unless another source (LCSC's full datasheet for SM16825E, NeoPixelBus's driver code for SM16823E) shows it.
 - No protocol family in use covers differential (A/B) DMX512 pixel chips (Advatek's "DMX512-D"), TI's EasySet (TLC5973), the TLC59711 or MBI6033 packets: `data.type` is left out on those entries for the `data.protocol` redesign to fill.
 
+- **The datasheet `editions` shape landed mid-pass** (`17f0fedc`, another thread). That thread also restructured this pass's earlier entries on master, so a local restructure of the same blocks conflicted on rebase; upstream's version was kept and only the TM1926 version and language remained to add.
+- **Other worktrees fetch into the same refs**: `origin/master` can move between a rebase and the next command, so `git diff origin/master..HEAD` is not a reliable list of this branch's files.
+- Bare or respelled names were aliased only when a document shows what the spelling means, or when the maker has exactly one part the name can be (stated in the alias note): UCS512H5, UCS512B4, SM18512, CY3005, DMS9813, UCS9812S, HDS107S, WS2818M.
+
 ## Open questions
 
 1. **SMART PXL sits in two categories**: `pixels/smart-pxl` (the dots, so "SPXL" in eight controllers' pixel lists resolves) and the older `commercial-systems/smartpxl` (the range as a system), linked by `related`. Controller pixel lists resolve only against `pixels/` and `pixel-ics/`. Recommendation: keep both; revisit when `data.protocol` lands, since "SPXL" is really a protocol name.
 2. **Wildcard names** ("WS28xx", "TM180x", "UCS19xx", "LPD880x", "P981x", bare "WS" / "SK" / "APA") can never resolve to one entry. Recommendation: leave them as plain text; if they should link, that is a resolver feature (pattern → family), not data.
+
+3. **`pixel-ics/ucs512b` describes the UCS512B3** (3 channels, SOP-8, a datasheet titled UCS512B3), while the maker's table lists UCS512B as a separate 4-channel SOP16 part. The new `pixel-ics/ucs512b3` is the sourced entry for the 3-channel chip. Recommendation: rewrite `ucs512b` as the 4-channel part from the maker's table (`szucs.cn/page159`) and move its datasheet to `ucs512b3`. Logged in ISSUES.md.
+4. **DMX512-D and UCS512 (six uses each)** are a protocol name and a series name. Recommendation: resolve them with protocol entries when `data.protocol` lands, as `pixel-ics/dmx512` does for the single-wire type; no chip entry should take them as aliases.
+5. **Brightek VF1212VGBCHN1 (four uses)** is described only by Advatek's protocol page. Recommendation: leave it until a Brightek document turns up; a third-party page alone should not back a part entry.
+6. **Inferred aliases** (listed under Findings) each say in their source note that no document states the identity. Recommendation: keep them; remove any that reads too thin.
 
 ## Things not to do
 

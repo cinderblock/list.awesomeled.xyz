@@ -667,3 +667,39 @@ and HHM holders (the maker's own sources disagree on their ratings), 5x20 mm
 cartridge fuse series, and Daburn and Southwire wire. A fuse block for a
 48 V rail is the visible gap: only Littelfuse's low-profile MINI series and
 the FHM holders are rated above 32 V.
+
+## Seen in existing entries during the missing-parts pass (2026-12-11)
+
+Noticed while reading maker documents for new entries
+([plans/missing-parts.md](plans/missing-parts.md)); none was changed there.
+
+- **`pixel-ics/ucs512b` describes the UCS512B3.** It has 3 channels, SOP-8 and
+  a datasheet titled UCS512B3, while the maker's table (`szucs.cn/page159`)
+  lists UCS512B as a 4-channel SOP16 part of up to 60mA. `pixel-ics/ucs512b3`
+  now holds the 3-channel chip, so the two entries overlap until `ucs512b` is
+  rewritten as the 4-channel part or removed.
+- **`pixel-ics/gs8202`** gives the creator as Shenzhen Greesit Technology and
+  an 8kHz PWM; the maker's product table (Genesis Systech, 深圳君略科技) has
+  4kHz. **`pixels/gs8208`** has 8kHz where the same table has 6kHz.
+- **`pixel-ics/fw1906`** has no creator; the FW parts are Fuwei's
+  (深圳市富微电子, fuweidianzi.cn).
+- **`pixel-ics/tm1914`** lists no SOP-8, the package of the TM1914A that is
+  now its alias. **`pixel-ics/p9813`** could gain SSOP-16 the same way (the
+  P9816 in its own datasheet's pin map).
+- **`pixels/pl9823`** has an 800Hz PWM; the P9823-F8/F5 sheet cited for its
+  new alias prints 400 Hz.
+- **`pixel-ics/ucs9812`** PWM frequency differs from the maker's table at
+  `szucs.cn/page140`.
+- **`pixels/sk6812`** lists a `'2040'` package where Opsco's side-emitting
+  part is 4.0 x 2.0mm (`pixels/sk6112` writes `'4020'`); its
+  `sources.data.type` note, and those of `pixels/sk6812-rgbw` and
+  `pixels/sk9822`, end mid-sentence ("specification Rev.").
+- **`pixels/lc2823-2020`** holds `name: LC8823-2020`: the file name says 2823.
+- **`pixels/tx1818`**: the second `datasheet.sources` item is a different
+  document, so it belongs under `editions`.
+- **Three deskontroller LITE V3 entries** cite the V3 manual for UCS2905,
+  HD108, CS8812B and WS2805, and the manual's text contains none of the four.
+- **`controllers/twinpixx16`** lists "DycoLED PB5"; DMX4ALL's own product
+  page for it says "DycoLED PC5", and KIRRON made no PB5.
+- **ENTTEC controller entries** cite `enttec.com/pixel-protocols/...` pages
+  that now answer 404 (Wayback has them).
