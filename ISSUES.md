@@ -174,8 +174,22 @@ prefers `channel_current`; a lone wattage is now spread over the channels.
 Not bugs — where the designer says "verify" because the database is silent.
 Filling any of these makes its checks sharper with no code change:
 
-- `outputs.driver.buffered` is unrecorded on about a third of controllers, so
-  the designer can't say whether they need a level shifter. Dev boards without
+- `outputs.driver.buffered` was unrecorded on 40 controllers, so the designer
+  couldn't say whether they need a level shifter. **2026-12-11:** 17 filled
+  from maker documents (16 buffered, ThunderPack direct from its 3.3 V GPIO),
+  each with its quote under `sources`. No maker statement was found for the
+  other 22 (searched: product pages, manuals, datasheets, schematics, Wayback):
+  alphapix-flex-with-expansion and hinkspix-pro-v3 (HolidayCoro names a
+  "buffer chip" only for the AlphaPix Classic), deskontroller-lite-v3-32 /
+  -96 / -192, digiled-strip-dmx-wav-sd-micro-player, dmx-to-led-strip,
+  k16000s (maker site down), led-player-dmx, led-player-s, madrix-nebula
+  ("SPI TTL" only), pixie, pixpoe, sp102e / sp105e / sp107e / sp108e / sp608e
+  / sp801e (Sperll publishes no output stage), t1000s (its manual's
+  "TTL signal（245/spi signal）" hints at a 74x245 but doesn't say so), wb1616
+  (remote ports are differential; nothing on its 16 local ports) and
+  uli-led-control (the maker's V3 schematic has ADuM1400 isolators on a 5 V
+  rail; the V4 board sold now is undocumented). baldrick-dmx has no pixel
+  outputs, so the field doesn't apply. Dev boards without
   `power.gpio_voltage` (Teensy 4.x, ESP32-S3 boards, Arduino Mega) are in the
   same position.
 - `inputs.protocols` is missing on about half of the controllers, which makes
