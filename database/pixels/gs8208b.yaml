@@ -1,0 +1,103 @@
+name: GS8208B
+creator: Shenzhen LED Color
+notes: 12V 5050 RGB LED with a built-in constant-current driver and a backup data input (DIN + BIN), 9mA per colour and 8kHz PWM
+color:
+  order: RGB
+  channel_bits: 8
+  pwm_frequency: 8kHz
+data:
+  type: WS2811/12
+  clocked: false
+  bitrate: 800kHz
+  pixel_size_bits: 24
+  backup_line: true
+datasheet:
+  url: https://media.ledyi.com/gs8208b-datasheet_c9aa2893bc3abfd81ef23b3d55d739fa1476aba49355183a544b468344f28d2e.pdf # 'Product specification' GS8208B, 5050 SMD 0.15W intelligent external control LED, SPC-TOP-A/20701 version A/20 (2020-9-1), English, 14 pages; LEDYi copy with the maker's letterhead removed
+  sources:
+    - url: https://www.ledyilighting.com/wp-content/uploads/2025/02/GS8208B-datasheet.pdf
+      host: community
+      notes: Same LEDYi copy, older upload path
+    - url: https://www.superlightingled.com/PDF/SPEC/GS8208B%20Datasheet.pdf
+      host: community
+      notes: Superlighting LED copy of the same A/20 specification, stamped with its own address; its sign-off block still names the approvers
+electrical:
+  led_voltage: 12V
+  supply_voltage: 12V
+  supply_voltage_notes: VDD 10.5 / 12 / 13.5 V (min / typical / max); maximum rating -0.4 to +15 V
+  gpio:
+    min: 4V
+    min_notes: VIH 4 V minimum; VIL 1 V maximum
+  channel_current: 9mA
+  channel_current_notes: Default constant current on each of OUTR / OUTG / OUTB
+  quiescent_current: 2mA
+  wattage: 0.15W
+physical:
+  packages:
+    - '5050'
+  pin_count: 6
+sources:
+  creator:
+    url: https://media.ledyi.com/gs8208b-datasheet_c9aa2893bc3abfd81ef23b3d55d739fa1476aba49355183a544b468344f28d2e.pdf
+    retrieved: '2026-12-10'
+    notes: "The copies carry no letterhead, but the cover's sign-off block is headed 'Customer review' / 'LED Color', and the document number, version and date ('SPC-TOP-A/20701', 'A/20', '2020-9-1') and the approvers on the Superlighting copy (Mr Cheng, Mr Zhao) are those of Shenzhen LED Color Co.,LTD's own LC8812 specification (https://www.led-color.com/upload/202305/LC8812%20EN.pdf), which uses the same layout and wording"
+  data.type:
+    url: https://media.ledyi.com/gs8208b-datasheet_c9aa2893bc3abfd81ef23b3d55d739fa1476aba49355183a544b468344f28d2e.pdf
+    retrieved: '2026-12-10'
+    notes: "'The chip protocol uses a unipolar return-to-zero code'; data transmission time (TH+TL = 1.25 us): T0H 0.3 us, T1H 0.9 us, T0L 0.9 us, T1L 0.3 us, reset 80 us; data structure 'R7 ... R0 G7 ... G0 B7 ... B0', 'The high bit is sent first, and the data is sent in the order of RGB'; cascaded LEDs reshape and forward the rest"
+  data.bitrate:
+    url: https://media.ledyi.com/gs8208b-datasheet_c9aa2893bc3abfd81ef23b3d55d739fa1476aba49355183a544b468344f28d2e.pdf
+    retrieved: '2026-12-10'
+    notes: "'Double-wire data transmission, unlimited cascading, data sending rate 800Kbps'; switch characteristics, data transfer rate fDIN 800 KHz typical"
+  data.pixel_size_bits:
+    url: https://media.ledyi.com/gs8208b-datasheet_c9aa2893bc3abfd81ef23b3d55d739fa1476aba49355183a544b468344f28d2e.pdf
+    retrieved: '2026-12-10'
+    notes: 'Section 13, data structure: 24 bits, R7-R0, G7-G0, B7-B0'
+  data.backup_line:
+    url: https://media.ledyi.com/gs8208b-datasheet_c9aa2893bc3abfd81ef23b3d55d739fa1476aba49355183a544b468344f28d2e.pdf
+    retrieved: '2026-12-10'
+    notes: "'The data transmission adopts DAT, BIN two-wire signal protocol, which guarantees the signal transmission when the single chip is damaged'; pin 3 BIN 'Auxiliary data signal input'"
+  color.order:
+    url: https://media.ledyi.com/gs8208b-datasheet_c9aa2893bc3abfd81ef23b3d55d739fa1476aba49355183a544b468344f28d2e.pdf
+    retrieved: '2026-12-10'
+    notes: "'the data is sent in the order of RGB (R7 → R6 ...... B0)'"
+  color.channel_bits:
+    url: https://media.ledyi.com/gs8208b-datasheet_c9aa2893bc3abfd81ef23b3d55d739fa1476aba49355183a544b468344f28d2e.pdf
+    retrieved: '2026-12-10'
+    notes: "'Grayscale adjustment circuit (256-level grayscale is adjustable)'"
+  color.pwm_frequency:
+    url: https://media.ledyi.com/gs8208b-datasheet_c9aa2893bc3abfd81ef23b3d55d739fa1476aba49355183a544b468344f28d2e.pdf
+    retrieved: '2026-12-10'
+    notes: 'Electrical characteristics: PWM frequency fPWM 8 KHZ typical'
+  electrical.led_voltage:
+    url: https://media.ledyi.com/gs8208b-datasheet_c9aa2893bc3abfd81ef23b3d55d739fa1476aba49355183a544b468344f28d2e.pdf
+    retrieved: '2026-12-10'
+    notes: 'The LED runs from its VDD pin, 12 V typical (10.5-13.5 V)'
+  electrical.supply_voltage:
+    url: https://media.ledyi.com/gs8208b-datasheet_c9aa2893bc3abfd81ef23b3d55d739fa1476aba49355183a544b468344f28d2e.pdf
+    retrieved: '2026-12-10'
+    notes: 'Electrical characteristics: chip supply voltage VDD 10.5 / 12 / 13.5 V'
+  electrical.gpio:
+    url: https://media.ledyi.com/gs8208b-datasheet_c9aa2893bc3abfd81ef23b3d55d739fa1476aba49355183a544b468344f28d2e.pdf
+    retrieved: '2026-12-10'
+    notes: 'Electrical characteristics: high level input voltage VIH 4 V min, low level input voltage VIL 1 V max'
+  electrical.channel_current:
+    url: https://media.ledyi.com/gs8208b-datasheet_c9aa2893bc3abfd81ef23b3d55d739fa1476aba49355183a544b468344f28d2e.pdf
+    retrieved: '2026-12-10'
+    notes: "'the default output constant current value OUTR/OUTG/OUTB is 9MA'; R/G/B port output drive current IOUT 9 mA typical"
+  electrical.quiescent_current:
+    url: https://media.ledyi.com/gs8208b-datasheet_c9aa2893bc3abfd81ef23b3d55d739fa1476aba49355183a544b468344f28d2e.pdf
+    retrieved: '2026-12-10'
+    notes: 'Electrical characteristics: static power IDD 2 mA typical'
+  electrical.wattage:
+    url: https://media.ledyi.com/gs8208b-datasheet_c9aa2893bc3abfd81ef23b3d55d739fa1476aba49355183a544b468344f28d2e.pdf
+    retrieved: '2026-12-10'
+    notes: "Cover: 'Description: 5050 SMD 0.15W intelligent external control LED'"
+  physical.packages:
+    url: https://media.ledyi.com/gs8208b-datasheet_c9aa2893bc3abfd81ef23b3d55d739fa1476aba49355183a544b468344f28d2e.pdf
+    retrieved: '2026-12-10'
+    notes: "'Its appearance is the same as a 5050 LED'; package drawing 5.0 x 5.4 x 1.57 mm, six pins: GND, DIN, BIN, VDD, NC, DOUT"
+technical_notes:
+  - Stays dark after power-on until data arrives (built-in power-on and power-down reset)
+  - 'Recommended: 75-120 ohm (100 ohm) protection resistors in the data lines and 27-100 ohm (51 ohm) in series with VDD'
+  - 'Emitters: red 620-630 nm (350-600 mcd), green 520-535 nm (800-1200 mcd), blue 460-475 nm (300-500 mcd)'
+  - Moisture sensitivity level 5a
