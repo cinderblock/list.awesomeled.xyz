@@ -75,8 +75,31 @@ sources:
     url: https://web.archive.org/web/20220216172054/http://newstar-ledstrip.com/product/20171208112004735.pdf
     retrieved: '2026-11-18'
     notes: "The YAML's datasheet: WorldSemi WS2813 sheet hosted by Newstar (Wayback)."
+  variants:
+    - url: https://signliteled.com/wp-content/uploads/2024/08/WS2813-Datasheet.pdf
+      retrieved: '2026-12-11'
+      notes: "WorldSemi WS2813 datasheet V1.4 (2018-07-19, world-semi.com footer; Signlite LED copy) p3, 'LED Characteristics' table with one column each for WS2813A / WS2813B / WS2813C / WS2813D: 'Quiescent Current' 0.7mA / 0.7mA / 0.3mA / 0.3mA; 'RGB Channel Constant Current' 16mA / 16mA / 5mA / 5mA; 'RED Brightness (Central Value)' 480mcd / 360mcd / 60mcd / 100mcd; GREEN 1500mcd / 1150mcd / 245mcd / 420mcd; BLUE 320mcd / 220mcd / 60mcd / 110mcd. One package drawing (5.0*5.4*1.5mm, 6 pins) and one timing table serve all four"
+    - url: https://www.normandled.com/upload/201605/WS2813%20LED%20Datasheet.pdf
+      retrieved: '2026-12-11'
+      notes: "Original WS2813 datasheet (April 2016, Normand copy) p5, the same four-column table: 'RGB Channel Constant Current' 18mA / 18mA / 5mA / 5mA; 'Quiescent Current' 0.6mA / 0.6mA / 0.2mA / 0.2mA"
+    - url: https://www.world-semi.com/products-rgbic-led.html
+      retrieved: '2026-12-11'
+      notes: "WorldSemi's current catalog (page data in /assets/modules/lib/catalog/groupProducts.js), series 'WS2813 5V 8-Bit Single-Wire Self-Bypass Protocol RGBIC LED': WS2813A '3.3V-5.5V · 16mA ... Package options: 5050, 3535, 2121' (WS2813A-V7, WS2813A-MINI-V7, WS2813A-2121-V7); WS2813B '3.3V-5.5V · 16mA ... 6-pin RGBIC LED, Package options: 5050, 3535, 2121, 2020'; WS2813C '3.3V-5.5V · 5mA ... Package options: 5050, 3535, 2121, 2020'; then WS2813E. No WS2813D"
 spec_update_year: 2018
 technical_notes:
   - Backup/failover data line allows signal to continue if a pixel fails
   - 5mA version available for lower power applications
   - Same 2kHz PWM as updated WS2812B
+variants:
+  - name: WS2813A
+    suffix: A
+    differences: Brightest grade, 16mA per channel (480/1500/320mcd R/G/B in the V1.4 datasheet); now sold as WS2813A-V7 in 5050, 3535 and 2121 packages
+  - name: WS2813B
+    suffix: B
+    differences: Standard grade, 16mA per channel (360/1150/220mcd R/G/B); the common part, now WS2813B-V6 in 5050, 3535, 2121 and 2020 packages
+  - name: WS2813C
+    suffix: C
+    differences: Low-power grade, 5mA per channel and 0.3mA quiescent (60/245/60mcd R/G/B); now WS2813C-V6 in 5050, 3535, 2121 and 2020 packages
+  - name: WS2813D
+    suffix: D
+    differences: 5mA per channel like WS2813C, but brighter (100/420/110mcd R/G/B); no longer in WorldSemi's catalog
