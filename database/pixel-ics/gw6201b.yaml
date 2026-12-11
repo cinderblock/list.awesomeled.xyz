@@ -1,0 +1,75 @@
+name: GW6201B
+creator:
+  name: GW Semi (深圳市绿源半导体技术有限公司)
+  url: http://www.gwsemi.com
+  page: http://www.gwsemi.com/product.asp?id=2
+notes: Single-wire three-channel driver with a fixed 18mA per output and 256-level grayscale at 400 or 800kHz; the 8-bit counterpart of the 4096-level GW6205
+aliases:
+  - GW6201
+color:
+  channel_bits: 8
+data:
+  clocked: false
+  channels: 3
+  bitrate: 800kHz
+  bitrate_notes: Listed as 400/800kHz
+electrical:
+  output_voltage: 24V
+  max_current: 18mA
+  max_current_notes: Fixed, 17-19mA
+  current_programmable: false
+physical:
+  packages:
+    - SOP-8
+    - QFN-8
+related:
+  - type: related
+    ref: pixel-ics/gw6205
+    notes: "Same maker, same fixed 18mA, 400/800kHz and packages; the GW6205 has 4096 gray levels on the maker's own protocol, the GW6201B 256 levels on an 'RZ-compatible' one"
+    source:
+      url: http://www.gwsemi.com/product.asp?id=2
+      retrieved: '2026-12-11'
+      notes: "GW6205 row: '3通道，4096级灰度，电流固定18mA（17~19mA），频率400/800Khz，绿源自有RZ协议', 'SOP8-1.27，QFN8(2*3)-0.5'"
+sources:
+  creator:
+    url: http://www.gwsemi.com/product.asp?id=2
+    retrieved: '2026-12-11'
+    notes: "LED lighting driver (LED亮化驱动) product table on the site of 深圳市绿源半导体技术有限公司 (绿源半导体技术, gwsemi.com), '3通道驱动芯片' group"
+  aliases:
+    - url: https://www.madrix.com/products/nebula
+      retrieved: '2026-12-11'
+      notes: "Bare 'GW6201': MADRIX NEBULA's 'Supported LEDs' list reads '... GS8208, GW6201, GW6205, HD108 ...'"
+    - url: http://www.gwsemi.com/product.asp?id=2
+      retrieved: '2026-12-11'
+      notes: "The maker's product table has one GW6201 part, the GW6201B (the same in the 2017 capture, https://web.archive.org/web/20170413031522/http://gwsemi.com/product.asp?id=2)"
+  data.clocked:
+    url: http://www.gwsemi.com/product.asp?id=2
+    retrieved: '2026-12-11'
+    notes: "GW6201B row: '3通道，256级灰度，电流固定18mA（17mA~19mA），频率400/800Khz，耐压24V，最小VDS值0.7V，RZ兼容协议' (3 channels, 256 gray levels, fixed 18 mA, 400/800 kHz, 24 V withstand, minimum VDS 0.7 V, RZ-compatible protocol)"
+  data.channels:
+    url: http://www.gwsemi.com/product.asp?id=2
+    retrieved: '2026-12-11'
+    notes: "GW6201B row: '3通道'"
+  data.bitrate:
+    url: http://www.gwsemi.com/product.asp?id=2
+    retrieved: '2026-12-11'
+    notes: "GW6201B row: '频率400/800Khz'"
+  color.channel_bits:
+    url: http://www.gwsemi.com/product.asp?id=2
+    retrieved: '2026-12-11'
+    notes: "GW6201B row: '256级灰度' (256 gray levels)"
+  electrical.output_voltage:
+    url: http://www.gwsemi.com/product.asp?id=2
+    retrieved: '2026-12-11'
+    notes: "GW6201B row: '耐压24V'"
+  electrical.max_current:
+    url: http://www.gwsemi.com/product.asp?id=2
+    retrieved: '2026-12-11'
+    notes: "GW6201B row: '电流固定18mA（17mA~19mA）'"
+  physical.packages:
+    url: http://www.gwsemi.com/product.asp?id=2
+    retrieved: '2026-12-11'
+    notes: "GW6201B row, package column: 'SOP8-1.27，QFN8(2*3)-0.5'"
+technical_notes:
+  - "No maker datasheet PDF was found; values are from the maker's own product table"
+  - 'Outputs regulate with as little as 0.7 V across them (minimum VDS)'
