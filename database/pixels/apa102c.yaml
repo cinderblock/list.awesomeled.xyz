@@ -12,7 +12,7 @@ color:
     method: pwm
     scope: global
     notes: a 400 Hz PWM overlaid on the LEDs
-  pwm_frequency: 19.2kHz
+  pwm_frequency: 20kHz
 data:
   type: APA102
   clocked: true
@@ -42,8 +42,8 @@ electrical:
   gpio:
     min: 3.5V
     max: 5V
-  channel_current: 22mA
-  channel_current_notes: 19-22mA in 5050 package, 10mA for 2020 package; extra 5 bits control PWM, not current
+  channel_current: 18mA
+  channel_current_notes: Each of the three constant-current drives, also the maximum LED output current; the extra 5 bits control PWM, not current
   quiescent_current: 1mA
   wattage: 200mW
 images:
@@ -82,6 +82,14 @@ sources:
     url: https://web.archive.org/web/20170808205413/http://neon-world.com:80/en/product_detail.php?cid=59&id=115
     retrieved: '2026-11-18'
     notes: APA Electronic product page (Wayback 2017-08-08). Cosmetic alias; normalizes to the existing name.
+  color.pwm_frequency:
+    url: https://neon-world.com/uploads/soft/20220718/1658169041.pdf
+    retrieved: '2026-12-10'
+    notes: "APA-102C-NEW sheet (2018-10-11) p4, Characteristics: 'PWM :20KHz'"
+  electrical.channel_current:
+    url: https://neon-world.com/uploads/soft/20220718/1658169041.pdf
+    retrieved: '2026-12-10'
+    notes: "APA-102C-NEW sheet p4: 'three-way drive ... each drive current is 18mA'; p6 limit parameters 'Maximum LED output current Iomax 18 mA'"
   electrical.wattage:
     url: https://cdn-shop.adafruit.com/datasheets/APA102.pdf
     retrieved: '2026-11-18'

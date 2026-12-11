@@ -246,10 +246,9 @@ What belongs to other streams is under "Hand-offs from the database review".
 - **Maker-first datasheet pass, 2026-11-27** (pass 3: values from the makers'
   own sheets that differ from the entries; spec fields not edited):
   - [pass3-vendor-cdn.md](plans/assets-research/pass3-vendor-cdn.md):
-    apa102c (APA: 18 mA per
-    channel vs 22 mA, 20 kHz PWM), sk9822 (~4.6 kHz PWM vs 1.2 kHz, uncertain),
+    sk9822 (~4.6 kHz PWM vs 1.2 kHz, uncertain),
     and the LPD entries' `creator: Greeled Electronic` looks doubtful.
-    - **Fixed:** apa102 follows APA's own sheet: 18 mA per channel, 20 kHz
+    - **Fixed:** apa102 and apa102c follow APA's own sheets: 18 mA per channel, 20 kHz
       PWM. cpldcpu's 19.2 kHz is now a measurement beside it, and his 2014
       article replaces the APA-109-RGBW page as `third_party_testing`.
     - **Fixed:** ws2811. WorldSemi's current English sheet (V1.52): 20 V on
