@@ -583,3 +583,27 @@ decision or is another thread's.
   The `channel_current` values and notes on ws2812, apa102 and apa102c were
   replaced with the sheets' own; the remaining `led_voltage_notes`,
   `datasheet.discrepancies` and `technical_notes` lines still repeat them.
+
+## Seen while reading datasheets for editions (2026-12-10, datasheet-editions thread)
+
+Not fixed there: the thread only records each document's version, language
+and date.
+
+- **WS2811 `color.pwm_frequency` and `electrical.output_voltage` trail the
+  current sheet.** The entry says 2kHz and 12V. WorldSemi's current English
+  sheet (V1.52, 2026-07-28, `datasheet.url`) says on page 1: "The PWM control
+  unit supports 256-level adjustment with a scanning frequency of 4 kHz" and
+  "The OUTR, G, B, and DOUT ports withstand a voltage of 20V". To reproduce:
+  open the entry's datasheet, page 1, "Main Features". It matters because the
+  entry page now names that sheet as the primary.
+- **A stalled download ends the whole mirror run.** In
+  `scripts/mirror-datasheets.ts`, `download()` reads the body with
+  `await res.arrayBuffer()` outside its `try`, under the same 60 s
+  `AbortSignal.timeout` as the request. When a host sends headers and then
+  stalls, the script exits with `TimeoutError: The operation timed out.`
+  instead of trying curl or the next `datasheet.sources` copy. Seen
+  2026-12-10 calling `download()` on
+  `https://media.ledyi.com/fw1906-datasheet_27ce…fe22.pdf` and
+  `https://www.artleds.com/images/Specs/gs8208-datasheet.pdf` with eight
+  downloads in flight. It matters because one slow host would fail the
+  "Mirror datasheets to R2" workflow for every entry after it.

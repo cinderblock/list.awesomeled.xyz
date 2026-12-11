@@ -87,10 +87,20 @@ so the entry page shows them (see Plan step 4).
     - [x] Result: 22 entries switched to the maker's own copy (SK parts → Normand; ws2811/ws2812/ws2808/ws2821 → Worldsemi; apa102/apa102c → APA; dm412 → Silicon Touch; 7 Titan TM parts → Wayback copies of titanmec.com's old downloads; picoblade → Molex via Wayback; ebyte-nrf-52840 → Ebyte's module manual), old links kept as `sources`. ws2816 gained the maker's file as a source. ~40 unchanged with reasons (maker publishes nothing, files behind sign-up forms, email-only, or only other variants). All 23 changed entries pass `--check`.
     - [x] ebyte-nrf-52840: the old link was Nordic's chip spec, a different document, so it went to `other_links`, not `sources` (a mirror fallback must be the same document).
     - [x] Suspected spec errors from the makers' sheets → ISSUES.md for stream 2.
-    - [ ] Open: six Titan parts now link a Chinese maker sheet as primary (Titan published no English edition); the English LEDYi/Superlighting copy is the first source. See Open questions.
+    - [x] Six Titan parts link a Chinese maker sheet as primary (Titan published no English edition): their English LEDYi/Superlighting copies are now `editions`, and the entry page links "Datasheet (English)" beside "Datasheet (Chinese)" (step 14).
     - Audit (2026-11-27): of 257 `datasheet.url`s, ~65 point at a vendor, distributor, aggregator or forum copy rather than the maker. The Adafruit-hosted chip sheets were inherited and marked "unchanged (ok)" in pass 1 without a maker check; LEDYi/Superlighting copies were chosen because the maker doesn't host them (pass-1 notes); 5 are datasheet aggregators (datasheet4u, datasheetbank).
     - Rule: if the maker publishes the same document (or a newer revision of the same part/variant), its URL becomes `url` and the old link moves to `sources` with its `host`; otherwise keep the link and log why. Wayback captures of the maker's own file count as the maker.
     - Three agents (effort `high`): chip sheets on vendor CDNs + connectors/boards; aggregators + distributors + forums; LEDYi/Superlighting. Logs: `plans/assets-research/pass3-*.md`.
+
+14. [ ] Datasheet editions (Cameron's yes, 2026-12-10; thread `t3/datasheet-editions`). ← current
+    - [x] Schema: `version`, `language` (BCP 47, one tag or a list for a bilingual sheet), `date` (day, month or year, as printed) on `datasheet`; `datasheet.editions[]` = `{url, version, language, date, host, notes}`. `sources` stays "the same file on another host".
+    - [x] Validator (`app/lib/datasheet.ts` `checkDatasheet`, shared with the page): an edition is not also the primary, the mirror or a source; it says how it differs; languages have a name on the site; dates are real and not in the future.
+    - [x] Entry page: the Datasheet section lists the editions, primary first ("V1.52 · English · 2026-07-28", host, our copy, notes). A translation into a language the primary isn't in gets its own hero link ("Datasheet (English)"); a non-English primary is labelled ("Datasheet (Chinese)"). Tables unchanged; version/language/date are pickable columns (CSV), JSON/YAML carry the block.
+    - [x] Mirror: editions are never a fallback and never uploaded (tests); a new mirror block goes after version/language/date.
+    - [x] Migration `scripts/migrations/2026-12-10-datasheet-editions.ts` (+ `.data.ts`, the audit): moves named `sources` links to `editions`. Commits that run it carry a `Not-A-Review:` trailer instead of an `IGNORED_COMMITS` entry.
+    - [x] First batch: six Titan parts (tm1803/09/12/14, tm1914/34) and ws2811, moved and given version/language/date from the documents.
+    - [ ] Audit every other `datasheet.sources` list (99 entries) and move the other documents.
+    - [ ] Version/language/date for the remaining primaries, pixels and pixel ICs first.
 
 ## Working method (two worktrees)
 
@@ -177,6 +187,10 @@ pattern drivers.
 - **Monitoring already exists in ops.** The uptime worker (`cloudflare/workers/uptime`) charts R2 storage per bucket and alerts at 50/75/90/100% of the 10 GB account total, plus on projected growth; it also polls Class A/B operations hourly into cost alerts. The spend breaker only blocks `api.openslate.us`, so it can't throttle `assets.awesomeled.xyz`.
 - Lumikit's PDFs start with a UTF-8 BOM before `%PDF-`. The check now accepts `%PDF-` anywhere in the first 1024 bytes, like PDF readers do.
 - Several LCSC `datasheet.url` values added by other streams serve HTML to bots (logged in ISSUES.md). LCSC's direct-file form (`datasheet.lcsc.com/datasheet/pdf/<hash>.pdf`) works.
+- **File names lie about versions.** WorldSemi's `ws2811-2.5.pdf` prints V1.52 (2026-07-28) on every page and in its "Modify Records" table. Version, language and date come from the document, never from the URL or the PDF's metadata.
+- **Reading scanned sheets without poppler:** this machine has `pdftotext` but no `pdftoppm`, so the Read tool can't render PDF pages. Scanned sheets (WorldSemi's newer ones are a full-page image per page) are read by pulling the page images out with pypdf + Pillow.
+- **The Wayback Machine refuses connections after a burst** (~8 parallel downloads, 2026-12-10): `curl: (7) Failed to connect to web.archive.org:443` for hours afterwards. Fetch Wayback copies one at a time.
+- **`scripts/mirror-datasheets.ts` `download()` can throw on a slow body**: the 60 s `AbortSignal.timeout` also covers `res.arrayBuffer()`, which is outside the `try`, so a stalled download ends the whole run with `TimeoutError` instead of falling back to curl or the next source (seen on media.ledyi.com). Logged in ISSUES.md; not changed here.
 - Titan Micro's own TM18xx/TM19xx PDFs (`titanmec.com/index/article/download.html?file=…`) download only with a `titanmec.com` Referer, otherwise a 439-byte 404. Not worth teaching the mirror: entry-page links are `rel="noopener noreferrer"`, so visitors would get the 404 too. Keep the community copies (Lumikit, LEDYi).
 
 - **SparkFun licence:** photos on sparkfun.com are **CC BY-NC-SA 3.0** (SparkFun news 735/1852), not CC BY 2.0. Only SparkFun's Flickr uploads (mirrored on Commons) are CC BY 2.0. The original brief had this wrong; the connectors agent caught it before any wrong tag shipped (two sparkfun.com images now carry CC BY-NC-SA 3.0).
@@ -212,7 +226,7 @@ pattern drivers.
 
 1. ~~R2 mirror setup~~: answered 2026-11-22 ("go for it", as staged); see step 11.
 2. **Borderline image calls** worth a glance (details in `plans/assets-research/`): neopixelbooster recorded as CC BY-NC-SA 4.0 (README) though its LICENCE file says CC BY-SA 4.0; LED-strip sellers (LEDYi, Superlighting) as `community` datasheet hosts for Titan/UCS ICs whose makers publish none; a few retailer photos for generic diffusers (Screwfix, eplastics).
-3. **Keep both editions, with version metadata** (Cameron, 2026-11-27: "can we keep both? having translations (and the modern version) are both valuable. we could even mark things like version number"). Proposal, awaiting a yes: `version`, `language`, `date` on `datasheet`; a new `datasheet.editions[]` (`{url, version, language, date, host, notes}`) for other revisions and translations, listed under the datasheet link on entry pages; `sources` stays "the same file on another host" (the mirror's fallback), so the Titan English copies, ws2811's original Adafruit sheet and similar move from `sources` to `editions`. Editions not mirrored at first. Primary stays the maker's newest.
+3. ~~Keep both editions, with version metadata~~: answered 2026-12-10 (yes, as proposed); built in step 14. (Cameron, 2026-11-27: "can we keep both? having translations (and the modern version) are both valuable. we could even mark things like version number"). The proposal was: `version`, `language`, `date` on `datasheet`; a new `datasheet.editions[]` (`{url, version, language, date, host, notes}`) for other revisions and translations, listed under the datasheet link on entry pages; `sources` stays "the same file on another host" (the mirror's fallback), so the Titan English copies, ws2811's original Adafruit sheet and similar move from `sources` to `editions`. Editions not mirrored at first. Primary stays the maker's newest.
 
 ## Things not to do
 
