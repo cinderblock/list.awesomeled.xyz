@@ -20,6 +20,8 @@ outputs:
   pixels:
     max_per_output: 600 # 4800 total across 8 outputs
   clocked: selectable # single and clock (both pixel types)
+  driver:
+    buffered: true
 power:
   voltage:
     max: 12
@@ -59,4 +61,8 @@ sources:
     url: https://www.tindie.com/products/giovannicas/esp32-wled-controller-8chan/
     retrieved: '2026-11-18'
     notes: ESP32-WROOM with PCB or external antenna; no Ethernet
+  outputs.driver.buffered:
+    url: https://www.tindie.com/products/giovannicas/esp32-wled-controller-8chan/
+    retrieved: '2026-12-11'
+    notes: "'Data signals are boosted from 3.3V to 5V with high speed LLC in order to have better stability of the signal'. No IC named."
 wled_compatible: true
