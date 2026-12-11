@@ -17,6 +17,14 @@ datasheet:
     source: https://www.normandled.com/upload/201907/12V%20SK6813%20LED%20Datasheet.pdf
 electrical:
   led_voltage: 12V
+  supply_voltage: 12V
+  supply_voltage_notes: VDD 10.8-13.2V
+  gpio:
+    min: 4V
+  channel_current: 9mA
+  channel_current_notes: The -09 in SK6813HV-09-6P is its 9mA drive current
+  quiescent_current: 2mA
+  wattage: 200mW
 images:
   - file: sk6813-hv.webp
     source: https://www.normandled.com/Product/view/id/846.html
@@ -54,3 +62,23 @@ sources:
     url: https://ge.voron.ua/files/pdf/Addressed_LEDs/12V_SK6813_LED_Datasheet.pdf
     retrieved: '2026-11-18'
     notes: "'DIN 2 ... Standby control signal input data'"
+  electrical.supply_voltage:
+    url: https://www.normandled.com/upload/201907/12V%20SK6813%20LED%20Datasheet.pdf
+    retrieved: '2026-12-10'
+    notes: "SPC / SK6813HV-09-6P Rev. 01 p6, IC electrical parameters: 'The chip supply voltage VDD' 10.8 / 12 / 13.2 V"
+  electrical.gpio:
+    url: https://www.normandled.com/upload/201907/12V%20SK6813%20LED%20Datasheet.pdf
+    retrieved: '2026-12-10'
+    notes: "p6: 'The signal input flip threshold' VIH 4.0 V minimum, VIL 1.0 V maximum"
+  electrical.channel_current:
+    url: https://www.normandled.com/upload/201907/12V%20SK6813%20LED%20Datasheet.pdf
+    retrieved: '2026-12-10'
+    notes: "p5, product naming: '09：9mA'; optical characteristics headed 'SK6813HV-09-6P 9mA'"
+  electrical.quiescent_current:
+    url: https://www.normandled.com/upload/201907/12V%20SK6813%20LED%20Datasheet.pdf
+    retrieved: '2026-12-10'
+    notes: "p6: 'Static power consumption IDD' 2 mA typical"
+  electrical.wattage:
+    url: https://www.normandled.com/upload/201907/12V%20SK6813%20LED%20Datasheet.pdf
+    retrieved: '2026-12-10'
+    notes: "Title, p1: '5.4x5.0x1.6mm Top SMD Type 0.2Watt Power'"

@@ -399,6 +399,8 @@ in the named file under [plans/database-review-fixes/](plans/database-review-fix
   `sk6813-hv`, `ws2815-rgbw` and `ws2851` record no maker power, so they
   are still budgeted as parallel channels, two to three times high if they
   are series parts too; recording `electrical.wattage` settles each one.
+  **2026-12-10:** `sk6813-hv` now has its maker's 0.2 W (with 9 mA per
+  channel, 2 mA idle, VIH 4 V).
 - Stream 5 (datasheets, images):
   - `pixels/apa102`: its image's source page (Adafruit 2343) now sells the
     SK9822 (pixels.yaml, stream5-parts.yaml). Its `third_party_testing`
