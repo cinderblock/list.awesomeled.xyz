@@ -1,0 +1,110 @@
+name: 9PDOT
+creator:
+  name: ENTTEC
+  url: https://www.enttec.com
+notes: ENTTEC's earlier IP67 RGB pixel dots (9PDOT1 to 9PDOT8), sold as strings of 50 for 5V, 12V or 24V. Each dot is one pixel with up to 12-bit colour on a single-wire protocol that ENTTEC's controllers list as 9PDOT and its DIN PIXIE API as AHL003.
+aliases:
+  - AHL003
+color:
+  channel_bits: 12
+  channel_bits_notes: "ENTTEC's controllers offer the protocol in two modes, '9PDOT (8bit)' and '9PDOT (16bit)'"
+  pwm_frequency: 400Hz
+data:
+  clocked: false
+  backup_line: false
+electrical:
+  led_voltage: 5-24V
+  led_voltage_notes: Input voltage of the string. 9PDOT1 to 9PDOT4 are 24V, 9PDOT5 is 12V, 9PDOT6 to 9PDOT8 are 5V
+other_links:
+  - https://web.archive.org/web/20260315044943/https://www.enttec.com/pixel-protocols/9PDOT
+sources:
+  creator:
+    url: https://web.archive.org/web/20170606180343/https://www.enttec.com/products/lights/pixel-dots/9pdot1/
+    retrieved: '2026-12-11'
+    notes: "ENTTEC's own product page (Wayback capture 2017-06-06; the product is no longer on the live site): '9PDOT1 (string of 50)', 'SKU: 9PDOT1', '© 2017 Enttec Pty Ltd'. An ENTTEC accessories list calls the range '9PDOT (1-8) HI-RES SMART RGB PIXEL DOTS' (Pixelator Mini datasheet 70066, https://www.techni-lux.com/files/documents/CT-EN70066_spec-sheet.pdf)."
+  aliases:
+    - url: https://cdn.enttec.com/pdf/assets/73539/73539_DIN_PIXIE_USB_API.pdf
+      retrieved: '2026-12-11'
+      notes: "AHL003: ENTTEC's DIN PIXIE API (document version 9, 20 Oct 2023), 'Type of LED strip. This selects the protocol used to control the LED strips. 0 = WS2811, 1 = WS2812, 2 = WS2812B, 3 = APA-104, 4 = AHL003 (9PDOT) with 8-bit data.'"
+    - url: https://web.archive.org/web/20260315051821/https://www.enttec.com/pixel-protocols/AHL003
+      retrieved: '2026-12-11'
+      notes: "ENTTEC's archived 'AHL003 Pixel Protocol' page gives the same figures as its 9PDOT page: 'Clock Type: Data-Only', 'Color Resolution: 12 Bits', 'RGB: Yes', 'RGBW: No', 'Redundant Data Line: No'. It lists the DIN PIXIE (73539) as the controller."
+  color.channel_bits:
+    - url: https://web.archive.org/web/20170606180343/https://www.enttec.com/products/lights/pixel-dots/9pdot1/
+      retrieved: '2026-12-11'
+      notes: "'Each pixel supports up-to 12bit colour resolution. Which means, each pixel can achieve over 16.7 million colours with a scan frequency of up to 400Hz.'"
+    - url: https://web.archive.org/web/20260315044943/https://www.enttec.com/pixel-protocols/9PDOT
+      retrieved: '2026-12-11'
+      notes: "ENTTEC's archived 9PDOT protocol page: 'Color Resolution: 12 Bits'"
+    - url: https://web.archive.org/web/20240813084918/https://www.enttec.com/support/supported-led-pixel-protocols/
+      retrieved: '2026-12-11'
+      notes: "ENTTEC's 'Supported LED protocols' table (Wayback 2024-08-13) has the rows '9PDOT (8bit)' and '9PDOT (16bit)'"
+  color.pwm_frequency:
+    url: https://web.archive.org/web/20170606180343/https://www.enttec.com/products/lights/pixel-dots/9pdot1/
+    retrieved: '2026-12-11'
+    notes: "'a scan frequency of up to 400Hz'"
+  data.clocked:
+    url: https://web.archive.org/web/20260315044943/https://www.enttec.com/pixel-protocols/9PDOT
+    retrieved: '2026-12-11'
+    notes: "ENTTEC's archived 9PDOT protocol page: 'Clock Type: Data-Only'"
+  data.backup_line:
+    url: https://web.archive.org/web/20260315044943/https://www.enttec.com/pixel-protocols/9PDOT
+    retrieved: '2026-12-11'
+    notes: "ENTTEC's archived 9PDOT protocol page: 'Redundant Data Line: No'"
+  electrical.led_voltage:
+    - url: https://web.archive.org/web/20170606180343/https://www.enttec.com/products/lights/pixel-dots/9pdot1/
+      retrieved: '2026-12-11'
+      notes: "9PDOT1: 'High resolution IP67 35mm clear RGB 24V pixel dots', '24V DC input supply voltage'"
+    - url: https://web.archive.org/web/20170703203020/https://www.enttec.com/products/lights/pixel-dots/9pdot5-led-pixel/
+      retrieved: '2026-12-11'
+      notes: "9PDOT5: 'High resolution IP67 25mm clear RGB 12V pixel dots (100mm pitch)', '12V DC input supply voltage'"
+    - url: https://web.archive.org/web/20170703163602/https://www.enttec.com/products/lights/pixel-dots/9pdot6-led-pixel/
+      retrieved: '2026-12-11'
+      notes: "9PDOT6: 'High resolution IP67 16mm clear square RGB 5V pixel dots (100mm pitch)', '5V DC input supply voltage'"
+  variants:
+    - url: https://web.archive.org/web/20170606180343/https://www.enttec.com/products/lights/pixel-dots/9pdot1/
+      retrieved: '2026-12-11'
+      notes: "9PDOT1: 'High resolution IP67 35mm clear RGB 24V pixel dots', 'a string of 50 dots (set at 125mm intervals)', 'powder coated aluminum body'"
+    - url: https://web.archive.org/web/20170703193155/https://www.enttec.com/products/lights/pixel-dots/9pdot2/
+      retrieved: '2026-12-11'
+      notes: "9PDOT2: 'High resolution IP67 40mm clear RGB 24V pixel dots (125mm pitch)', 'a tough plastic body'"
+    - url: https://web.archive.org/web/20170703184636/https://www.enttec.com/products/lights/pixel-dots/9pdot3-string-of-50/
+      retrieved: '2026-12-11'
+      notes: "9PDOT3: 'High resolution IP67 44mm opal dome RGB 24V pixel dots (125mm pitch)', 'powder-coated aluminum body'"
+    - url: https://web.archive.org/web/20170703215102/https://www.enttec.com/products/lights/pixel-dots/9pdot4-led-pixel/
+      retrieved: '2026-12-11'
+      notes: "9PDOT4: 'High resolution IP67 42mm square RGB 24V pixel dots (125mm pitch)', 'a tough plastic body'"
+    - url: https://web.archive.org/web/20170703203020/https://www.enttec.com/products/lights/pixel-dots/9pdot5-led-pixel/
+      retrieved: '2026-12-11'
+      notes: "9PDOT5: 'High resolution IP67 25mm clear RGB 12V pixel dots (100mm pitch)', 'powder coated aluminum body'"
+    - url: https://web.archive.org/web/20170703163602/https://www.enttec.com/products/lights/pixel-dots/9pdot6-led-pixel/
+      retrieved: '2026-12-11'
+      notes: "9PDOT6: 'High resolution IP67 16mm clear square RGB 5V pixel dots (100mm pitch)', 'powder coated aluminum body'"
+    - url: https://web.archive.org/web/20170703174446/https://www.enttec.com/products/lights/pixel-dots/9pdot7-led-pixel/
+      retrieved: '2026-12-11'
+      notes: "9PDOT7: 'High resolution IP67 16mm clear square white RGB 5V pixel dots (100mm pitch)', 'powder coated aluminum body'"
+    - url: https://web.archive.org/web/20170703165814/https://www.enttec.com/products/lights/pixel-dots/9pdot8-led-pixel/
+      retrieved: '2026-12-11'
+      notes: "9PDOT8: 'High resolution IP67 16mm opal dome square white RGB 5V pixel dots (100mm pitch)', 'powder coated aluminum body'"
+technical_notes:
+  - "No maker datasheet PDF was found (the product pages linked '9PDOT1 datasheet' etc. on a CDN that no longer serves them); values are from ENTTEC's own archived product pages and its protocol table"
+  - Each dot is an IP67 fixture with its own aluminium or plastic body, 16mm to 44mm across, on a string of 50 at 100mm or 125mm pitch
+  - "ENTTEC: 'an on-board thermal fuse within each dot', 'weatherproof connectors at the end of the string', and a 'built-in data signal reshaping circuit'"
+  - "ENTTEC's product pages name the Pixie driver, Pixelator Mini and Pixelator (revB only) as controllers, through its Plink injectors"
+variants:
+  - name: 9PDOT1
+    differences: 35mm clear dot, aluminium body, 24V, 125mm pitch
+  - name: 9PDOT2
+    differences: 40mm clear dot, plastic body, 24V, 125mm pitch
+  - name: 9PDOT3
+    differences: 44mm opal dome dot, aluminium body, 24V, 125mm pitch
+  - name: 9PDOT4
+    differences: 42mm square dot, plastic body, 24V, 125mm pitch
+  - name: 9PDOT5
+    differences: 25mm clear dot, aluminium body, 12V, 100mm pitch
+  - name: 9PDOT6
+    differences: 16mm clear square dot, aluminium body, 5V, 100mm pitch
+  - name: 9PDOT7
+    differences: 16mm clear square white dot, aluminium body, 5V, 100mm pitch
+  - name: 9PDOT8
+    differences: 16mm opal dome square white dot, aluminium body, 5V, 100mm pitch
