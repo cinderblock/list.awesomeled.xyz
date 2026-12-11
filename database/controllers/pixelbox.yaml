@@ -30,6 +30,11 @@ outputs:
     - APA102
     - APA 101
     - SK9822
+  driver:
+    IC: 74HC04
+    replaceable: true
+    buffered: true
+    notes: Socketed hex inverter; a CD4069 also fits
 data:
   fps: 30 # 15-30 FPS depending on pixel chip
   storage:
@@ -66,6 +71,10 @@ sources:
     url: https://www.lumikit.com.br/help.br/LumikitPixelBOXDMX(br).pdf
     retrieved: '2026-11-18'
     notes: Chapter 6 'Configuração no software Lumikit SHOW' (Lumikit's own show software
+  outputs.driver:
+    url: https://www.lumikit.com.br/help.br/LumikitPixelBOXDMX(br).pdf
+    retrieved: '2026-12-11'
+    notes: "Manual rev 5, section 9 (PDF p12-13): 'Além de ajustar os níveis elétricos na saída, uma das funções desse circuito integrado é proteger o microcontrolador' (besides adjusting the output's electrical levels, this IC protects the microcontroller); 'poderão ser usados os circuitos integrados código: 74HC04 ou CD4069'; 'Após abril/2019 todas as PixelBOX acompanham dois circuitos integrados extras para reposição' (two spare ICs in the box since April 2019)."
 technical_notes:
   - Up to 2730 single-wire pixels (1365 dual-wire) split across 2 output lines
   - Controls WS2801, WS2811, WS2812, WS2813, UCS1903, APA102 and others
