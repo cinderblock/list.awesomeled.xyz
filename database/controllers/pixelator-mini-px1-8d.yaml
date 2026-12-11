@@ -38,6 +38,9 @@ outputs:
     - UCS8903
     - UCS8904
     - SPXL
+  driver:
+    buffered: true
+    notes: Differential PLink line outputs; the pixel-level signal is made by the PLink Injector at the far end
 power:
   voltage:
     min: 9
@@ -110,6 +113,10 @@ sources:
     url: https://www.techni-lux.com/files/documents/CT-EN71066_Manual.pdf
     retrieved: '2026-11-18'
     notes: "'Input Voltage 9V – 48 V DC'"
+  outputs.driver:
+    url: https://web.archive.org/web/20211203101605/https://dol2kh495zr52.cloudfront.net/pdf/manuals/191118_71066_UM.pdf
+    retrieved: '2026-12-11'
+    notes: "ENTTEC user manual (2019-11-18) p10: 'Pixel Link pinout (RJ-45): Pin 1: Data + Pin 2: Data - Pin 7: Ground'; 'Data extensions can be up to 300m over Cat6 cable'. A Data+/Data- pair is a line-driver output, not a processor pin; the manual names no driver IC."
 technical_notes:
   - 16 universes (8192 channels), up to 2730 RGB pixels across 8 outputs
   - Outputs synchronize up to 300m away when paired with ENTTEC PLink or PSAT
