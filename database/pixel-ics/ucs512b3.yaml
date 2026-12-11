@@ -1,0 +1,136 @@
+name: UCS512B3
+status: active
+creator: Lianxinke Microelectronics
+notes: 3-channel (RGB) constant-current DMX512 decoder and driver with a single-wire data input and a fixed 18mA output; chips hang in parallel on the data line and keep an address in built-in EEPROM, written over a separate chained address line
+color:
+  channel_bits: 8
+  pwm_frequency: 3kHz
+  pwm_frequency_notes: "The maker's product table says 3.2kHz"
+data:
+  type: DMX512P
+  clocked: false
+  channels: 3
+  bitrate: 750kHz
+  bitrate_notes: Self-adapting 250-750 kbps (standard DMX512 is 250 kbps)
+  pixel_size_bits: 33
+  backup_line: false
+datasheet:
+  url: https://suntechlite.com/wp-content/uploads/2023/07/UCS512B-IC-Datasheet-SuntechLite.pdf # 'The DMX 512 3 channel constant current drives the IC UCS512B3': machine-translated English copy of the maker's datasheet (UCS 联芯科 letterhead and watermark, footer 'www.szucs.cn'); SuntechLite copy, maker (szucs.cn) hosts no PDFs
+  language: en
+  editions:
+    - url: https://media.ledyi.com/ucs512b3-datasheet_8c7b137827d5ad9fe6e7dcca8d318bd9acb6f06bc4fb98c674334cbd3ce2bc92.pdf
+      language: en
+      host: community
+      notes: Same translated UCS512B3 text and letterhead without the maker's address block and page footers; LEDYi copy
+    - url: https://media.ledyi.com/ucs512b-datasheet_d3027bf8ccef6f06edc736bf690f6939f39e2a8707101b5e40ef2d278d3b9787.pdf
+      language: en
+      host: community
+      notes: Same translated UCS512B3 text with the maker's address block, filed by LEDYi under the name UCS512B
+electrical:
+  output_voltage: 26V
+  output_voltage_notes: Absolute maximum 30V
+  supply_voltage: 5V
+  supply_voltage_notes: Built-in 5V regulator on VDD; recommended VDD 2.6-6V
+  max_current: 18mA
+  max_current_notes: "Preset per channel; the 8-pin package has no current-setting pin. The maker's product table gives 17mA as both the default and the maximum"
+  current_programmable: false
+  quiescent_current: 1.5mA
+other_links:
+  - https://cn.made-in-china.com/gongying/szucs1-YSNmrRHGaLhB.html
+  - http://szucs.cn/page159
+  - https://www.advateklighting.com/pixel-protocols/dmx512
+physical:
+  packages:
+    - SOP-8
+sources:
+  status:
+    url: https://cn.made-in-china.com/gongying/szucs1-YSNmrRHGaLhB.html
+    retrieved: '2026-12-11'
+    notes: "The maker's own listing (seller 深圳联芯科微电子有限公司, 生产制造 / manufacturer, 商标 UCS) 'UCS512B3单总线并联DMX512驱动IC': '是否有现货：是' (in stock: yes). Also in the product table on the maker's site (http://szucs.cn/page159)."
+  creator:
+    - url: https://suntechlite.com/wp-content/uploads/2023/07/UCS512B-IC-Datasheet-SuntechLite.pdf
+      retrieved: '2026-12-11'
+      notes: "Letterhead 'UCS 联芯科' on every page; page 2: 'Lianxin (Shenzhen) Microelectronics Address: 301, Building 6, Chongmiao Anhua Industrial Zone, Futian District, Shenzhen Tel.: 0755-25866271'; page footer 'LeadCore Microelectronics www.szucs.cn' (the translation's renderings of 联芯科微电子)"
+    - url: http://szucs.cn/page159
+      retrieved: '2026-12-11'
+      notes: "深圳联芯科微电子有限公司 (Lianxinke Microelectronics) product table 'DMX512 单线并联': UCS512B3"
+  color.channel_bits:
+    - url: http://szucs.cn/page159
+      retrieved: '2026-12-11'
+      notes: 'Maker product table: UCS512B3, 灰度 256'
+    - url: https://suntechlite.com/wp-content/uploads/2023/07/UCS512B-IC-Datasheet-SuntechLite.pdf
+      retrieved: '2026-12-11'
+      notes: "Protocol table, Note 1: '11 fields, including 0 start, 8, bit data, and 2 bit stop' (one 11-bit DMX512 field, 8 data bits, per channel)"
+  color.pwm_frequency:
+    - url: https://cn.made-in-china.com/gongying/szucs1-YSNmrRHGaLhB.html
+      retrieved: '2026-12-11'
+      notes: "'画面刷新率3KHz' (the translated datasheet: 'Picture refresh rate is 3KHz')"
+    - url: http://szucs.cn/page159
+      retrieved: '2026-12-11'
+      notes: 'Maker product table: UCS512B3, 端口刷新率（KHZ） 3.2'
+  data.type:
+    - url: https://cn.made-in-china.com/gongying/szucs1-YSNmrRHGaLhB.html
+      retrieved: '2026-12-11'
+      notes: "'UCS512B3是DMX512单线并联协议LED驱动芯片'; '兼容并扩展DMX512(1990)信号协议'; '控制方式：单线并联，支持4096个通道'. The datasheet's protocol section gives the DMX512 frame on the single DAI line: reset signal 88 us min, 11-bit fields, the first field the 0 start code."
+    - url: https://www.advateklighting.com/pixel-protocols/dmx512
+      retrieved: '2026-12-11'
+      notes: "Advatek's single-wire DMX512 chip table lists UCS512B3 (RGB, 250 - 750 kbps); differential parts are on its separate DMX512-D page"
+  data.channels:
+    url: https://cn.made-in-china.com/gongying/szucs1-YSNmrRHGaLhB.html
+    retrieved: '2026-12-11'
+    notes: "'可选择3通道高精度恒流输出'; 'R/G/B三位恒流輸出通道'. Maker product table (http://szucs.cn/page159): UCS512B3, 通道数 3."
+  data.clocked:
+    url: https://suntechlite.com/wp-content/uploads/2023/07/UCS512B-IC-Datasheet-SuntechLite.pdf
+    retrieved: '2026-12-11'
+    notes: "Pin table: the only data pin is 6 'DAI: DMX 512, the data entry' (pins 1 and 7 are the PO / PI address-writing line): asynchronous DMX512 on one wire, no clock"
+  data.bitrate:
+    url: https://cn.made-in-china.com/gongying/szucs1-YSNmrRHGaLhB.html
+    retrieved: '2026-12-11'
+    notes: "'自适应解码技术，对信号传输速率250K ~750kbps的DMX512信号可完全自适应解码'. The datasheet's switching table gives data rate 750 Kbps max; its receive notes say 200K-750K."
+  data.pixel_size_bits:
+    url: https://suntechlite.com/wp-content/uploads/2023/07/UCS512B-IC-Datasheet-SuntechLite.pdf
+    retrieved: '2026-12-11'
+    notes: "One DMX512 field per channel, '11 fields, including 0 start, 8, bit data, and 2 bit stop' (11 bits per field), and 'IC intercept 3 field data from each packet': 3 x 11 bit-times per RGB pixel"
+  data.backup_line:
+    url: https://suntechlite.com/wp-content/uploads/2023/07/UCS512B-IC-Datasheet-SuntechLite.pdf
+    retrieved: '2026-12-11'
+    notes: "Pin table: one DAI input, no data output or second input; chips are in parallel, so 'the exception of a certain chip does not affect the normal work of other chips' (listing: '某一个芯片的异常完全不影响其他芯片的正常工作')"
+  electrical.output_voltage:
+    - url: https://cn.made-in-china.com/gongying/szucs1-YSNmrRHGaLhB.html
+      retrieved: '2026-12-11'
+      notes: "'内置5V稳压管，输出耐压大于26伏特'"
+    - url: https://suntechlite.com/wp-content/uploads/2023/07/UCS512B-IC-Datasheet-SuntechLite.pdf
+      retrieved: '2026-12-11'
+      notes: 'Recommended working range: output port withstand voltage Vout 26 V; maximum rating: Vout 30 V'
+  electrical.supply_voltage:
+    url: https://suntechlite.com/wp-content/uploads/2023/07/UCS512B-IC-Datasheet-SuntechLite.pdf
+    retrieved: '2026-12-11'
+    notes: "Pin 8 'VDD: Power terminal, built-in 5V stabilizer pipe' (regulator); recommended working range: logic supply voltage Vdd 2.6 / 5.3 / 6 V (min / typ / max). Listing: '低压增强功能，可以在低至2.6电压下稳定工作'"
+  electrical.max_current:
+    - url: https://cn.made-in-china.com/gongying/szucs1-YSNmrRHGaLhB.html
+      retrieved: '2026-12-11'
+      notes: "'预置恒流18mA'; '±5%芯片间电流差异值'. The description's last paragraph also says '可达60毫安', which the 8-pin pinout and the product table do not support."
+    - url: https://suntechlite.com/wp-content/uploads/2023/07/UCS512B-IC-Datasheet-SuntechLite.pdf
+      retrieved: '2026-12-11'
+      notes: "Pins 2-4 'OUTR, OUTG, OUTB: PWM, output port, constant current value of 18mA'; electrical table: output pin current Isink 18 mA; the 8 pins are PO, OUTR, OUTG, OUTB, GND, DAI, PI, VDD (no current-setting pin)"
+    - url: http://szucs.cn/page159
+      retrieved: '2026-12-11'
+      notes: 'Maker product table: UCS512B3, 电流默认值（MA） 17, 电流最大值（MA） 17, 每通道电流级数 1'
+  electrical.quiescent_current:
+    url: https://suntechlite.com/wp-content/uploads/2023/07/UCS512B-IC-Datasheet-SuntechLite.pdf
+    retrieved: '2026-12-11'
+    notes: 'Electrical table: quiescent current IDDdyn 1.5 mA (VDD=5V)'
+  physical.packages:
+    - url: http://szucs.cn/page159
+      retrieved: '2026-12-11'
+      notes: 'Maker product table: UCS512B3, 封装 SOP8'
+    - url: https://cn.made-in-china.com/gongying/szucs1-YSNmrRHGaLhB.html
+      retrieved: '2026-12-11'
+      notes: 'Listing parameter table: 型号 Ucs512b3, 规格 Sop8'
+technical_notes:
+  - 'Addressing: up to 4096 channels. Addresses are written in one pass along a separate PI/PO line chained from chip to chip (the maker gives 1024 chips per pass), so fixtures can be installed first and addressed afterwards; the address is stored twice in EEPROM'
+  - 'Power-on self-test lights white; blue after an address has been written and verified. A new address takes effect without cycling power'
+  - 'DMX512 framing per the datasheet - reset 88 us min, mark after reset 8 us min, 11-bit fields (1 start, 8 data, 2 stop); the first field is the 0 start code. All fields must use the same bit time as the start field'
+  - "The maker's product table lists the UCS512B beside it as the 4-channel part of the family (SOP16, up to 60mA); its storefront also sells a 4-channel UCS512B4L in SOP10"
+  - 'The datasheet found is a machine translation into English that prints no version or date; the Chinese wording quoted in the sources is from the listing the maker itself publishes'
+  - Advatek lists the UCS512B3 among the chips of its single-wire DMX512 pixel protocol
