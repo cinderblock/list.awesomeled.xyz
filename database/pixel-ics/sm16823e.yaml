@@ -1,0 +1,133 @@
+name: SM16823E
+status: active
+creator: Shenzhen Sunmoon Microelectronics
+notes: High-current (60-350mA) RGB driver with gamma-corrected 16-bit output, 4-bit current gain per channel and 4kHz PWM
+aliases:
+  - SM16823
+color:
+  channel_bits: 8
+  brightness_control:
+    bits: 4
+    method: current
+    scope: per_channel
+    notes: 16 current gain levels per output (R, G, B), set through the protocol data on top of the REXT current
+  pwm_frequency: 4kHz
+  pwm_frequency_notes: "Patented SM-PWM, 'refresh rate is up to 4KHz'; output gray level 65,536 (gamma correction)"
+data:
+  type: SM16803
+  clocked: false
+  channels: 3
+  bitrate: 800kHz
+  pixel_size_bits: 24
+  backup_line: false
+datasheet:
+  url: https://www.chinaasic.com/websiteManage/product/20230523135441341.pdf # Sunmoon SM16823E product brief, English IBZOZIV1.5 (1 page; full datasheet not public)
+  sources:
+    - url: https://www.chinaasic.com/websiteManage/product/20201228163129065.pdf
+      host: manufacturer
+      notes: Chinese edition, IBZOZOV1.4
+electrical:
+  output_voltage: 26V
+  supply_voltage: 5-24V
+  supply_voltage_notes: Built-in power clamp module
+  max_current: 350mA
+  max_current_notes: An external REXT resistor sets 60-350mA (+/-5%); the protocol data adds a 4-bit current gain (16 levels) per channel. Sunmoon's product table lists 20~350mA
+  current_programmable: true
+  current_range: 60-350mA
+physical:
+  packages:
+    - ESOP-8
+related:
+  - type: variant
+    ref: pixel-ics/sm16824e
+    notes: The SM16824E is the RGBW (4-channel) version, with the same feature list (60-350mA by REXT, 4-bit current gain per channel, 65,536-level gamma output, 4kHz SM-PWM, 800Kbps SID protocol, ESOP8)
+    source:
+      url: https://www.chinaasic.com/websiteManage/product/20230523140052341.pdf
+      retrieved: '2026-12-10'
+      notes: SM16824E brief IBZOZZV1.4 ('4-channel LED constant current driver chip', OUT R/G/B/W) compared with the SM16823E brief IBZOZIV1.5 ('tri-channel LED constant current driver chip', OUT R/G/B)
+  - type: related
+    ref: pixel-ics/sm16803
+    notes: Sunmoon's briefs give both the same SID protocol features (RGB, 4-bit current gain per channel, 65,536-level gamma output, 4kHz SM-PWM, 800Kbps); the SM16803PB drives 19mA by default (60mA at most with REXT), the SM16823E 60-350mA set by REXT
+    source:
+      url: https://www.chinaasic.com/websiteManage/product/20230523111339341.pdf
+      retrieved: '2026-12-10'
+      notes: SM16803PB brief (English) compared with the SM16823E brief
+sources:
+  status:
+    url: https://www.chinaasic.com/en/chipDetails/detail_139.html
+    retrieved: '2026-12-10'
+    notes: "Sunmoon product page for the SM16823E ('Landscape decorative lighting driver chip'), with the brief as its manual download; its product table row reads SM16823E, SID, 3 channels, 65536, 26V, 20~350mA, ESOP8. Also listed under stage lighting (detail_532)"
+  creator:
+    url: https://www.chinaasic.com/websiteManage/product/20230523135441341.pdf
+    retrieved: '2026-12-10'
+    notes: "Page header '深圳市明微电子股份有限公司 SHENZHEN SUNMOON MICROELECTRONICS CO.,LTD.', www.chinaasic.com footer"
+  aliases:
+    - url: https://github.com/Makuna/NeoPixelBus/blob/master/library.json
+      retrieved: '2026-12-10'
+      notes: "NeoPixelBus names the part without its suffix in its keywords ('SM16803, SM16823, SM16804, SM16824'); the code behind it is NeoSm16823eSettings / NeoRgbSm16823eFeature, commented 'SM16823E 60~350mA' (src/internal/features/NeoSm168x3Features.h)"
+    - url: https://www.chinaasic.com/en/chipDetails/detail_139.html
+      retrieved: '2026-12-10'
+      notes: "Sunmoon's catalog has one SM16823 part, the SM16823E"
+  data.type:
+    - url: https://www.chinaasic.com/websiteManage/product/20230523135441341.pdf
+      retrieved: '2026-12-10'
+      notes: "'Single-line RZ code SID data protocol', 'Signal transmission speed: 800Kbps', 'OUT R/G/B each 4bits current gain adjustment bit', 'sets the OUT R/G/B port current gain through the controller protocol data' - the same feature list as Sunmoon's SM16803PB brief, which defines this family. The SM16823E brief doesn't show the frame."
+    - url: https://github.com/Makuna/NeoPixelBus/blob/master/src/internal/features/NeoSm168x3Features.h
+      retrieved: '2026-12-10'
+      notes: "NeoPixelBus drives the SM16803PB and SM16823E with one element class (NeoRgbSm168x3Elements): 3 bytes R, G, B per pixel and a 2-byte settings word at the end of the data stream. The gain nibbles sit differently in that word: SM16823E 'RGB0 4 bits each', SM16803PB '0RGB 4 bits each' (the latter marked 'need spec sheet to get accurate implementation')."
+  data.clocked:
+    url: https://www.chinaasic.com/websiteManage/product/20230523135441341.pdf
+    retrieved: '2026-12-10'
+    notes: "'connected in series with a single line, using a return-to-zero code SID data protocol'; the pin diagram has DIN and DOUT, no clock"
+  data.channels:
+    url: https://www.chinaasic.com/websiteManage/product/20230523135441341.pdf
+    retrieved: '2026-12-10'
+    notes: "'SM16823E is a tri-channel LED constant current driver chip'"
+  data.bitrate:
+    url: https://www.chinaasic.com/websiteManage/product/20230523135441341.pdf
+    retrieved: '2026-12-10'
+    notes: "'Signal transmission speed: 800Kbps'"
+  data.pixel_size_bits:
+    url: https://github.com/Makuna/NeoPixelBus/blob/master/src/internal/features/NeoSm168x3Features.h
+    retrieved: '2026-12-10'
+    notes: 'NeoRgbSm168x3Elements derives from Neo3ByteFeature: 3 bytes (R, G, B) per pixel, plus one 16-bit gain word per frame. Not stated in the public brief.'
+  data.backup_line:
+    url: https://www.chinaasic.com/websiteManage/product/20230523135441341.pdf
+    retrieved: '2026-12-10'
+    notes: 'Pin Diagram: VDD, DIN, REXT, DOUT, NC, OUTB, OUTG, OUTR and the GND pad; one data input and one data output'
+  color.channel_bits:
+    - url: https://github.com/Makuna/NeoPixelBus/blob/master/src/internal/features/NeoSm168x3Features.h
+      retrieved: '2026-12-10'
+      notes: 'One byte per colour (Neo3ByteFeature)'
+    - url: https://www.chinaasic.com/websiteManage/product/20230523135441341.pdf
+      retrieved: '2026-12-10'
+      notes: "'OUT R/G/B output gray level: 65536 levels (GAMMA correction)': the 16-bit figure is the gamma-corrected output, as on the SM16803 and SM16824E"
+  color.brightness_control:
+    url: https://www.chinaasic.com/websiteManage/product/20230523135441341.pdf
+    retrieved: '2026-12-10'
+    notes: "'OUT R/G/B each 4bits current gain adjustment bit'; 'sets the OUT R/G/B port current gain through the controller protocol data, a total of 16 current gain levels'"
+  color.pwm_frequency:
+    url: https://www.chinaasic.com/websiteManage/product/20230523135441341.pdf
+    retrieved: '2026-12-10'
+    notes: "'Patented SM-PWM control technology, refresh rate is up to 4KHz'"
+  electrical.output_voltage:
+    url: https://www.chinaasic.com/websiteManage/product/20230523135441341.pdf
+    retrieved: '2026-12-10'
+    notes: "'OUT R/G/B port withstand voltage 26V'"
+  electrical.supply_voltage:
+    url: https://www.chinaasic.com/websiteManage/product/20230523135441341.pdf
+    retrieved: '2026-12-10'
+    notes: "'Built-in power clamp module, input power voltage: 5~24V'"
+  electrical.max_current:
+    url: https://www.chinaasic.com/websiteManage/product/20230523135441341.pdf
+    retrieved: '2026-12-10'
+    notes: "'External REXT resistor adjusts OUT R/G/B output current value 60~350mA', 'OUT R/G/B output current precision: ±5%', 'a total of 16 current gain levels'"
+  physical.packages:
+    url: https://www.chinaasic.com/websiteManage/product/20230523135441341.pdf
+    retrieved: '2026-12-10'
+    notes: "'Package: ESOP8', and the pin diagram shows the exposed GND pad; the older Chinese edition (IBZOZOV1.4) says '封装形式：SOP8'"
+technical_notes:
+  - Can be combined with Sunmoon's SM17500P in parallel-serial schemes
+  - Over-temperature protection; outputs are off at power-on
+  - 'Pins (ESOP8): VDD, DIN, REXT, DOUT, NC, OUTB, OUTG, OUTR, ground on the exposed pad'
+  - The public brief doesn't show the frame layout or bit timing
