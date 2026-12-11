@@ -6,6 +6,8 @@ creator:
 vendors:
   - name: AliExpress
     page: https://www.aliexpress.com/item/4000049660873.html
+power:
+  gpio_voltage: 3.3V
 aliases:
   - Orange Pi Zero LTS
 compute:
@@ -70,3 +72,7 @@ sources:
     url: http://www.orangepi.org/html/hardWare/computerAndMicrocontrollers/details/Orange-Pi-Zero-LTS.html
     retrieved: '2026-11-18'
     notes: Orange Pi Zero LTS uses the AllWinner H3 SoC, and has 256MB/512MB DDR3 SDRAM
+  power.gpio_voltage:
+    url: https://drive.google.com/file/d/1C-PzHX9tD5qNk-7km-nvQyelS1QmOp3P/view
+    retrieved: '2026-12-11'
+    notes: "Xunlong's schematic OrangePi_zero_schematic_v1.5.pdf (Rev 1.5, 2019-02-19, the LTS board), sheet 7 (POWER): 'VCCIO 3.3V/2A', the supply of the SoC's I/O pins. In the Schematic folder linked from orangepi.org's Orange Pi Zero LTS downloads page; the user manual states no logic level"
