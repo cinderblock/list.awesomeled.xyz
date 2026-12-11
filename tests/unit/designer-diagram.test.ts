@@ -14,7 +14,7 @@ import {
 import { getRelationGraph, loadCategoryData } from '../../app/lib/data';
 import { CATEGORIES } from '../../app/lib/types';
 import type { BaseEntry } from '../../app/lib/types';
-import { fixtureIndex } from './fixtures';
+import { fixtureIndex, powerIndex } from './fixtures';
 
 const index = fixtureIndex();
 const diagram = (query: string): DiagramModel =>
@@ -73,7 +73,7 @@ describe('diagram layout', () => {
     expect(text(box(model, 'controller-big16'))).toContain('8 of 16 outputs');
     expect(text(box(model, 'group-0'))).toContain('8 × 500 = 4,000 pixels');
     expect(text(box(model, 'group-0'))).toContain('power at 8 points per string');
-    expect(text(box(model, 'supply-5'))).toContain('5 × 300 W');
+    expect(text(box(model, 'supply-5'))).toContain('5 V supply: 5 × 300 W or more');
     expect(model.labels.find((l) => l.kind === 'title')?.text).toBe('My rig');
     expect(model.labels.find((l) => l.kind === 'credit')?.text).toContain('awesomeled');
     expect(model.description).toContain('Sequencer driving 8 × 500 RGB5 on Big16');
@@ -121,6 +121,20 @@ describe('diagram layout', () => {
     const buses = model.dots.map((d) => d.x);
     expect(buses[0]).not.toBe(buses[1]);
     expectTidy(model);
+  });
+
+  test('a supply from the database is named in its box, chosen or not', () => {
+    const power = powerIndex();
+    const withParts = (query: string) =>
+      layoutDiagram(analyzeDesign(parseDesign(new URLSearchParams(query)), power));
+    const auto = withParts('p=rgb5&x=8&n=500&c=big16');
+    expect(text(box(auto, 'supply-5'))).toContain('5 V supply: 5 × BOX5-300');
+    const chosen = withParts('p=rgb5&x=8&n=500&c=big16&s=box5-500');
+    expect(text(box(chosen, 'supply-5'))).toContain('5 V supply: 3 × BOX5-500');
+    // one unit is named without a count
+    const small = withParts('p=rgb5&x=1&n=40&c=big16');
+    expect(text(box(small, 'supply-5'))).toContain('5 V supply: BRICK5');
+    expectTidy(auto);
   });
 
   test('many groups stay tidy', () => {

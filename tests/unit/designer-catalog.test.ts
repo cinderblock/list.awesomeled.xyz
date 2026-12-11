@@ -3,6 +3,8 @@ import {
   buildCatalog,
   buildConnectorOption,
   buildControllerOption,
+  buildFuseOption,
+  buildHolderOption,
   buildPixelIcOption,
   buildPixelOption,
   buildPrice,
@@ -10,9 +12,13 @@ import {
   drivesNoPixelStrings,
   buildShifterOption,
   buildSourceOption,
+  buildSupplyOption,
+  buildWireOption,
   fmtPackages,
+  isCopper,
   isDataBuffer,
   isPanelOnly,
+  isPlugIn,
   isRetired,
   nominalVoltage,
   parseIp,
@@ -25,7 +31,7 @@ import {
 import { loadCategoryData, getRelationGraph } from '../../app/lib/data';
 import { CATEGORIES } from '../../app/lib/types';
 import type { BaseEntry } from '../../app/lib/types';
-import { entry, fixtureCatalog, fixtureIndex, must } from './fixtures';
+import { entry, fixtureCatalog, fixtureIndex, must, powerCatalog, powerIndex } from './fixtures';
 
 describe('pixel options', () => {
   const index = fixtureIndex();
@@ -521,6 +527,132 @@ describe('level shifters, connectors and sources', () => {
   });
 });
 
+describe('power supplies, fuses and wire', () => {
+  const power = powerIndex();
+
+  test('a supply is known by its output', () => {
+    expect(must(power.supplies, 'box5-300')).toMatchObject({
+      id: 'box5-300',
+      path: '/power-supplies/box5-300',
+      name: 'BOX5-300',
+      status: 'active',
+      form: 'enclosed',
+      voltage: 5,
+      amps: 60,
+      watts: 300,
+      ip: null,
+      fan: false,
+    });
+    expect(must(power.supplies, 'box5-300').price.tiers).toEqual([{ qty: 1, usd: 40 }]);
+    expect(must(power.supplies, 'sealed5-300')).toMatchObject({ ip: 67, ipText: 'IP67' });
+    expect(must(power.supplies, 'box5-500').fan).toBe(true);
+  });
+
+  test('power follows from volts × amps, and amps from power, when one is missing', () => {
+    expect(must(power.supplies, 'bare24')).toMatchObject({ voltage: 24, amps: 5, watts: 120 });
+    const wattsOnly = buildSupplyOption(entry('w', { output: { voltage: '12V', power: '60W' } }));
+    expect(wattsOnly).toMatchObject({ voltage: 12, amps: 5, watts: 60 });
+  });
+
+  test('a supply with no output on record is left out', () => {
+    expect(power.supplies.has('blank')).toBe(false);
+    expect(buildSupplyOption(entry('v', { output: { voltage: '12V' } }))).toBeNull();
+    expect(buildSupplyOption(entry('a', { output: { current: '5A' } }))).toBeNull();
+  });
+
+  test('desktop and wall-plug adapters need no mains wiring', () => {
+    expect(isPlugIn(must(power.supplies, 'brick5'))).toBe(true);
+    expect(isPlugIn({ form: 'wall-plug' })).toBe(true);
+    expect(isPlugIn(must(power.supplies, 'box5-300'))).toBe(false);
+    expect(isPlugIn({ form: undefined })).toBe(false);
+  });
+
+  test('a fuse series lists its ratings in ascending order', () => {
+    const series = buildFuseOption(
+      entry('f', {
+        kind: 'fuse',
+        fuse_type: 'ATO',
+        current_ratings: [10, 3, 5, 0, 'x'],
+        electrical: { max_voltage: '32V' },
+      })
+    );
+    expect(series).toMatchObject({ fuseType: 'ATO', ratings: [3, 5, 10], maxVoltage: 32 });
+    expect(must(power.fuses, 'ato-cheap').path).toBe('/fuses/ato-cheap');
+    expect(must(power.fuses, 'ato-cheap').price.tiers).toEqual([{ qty: 100, usd: 0.2 }]);
+  });
+
+  test('holders and blocks are told apart from fuses by kind', () => {
+    expect([...power.fuses.keys()].sort()).toEqual(['ato-cheap', 'ato-dear', 'lp58', 'mini']);
+    expect([...power.holders.keys()].sort()).toEqual([
+      'block12',
+      'inline20',
+      'inline30',
+      'mini-inline',
+    ]);
+    expect(must(power.holders, 'block12')).toMatchObject({
+      kind: 'block',
+      fuseType: 'ATO',
+      circuits: 12,
+      maxAmps: 30,
+      maxTotalAmps: 100,
+      maxVoltage: 32,
+      ip: null,
+    });
+    expect(must(power.holders, 'inline20')).toMatchObject({
+      kind: 'holder',
+      circuits: 1,
+      maxAmps: 20,
+      maxTotalAmps: null,
+      ip: 67,
+    });
+    // each builder refuses the other kind, and an entry that doesn't say what fuse it takes
+    const holder = entry('h', { kind: 'holder', fuse_type: 'ATO' });
+    const series = entry('f', { kind: 'fuse', fuse_type: 'ATO', current_ratings: [5] });
+    expect(buildFuseOption(holder)).toBeNull();
+    expect(buildHolderOption(series)).toBeNull();
+    expect(buildHolderOption(entry('n', { kind: 'holder' }))).toBeNull();
+    expect(buildFuseOption(entry('e', { kind: 'fuse', fuse_type: 'ATO' }))).toBeNull();
+    expect(buildHolderOption(holder)?.circuits).toBe(1);
+  });
+
+  test('a wire is known by its gauge; the rest is kept when recorded', () => {
+    expect(must(power.wires, 'pair16')).toMatchObject({
+      id: 'pair16',
+      path: '/wire/pair16',
+      awg: 16,
+      conductors: 2,
+      material: 'copper',
+      amps: 10,
+      spoolMeters: 30,
+      outdoor: null,
+    });
+    expect(must(power.wires, 'pair16').ohmsPerMeter).toBeCloseTo(0.0135, 6);
+    expect(must(power.wires, 'pair18')).toMatchObject({ ohmsPerMeter: null, amps: null });
+    expect(must(power.wires, 'marine14').outdoor).toBe(true);
+    expect(must(power.wires, 'unpriced10')).toMatchObject({ spoolMeters: null });
+    expect(must(power.wires, 'unpriced10').price.tiers).toEqual([]);
+    expect(power.wires.has('mystery')).toBe(false);
+    expect(buildWireOption(entry('g', { conductor: { gauge: 12 } }))).toMatchObject({
+      awg: 12,
+      conductors: 1,
+    });
+  });
+
+  test('only copper counts as copper', () => {
+    expect(isCopper(must(power.wires, 'pair14'))).toBe(true);
+    expect(isCopper({ material: 'tinned copper' })).toBe(true);
+    expect(isCopper({ material: undefined })).toBe(true);
+    expect(isCopper(must(power.wires, 'cca14'))).toBe(false);
+    expect(isCopper({ material: 'aluminium' })).toBe(false);
+  });
+
+  test('a database without the three categories has empty lists', () => {
+    const bare = fixtureCatalog();
+    expect([bare.supplies, bare.fuses, bare.holders, bare.wires]).toEqual([[], [], [], []]);
+    expect(powerCatalog().supplies).toHaveLength(8);
+  });
+});
+
 describe('prices', () => {
   test('quantity tiers pick the deepest tier the quantity reaches', () => {
     const price = buildPrice(
@@ -641,6 +773,10 @@ describe('the real database builds a sane catalog', () => {
       catalog.shifters,
       catalog.connectors,
       catalog.sources,
+      catalog.supplies,
+      catalog.fuses,
+      catalog.holders,
+      catalog.wires,
     ]) {
       expect(list.length).toBeGreaterThan(0);
       expect(new Set(list.map((o) => o.id)).size).toBe(list.length);
@@ -678,12 +814,50 @@ describe('the real database builds a sane catalog', () => {
     }
   });
 
+  test('power parts carry plausible ratings', () => {
+    for (const supply of catalog.supplies) {
+      expect(supply.voltage).toBeGreaterThanOrEqual(3);
+      expect(supply.voltage).toBeLessThanOrEqual(60);
+      expect(supply.amps).toBeGreaterThan(0.1);
+      expect(supply.amps).toBeLessThan(400);
+      // the three figures agree, within what a maker rounds
+      expect(supply.watts / (supply.voltage * supply.amps)).toBeGreaterThan(0.8);
+      expect(supply.watts / (supply.voltage * supply.amps)).toBeLessThan(1.25);
+    }
+    for (const fuse of catalog.fuses) {
+      expect(fuse.ratings[0]).toBeGreaterThan(0);
+      expect(fuse.ratings[fuse.ratings.length - 1]).toBeLessThanOrEqual(150);
+      if (fuse.maxVoltage != null) expect(fuse.maxVoltage).toBeGreaterThanOrEqual(12);
+    }
+    for (const holder of catalog.holders) {
+      expect(holder.circuits).toBeGreaterThanOrEqual(1);
+      expect(holder.kind === 'block' || holder.circuits === 1).toBe(true);
+      if (holder.maxAmps != null) expect(holder.maxAmps).toBeGreaterThanOrEqual(5);
+      // a holder is only useful with a fuse series of its size in the database
+      expect(catalog.fuses.some((f) => f.fuseType === holder.fuseType)).toBe(true);
+    }
+    for (const wire of catalog.wires) {
+      expect(wire.awg).toBeGreaterThanOrEqual(0);
+      expect(wire.awg).toBeLessThanOrEqual(30);
+      // ohms per metre: 8 AWG is 2 mΩ, 22 AWG 53 mΩ
+      if (wire.ohmsPerMeter != null) {
+        expect(wire.ohmsPerMeter).toBeGreaterThan(0.0005);
+        expect(wire.ohmsPerMeter).toBeLessThan(0.2);
+      }
+      if (wire.spoolMeters != null) expect(wire.spoolMeters).toBeGreaterThan(1);
+    }
+  });
+
   test('prices are non-negative and tiers ascend by quantity', () => {
     const priced = [
       ...catalog.pixels,
       ...catalog.controllers,
       ...catalog.shifters,
       ...catalog.connectors,
+      ...catalog.supplies,
+      ...catalog.fuses,
+      ...catalog.holders,
+      ...catalog.wires,
     ];
     for (const option of priced) {
       const tiers = option.price.tiers;

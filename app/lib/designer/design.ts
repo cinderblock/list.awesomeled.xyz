@@ -19,6 +19,12 @@
  *   gn  group name
  * System-wide:
  *   g   pattern source id, or "standalone"
+ *   s   power supply id, repeated: one per supply rail, matched to its rail by
+ *       output voltage; absent = the designer chooses
+ *   fu  fuse series id; absent = the designer chooses
+ *   fh  fuse holder or fuse block id; absent = the designer chooses
+ *   wr  feed wire id, used for every feed; absent = the designer chooses a
+ *       wire per feed
  *   b   design brightness in percent (default 100)
  *   f   target refresh rate in fps (default 30)
  *   a   most amps one power feed should carry (default 4)
@@ -59,6 +65,14 @@ export interface Design {
   groups: GroupDesign[];
   /** Pattern source id, 'standalone', or '' */
   source: string;
+  /** Power supply ids the builder chose, each for the rail of its voltage; [] = the designer chooses */
+  supplies: string[];
+  /** Fuse series id; '' = the designer chooses */
+  fuse: string;
+  /** Fuse holder or fuse block id; '' = the designer chooses */
+  holder: string;
+  /** Feed wire id, used for every feed; '' = the designer chooses per feed */
+  wire: string;
   /** Percent of full white the supply and wiring are sized for */
   brightness: number;
   targetFps: number;
@@ -83,6 +97,7 @@ export const LIMITS = {
   perString: 100_000,
   variedStrings: 64,
   title: 60,
+  supplies: 8,
   groupName: 32,
   brightness: [1, 100],
   targetFps: [1, 240],
@@ -118,6 +133,10 @@ export function emptyDesign(): Design {
     title: '',
     groups: [emptyGroup()],
     source: '',
+    supplies: [],
+    fuse: '',
+    holder: '',
+    wire: '',
     brightness: DEFAULTS.brightness,
     targetFps: DEFAULTS.targetFps,
     feedAmps: DEFAULTS.feedAmps,
@@ -213,6 +232,17 @@ export function parseDesign(params: URLSearchParams): Design {
     title: cleanText(params.get('t'), LIMITS.title),
     groups,
     source: (params.get('g') ?? '').trim(),
+    supplies: [
+      ...new Set(
+        params
+          .getAll('s')
+          .map((id) => id.trim())
+          .filter(Boolean)
+      ),
+    ].slice(0, LIMITS.supplies),
+    fuse: (params.get('fu') ?? '').trim(),
+    holder: (params.get('fh') ?? '').trim(),
+    wire: (params.get('wr') ?? '').trim(),
     brightness: clamp(positive(params.get('b')) ?? DEFAULTS.brightness, LIMITS.brightness),
     targetFps: clamp(positive(params.get('f')) ?? DEFAULTS.targetFps, LIMITS.targetFps),
     feedAmps: clamp(positive(params.get('a')) ?? DEFAULTS.feedAmps, LIMITS.feedAmps),
@@ -243,6 +273,10 @@ export function isEmptyDesign(design: Design): boolean {
     groupIsEmpty(design.groups[0]) &&
     !design.title &&
     !design.source &&
+    design.supplies.length === 0 &&
+    !design.fuse &&
+    !design.holder &&
+    !design.wire &&
     !design.outdoor &&
     design.brightness === DEFAULTS.brightness &&
     design.targetFps === DEFAULTS.targetFps &&
@@ -276,6 +310,10 @@ export function serializeDesign(design: Design): URLSearchParams {
     if (any.gn) params.append('gn', g.name);
   }
   if (design.source) params.set('g', design.source);
+  for (const id of design.supplies.slice(0, LIMITS.supplies)) params.append('s', id);
+  if (design.fuse) params.set('fu', design.fuse);
+  if (design.holder) params.set('fh', design.holder);
+  if (design.wire) params.set('wr', design.wire);
   if (design.brightness !== DEFAULTS.brightness) params.set('b', trimNumber(design.brightness));
   if (design.targetFps !== DEFAULTS.targetFps) params.set('f', trimNumber(design.targetFps));
   if (design.feedAmps !== DEFAULTS.feedAmps) params.set('a', trimNumber(design.feedAmps));
@@ -319,6 +357,16 @@ export function setHost(design: Design, controller: string, host: string): Desig
     ...design,
     groups: design.groups.map((g) => (g.controller === controller ? { ...g, host } : g)),
   };
+}
+
+/**
+ * Choose the supply of one rail: `next` takes the place of `previous` (the
+ * rail's current choice, '' when the designer chose it). An empty `next`
+ * hands the rail back to the designer.
+ */
+export function setSupply(design: Design, previous: string, next: string): Design {
+  const kept = design.supplies.filter((id) => id !== previous && id !== next);
+  return { ...design, supplies: next ? [...kept, next] : kept };
 }
 
 export function addGroup(design: Design, group: GroupDesign = emptyGroup()): Design {

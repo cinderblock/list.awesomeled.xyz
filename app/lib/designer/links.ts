@@ -10,7 +10,11 @@ import {
   buildAdapterOption,
   buildBoardOption,
   buildControllerOption,
+  buildFuseOption,
+  buildHolderOption,
   buildSourceOption,
+  buildSupplyOption,
+  buildWireOption,
   drivesNoPixelStrings,
   isUsableSource,
 } from './catalog';
@@ -20,7 +24,8 @@ import {
  * already in its slot. Null when the designer has no slot for the entry: a
  * category it doesn't use, or a part it can't offer (a dev board with no
  * pixel outputs recorded, an adapter without a host board in the database,
- * hardware that only drives matrix panels or DMX fixtures).
+ * hardware that only drives matrix panels or DMX fixtures, a supply or wire
+ * that doesn't record its voltage or gauge).
  */
 export function designerHref(
   categoryId: string,
@@ -48,6 +53,14 @@ export function designerHref(
       return link('k', id);
     case 'pattern-drivers':
       return isUsableSource(buildSourceOption(entry)) ? link('g', id) : null;
+    case 'power-supplies':
+      return buildSupplyOption(entry) ? link('s', id) : null;
+    case 'fuses':
+      // A fuse series and a holder or block go in different slots
+      if (buildFuseOption(entry)) return link('fu', id);
+      return buildHolderOption(entry) ? link('fh', id) : null;
+    case 'wire':
+      return buildWireOption(entry) ? link('wr', id) : null;
     default:
       return null;
   }

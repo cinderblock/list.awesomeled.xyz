@@ -1,8 +1,10 @@
 import { describe, expect, test } from 'bun:test';
 import {
   channelsPerPixel,
+  copperOhmsPerMeter,
   effectiveVoltage,
   fuseFor,
+  gaugeAmps,
   maxFps,
   maxPixelsForFps,
   planGroup,
@@ -13,6 +15,7 @@ import {
   universesFor,
   wireFor,
   WIRE_DROP_FRACTION,
+  WIRE_GAUGES,
   type PowerSettings,
 } from '../../app/lib/designer';
 import { fixtureIndex, must } from './fixtures';
@@ -34,6 +37,14 @@ describe('fuses', () => {
 
   test('nothing sensible beyond the largest blade fuse', () => {
     expect(fuseFor(40)).toBeNull();
+  });
+
+  test('a fuse series offers only its own ratings', () => {
+    const series = [3, 5, 10, 15];
+    expect(fuseFor(4, series)).toBe(5);
+    expect(fuseFor(5, series)).toBe(10); // 6.25 A needed; the series has no 7.5 A
+    expect(fuseFor(2, series)).toBe(3);
+    expect(fuseFor(13, series)).toBeNull();
   });
 });
 
@@ -69,6 +80,52 @@ describe('wire gauge', () => {
     expect(wire.ok).toBe(false);
     expect(wire.awg).toBe(8);
     expect(wire.dropFraction).toBeGreaterThan(WIRE_DROP_FRACTION);
+  });
+
+  test('the bare-gauge table matches copper at each gauge', () => {
+    for (const row of WIRE_GAUGES) {
+      expect(copperOhmsPerMeter(row.awg) / row.ohmsPerMeter).toBeCloseTo(1, 2);
+      expect(gaugeAmps(row.awg)).toBe(row.amps);
+    }
+    expect(gaugeAmps(15)).toBeNull();
+  });
+
+  test('a table of real wires is used in place of the bare gauges', () => {
+    const table = [
+      { awg: 18, ohmsPerMeter: 0.021, amps: 10, wireId: 'thin' },
+      { awg: 14, ohmsPerMeter: 0.0083, amps: 15, wireId: 'thick' },
+    ];
+    // rated for the fuse, and short enough: the thin wire
+    expect(wireFor(4, 5, 12, 2, table)).toMatchObject({
+      awg: 18,
+      wireId: 'thin',
+      ratedAmps: 10,
+      ok: true,
+      limitedBy: 'ampacity',
+    });
+    // 5 V over 2 m loses too much in the thin wire
+    expect(wireFor(4, 5, 5, 2, table)).toMatchObject({
+      wireId: 'thick',
+      ok: true,
+      limitedBy: 'voltage drop',
+    });
+    // a 15 A fuse rules the thin wire out
+    expect(wireFor(10, 15, 12, 1, table)).toMatchObject({ wireId: 'thick', limitedBy: 'ampacity' });
+    // nothing in the table carries a 20 A fuse
+    expect(wireFor(15, 20, 12, 1, table)).toMatchObject({ wireId: 'thick', ok: false });
+    // a bare gauge has no wire id
+    expect(wireFor(4, 5, 12, 2).wireId).toBeUndefined();
+  });
+
+  test('the plan sizes feeds from the fuse ratings and wires it is given', () => {
+    // 100 pixels at 60 mA: 6 A, in two feeds of 3 A
+    const plan = planString(100, 1, 0.06, 5, {
+      ...full,
+      fuseSizes: [10, 20],
+      wires: [{ awg: 12, ohmsPerMeter: 0.0052, amps: 25, wireId: 'pair12' }],
+    });
+    expect(plan.fuseAmps).toBe(10);
+    expect(plan.wire).toMatchObject({ awg: 12, wireId: 'pair12', ok: true });
   });
 });
 

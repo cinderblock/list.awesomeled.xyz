@@ -33,6 +33,7 @@ import {
   removeGroup,
   setController,
   setHost,
+  setSupply,
   STANDALONE,
   updateGroup,
   type Analysis,
@@ -48,17 +49,19 @@ import { renderDiagramPng, renderDiagramSvg } from './exportDiagram';
 import { GroupCard } from './GroupCard';
 import { SourcePicker } from './PartPickers';
 import { ScrollRegion, SeverityIcon } from './parts';
-import { PowerPanel } from './PowerPanel';
+import { PowerPanel, supplySlotId } from './PowerPanel';
 import { SlotRow } from './SlotRow';
 import { SystemDiagram } from './SystemDiagram';
 import { useDesignState } from './useDesignState';
 
 const DRAFT_KEY = 'awesomeledlist_designer_draft';
 
-/** Which picker is open: a slot of one group, or the system-wide source */
+/** Which picker is open: a slot of one group, or a system-wide one (the source, a power part) */
 interface OpenSlot {
   group: number | 'system';
   slot: Slot;
+  /** The supply slot of this rail */
+  rail?: number;
 }
 
 interface Notice {
@@ -78,6 +81,12 @@ function readDraft(): string | null {
 
 function slotElementId(issue: Issue): string {
   if (issue.slot === 'power') return 'designer-power';
+  if (issue.slot === 'supply') {
+    return issue.rail != null ? `slot-${supplySlotId(issue.rail)}` : 'designer-power';
+  }
+  if (issue.slot === 'fuse' || issue.slot === 'holder' || issue.slot === 'wire') {
+    return `slot-system-${issue.slot}`;
+  }
   if (issue.slot === 'source' || issue.group == null) return 'slot-system-source';
   return `slot-g${issue.group}-${issue.slot}`;
 }
@@ -87,7 +96,8 @@ function scrollToId(id: string) {
 }
 
 function slotDomId(slot: OpenSlot): string {
-  return slot.group === 'system' ? 'slot-system-source' : `slot-g${slot.group}-${slot.slot}`;
+  if (slot.group !== 'system') return `slot-g${slot.group}-${slot.slot}`;
+  return slot.rail != null ? `slot-${supplySlotId(slot.rail)}` : `slot-system-${slot.slot}`;
 }
 
 /** Once a picker has opened: bring it into view and, with a keyboard at hand, start in its search box */
@@ -266,8 +276,8 @@ export function Designer({ catalog }: { catalog: Catalog }) {
   const changeGroup = (i: number) => (patch: Partial<GroupDesign>) =>
     update((current) => updateGroup(current, i, patch));
 
-  const toggleSlot = (group: OpenSlot['group']) => (slot: Slot | null) => {
-    const next = slot ? { group, slot } : null;
+  const toggleSlot = (group: OpenSlot['group']) => (slot: Slot | null, rail?: number) => {
+    const next = slot ? { group, slot, rail } : null;
     setOpen(next);
     if (next) enterPicker(next);
     else if (open) leavePicker(open);
@@ -332,6 +342,7 @@ export function Designer({ catalog }: { catalog: Catalog }) {
   };
 
   const selectedControllers = analysis.controllers.map((u) => u.controller);
+  const sourceOpen = open?.group === 'system' && open.slot === 'source';
   const sourceIssues = analysis.issues.filter((i) => i.slot === 'source');
   const showDraft = hydrated && empty && !!draft && !draftDismissed && !undo;
   const hasPixels = analysis.power.pixels > 0;
@@ -525,8 +536,8 @@ export function Designer({ catalog }: { catalog: Catalog }) {
               icon={<MonitorPlay size={18} />}
               label="Pattern source"
               filled={!!analysis.source || analysis.standalone}
-              open={open?.group === 'system'}
-              onToggle={() => toggleSlot('system')(open?.group === 'system' ? null : 'source')}
+              open={sourceOpen}
+              onToggle={() => toggleSlot('system')(sourceOpen ? null : 'source')}
               action={analysis.source || analysis.standalone ? 'Change' : 'Choose'}
               issues={sourceIssues}
               price={
@@ -595,7 +606,11 @@ export function Designer({ catalog }: { catalog: Catalog }) {
         <div className="designer-area-detail">
           <PowerPanel
             analysis={analysis}
+            catalog={catalog}
+            open={open?.group === 'system' && open.slot !== 'source' ? open : null}
+            onOpen={toggleSlot('system')}
             onChange={(patch) => update((current) => ({ ...current, ...patch }))}
+            onSupply={(previous, next) => update((current) => setSupply(current, previous, next))}
           />
           <BomTable analysis={analysis} />
         </div>

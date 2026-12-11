@@ -37,12 +37,23 @@ const SUPPLY_SIZES = [
 /** Standard automotive blade-fuse ratings, in amps */
 export const FUSE_SIZES = [1, 2, 3, 4, 5, 7.5, 10, 15, 20, 25, 30, 40];
 
+/** One wire a feed can be run in */
+export interface WireRow {
+  awg: number;
+  /** Resistance of one conductor */
+  ohmsPerMeter: number;
+  /** Continuous current it is rated for */
+  amps: number;
+  /** The database wire this row stands for; absent for a bare gauge */
+  wireId?: string;
+}
+
 /**
  * Copper wire by gauge: resistance per metre at 20 °C (exact, from the AWG
  * definition) and a conservative continuous rating (flexible-cord ratings for
  * two loaded conductors from 18 AWG up; common hook-up-wire figures below).
  */
-export const WIRE_GAUGES: { awg: number; ohmsPerMeter: number; amps: number }[] = [
+export const WIRE_GAUGES: WireRow[] = [
   { awg: 22, ohmsPerMeter: 0.05296, amps: 3 },
   { awg: 20, ohmsPerMeter: 0.03331, amps: 5 },
   { awg: 18, ohmsPerMeter: 0.02095, amps: 10 },
@@ -53,6 +64,17 @@ export const WIRE_GAUGES: { awg: number; ohmsPerMeter: number; amps: number }[] 
   { awg: 8, ohmsPerMeter: 0.002061, amps: 40 },
 ];
 
+/** Resistance of one metre of copper at a gauge, at 20 °C, from the AWG definition */
+export function copperOhmsPerMeter(awg: number): number {
+  const diameterMm = 0.127 * 92 ** ((36 - awg) / 39);
+  return 1.724e-8 / ((Math.PI / 4) * (diameterMm / 1000) ** 2);
+}
+
+/** The conservative rating above for a gauge; null for a gauge the table leaves out */
+export function gaugeAmps(awg: number): number | null {
+  return WIRE_GAUGES.find((g) => g.awg === awg)?.amps ?? null;
+}
+
 export interface PowerSettings {
   /** Percent of full white to size for (1–100) */
   brightness: number;
@@ -60,6 +82,10 @@ export interface PowerSettings {
   feedAmps: number;
   /** One-way feed wire length in metres */
   wireMeters: number;
+  /** Fuse ratings on offer, ascending; the standard blade sizes when absent */
+  fuseSizes?: number[];
+  /** Wires on offer, thinnest first; bare copper gauges when absent */
+  wires?: WireRow[];
 }
 
 // ---------------------------------------------------------------------------
@@ -88,61 +114,63 @@ export function effectiveVoltage(pixel: PixelOption | null, chosen: number | nul
 // ---------------------------------------------------------------------------
 // Fuses and wire
 
-/** Smallest standard fuse that carries `amps` with margin; null = beyond the range */
-export function fuseFor(amps: number): number | null {
+/** Smallest fuse on offer that carries `amps` with margin; null = beyond the range */
+export function fuseFor(amps: number, sizes: number[] = FUSE_SIZES): number | null {
   const needed = amps * FUSE_MARGIN;
-  return FUSE_SIZES.find((size) => size >= needed) ?? null;
+  return sizes.find((size) => size >= needed - 1e-9) ?? null;
 }
 
 export interface WireChoice {
   awg: number;
+  /** The database wire chosen for the feed; absent for a bare gauge */
+  wireId?: string;
+  /** Current the wire is rated for */
+  ratedAmps: number;
   /** Volts lost over the round trip at the feed's current */
   dropVolts: number;
   dropFraction: number;
-  /** False when even the heaviest gauge in the table can't meet both limits */
+  /** False when even the heaviest wire on offer can't meet both limits */
   ok: boolean;
   /** What forced this gauge: the fuse it must outlast, or voltage drop */
   limitedBy: 'ampacity' | 'voltage drop';
 }
 
 /**
- * Thinnest wire that (a) is rated for the fuse protecting it and (b) loses at
- * most WIRE_DROP_FRACTION of the rail over the round trip.
+ * Thinnest wire on offer that (a) is rated for the fuse protecting it and (b)
+ * loses at most WIRE_DROP_FRACTION of the rail over the round trip. `table`
+ * lists the wires thinnest first.
  */
 export function wireFor(
   amps: number,
   fuseAmps: number | null,
   voltage: number,
-  meters: number
+  meters: number,
+  table: WireRow[] = WIRE_GAUGES
 ): WireChoice {
   const mustCarry = Math.max(amps, fuseAmps ?? amps);
   const budget = voltage * WIRE_DROP_FRACTION;
-  const drop = (ohmsPerMeter: number) => amps * ohmsPerMeter * meters * 2;
-
-  let firstRated: (typeof WIRE_GAUGES)[number] | undefined;
-  for (const gauge of WIRE_GAUGES) {
-    if (gauge.amps < mustCarry) continue;
-    firstRated ??= gauge;
-    const dropVolts = drop(gauge.ohmsPerMeter);
-    if (dropVolts <= budget) {
-      return {
-        awg: gauge.awg,
-        dropVolts,
-        dropFraction: dropVolts / voltage,
-        ok: true,
-        limitedBy: gauge === firstRated ? 'ampacity' : 'voltage drop',
-      };
-    }
-  }
-  const heaviest = WIRE_GAUGES[WIRE_GAUGES.length - 1];
-  const dropVolts = drop(heaviest.ohmsPerMeter);
-  return {
-    awg: heaviest.awg,
-    dropVolts,
-    dropFraction: dropVolts / voltage,
-    ok: false,
-    limitedBy: heaviest.amps < mustCarry ? 'ampacity' : 'voltage drop',
+  const choice = (row: WireRow, ok: boolean, limitedBy: WireChoice['limitedBy']): WireChoice => {
+    const dropVolts = amps * row.ohmsPerMeter * meters * 2;
+    return {
+      awg: row.awg,
+      wireId: row.wireId,
+      ratedAmps: row.amps,
+      dropVolts,
+      dropFraction: dropVolts / voltage,
+      ok,
+      limitedBy,
+    };
   };
+
+  let firstRated: WireRow | undefined;
+  for (const row of table) {
+    if (row.amps < mustCarry - 1e-9) continue;
+    firstRated ??= row;
+    const fits = choice(row, true, row === firstRated ? 'ampacity' : 'voltage drop');
+    if (fits.dropVolts <= budget) return fits;
+  }
+  const heaviest = table[table.length - 1];
+  return choice(heaviest, false, heaviest.amps < mustCarry - 1e-9 ? 'ampacity' : 'voltage drop');
 }
 
 // ---------------------------------------------------------------------------
@@ -195,7 +223,7 @@ export function planString(
   const designAmps = (maxAmps * settings.brightness) / 100;
   const feeds = Math.max(1, Math.ceil(designAmps / settings.feedAmps - 1e-9));
   const feedAmps = designAmps / feeds;
-  const fuseAmps = fuseFor(feedAmps);
+  const fuseAmps = fuseFor(feedAmps, settings.fuseSizes);
   return {
     pixels,
     count,
@@ -205,7 +233,7 @@ export function planString(
     feedAmps,
     spacing: Math.ceil(pixels / feeds),
     fuseAmps,
-    wire: wireFor(feedAmps, fuseAmps, voltage, settings.wireMeters),
+    wire: wireFor(feedAmps, fuseAmps, voltage, settings.wireMeters, settings.wires),
   };
 }
 

@@ -15,6 +15,7 @@ import {
   serializeDesign,
   setController,
   setHost,
+  setSupply,
   stringLengths,
   updateGroup,
   type Design,
@@ -187,6 +188,10 @@ describe('serializing', () => {
         },
       ],
       source: 'xlights',
+      supplies: ['lrs-350-5', 'lrs-150-12'],
+      fuse: 'littelfuse-atof',
+      holder: 'blue-sea-5026',
+      wire: 'ancor-duplex-16-2',
       brightness: 30,
       targetFps: 40,
       feedAmps: 3.5,
@@ -250,6 +255,69 @@ describe('host boards (link key h)', () => {
   test('a duplicated group keeps its controller and host', () => {
     const design = duplicateGroup(parse('p=a&x=1&n=10&c=ad-hat&h=mb-pi'), 0);
     expect(design.groups.map((g) => g.host)).toEqual(['mb-pi', 'mb-pi']);
+  });
+});
+
+describe('power parts (link keys s, fu, fh, wr)', () => {
+  test('a link without the keys leaves every part to the designer', () => {
+    const design = parse('p=ws2812&x=8&n=300&c=falcon-f16v5');
+    expect(design).toMatchObject({ supplies: [], fuse: '', holder: '', wire: '' });
+    expect(designQuery(design)).toBe('p=ws2812&x=8&n=300&c=falcon-f16v5');
+  });
+
+  test('chosen parts are written once each, after the source', () => {
+    const query =
+      'p=ws2812&x=8&n=300&c=&g=xlights&s=lrs-350-5&fu=atof&fh=blue-sea-5026&wr=duplex-16&b=30';
+    const design = parse(query);
+    expect(design).toMatchObject({
+      supplies: ['lrs-350-5'],
+      fuse: 'atof',
+      holder: 'blue-sea-5026',
+      wire: 'duplex-16',
+    });
+    expect(designQuery(design)).toBe(query);
+  });
+
+  test('one supply per rail: the key repeats, in the order chosen', () => {
+    const design = parse('p=a&x=1&n=10&c=&s=five&s=twelve');
+    expect(design.supplies).toEqual(['five', 'twelve']);
+    expect(serializeDesign(design).getAll('s')).toEqual(['five', 'twelve']);
+  });
+
+  test('repeats, blanks and stray spaces are cleaned, and the count is capped', () => {
+    expect(parse('s=a&s=&s=%20a%20&s=b&fu=%20x%20').supplies).toEqual(['a', 'b']);
+    expect(parse('fu=%20x%20&fh=%20y&wr=z%20')).toMatchObject({
+      fuse: 'x',
+      holder: 'y',
+      wire: 'z',
+    });
+    const many = Array.from({ length: 20 }, (_, i) => `s=psu${i}`).join('&');
+    expect(parse(many).supplies).toHaveLength(LIMITS.supplies);
+  });
+
+  test('a power part alone is not an empty design, and survives a round trip', () => {
+    for (const query of ['s=psu', 'fu=fuse', 'fh=holder', 'wr=wire']) {
+      const design = parse(query);
+      expect(isEmptyDesign(design)).toBe(false);
+      expect(designQuery(design).endsWith(`&${query}`)).toBe(true);
+      expect(parse(designQuery(design))).toEqual(design);
+    }
+  });
+
+  test('setSupply swaps one rail’s supply and leaves the others', () => {
+    const design = parse('p=a&x=1&n=10&c=&s=five&s=twelve');
+    expect(setSupply(design, 'five', 'big-five').supplies).toEqual(['twelve', 'big-five']);
+    // a rail on the designer's choice has nothing to replace
+    expect(setSupply(design, '', 'twenty-four').supplies).toEqual([
+      'five',
+      'twelve',
+      'twenty-four',
+    ]);
+    // back to the designer's choice
+    expect(setSupply(design, 'twelve', '').supplies).toEqual(['five']);
+    // choosing one already in the link doesn't list it twice
+    expect(setSupply(design, 'five', 'twelve').supplies).toEqual(['twelve']);
+    expect(design.supplies).toEqual(['five', 'twelve']);
   });
 });
 

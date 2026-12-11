@@ -1,7 +1,10 @@
-import { Zap } from 'lucide-react';
+import { Link } from 'react-router';
+import { Cable, PlugZap, ShieldCheck, SquareStack, X, Zap } from 'lucide-react';
 import {
+  costOf,
   fmt,
   fmtAmps,
+  fmtCost,
   fmtInt,
   fmtMeters,
   fmtVolts,
@@ -12,17 +15,107 @@ import {
   SUPPLY_MAX_AMPS,
   WIRE_DROP_FRACTION,
   type Analysis,
+  type Catalog,
+  type Cost,
   type Design,
+  type Issue,
+  type Slot,
 } from '~/lib/designer';
 import { Cell, IssueList, labelIssues, NumberField } from './parts';
+import { FusePicker, HolderPicker, SupplyPicker, WirePicker } from './PowerPickers';
+import { SlotRow } from './SlotRow';
+
+/** DOM id base of a rail's supply slot ("rail-4-5-supply" for 4.5 V) */
+export function supplySlotId(voltage: number): string {
+  return `rail-${String(voltage).replace('.', '-')}-supply`;
+}
 
 interface PowerPanelProps {
   analysis: Analysis;
+  catalog: Catalog;
+  /** The power-part picker that is open, if one is */
+  open: { slot: Slot; rail?: number } | null;
+  onOpen: (slot: Slot | null, rail?: number) => void;
   onChange: (patch: Partial<Design>) => void;
+  /** Put a supply in a rail's slot in place of the chosen one ('' = none, the designer's choice) */
+  onSupply: (previous: string, next: string) => void;
 }
 
-export function PowerPanel({ analysis, onChange }: PowerPanelProps) {
-  const { design, power, groups } = analysis;
+/** A slot's price cell: the figure, or that there is none */
+function slotPrice(cost: Cost | null | undefined, filled: boolean) {
+  if (!filled) return undefined;
+  return cost ? (
+    fmtCost(cost.totalUSD, cost.totalMaxUSD, cost.from)
+  ) : (
+    <span className="designer-slot-facts">no price</span>
+  );
+}
+
+/** Costs of several lines as one figure; null when none of them has a price */
+function sumCosts(costs: (Cost | null)[]): Cost | null {
+  return costs.reduce<Cost | null>((sum, cost) => {
+    if (!cost) return sum;
+    return sum ? { ...sum, totalUSD: sum.totalUSD + cost.totalUSD, totalMaxUSD: null } : cost;
+  }, null);
+}
+
+type Named = { name: string; path: string };
+
+function AutoBadge() {
+  return <span className="designer-badge designer-badge--neutral">designer’s choice</span>;
+}
+
+export function PowerPanel({
+  analysis,
+  catalog,
+  open,
+  onOpen,
+  onChange,
+  onSupply,
+}: PowerPanelProps) {
+  const { design, power, groups, powerParts: parts } = analysis;
+  const issuesFor = (slot: Slot, rail?: number): Issue[] =>
+    analysis.issues.filter((i) => i.slot === slot && i.rail === rail);
+  const isOpen = (slot: Slot, rail?: number) => open?.slot === slot && open.rail === rail;
+  const toggle = (slot: Slot, rail?: number) => () =>
+    isOpen(slot, rail) ? onOpen(null) : onOpen(slot, rail);
+  // Supplies the link names that sit in no rail's slot: removable, never silently dropped
+  const inUse = new Set(parts.supplies.filter((s) => s.chosen).map((s) => s.supply?.id));
+  const stray = design.supplies.filter((id) => !inUse.has(id));
+  // Parts the link names before there is anything to power (a design started from a part's page)
+  const waiting: { key: string; kind: string; id: string; part?: Named; remove: () => void }[] = [
+    ...design.supplies.map((id) => ({
+      key: `supply-${id}`,
+      kind: 'Supply',
+      id,
+      part: catalog.supplies.find((s) => s.id === id),
+      remove: () => onSupply(id, ''),
+    })),
+    {
+      key: 'fuse',
+      kind: 'Fuses',
+      id: design.fuse,
+      part: catalog.fuses.find((f) => f.id === design.fuse),
+      remove: () => onChange({ fuse: '' }),
+    },
+    {
+      key: 'holder',
+      kind: 'Fuse holders',
+      id: design.holder,
+      part: catalog.holders.find((h) => h.id === design.holder),
+      remove: () => onChange({ holder: '' }),
+    },
+    {
+      key: 'wire',
+      kind: 'Feed wire',
+      id: design.wire,
+      part: catalog.wires.find((w) => w.id === design.wire),
+      remove: () => onChange({ wire: '' }),
+    },
+  ].filter((item) => item.id);
+  const { fuse, holder } = parts;
+  const fuseCost = fuse ? sumCosts(parts.fuseUse.map((use) => costOf(fuse.price, use.qty))) : null;
+  const wireCost = sumCosts(parts.wires.map((use) => use.purchase.cost));
   const dimmed = design.brightness < 100;
   const multi = groups.length > 1;
   const powerIssues = analysis.issues.filter((i) => i.slot === 'power');
@@ -128,7 +221,37 @@ export function PowerPanel({ analysis, onChange }: PowerPanelProps) {
       </div>
 
       {power.pixels === 0 ? (
-        <p className="designer-empty">Choose a pixel type to see the numbers.</p>
+        <>
+          <p className="designer-empty">Choose a pixel type to see the numbers.</p>
+          {waiting.length > 0 && (
+            <div className="designer-waiting" id="designer-waiting">
+              <p className="designer-setting-hint">
+                Chosen for this design. Each takes its place in the power plan once there are pixels
+                to power.
+              </p>
+              <ul className="designer-stray">
+                {waiting.map(({ key, kind, id, part, remove }) => (
+                  <li key={key} data-id={id}>
+                    <span>
+                      <small>{kind}: </small>
+                      {part ? (
+                        <Link className="designer-part-name" to={part.path}>
+                          {part.name}
+                        </Link>
+                      ) : (
+                        `“${id}” (no longer in the database)`
+                      )}
+                    </span>
+                    <button type="button" className="btn btn--ghost btn--sm" onClick={remove}>
+                      <X size={14} aria-hidden="true" /> Remove
+                      <span className="sr-only"> {part?.name ?? id} from the design</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </>
       ) : (
         <>
           <dl className="designer-stats">
@@ -172,7 +295,7 @@ export function PowerPanel({ analysis, onChange }: PowerPanelProps) {
                 <th scope="col">Rail</th>
                 <th scope="col">Full white</th>
                 <th scope="col">{dimmed ? `At ${fmtInt(design.brightness)}%` : 'Current'}</th>
-                <th scope="col">Supply</th>
+                <th scope="col">Needs</th>
               </tr>
             </thead>
             <tbody>
@@ -189,7 +312,7 @@ export function PowerPanel({ analysis, onChange }: PowerPanelProps) {
                     {dimmed ? `${fmtWatts(rail.designWatts)} · ` : ''}
                     {fmtAmps(rail.designAmps)}
                   </Cell>
-                  <Cell label="Supply">
+                  <Cell label="Needs">
                     <strong>
                       {rail.supply.count > 1 ? `${rail.supply.count} × ` : ''}
                       {fmtInt(rail.supply.watts)} W
@@ -200,6 +323,88 @@ export function PowerPanel({ analysis, onChange }: PowerPanelProps) {
               ))}
             </tbody>
           </table>
+
+          <div className="designer-power-parts">
+            {power.rails.map((rail, i) => {
+              const pick = parts.supplies[i];
+              const supply = pick.supply;
+              return (
+                <SlotRow
+                  key={rail.voltage}
+                  id={supplySlotId(rail.voltage)}
+                  icon={<PlugZap size={18} />}
+                  label={power.rails.length > 1 ? `${fmtVolts(rail.voltage)} supply` : 'Supply'}
+                  filled={!!supply}
+                  open={isOpen('supply', rail.voltage)}
+                  onToggle={toggle('supply', rail.voltage)}
+                  action={supply ? 'Change' : 'Choose'}
+                  issues={issuesFor('supply', rail.voltage)}
+                  price={slotPrice(pick.cost, !!supply)}
+                  summary={
+                    supply ? (
+                      <>
+                        <Link className="designer-part-name" to={supply.path}>
+                          {supply.name}
+                        </Link>
+                        {pick.count > 1 && (
+                          <span className="designer-badge designer-badge--neutral">
+                            {fmtInt(pick.count)} units
+                          </span>
+                        )}
+                        {!pick.chosen && <AutoBadge />}
+                        <span className="designer-slot-facts">
+                          {[
+                            `${fmtWatts(supply.watts)}${pick.count > 1 ? ' each' : ''}`,
+                            fmtAmps(supply.amps),
+                            supply.form?.replace(/-/g, ' '),
+                            supply.ipText,
+                          ]
+                            .filter(Boolean)
+                            .join(' · ')}
+                        </span>
+                      </>
+                    ) : (
+                      <span className="designer-slot-empty">
+                        No {fmtVolts(rail.voltage)} supply in the database: look for{' '}
+                        {rail.supply.count > 1 ? `${rail.supply.count} of ` : ''}
+                        {fmtInt(rail.supply.watts)} W or more.
+                      </span>
+                    )
+                  }
+                >
+                  <SupplyPicker
+                    rail={rail}
+                    supplies={catalog.supplies}
+                    current={supply}
+                    chosen={pick.chosen}
+                    outdoor={design.outdoor}
+                    onSelect={(id) => {
+                      onSupply(pick.chosen && supply ? supply.id : '', id);
+                      onOpen(null);
+                    }}
+                  />
+                </SlotRow>
+              );
+            })}
+          </div>
+          <IssueList issues={issuesFor('supply')} />
+          {stray.length > 0 && (
+            <ul className="designer-stray">
+              {stray.map((id) => (
+                <li key={id}>
+                  <span>{catalog.supplies.find((s) => s.id === id)?.name ?? `“${id}”`}</span>
+                  <button
+                    type="button"
+                    className="btn btn--ghost btn--sm"
+                    onClick={() => onSupply(id, '')}
+                  >
+                    <X size={14} aria-hidden="true" /> Remove
+                    <span className="sr-only"> this supply from the design</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
 
           <h3 className="designer-subtitle">Power feeds, fuses and wire</h3>
           <table className="designer-table designer-table--stack">
@@ -251,6 +456,149 @@ export function PowerPanel({ analysis, onChange }: PowerPanelProps) {
               analysis
             )}
           />
+
+          <div className="designer-power-parts">
+            <SlotRow
+              id="system-fuse"
+              icon={<ShieldCheck size={18} />}
+              label="Fuses"
+              filled={!!fuse}
+              open={isOpen('fuse')}
+              onToggle={toggle('fuse')}
+              action={fuse ? 'Change' : 'Choose'}
+              issues={issuesFor('fuse')}
+              price={slotPrice(fuseCost, !!fuse)}
+              summary={
+                fuse ? (
+                  <>
+                    <Link className="designer-part-name" to={fuse.path}>
+                      {fuse.name}
+                    </Link>
+                    {!parts.fuseChosen && <AutoBadge />}
+                    <span className="designer-slot-facts">
+                      {[
+                        ...parts.fuseUse.map((f) => `${fmtInt(f.qty)} × ${fmt(f.rating, 1)} A`),
+                        `${fuse.fuseType} size`,
+                      ].join(' · ')}
+                    </span>
+                  </>
+                ) : (
+                  <span className="designer-slot-empty">
+                    {design.fuse
+                      ? `“${design.fuse}” is no longer in the database.`
+                      : 'No series chosen: the plan uses the standard blade-fuse ratings.'}
+                  </span>
+                )
+              }
+            >
+              <FusePicker
+                analysis={analysis}
+                fuses={catalog.fuses}
+                holders={catalog.holders}
+                onSelect={(id) => {
+                  onChange({ fuse: id });
+                  onOpen(null);
+                }}
+              />
+            </SlotRow>
+
+            <SlotRow
+              id="system-holder"
+              icon={<SquareStack size={18} />}
+              label="Fuse holders"
+              filled={!!holder}
+              open={isOpen('holder')}
+              onToggle={toggle('holder')}
+              action={holder ? 'Change' : 'Choose'}
+              issues={issuesFor('holder')}
+              price={slotPrice(parts.holderCost, !!holder)}
+              summary={
+                holder ? (
+                  <>
+                    <Link className="designer-part-name" to={holder.path}>
+                      {holder.name}
+                    </Link>
+                    <span className="designer-badge designer-badge--neutral">
+                      {fmtInt(parts.holderUnits)} {parts.holderUnits === 1 ? 'unit' : 'units'}
+                    </span>
+                    {!parts.holderChosen && <AutoBadge />}
+                    <span className="designer-slot-facts">
+                      {holder.kind === 'block'
+                        ? `fuse block, ${fmtInt(holder.circuits)} positions each`
+                        : 'in-line holder, one per power feed'}
+                    </span>
+                  </>
+                ) : (
+                  <span className="designer-slot-empty">
+                    {design.holder
+                      ? `“${design.holder}” is no longer in the database.`
+                      : 'One fuse position per power feed, at the supply end.'}
+                  </span>
+                )
+              }
+            >
+              <HolderPicker
+                analysis={analysis}
+                holders={catalog.holders}
+                onSelect={(id) => {
+                  onChange({ holder: id });
+                  onOpen(null);
+                }}
+              />
+            </SlotRow>
+
+            <SlotRow
+              id="system-wire"
+              icon={<Cable size={18} />}
+              label="Feed wire"
+              filled={parts.wires.length > 0}
+              open={isOpen('wire')}
+              onToggle={toggle('wire')}
+              action={parts.wires.length > 0 ? 'Change' : 'Choose'}
+              issues={issuesFor('wire')}
+              price={slotPrice(wireCost, parts.wires.length > 0)}
+              summary={
+                parts.wires.length > 0 ? (
+                  <>
+                    {parts.wires.map(({ wire, purchase }) => (
+                      <span key={wire.id} className="designer-wire-use">
+                        <Link className="designer-part-name" to={wire.path}>
+                          {wire.name}
+                        </Link>{' '}
+                        <span className="designer-slot-facts">
+                          {[
+                            `${wire.awg} AWG`,
+                            `${fmt(purchase.meters, 1)} m`,
+                            purchase.spools != null
+                              ? `${fmtInt(purchase.spools)} ${purchase.spools === 1 ? 'spool' : 'spools'}`
+                              : null,
+                          ]
+                            .filter(Boolean)
+                            .join(' · ')}
+                        </span>
+                      </span>
+                    ))}
+                    {!parts.wireChosen && <AutoBadge />}
+                  </>
+                ) : (
+                  <span className="designer-slot-empty">
+                    {design.wire
+                      ? `“${design.wire}” is no longer in the database.`
+                      : 'No wire chosen: the plan sizes each feed by copper gauge.'}
+                  </span>
+                )
+              }
+            >
+              <WirePicker
+                analysis={analysis}
+                wires={catalog.wires}
+                onSelect={(id) => {
+                  onChange({ wire: id });
+                  onOpen(null);
+                }}
+              />
+            </SlotRow>
+          </div>
 
           <p className="designer-footnote">
             Full white is the datasheet maximum (every channel fully on); real shows draw less, but

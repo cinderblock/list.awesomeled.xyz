@@ -1503,3 +1503,27 @@ p.designer-slot-facts {
     margin-bottom: 0;
   }
 }
+
+/* Power parts: the supply, fuse, holder and wire slots inside the power plan */
+.designer-power-parts {
+  margin-top: 0.75rem;
+}
+.designer-power-parts > .designer-slot:last-child {
+  border-bottom: 1px solid var(--border);
+}
+.designer-wire-use {
+  flex-basis: 100%;
+}
+/* Supplies the link names that no rail uses */
+.designer-stray {
+  list-style: none;
+  margin: 0.35rem 0 0;
+  padding: 0;
+  font-size: 0.875rem;
+}
+.designer-stray li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}

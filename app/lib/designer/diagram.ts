@@ -12,8 +12,17 @@
 import type { Analysis } from './analysis';
 import { PROTOCOL_LABELS } from './catalog';
 import { describeLayout } from './design';
+import type { Rail } from './electrical';
 import { GENERATOR } from './embed';
 import { fmtFps, fmtInt, fmtVolts, fmtWatts } from './format';
+import type { RailSupply } from './power';
+
+/** "5 V supply: 2 × Mean Well LRS-350-5", or the rating to look for when the database has none */
+function supplyLabel(rail: Rail, pick: RailSupply | undefined): string {
+  const head = `${fmtVolts(rail.voltage)} supply: `;
+  if (pick?.supply) return `${head}${pick.count > 1 ? `${pick.count} × ` : ''}${pick.supply.name}`;
+  return `${head}${rail.supply.count > 1 ? `${rail.supply.count} × ` : ''}${fmtInt(rail.supply.watts)} W or more`;
+}
 
 export type BoxKind = 'source' | 'controller' | 'pixels' | 'shifter' | 'supply';
 
@@ -385,11 +394,7 @@ export function layoutDiagram(analysis: Analysis): DiagramModel {
       h: SUPPLY_H,
       lines: [
         {
-          text: fitText(
-            `${fmtVolts(rail.voltage)} supply: ${rail.supply.count > 1 ? `${rail.supply.count} × ` : ''}${fmtInt(rail.supply.watts)} W or more`,
-            GROUP.w - 24,
-            7.2
-          ),
+          text: fitText(supplyLabel(rail, analysis.powerParts.supplies[i]), GROUP.w - 24, 7.2),
           bold: true,
         },
         {

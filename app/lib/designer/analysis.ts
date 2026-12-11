@@ -42,8 +42,17 @@ import {
   universesFor,
   WIRE_DROP_FRACTION,
   type GroupPower,
+  type PowerSettings,
   type SystemPower,
 } from './electrical';
+import {
+  choosePowerParts,
+  feedNeeds,
+  planParts,
+  powerDemand,
+  powerPartIssues,
+  type PowerParts,
+} from './power';
 
 export interface GroupAnalysis {
   index: number;
@@ -96,6 +105,8 @@ export interface Analysis {
   design: Design;
   groups: GroupAnalysis[];
   power: SystemPower;
+  /** The supplies, fuses, holders and wire behind the power plan */
+  powerParts: PowerParts;
   controllers: ControllerUse[];
   source: SourceOption | null;
   standalone: boolean;
@@ -126,30 +137,48 @@ export function analyzeDesign(design: Design, catalog: CatalogIndex): Analysis {
     if (!hit) missing.push({ slot, group, id });
     return hit ?? null;
   };
-  const settings = {
+  const standard: PowerSettings = {
     brightness: design.brightness,
     feedAmps: design.feedAmps,
     wireMeters: design.wireMeters,
   };
 
-  // Resolve parts and plan power
-  const resolved = design.groups.map((group, index) => {
+  // Resolve parts
+  const parts = design.groups.map((group, index) => {
     const pixel = lookup(catalog.pixels, group.pixel, 'pixels', index);
-    const voltage = effectiveVoltage(pixel, group.voltage);
     return {
       index,
       design: group,
       label: groupLabel(group, index),
       pixel,
-      voltage,
+      voltage: effectiveVoltage(pixel, group.voltage),
       layout: group.layout,
       pixels: layoutTotal(group.layout),
       controller: lookup(catalog.controllers, group.controller, 'controller', index),
       shifter: lookup(catalog.shifters, group.shifter, 'shifter', index),
       connector: lookup(catalog.connectors, group.connector, 'connector', index),
-      power: pixel ? planGroup(pixel, group.layout, voltage, settings) : null,
     };
   });
+
+  // Plan power. How many feeds there are, and what each carries, doesn't
+  // depend on the fuses and wire: a first plan with the standard ratings says
+  // what to look for, and the plan that counts sizes the feeds with the real
+  // parts.
+  const planWith = (settings: PowerSettings) =>
+    parts.map((g) => (g.pixel ? planGroup(g.pixel, g.layout, g.voltage, settings) : null));
+  const powerCatalog = {
+    supplies: [...catalog.supplies.values()],
+    fuses: [...catalog.fuses.values()],
+    holders: [...catalog.holders.values()],
+    wires: [...catalog.wires.values()],
+  };
+  const demand = powerDemand(planWith(standard), design.wireMeters, design.outdoor);
+  const plan = planParts(demand, powerCatalog, {
+    fuse: lookup(catalog.fuses, design.fuse, 'fuse'),
+    wire: lookup(catalog.wires, design.wire, 'wire'),
+  });
+  const planned = planWith({ ...standard, fuseSizes: plan.fuseSizes, wires: plan.wires });
+  const resolved = parts.map((g, i) => ({ ...g, power: planned[i] }));
 
   // Controllers shared between groups: their strings add up
   const uses = new Map<string, ControllerUse>();
@@ -292,14 +321,16 @@ export function analyzeDesign(design: Design, catalog: CatalogIndex): Analysis {
         message: `${layout.lengths ? 'The longest string' : 'Each string'} needs power at ${n(s.feeds)} points — about every ${n(s.spacing)} pixels — to keep each feed at ${n(design.feedAmps, 1)} A or less.`,
       });
     }
-    if (power && !power.longest.wire.ok) {
+    if (power && !power.longest.wire.ok && power.longest.wire.dropFraction > WIRE_DROP_FRACTION) {
       const w = power.longest.wire;
       add({
         severity: 'warning',
         code: 'wire-run',
         slot: 'power',
-        message: `Over ${n(design.wireMeters, 1)} m, even ${w.awg} AWG loses ${n(w.dropFraction * 100)}% of the ${n(g.voltage, 1)} V rail at ${n(power.longest.feedAmps, 1)} A (the target is ${n(WIRE_DROP_FRACTION * 100)}%).`,
-        fix: 'Move the supply closer, split the feeds further, or use a higher-voltage pixel.',
+        message: `Over ${n(design.wireMeters, 1)} m, ${plan.wireChosen ? '' : 'even '}${w.awg} AWG loses ${n(w.dropFraction * 100)}% of the ${n(g.voltage, 1)} V rail at ${n(power.longest.feedAmps, 1)} A (the target is ${n(WIRE_DROP_FRACTION * 100)}%).`,
+        fix: plan.wireChosen
+          ? 'Choose a heavier wire, move the supply closer, or split the feeds further.'
+          : 'Move the supply closer, split the feeds further, or use a higher-voltage pixel.',
       });
     }
 
@@ -361,6 +392,20 @@ export function analyzeDesign(design: Design, catalog: CatalogIndex): Analysis {
   });
 
   const power = planSystem(groups.map((g) => g.power));
+  const powerParts = choosePowerParts({
+    demand,
+    plan,
+    groups: planned,
+    rails: power.rails,
+    catalog: powerCatalog,
+    catalogIndex: catalog,
+    chosen: {
+      supplies: design.supplies
+        .map((id) => lookup(catalog.supplies, id, 'supply'))
+        .filter((s) => s != null),
+      holder: lookup(catalog.holders, design.holder, 'holder'),
+    },
+  });
   const controllers = [...uses.values()];
   const standalone = design.source === STANDALONE;
   const source = standalone ? null : lookup(catalog.sources, design.source, 'source');
@@ -428,17 +473,7 @@ export function analyzeDesign(design: Design, catalog: CatalogIndex): Analysis {
       fix: 'Never join the positive rails; do join every ground, including the controller’s.',
     });
   }
-  for (const rail of power.rails) {
-    if (rail.supply.count > 1) {
-      system.push({
-        severity: 'info',
-        code: 'supply-split',
-        slot: 'power',
-        message: `The ${n(rail.voltage, 1)} V rail is split across ${rail.supply.count} supplies of ${n(rail.supply.watts)} W.`,
-        fix: 'Give each supply its own strings; never parallel supply outputs. Join the grounds.',
-      });
-    }
-  }
+  system.push(...powerPartIssues(powerParts, power.rails, feedNeeds(planned), powerCatalog));
 
   // Pattern source
   const sourceFit = source
@@ -463,6 +498,7 @@ export function analyzeDesign(design: Design, catalog: CatalogIndex): Analysis {
     design,
     groups,
     power,
+    powerParts,
     controllers,
     source,
     standalone,
@@ -475,6 +511,6 @@ export function analyzeDesign(design: Design, catalog: CatalogIndex): Analysis {
       info: issues.filter((i) => i.severity === 'info').length,
     },
     missing,
-    bom: buildBom({ design, groups, controllers, power, source, catalog }),
+    bom: buildBom({ design, groups, controllers, power, powerParts, source, catalog }),
   };
 }

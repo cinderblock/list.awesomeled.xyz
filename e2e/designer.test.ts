@@ -314,6 +314,181 @@ test.describe('System Designer: building a design', () => {
   });
 });
 
+test.describe('System Designer: supplies, fuses and wire', () => {
+  test.beforeEach(async ({ page }) => withoutDraft(page));
+
+  /** Eight strings on one 5 V rail: several supplies, dozens of fused feeds */
+  const BIG = 'p=ws2812&x=8&n=300&c=falcon-f16v5';
+  const bomLine = (page: Page, key: string) => page.locator(`#designer-bom [data-key^="${key}"]`);
+
+  test('the power plan names real parts and prices them', async ({ page }) => {
+    const errors = collectErrors(page);
+    await open(page, `/designer?${BIG}`);
+    for (const id of ['rail-5-supply', 'system-fuse', 'system-holder', 'system-wire']) {
+      await expect(slot(page, id).locator('.designer-part-name').first()).toBeVisible();
+      await expect(slot(page, id)).toContainText('designer’s choice');
+    }
+    // Nothing chosen by hand, so nothing in the link
+    const params = new URL(page.url()).searchParams;
+    for (const key of ['s', 'fu', 'fh', 'wr']) expect(params.has(key), key).toBe(false);
+    // Each is a line of the parts list with a link to its page
+    for (const key of ['supply:', 'fuse:', 'holder:', 'wire:']) {
+      await expect(bomLine(page, key).first().locator('a').first()).toBeVisible();
+    }
+    // …and the supply is named in the diagram
+    const supply = await slot(page, 'rail-5-supply').locator('.designer-part-name').innerText();
+    await expect(page.locator('#designer-diagram')).toContainText(supply);
+    expect(errors).toEqual([]);
+  });
+
+  test('a supply is yours to choose, and to hand back', async ({ page }) => {
+    await open(page, `/designer?${BIG}`);
+    const supplySlot = slot(page, 'rail-5-supply');
+    const supplies = await openPicker(page, 'rail-5-supply');
+    // The designer's own choice is the selected row
+    await expect(supplies.locator('.designer-option--selected')).toHaveAttribute('data-id', 'auto');
+    // Only supplies for this rail are offered
+    await expect(supplies.locator('[data-id="mean-well-lrs-350-5"]')).toBeVisible();
+    await expect(supplies.locator('[data-id="mean-well-lrs-350-12"]')).toHaveCount(0);
+
+    await supplies.locator('[data-id="mean-well-lrs-600-5"] > button').click();
+    await expect(supplies).toBeHidden();
+    await search(page).toContain('s=mean-well-lrs-600-5');
+    await expect(supplySlot.locator('.designer-part-name')).toHaveText('Mean Well LRS-600-5');
+    await expect(supplySlot).not.toContainText('designer’s choice');
+    await expect(bomLine(page, 'supply:mean-well-lrs-600-5')).toContainText('Mean Well LRS-600-5');
+    await expect(page.locator('#designer-diagram')).toContainText('LRS-600-5');
+
+    // The link alone brings the choice back
+    await open(page, page.url());
+    await expect(slot(page, 'rail-5-supply').locator('.designer-part-name')).toHaveText(
+      'Mean Well LRS-600-5'
+    );
+
+    await openPicker(page, 'rail-5-supply');
+    await expect(supplies.locator('.designer-option--selected')).toHaveAttribute(
+      'data-id',
+      'mean-well-lrs-600-5'
+    );
+    await supplies.locator('[data-id="auto"] > button').click();
+    await expect.poll(() => new URL(page.url()).searchParams.has('s')).toBe(false);
+    await expect(slot(page, 'rail-5-supply')).toContainText('designer’s choice');
+  });
+
+  test('fuses, their holders and the feed wire are chosen the same way', async ({ page }) => {
+    const errors = collectErrors(page);
+    await open(page, `/designer?${BIG}`);
+
+    const fuses = await openPicker(page, 'system-fuse');
+    await fuses.locator('[data-id="eaton-bussmann-atc"] > button').click();
+    await search(page).toContain('fu=eaton-bussmann-atc');
+    await expect(slot(page, 'system-fuse').locator('.designer-part-name')).toContainText('ATC');
+    await expect(bomLine(page, 'fuse:eaton-bussmann-atc:').first()).toContainText('ATC');
+
+    const holders = await openPicker(page, 'system-holder');
+    await holders.locator('[data-id="blue-sea-5026"] > button').click();
+    await search(page).toContain('fh=blue-sea-5026');
+    await expect(slot(page, 'system-holder').locator('.designer-part-name')).toContainText('5026');
+    await expect(slot(page, 'system-holder')).toContainText('fuse block');
+    await expect(bomLine(page, 'holder:blue-sea-5026')).toContainText('Fuse block');
+
+    const wires = await openPicker(page, 'system-wire');
+    await wires.locator('[data-id="ancor-marine-grade-duplex-cable-14-2"] > button').click();
+    await search(page).toContain('wr=ancor-marine-grade-duplex-cable-14-2');
+    await expect(slot(page, 'system-wire').locator('.designer-part-name')).toHaveText(
+      'Ancor Marine Grade Duplex Cable 14/2'
+    );
+    await expect(slot(page, 'system-wire')).not.toContainText('designer’s choice');
+    await expect(bomLine(page, 'wire:ancor-marine-grade-duplex-cable-14-2')).toContainText(/spool/);
+    // Every feed now runs in the chosen wire
+    await expect(page.locator('#designer-power tr[data-group="0"]').first()).toContainText(
+      '14 AWG'
+    );
+
+    // The three keys sit together in the link, and open as the same design
+    await search(page).toContain(
+      'fu=eaton-bussmann-atc&fh=blue-sea-5026&wr=ancor-marine-grade-duplex-cable-14-2'
+    );
+    await open(page, page.url());
+    await expect(slot(page, 'system-holder').locator('.designer-part-name')).toContainText('5026');
+
+    // Back to the designer's own choice, one slot at a time
+    for (const [id, key] of [
+      ['system-fuse', 'fu'],
+      ['system-holder', 'fh'],
+      ['system-wire', 'wr'],
+    ]) {
+      const panel = await openPicker(page, id);
+      await panel.locator('[data-id="auto"] > button').click();
+      await expect.poll(() => new URL(page.url()).searchParams.has(key), key).toBe(false);
+      await expect(slot(page, id)).toContainText('designer’s choice');
+    }
+    expect(errors).toEqual([]);
+  });
+
+  test('parts that don’t go together are flagged where they sit', async ({ page }) => {
+    // MINI fuses in an ATO holder, and a 12 V supply in a 5 V design
+    await open(
+      page,
+      `/designer?${BIG}&s=mean-well-lrs-150-12&fu=littelfuse-mini-297&fh=littelfuse-fhac0001`
+    );
+    await expect(slot(page, 'system-holder').locator('[data-code="holder-type"]')).toBeVisible();
+    await expect(page.locator('#designer-checks [data-code="holder-type"]')).toBeVisible();
+    await expect(page.locator('#designer-power [data-code="supply-unused"]')).toContainText(
+      'Mean Well LRS-150-12'
+    );
+    // The 5 V rail keeps the designer's choice; the stray supply can be taken out
+    await expect(slot(page, 'rail-5-supply')).toContainText('designer’s choice');
+    const stray = page.locator('#designer-power .designer-stray li');
+    await expect(stray).toContainText('Mean Well LRS-150-12');
+    await stray.getByRole('button', { name: /Remove/ }).click();
+    await expect.poll(() => new URL(page.url()).searchParams.has('s')).toBe(false);
+    await expect(page.locator('#designer-power [data-code="supply-unused"]')).toHaveCount(0);
+  });
+
+  test('a power part that left the database is reported, and the designer chooses', async ({
+    page,
+  }) => {
+    await open(page, `/designer?${BIG}&s=no-such-supply&fu=no-such-fuse&wr=no-such-wire`);
+    await expect(page.locator('#designer-checks [data-code="missing-part"]')).toHaveCount(3);
+    await expect(slot(page, 'system-fuse').locator('[data-code="missing-part"]')).toContainText(
+      'no-such-fuse'
+    );
+    await expect(slot(page, 'system-fuse')).toContainText('designer’s choice');
+    await expect(slot(page, 'system-wire').locator('[data-code="missing-part"]')).toBeVisible();
+    await expect(page.locator('#designer-power .designer-stray li')).toContainText(
+      'no-such-supply'
+    );
+  });
+
+  test('a design started from a supply keeps it until there are pixels to power', async ({
+    page,
+  }) => {
+    await open(page, '/designer?s=mean-well-lrs-350-5&wr=ancor-marine-grade-duplex-cable-16-2');
+    const waiting = page.locator('#designer-waiting');
+    await expect(waiting.locator('[data-id="mean-well-lrs-350-5"]')).toContainText(
+      'Mean Well LRS-350-5'
+    );
+    await expect(waiting.locator('li')).toHaveCount(2);
+    await waiting
+      .locator('[data-id="ancor-marine-grade-duplex-cable-16-2"]')
+      .getByRole('button', { name: /Remove/ })
+      .click();
+    await expect(waiting.locator('li')).toHaveCount(1);
+    await expect.poll(() => new URL(page.url()).searchParams.has('wr')).toBe(false);
+
+    // With pixels on a 5 V rail, the supply takes its slot
+    const pixels = await openPicker(page, 'g0-pixels');
+    await pixels.getByLabel('Search pixel types').fill('ws2812');
+    await pixels.locator('[data-id="ws2812"]').click();
+    await expect(slot(page, 'rail-5-supply').locator('.designer-part-name')).toHaveText(
+      'Mean Well LRS-350-5'
+    );
+    await expect(slot(page, 'rail-5-supply')).not.toContainText('designer’s choice');
+    await expect(waiting).toHaveCount(0);
+  });
+});
+
 test.describe('System Designer: links', () => {
   test.beforeEach(async ({ page }) => withoutDraft(page));
 
@@ -645,6 +820,10 @@ for (const theme of ['light', 'dark'] as const) {
         'g0-shifter',
         'g0-connector',
         'system-source',
+        'rail-5-supply',
+        'system-fuse',
+        'system-holder',
+        'system-wire',
       ]) {
         await openPicker(page, id);
         expect(await a11yViolations(page, `#slot-${id}`), `with the ${id} picker open`).toEqual([]);
@@ -660,6 +839,22 @@ for (const theme of ['light', 'dark'] as const) {
       await page.setViewportSize({ width: 390, height: 844 });
       await expect(page.locator('#slot-g0-host-panel')).toBeVisible();
       expect(await a11yViolations(page), 'on a phone').toEqual([]);
+    });
+
+    test('chosen power parts that don’t fit, and parts waiting for pixels', async ({ page }) => {
+      test.slow();
+      await open(
+        page,
+        `/designer?${DESIGN}&s=mean-well-lrs-600-5&s=mean-well-lrs-150-12&fu=littelfuse-mini-297&fh=littelfuse-fhac0001&wr=alpha-wire-3051`
+      );
+      await expect(slot(page, 'system-holder').locator('[data-code="holder-type"]')).toBeVisible();
+      expect(await a11yViolations(page, '#designer-power')).toEqual([]);
+      await page.setViewportSize({ width: 390, height: 844 });
+      await openPicker(page, 'system-wire');
+      expect(await a11yViolations(page, '#designer-power'), 'on a phone').toEqual([]);
+      await open(page, '/designer?s=mean-well-lrs-350-5&fu=littelfuse-atof-287');
+      await expect(page.locator('#designer-waiting li')).toHaveCount(2);
+      expect(await a11yViolations(page, '#designer-power'), 'waiting for pixels').toEqual([]);
     });
 
     test('a full design on a phone, where the diagram scrolls', async ({ page }) => {
@@ -698,6 +893,25 @@ test.describe('Entry pages', () => {
     await page.locator('html[data-hydrated]').waitFor({ state: 'attached' });
     await expect(page.locator('h1')).toBeVisible();
     await expect(page.getByRole('link', { name: 'Use in the designer' })).toHaveCount(0);
+  });
+
+  test('supplies, fuses, holders and wire each open in their own slot', async ({ page }) => {
+    for (const [path, href] of [
+      ['/power-supplies/mean-well-lrs-350-5', '/designer?s=mean-well-lrs-350-5'],
+      ['/fuses/littelfuse-atof-287', '/designer?fu=littelfuse-atof-287'],
+      ['/fuses/blue-sea-5026', '/designer?fh=blue-sea-5026'],
+      ['/wire/belden-5200ue', '/designer?wr=belden-5200ue'],
+    ]) {
+      await page.goto(path);
+      await page.locator('html[data-hydrated]').waitFor({ state: 'attached' });
+      await expect(page.getByRole('link', { name: 'Use in the designer' })).toHaveAttribute(
+        'href',
+        href
+      );
+    }
+    await page.getByRole('link', { name: 'Use in the designer' }).click();
+    await expect(page.locator('.designer-page[data-ready]')).toBeVisible();
+    await expect(page.locator('#designer-waiting [data-id="belden-5200ue"]')).toBeVisible();
   });
 });
 
@@ -770,6 +984,38 @@ test.describe('System Designer: on a phone', () => {
     await expect(hosts).toBeHidden();
     await search(page).toContain('h=mb-teensy-4-1');
     await expect(slot(page, 'g0-host').locator('.designer-part-name')).toHaveText('Teensy 4.1');
+  });
+
+  test('a supply and a wire are chosen by touch, and their pickers fit the screen', async ({
+    page,
+  }) => {
+    await open(page, '/designer?p=ws2812&x=8&n=300&c=falcon-f16v5');
+    for (const [id, part, key] of [
+      ['rail-5-supply', 'mean-well-lrs-600-5', 's'],
+      ['system-wire', 'ancor-marine-grade-duplex-cable-14-2', 'wr'],
+    ]) {
+      const panel = await openPicker(page, id);
+      const sticking = await panel.evaluate((el) => {
+        const frame = document.querySelector('.designer-page')!.getBoundingClientRect();
+        return [...el.querySelectorAll('*')]
+          .filter((node) => {
+            const box = node.getBoundingClientRect();
+            return box.width > 0 && (box.right > frame.right + 1 || box.left < frame.left - 1);
+          })
+          .map((node) => `${node.tagName.toLowerCase()}.${String(node.getAttribute('class'))}`)
+          .slice(0, 5);
+      });
+      expect(sticking, `sticking out of the ${id} picker`).toEqual([]);
+      const option = panel.locator(`[data-id="${part}"] > button`);
+      await option.evaluate((el) => el.scrollIntoView({ block: 'center' }));
+      await option.tap();
+      await expect(panel).toBeHidden();
+      await search(page).toContain(`${key}=${part}`);
+    }
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth
+    );
+    expect(overflow).toBeLessThanOrEqual(1);
   });
 
   test('Escape closes an open picker', async ({ page }) => {

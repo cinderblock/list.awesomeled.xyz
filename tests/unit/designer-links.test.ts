@@ -9,11 +9,14 @@ import {
   entry,
   fixtureDatabase,
   fixtureIndex,
+  FUSES,
   LEVEL_CONVERTERS,
   MICROBOARDS,
   PATTERN_DRIVERS,
   PIXEL_ICS,
   PIXELS,
+  POWER_SUPPLIES,
+  WIRE,
 } from './fixtures';
 
 const graph = buildRelationGraph(fixtureDatabase());
@@ -71,6 +74,33 @@ describe('links from entry pages into the designer', () => {
     expect(connector.groups[0].connector).toBe('pigtail');
     const source = opened(designerHref('pattern-drivers', pick(PATTERN_DRIVERS, 'seq'), graph));
     expect(source.source).toBe('seq');
+  });
+
+  test('a supply, a fuse series, a holder and a wire each go to their own key', () => {
+    const supply = designerHref('power-supplies', pick(POWER_SUPPLIES, 'box5-300'), graph);
+    expect(supply).toBe('/designer?s=box5-300');
+    expect(opened(supply).supplies).toEqual(['box5-300']);
+    const fuse = designerHref('fuses', pick(FUSES, 'ato-cheap'), graph);
+    expect(fuse).toBe('/designer?fu=ato-cheap');
+    expect(opened(fuse).fuse).toBe('ato-cheap');
+    // a holder and a block share the fuses category, but not the fuse's slot
+    const holder = designerHref('fuses', pick(FUSES, 'inline20'), graph);
+    expect(holder).toBe('/designer?fh=inline20');
+    expect(opened(holder).holder).toBe('inline20');
+    expect(designerHref('fuses', pick(FUSES, 'block12'), graph)).toBe('/designer?fh=block12');
+    const wire = designerHref('wire', pick(WIRE, 'pair16'), graph);
+    expect(wire).toBe('/designer?wr=pair16');
+    expect(opened(wire).wire).toBe('pair16');
+  });
+
+  test('power parts the designer cannot size get no link', () => {
+    // no output on record
+    expect(designerHref('power-supplies', pick(POWER_SUPPLIES, 'blank'), graph)).toBeNull();
+    // no gauge
+    expect(designerHref('wire', pick(WIRE, 'mystery'), graph)).toBeNull();
+    // neither a fuse series nor a holder
+    expect(designerHref('fuses', entry('odd', { name: 'Odd', kind: 'fuse' }), graph)).toBeNull();
+    expect(designerHref('fuses', entry('tool', { name: 'Puller' }), graph)).toBeNull();
   });
 
   test('categories the designer has no slot for get no link', () => {

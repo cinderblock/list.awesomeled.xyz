@@ -1103,6 +1103,197 @@ export function isUsableSource(source: SourceOption): boolean {
 }
 
 // ---------------------------------------------------------------------------
+// Power parts: supplies, fuses, fuse holders and blocks, wire
+
+export interface SupplyOption {
+  id: string;
+  path: string;
+  name: string;
+  image?: string;
+  status?: string;
+  /** enclosed, sealed, desktop, wall-plug … (database `form`) */
+  form?: string;
+  /** Nominal DC output */
+  voltage: number;
+  /** Rated continuous output current */
+  amps: number;
+  /** Rated continuous output power */
+  watts: number;
+  /** Best IP code as a number (IP67 -> 67); null = none recorded */
+  ip: number | null;
+  ipText?: string;
+  /** Cooled by a built-in fan */
+  fan: boolean;
+  price: PriceInfo;
+}
+
+/** Null when the entry records neither its voltage nor enough to tell its power */
+export function buildSupplyOption(entry: BaseEntry): SupplyOption | null {
+  const output = dict(entry.output);
+  const voltage = looseVoltage(output.voltage);
+  const ratedAmps = looseCurrent(output.current);
+  const ratedWatts = parseQuantity(output.power, 'power')?.value ?? null;
+  if (voltage == null || voltage <= 0) return null;
+  const watts = ratedWatts ?? (ratedAmps != null ? ratedAmps * voltage : null);
+  const amps = ratedAmps ?? (ratedWatts != null ? ratedWatts / voltage : null);
+  if (watts == null || amps == null || watts <= 0) return null;
+  const ipText = str(entry.ip_rating);
+  return {
+    id: String(entry.id),
+    path: `/power-supplies/${entry.id}`,
+    name: entry.name,
+    image: imagePath('power-supplies', entry),
+    status: str(entry.status),
+    form: str(entry.form),
+    voltage,
+    amps,
+    watts,
+    ip: parseIp(ipText),
+    ipText,
+    fan: entry.cooling === 'fan',
+    price: buildPrice(entry),
+  };
+}
+
+/** A supply that plugs into the wall: no mains wiring to do */
+export function isPlugIn(supply: Pick<SupplyOption, 'form'>): boolean {
+  return supply.form === 'desktop' || supply.form === 'wall-plug';
+}
+
+export interface FuseOption {
+  id: string;
+  path: string;
+  name: string;
+  image?: string;
+  status?: string;
+  /** Fuse size: "ATO", "Mini" … (database `fuse_type`) */
+  fuseType: string;
+  /** Every current rating the series comes in, ascending */
+  ratings: number[];
+  /** DC voltage rating; null = not recorded */
+  maxVoltage: number | null;
+  /** Price of one fuse (one rating of the series) */
+  price: PriceInfo;
+}
+
+export interface HolderOption {
+  id: string;
+  path: string;
+  name: string;
+  image?: string;
+  status?: string;
+  /** holder: takes one fuse, in line with a wire. block: several fuses on one positive bus */
+  kind: 'holder' | 'block';
+  /** Fuse size it takes */
+  fuseType: string;
+  /** Fuses it holds */
+  circuits: number;
+  /** Largest fuse one circuit is rated for */
+  maxAmps: number | null;
+  /** Blocks: the most the whole block may carry */
+  maxTotalAmps: number | null;
+  maxVoltage: number | null;
+  ip: number | null;
+  ipText?: string;
+  price: PriceInfo;
+}
+
+function fuseBase(entry: BaseEntry) {
+  return {
+    id: String(entry.id),
+    path: `/fuses/${entry.id}`,
+    name: entry.name,
+    image: imagePath('fuses', entry),
+    status: str(entry.status),
+    maxVoltage: looseVoltage(dict(entry.electrical).max_voltage),
+    price: buildPrice(entry),
+  };
+}
+
+/** A fuse series; null for holders and blocks, and for a series with no ratings recorded */
+export function buildFuseOption(entry: BaseEntry): FuseOption | null {
+  const fuseType = str(entry.fuse_type);
+  const ratings = (Array.isArray(entry.current_ratings) ? entry.current_ratings : [])
+    .map(num)
+    .filter((r): r is number => r != null && r > 0)
+    .sort((a, b) => a - b);
+  if (entry.kind !== 'fuse' || !fuseType || ratings.length === 0) return null;
+  return { ...fuseBase(entry), fuseType, ratings };
+}
+
+/** A fuse holder or fuse block; null for fuses, and when the fuse size it takes isn't recorded */
+export function buildHolderOption(entry: BaseEntry): HolderOption | null {
+  const fuseType = str(entry.fuse_type);
+  if ((entry.kind !== 'holder' && entry.kind !== 'block') || !fuseType) return null;
+  const electrical = dict(entry.electrical);
+  const ipText = str(entry.ip_rating);
+  return {
+    ...fuseBase(entry),
+    kind: entry.kind,
+    fuseType,
+    circuits: Math.max(1, num(entry.circuits) ?? 1),
+    maxAmps: looseCurrent(electrical.max_current),
+    maxTotalAmps: looseCurrent(electrical.max_total_current),
+    ip: parseIp(ipText),
+    ipText,
+  };
+}
+
+export interface WireOption {
+  id: string;
+  path: string;
+  name: string;
+  image?: string;
+  status?: string;
+  /** Conductor size as an AWG number */
+  awg: number;
+  /** Insulated conductors in the cable: 2 carries a feed and its return */
+  conductors: number;
+  /** copper, tinned copper, copper-clad aluminium, aluminium */
+  material?: string;
+  /** Resistance of one conductor as the maker states it; null = not recorded */
+  ohmsPerMeter: number | null;
+  /** The maker's continuous current rating; null = not recorded */
+  amps: number | null;
+  maxVoltage: number | null;
+  /** Length of the spool the price is for */
+  spoolMeters: number | null;
+  /** Rated by its maker for outdoor or wet use; null = not recorded */
+  outdoor: boolean | null;
+  /** Price of one spool */
+  price: PriceInfo;
+}
+
+/** Null when the entry doesn't record its gauge */
+export function buildWireOption(entry: BaseEntry): WireOption | null {
+  const conductor = dict(entry.conductor);
+  const electrical = dict(entry.electrical);
+  const awg = num(conductor.gauge);
+  if (awg == null) return null;
+  return {
+    id: String(entry.id),
+    path: `/wire/${entry.id}`,
+    name: entry.name,
+    image: imagePath('wire', entry),
+    status: str(entry.status),
+    awg,
+    conductors: Math.max(1, num(entry.conductors) ?? 1),
+    material: str(conductor.material),
+    ohmsPerMeter: parseQuantity(electrical.resistance, 'resistance')?.value ?? null,
+    amps: looseCurrent(electrical.ampacity),
+    maxVoltage: looseVoltage(electrical.max_voltage),
+    spoolMeters: parseQuantity(entry.spool_length, 'length')?.value ?? null,
+    outdoor: typeof entry.outdoor === 'boolean' ? entry.outdoor : null,
+    price: buildPrice(entry),
+  };
+}
+
+/** Copper all the way through: aluminium and copper-clad aluminium carry less at the same gauge */
+export function isCopper(wire: Pick<WireOption, 'material'>): boolean {
+  return wire.material == null || wire.material === 'copper' || wire.material === 'tinned copper';
+}
+
+// ---------------------------------------------------------------------------
 // The catalog
 
 export interface Catalog {
@@ -1115,10 +1306,20 @@ export interface Catalog {
   shifters: ShifterOption[];
   connectors: ConnectorOption[];
   sources: SourceOption[];
+  supplies: SupplyOption[];
+  /** Fuse series */
+  fuses: FuseOption[];
+  /** Fuse holders and fuse blocks */
+  holders: HolderOption[];
+  wires: WireOption[];
 }
 
 function byName<T extends { name: string }>(a: T, b: T): number {
   return a.name.localeCompare(b.name, 'en', { numeric: true });
+}
+
+function present<T>(list: (T | null)[]): T[] {
+  return list.filter((item): item is T => item !== null);
 }
 
 /** Build every option list from loaded categories and the relation graph */
@@ -1169,6 +1370,10 @@ export function buildCatalog(db: Database, graph?: RelationGraph): Catalog {
     shifters,
     connectors: entries('connectors').map(buildConnectorOption).sort(byName),
     sources: entries('pattern-drivers').map(buildSourceOption).filter(isUsableSource).sort(byName),
+    supplies: present(entries('power-supplies').map(buildSupplyOption)).sort(byName),
+    fuses: present(entries('fuses').map(buildFuseOption)).sort(byName),
+    holders: present(entries('fuses').map(buildHolderOption)).sort(byName),
+    wires: present(entries('wire').map(buildWireOption)).sort(byName),
   };
 }
 
@@ -1180,6 +1385,10 @@ export interface CatalogIndex {
   shifters: Map<string, ShifterOption>;
   connectors: Map<string, ConnectorOption>;
   sources: Map<string, SourceOption>;
+  supplies: Map<string, SupplyOption>;
+  fuses: Map<string, FuseOption>;
+  holders: Map<string, HolderOption>;
+  wires: Map<string, WireOption>;
 }
 
 export function indexCatalog(catalog: Catalog): CatalogIndex {
@@ -1191,5 +1400,9 @@ export function indexCatalog(catalog: Catalog): CatalogIndex {
     shifters: index(catalog.shifters),
     connectors: index(catalog.connectors),
     sources: index(catalog.sources),
+    supplies: index(catalog.supplies),
+    fuses: index(catalog.fuses),
+    holders: index(catalog.holders),
+    wires: index(catalog.wires),
   };
 }

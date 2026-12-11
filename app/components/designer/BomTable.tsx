@@ -134,8 +134,8 @@ export function BomTable({ analysis }: { analysis: Analysis }) {
             ))}
           </ul>
           <p className="designer-footnote">
-            Sized by the power plan above. The database doesn’t list supplies, fuses or wire, so
-            these aren’t priced.
+            Sized by the power plan above. The database has no part that fits here, so these aren’t
+            priced.
           </p>
         </>
       )}

@@ -3,9 +3,11 @@
  *
  * Two sections:
  *   parts   things that are entries in the database, priced where the database
- *           records a price
- *   extras  things every build needs that the database doesn't list (power
- *           supplies, fuses, feed wire) — sized by the power plan, never priced
+ *           records a price: the supplies, fuses, holders and feed wire of the
+ *           power plan among them
+ *   extras  power parts the database has no entry for (a supply at an unusual
+ *           voltage, a fuse rated for a 48 V rail) — sized by the power plan,
+ *           never priced
  *
  * Prices are whatever the database recorded, converted to USD for the total.
  * A total is only as complete as the priced lines, so the BOM always reports
@@ -24,6 +26,7 @@ import {
 import type { ControllerUse, GroupAnalysis } from './analysis';
 import { describeLayout, type Design } from './design';
 import { SUPPLY_LOAD_FACTOR, type SystemPower } from './electrical';
+import type { PowerParts } from './power';
 
 export type BomSection = 'parts' | 'extras';
 
@@ -38,7 +41,7 @@ export interface BomLine {
   /** Where the quantity comes from */
   detail?: string;
   qty: number;
-  /** Unit of the quantity when it isn't pieces ("pairs", "runs") */
+  /** Unit of the quantity when it isn't pieces ("pairs", "runs", "spools") */
   unit?: string;
   /** Low end when the price is a published range */
   unitUSD: number | null;
@@ -72,6 +75,7 @@ export interface BomInput {
   groups: GroupAnalysis[];
   controllers: ControllerUse[];
   power: SystemPower;
+  powerParts: PowerParts;
   source: SourceOption | null;
   catalog: CatalogIndex;
 }
@@ -138,7 +142,7 @@ export function controllerPrice(
 }
 
 export function buildBom(input: BomInput): Bom {
-  const { groups, controllers, power, source, catalog, design } = input;
+  const { groups, controllers, power, powerParts, source, catalog, design } = input;
   const lines: BomLine[] = [];
 
   // Pixels: the same part in several groups is one purchase
@@ -297,48 +301,129 @@ export function buildBom(input: BomInput): Bom {
     });
   }
 
-  // Extras the database doesn't list, sized by the power plan
-  for (const rail of power.rails) {
-    lines.push({
-      key: `supply:${rail.voltage}`,
-      section: 'extras',
-      category: 'Power supply',
-      name: `${n(rail.voltage, 1)} V DC supply, ${n(rail.supply.watts)} W or more`,
-      detail: `${n(rail.designWatts)} W load at ${n(design.brightness)}% brightness, kept under ${n(SUPPLY_LOAD_FACTOR * 100)}% of the rating`,
-      qty: rail.supply.count,
-      unitUSD: null,
-      totalUSD: null,
-    });
-  }
-  const fuses = new Map<number, number>();
-  const wire = new Map<number, number>();
-  for (const g of groups) {
-    for (const s of g.power?.strings ?? []) {
-      const feeds = s.feeds * s.count;
-      if (s.fuseAmps != null) fuses.set(s.fuseAmps, (fuses.get(s.fuseAmps) ?? 0) + feeds);
-      wire.set(s.wire.awg, (wire.get(s.wire.awg) ?? 0) + feeds);
+  // The power plan's parts. Each is a database entry where there is one that
+  // fits, and otherwise a line that says what to look for.
+  const vendorNote = (p: ReturnType<typeof priced>, vendor: string | undefined, what = '') =>
+    p.tier && vendor
+      ? `${vendor} price${what}${p.tier.qty > 1 ? ` at ${n(p.tier.qty)}+` : ''}`
+      : undefined;
+
+  power.rails.forEach((rail, i) => {
+    const pick = powerParts.supplies[i];
+    const load = `${n(rail.designWatts)} W load at ${n(design.brightness)}% brightness, kept under ${n(SUPPLY_LOAD_FACTOR * 100)}% of the rating`;
+    if (!pick.supply) {
+      lines.push({
+        key: `supply:${rail.voltage}`,
+        section: 'extras',
+        category: 'Power supply',
+        name: `${n(rail.voltage, 1)} V DC supply, ${n(rail.supply.watts)} W or more`,
+        detail: load,
+        qty: rail.supply.count,
+        unitUSD: null,
+        totalUSD: null,
+      });
+      return;
     }
-  }
-  for (const [rating, qty] of [...fuses].sort((a, b) => a[0] - b[0])) {
+    const p = priced(pick.supply.price, pick.count);
     lines.push({
-      key: `fuse:${rating}`,
-      section: 'extras',
+      key: `supply:${pick.supply.id}`,
+      section: 'parts',
+      category: 'Power supply',
+      name: pick.supply.name,
+      path: pick.supply.path,
+      detail: `${n(pick.supply.watts)} W each; ${load}`,
+      qty: pick.count,
+      ...money(p),
+      priceNote: vendorNote(p, pick.supply.price.vendor),
+    });
+  });
+
+  const { fuse, holder } = powerParts;
+  const fuseCount = powerParts.fuseUse.reduce((sum, f) => sum + f.qty, 0);
+  for (const { rating, qty } of powerParts.fuseUse) {
+    if (!fuse) {
+      lines.push({
+        key: `fuse:${rating}`,
+        section: 'extras',
+        category: 'Fuse',
+        name: `${n(rating, 1)} A blade fuse${holder ? '' : ' and holder'}`,
+        detail: 'one per power feed, at the supply end',
+        qty,
+        unitUSD: null,
+        totalUSD: null,
+      });
+      continue;
+    }
+    const p = priced(fuse.price, qty);
+    lines.push({
+      key: `fuse:${fuse.id}:${rating}`,
+      section: 'parts',
       category: 'Fuse',
-      name: `${n(rating, 1)} A blade fuse and holder`,
+      name: `${fuse.name}, ${n(rating, 1)} A`,
+      path: fuse.path,
       detail: 'one per power feed, at the supply end',
       qty,
+      ...money(p),
+      priceNote: vendorNote(p, fuse.price.vendor, ' for one rating of the series'),
+    });
+  }
+  if (holder && powerParts.holderUnits > 0) {
+    const p = priced(holder.price, powerParts.holderUnits);
+    lines.push({
+      key: `holder:${holder.id}`,
+      section: 'parts',
+      category: holder.kind === 'block' ? 'Fuse block' : 'Fuse holder',
+      name: holder.name,
+      path: holder.path,
+      detail:
+        holder.kind === 'block'
+          ? `${n(holder.circuits)} fuses each, for ${n(fuseCount)} power feeds; one supply per block`
+          : 'one per power feed',
+      qty: powerParts.holderUnits,
+      ...money(p),
+      priceNote: vendorNote(p, holder.price.vendor),
+    });
+  } else if (fuse && fuseCount > 0) {
+    lines.push({
+      key: `holder:${fuse.fuseType}`,
+      section: 'extras',
+      category: 'Fuse holder',
+      name: `Holder or fuse block for ${fuse.fuseType} fuses, rated for ${n(powerParts.demand.maxVoltage, 1)} V`,
+      detail: 'one fuse position per power feed',
+      qty: fuseCount,
+      unit: 'positions',
       unitUSD: null,
       totalUSD: null,
     });
   }
-  for (const [awg, qty] of [...wire].sort((a, b) => b[0] - a[0])) {
+
+  for (const { wire, feeds, purchase } of powerParts.wires) {
+    const run = `${n(design.wireMeters, 1)} m per feed, ${n(feeds)} ${feeds === 1 ? 'feed' : 'feeds'}`;
+    const p = purchase.spools != null ? priced(wire.price, purchase.spools) : null;
+    lines.push({
+      key: `wire:${wire.id}`,
+      section: 'parts',
+      category: 'Feed wire',
+      name: wire.name,
+      path: wire.path,
+      detail:
+        `${run}: ${n(purchase.meters, 1)} m` +
+        (wire.conductors >= 2 ? '' : ' (single wire, out and back)') +
+        (wire.spoolMeters != null ? `, sold by the ${n(wire.spoolMeters, 1)} m spool` : ''),
+      qty: purchase.spools ?? 1,
+      unit: purchase.spools === 1 ? 'spool' : 'spools',
+      ...(p ? money(p) : { unitUSD: null, totalUSD: null }),
+      priceNote: p ? vendorNote(p, wire.price.vendor, ' per spool') : undefined,
+    });
+  }
+  for (const { awg, feeds } of powerParts.bareWire) {
     lines.push({
       key: `wire:${awg}`,
       section: 'extras',
       category: 'Feed wire',
       name: `${awg} AWG two-conductor wire`,
-      detail: `${n(design.wireMeters, 1)} m per feed, about ${n(qty * design.wireMeters)} m in all`,
-      qty,
+      detail: `${n(design.wireMeters, 1)} m per feed, about ${n(feeds * design.wireMeters)} m in all`,
+      qty: feeds,
       unit: 'runs',
       unitUSD: null,
       totalUSD: null,

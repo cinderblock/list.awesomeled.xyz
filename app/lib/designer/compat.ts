@@ -34,6 +34,10 @@ export type Slot =
   | 'shifter'
   | 'connector'
   | 'power'
+  | 'supply'
+  | 'fuse'
+  | 'holder'
+  | 'wire'
   | 'source';
 
 export interface Issue {
@@ -43,6 +47,8 @@ export interface Issue {
   slot: Slot;
   /** Index of the pixel group; undefined = the whole system */
   group?: number;
+  /** Supply issues: the voltage of the rail the supply feeds */
+  rail?: number;
   /** What is wrong, in one sentence */
   message: string;
   /** What to do about it */

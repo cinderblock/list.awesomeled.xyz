@@ -488,6 +488,133 @@ export const PATTERN_DRIVERS: BaseEntry[] = [
   entry('silent', { name: 'Silent', platforms: { os: ['Windows'] } }),
 ];
 
+const supply = (id: string, volts: number, amps: number, usd: number | null, more = {}) =>
+  entry(id, {
+    name: id.toUpperCase(),
+    status: 'active',
+    form: 'enclosed',
+    output: { voltage: `${volts}V`, current: `${amps}A`, power: `${volts * amps}W` },
+    ip_rating: false,
+    ...(usd != null
+      ? { price: usd, price_source: { vendor: 'Shop', retrieved: '2026-01-01' } }
+      : {}),
+    ...more,
+  });
+
+export const POWER_SUPPLIES: BaseEntry[] = [
+  supply('brick5', 5, 4, 12, { form: 'desktop' }),
+  supply('box5-50', 5, 10, 10),
+  supply('box5-300', 5, 60, 40),
+  supply('box5-500', 5, 100, 60, { cooling: 'fan' }),
+  supply('sealed5-300', 5, 60, 90, { form: 'sealed', ip_rating: 'IP67' }),
+  supply('box12-150', 12, 12.5, 25),
+  supply('old12-150', 12, 12.5, 5, { status: 'discontinued' }),
+  // No power figure: the rating follows from volts × amps
+  entry('bare24', { name: 'BARE24', output: { voltage: '24V', current: '5A' } }),
+  // No output recorded: nothing to offer
+  entry('blank', { name: 'Blank' }),
+];
+
+const fuse = (id: string, type: string, ratings: number[], volts: number | null, usd: number) =>
+  entry(id, {
+    name: id,
+    kind: 'fuse',
+    fuse_type: type,
+    current_ratings: ratings,
+    electrical: volts != null ? { max_voltage: `${volts}V` } : {},
+    price: [{ qty: 100, price: usd }],
+    price_source: { vendor: 'Shop', retrieved: '2026-01-01' },
+  });
+
+export const FUSES: BaseEntry[] = [
+  fuse('ato-cheap', 'ATO', [1, 2, 3, 4, 5, 7.5, 10, 15, 20, 25, 30, 40], 32, 0.2),
+  fuse('ato-dear', 'ATO', [1, 2, 3, 4, 5, 7.5, 10, 15, 20, 25, 30, 40], 32, 0.4),
+  fuse('mini', 'Mini', [2, 3, 4, 5, 7.5, 10, 15, 20, 25, 30], 32, 0.1),
+  fuse('lp58', 'Low-profile Mini', [2, 5, 7.5, 10, 15, 20], 58, 0.5),
+  entry('inline20', {
+    name: 'Inline 20',
+    kind: 'holder',
+    fuse_type: 'ATO',
+    circuits: 1,
+    electrical: { max_voltage: '32V', max_current: '20A' },
+    ip_rating: 'IP67',
+    price: 3,
+  }),
+  entry('inline30', {
+    name: 'Inline 30',
+    kind: 'holder',
+    fuse_type: 'ATO',
+    circuits: 1,
+    electrical: { max_voltage: '32V', max_current: '30A' },
+    price: 7,
+  }),
+  entry('block12', {
+    name: 'Block 12',
+    kind: 'block',
+    fuse_type: 'ATO',
+    circuits: 12,
+    electrical: { max_voltage: '32V', max_current: '30A', max_total_current: '100A' },
+    price: 24,
+  }),
+  entry('mini-inline', {
+    name: 'Mini inline',
+    kind: 'holder',
+    fuse_type: 'Mini',
+    circuits: 1,
+    electrical: { max_voltage: '58V', max_current: '30A' },
+    price: 4,
+  }),
+];
+
+const wire = (
+  id: string,
+  awg: number,
+  conductors: number,
+  spool: [metres: number, usd: number] | null,
+  more: Record<string, unknown> = {}
+) =>
+  entry(id, {
+    name: id,
+    status: 'active',
+    conductors,
+    conductor: { gauge: awg, material: 'copper' },
+    ...(spool ? { spool_length: `${spool[0]}m`, price: spool[1] } : {}),
+    ...more,
+  });
+
+export const WIRE: BaseEntry[] = [
+  wire('pair18', 18, 2, [30, 30]),
+  wire('pair16', 16, 2, [30, 40], { electrical: { resistance: '13.5mΩ', ampacity: '10A' } }),
+  wire('pair14', 14, 2, [30, 60]),
+  wire('pair12', 12, 2, [30, 55]),
+  wire('single16', 16, 1, [30, 15]),
+  wire('marine14', 14, 2, [30, 90], { outdoor: true }),
+  wire('reel20', 20, 2, [300, 200]),
+  wire('cca14', 14, 2, [30, 20], { conductor: { gauge: 14, material: 'copper-clad aluminium' } }),
+  wire('unpriced10', 10, 2, null),
+  // No gauge: nothing to size it by
+  entry('mystery', { name: 'Mystery wire' }),
+];
+
+/** The fixture database with supplies, fuses and wire in it */
+export function powerDatabase(): Database {
+  return new Map([
+    ...fixtureDatabase(),
+    ['power-supplies', POWER_SUPPLIES],
+    ['fuses', FUSES],
+    ['wire', WIRE],
+  ]);
+}
+
+export function powerCatalog(): Catalog {
+  const db = powerDatabase();
+  return buildCatalog(db, buildRelationGraph(db));
+}
+
+export function powerIndex(): CatalogIndex {
+  return indexCatalog(powerCatalog());
+}
+
 export function fixtureDatabase(): Database {
   return new Map([
     ['pixels', PIXELS],

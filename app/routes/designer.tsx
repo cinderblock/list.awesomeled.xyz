@@ -25,6 +25,9 @@ const PART_CATEGORIES = [
   'connectors',
   'pattern-drivers',
   'adapters',
+  'power-supplies',
+  'fuses',
+  'wire',
 ];
 
 // Runs at prerender time: the page ships a slim catalog, not the database
