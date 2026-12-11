@@ -13,6 +13,8 @@ import {
   parseLayout,
   removeGroup,
   serializeDesign,
+  setController,
+  setHost,
   stringLengths,
   updateGroup,
   type Design,
@@ -168,6 +170,7 @@ describe('serializing', () => {
           voltage: 12,
           layout: { strings: 3, perString: 200, lengths: [150, 200, 80] },
           controller: 'falcon-f16v5',
+          host: '',
           shifter: '',
           connector: 'pigtails',
           name: 'Roof line',
@@ -176,7 +179,8 @@ describe('serializing', () => {
           pixel: 'apa102',
           voltage: null,
           layout: { strings: 4, perString: 144 },
-          controller: 'mb-esp-32s',
+          controller: 'ad-pi-hat',
+          host: 'mb-raspberry-pi-4',
           shifter: 'sn74ahct125n',
           connector: '',
           name: '',
@@ -193,6 +197,59 @@ describe('serializing', () => {
     expect(parse(query)).toEqual(design);
     // and the canonical form is stable
     expect(designQuery(parse(query))).toBe(query);
+  });
+});
+
+describe('host boards (link key h)', () => {
+  test('a link without the key leaves the host to the designer', () => {
+    const design = parse('p=ws2812&x=1&n=100&c=ad-pi-hat');
+    expect(design.groups[0].host).toBe('');
+    expect(designQuery(design)).toBe('p=ws2812&x=1&n=100&c=ad-pi-hat');
+  });
+
+  test('a chosen host is carried per group, right after its controller', () => {
+    const design = parse('p=ws2812&x=1&n=100&c=ad-pi-hat&h=mb-raspberry-pi-4');
+    expect(design.groups[0].host).toBe('mb-raspberry-pi-4');
+    expect(designQuery(design)).toBe('p=ws2812&x=1&n=100&c=ad-pi-hat&h=mb-raspberry-pi-4');
+  });
+
+  test('the key is written for every group or none, so positions stay aligned', () => {
+    const design = parse('p=a&x=1&n=10&c=big&p=b&x=1&n=10&c=ad-hat&h=&h=mb-pi');
+    expect(design.groups.map((g) => g.host)).toEqual(['', 'mb-pi']);
+    expect(serializeDesign(design).getAll('h')).toEqual(['', 'mb-pi']);
+    expect(parseDesign(serializeDesign(design))).toEqual(design);
+  });
+
+  test('a host alone is not an empty design, and survives a round trip', () => {
+    const design = parse('h=mb-pi');
+    expect(isEmptyDesign(design)).toBe(false);
+    expect(parse(designQuery(design))).toEqual(design);
+  });
+
+  test('choosing a host sets it for every group that shares the controller', () => {
+    const design = parse('p=a&x=1&n=10&c=ad-hat&p=b&x=1&n=10&c=ad-hat&p=c&x=1&n=10&c=other');
+    const chosen = setHost(design, 'ad-hat', 'mb-pi');
+    expect(chosen.groups.map((g) => g.host)).toEqual(['mb-pi', 'mb-pi', '']);
+    expect(setHost(chosen, 'ad-hat', '').groups.map((g) => g.host)).toEqual(['', '', '']);
+    expect(setHost(design, '', 'mb-pi')).toBe(design);
+  });
+
+  test('a group joining a controller takes its host; any other change drops the old one', () => {
+    const design = parse('p=a&x=1&n=10&c=ad-hat&h=mb-pi&p=b&x=1&n=10&c=&h=');
+    expect(setController(design, 1, 'ad-hat').groups[1]).toMatchObject({
+      controller: 'ad-hat',
+      host: 'mb-pi',
+    });
+    expect(setController(design, 0, 'ad-other').groups[0]).toMatchObject({
+      controller: 'ad-other',
+      host: '',
+    });
+    expect(setController(design, 0, '').groups[0]).toMatchObject({ controller: '', host: '' });
+  });
+
+  test('a duplicated group keeps its controller and host', () => {
+    const design = duplicateGroup(parse('p=a&x=1&n=10&c=ad-hat&h=mb-pi'), 0);
+    expect(design.groups.map((g) => g.host)).toEqual(['mb-pi', 'mb-pi']);
   });
 });
 

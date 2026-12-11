@@ -29,7 +29,7 @@ export interface DesignEmbed {
   summary?: {
     pixels: number;
     maxWatts: number;
-    groups: { pixel: string | null; layout: string; controller: string | null }[];
+    groups: { pixel: string | null; layout: string; controller: string | null; host?: string }[];
   };
 }
 
@@ -59,6 +59,7 @@ function legacyQuery(embed: Dict): string | null {
       voltage: null,
       layout: parseLayout(String(typeof c.strings === 'number' ? c.strings : 1), perString),
       controller: typeof c.controller === 'string' ? c.controller : '',
+      host: '',
       shifter: '',
       connector: '',
       name: '',

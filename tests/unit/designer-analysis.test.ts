@@ -321,6 +321,107 @@ describe('parts that left the database', () => {
   });
 });
 
+describe('choosing the host board', () => {
+  const use = (a: Analysis, id: string) => a.controllers.find((u) => u.controller.id === id)!;
+
+  test('left alone, it is the first board still on sale', () => {
+    const a = analyze('p=rgb5&x=4&n=100&c=ad-shield4');
+    const u = use(a, 'ad-shield4');
+    expect(u.host?.id).toBe('mb-esp');
+    expect(u.hostChosen).toBe(false);
+    expect(u.hosts.map((h) => h.id)).toEqual(['mb-esp', 'mb-oldboard']);
+    expect(u.controller.hostName).toBe('ESP Board');
+    expect(a.groups[0].controller?.hostName).toBe('ESP Board');
+    expect(codes(a)).not.toContain('retired');
+  });
+
+  test('the chosen board is the one priced, checked and named', () => {
+    const a = analyze('p=rgb5&x=4&n=100&c=ad-shield4&h=mb-oldboard');
+    const u = use(a, 'ad-shield4');
+    expect(u.host?.id).toBe('mb-oldboard');
+    expect(u.hostChosen).toBe(true);
+    const host = line(a, 'host:ad-shield4');
+    expect(host.name).toBe('Old Board');
+    expect(host.path).toBe('/microboards/oldboard');
+    expect(host.totalUSD).toBe(4);
+    expect(host.detail).toBe('Shield 4 plugs into it; also fits ESP Board');
+    expect(a.issues.find((i) => i.code === 'requires-host')?.message).toBe(
+      'Shield 4 is an add-on for a dev board (Old Board).'
+    );
+    // A retired pick is flagged on the host slot, with the way out
+    const retired = a.issues.find((i) => i.code === 'retired' && i.slot === 'host');
+    expect(retired).toMatchObject({
+      severity: 'warning',
+      group: 0,
+      message: 'Old Board is discontinued and may be hard to buy.',
+      fix: 'Another board it fits is still on sale.',
+    });
+  });
+
+  test('a board the adapter is not listed for is kept, with a warning', () => {
+    const a = analyze('p=rgb5&x=4&n=100&c=ad-shield4&h=mb-pi');
+    const host = line(a, 'host:ad-shield4');
+    expect(host.name).toBe('PiBoard');
+    expect(host.totalUSD).toBe(35);
+    expect(host.detail).toBe('Shield 4 plugs into it; also fits ESP Board, Old Board');
+    expect(a.issues.find((i) => i.code === 'host-unlisted')).toMatchObject({
+      severity: 'warning',
+      slot: 'host',
+      message: "Shield 4 isn't recorded as fitting PiBoard.",
+      fix: 'It is listed for ESP Board, Old Board. Confirm the fit before buying.',
+    });
+  });
+
+  test('a board the database no longer has is reported, and the default stands in', () => {
+    const a = analyze('p=rgb5&x=4&n=100&c=ad-shield4&h=mb-gone');
+    expect(a.missing.map((m) => m.id)).toEqual(['mb-gone']);
+    expect(codes(a)).toContain('missing-part');
+    const u = use(a, 'ad-shield4');
+    expect(u.host?.id).toBe('mb-esp');
+    expect(u.hostChosen).toBe(false);
+  });
+
+  test('a controller that takes no host board ignores the key', () => {
+    const a = analyze('p=rgb5&x=8&n=500&c=big16&h=mb-gone');
+    expect(a.missing).toEqual([]);
+    expect(use(a, 'big16').host).toBeNull();
+    expect(a.bom.lines.some((l) => l.key.startsWith('host:'))).toBe(false);
+  });
+
+  test('unbuffered outputs take the chosen board’s logic level', () => {
+    // 3.3 V pins into a 5 V pixel: marginal
+    const esp = analyze('p=rgb5&x=2&n=100&c=ad-duo2');
+    expect(use(esp, 'ad-duo2').controller.dataVoltage).toBe(3.3);
+    expect(esp.issues.find((i) => i.code === 'level-shift')?.severity).toBe('warning');
+    // 5 V pins: nothing to shift
+    const avr = analyze('p=rgb5&x=2&n=100&c=ad-duo2&h=mb-avr5');
+    expect(use(avr, 'ad-duo2').controller.dataVoltage).toBe(5);
+    expect(codes(avr)).not.toContain('level-shift');
+    // A buffered adapter drives the line itself, whatever it sits on
+    const buffered = analyze('p=rgb5&x=4&n=100&c=ad-shield4&h=mb-oldboard');
+    expect(codes(buffered)).not.toContain('level-shift');
+  });
+
+  test('firmware is matched against the chosen board, not every board it fits', () => {
+    const esp = analyze('p=rgb5&x=2&n=100&c=ad-duo2&g=espfw');
+    expect(esp.sourceFit?.links).toEqual(['onboard']);
+    const avr = analyze('p=rgb5&x=2&n=100&c=ad-duo2&h=mb-avr5&g=espfw');
+    expect(avr.sourceFit?.links ?? []).not.toContain('onboard');
+  });
+
+  test('groups sharing a controller share its board, and hear about it once', () => {
+    const a = analyze(
+      'p=rgb5&x=2&n=100&c=ad-shield4&p=rgb5&x=2&n=100&c=ad-shield4&h=&h=mb-oldboard'
+    );
+    expect(a.controllers).toHaveLength(1);
+    expect(a.controllers[0].host?.id).toBe('mb-oldboard');
+    expect(a.groups.map((g) => g.controller?.hostName)).toEqual(['Old Board', 'Old Board']);
+    const retired = a.issues.filter((i) => i.code === 'retired' && i.slot === 'host');
+    expect(retired.map((i) => i.group)).toEqual([0]);
+    expect(line(a, 'host:ad-shield4').qty).toBe(1);
+  });
+});
+
 describe('host boards and licence tiers in the BOM', () => {
   test('a cape brings its host board along', () => {
     const a = analyze('p=rgb12&x=4&n=100&c=cape');
@@ -355,8 +456,9 @@ describe('host boards and licence tiers in the BOM', () => {
 
   test('an adapter says it needs its board, and too many strings need more of both', () => {
     const a = analyze('p=rgb5&x=6&n=100&c=ad-shield4');
-    expect(a.issues.find((i) => i.code === 'requires-host')?.message).toContain(
-      'ESP Board or Old Board'
+    // ...and names the board the design sits on, not the maker's whole list
+    expect(a.issues.find((i) => i.code === 'requires-host')?.message).toBe(
+      'Shield 4 is an add-on for a dev board (ESP Board).'
     );
     expect(line(a, 'controller:ad-shield4').qty).toBe(2);
     expect(line(a, 'host:ad-shield4').qty).toBe(2);

@@ -30,6 +30,7 @@ export type Slot =
   | 'pixels'
   | 'layout'
   | 'controller'
+  | 'host'
   | 'shifter'
   | 'connector'
   | 'power'
@@ -441,14 +442,14 @@ export function evaluateController(controller: ControllerOption, input: FitInput
     add(
       'info',
       'requires-host',
-      `${name} is an add-on for a dev board (${controller.requiresHost}).`,
+      `${name} is an add-on for a dev board (${controller.hostName ?? controller.requiresHost}).`,
       'The board is in the parts list too; it runs the firmware.'
     );
   } else if (controller.requiresHost) {
     add(
       'info',
       'requires-host',
-      `${name} is not standalone hardware: it needs a ${controller.requiresHost}.`
+      `${name} is not standalone hardware: it needs a ${controller.hostName ?? controller.requiresHost}.`
     );
   }
   if (isBoard) {

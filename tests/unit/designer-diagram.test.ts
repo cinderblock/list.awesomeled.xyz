@@ -57,6 +57,14 @@ describe('diagram layout', () => {
     expectTidy(model);
   });
 
+  test('an adapter names the board it sits on: the first on sale, or the one chosen', () => {
+    const preset = diagram('p=rgb5&x=4&n=100&c=ad-shield4');
+    expect(text(box(preset, 'controller-ad-shield4'))).toContain('on a ESP Board');
+    const chosen = diagram('p=rgb5&x=4&n=100&c=ad-shield4&h=mb-oldboard');
+    expect(text(box(chosen, 'controller-ad-shield4'))).toContain('on a Old Board');
+    expectTidy(chosen);
+  });
+
   test('a complete design: source, controller, pixels and a supply', () => {
     const model = diagram('p=rgb5&x=8&n=500&c=big16&g=seq&t=My+rig');
     expect(text(box(model, 'source'))).toContain('Sequencer');

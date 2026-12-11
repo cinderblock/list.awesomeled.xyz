@@ -557,6 +557,8 @@ export interface ControllerOption {
   requiresHost?: string;
   /** Dev-board option ids the host resolves to */
   hostIds: string[];
+  /** Name of the one host board a design has settled on (set by withHost, never in the catalog) */
+  hostName?: string;
   /** Controller-side refresh limit */
   fpsMax: number | null;
   /** Firmware it ships with or runs, as written */
@@ -753,7 +755,8 @@ export function drivesNoPixelStrings(
 /**
  * A shield, cape or HAT from /adapters: pixel outputs for a dev board. It is
  * offered once the database knows how many outputs it has and which board it
- * sits on (a `host` link to /microboards); that board joins the parts list.
+ * sits on (a `host` link to /microboards); the builder picks one of those
+ * boards and it joins the parts list.
  *
  * `buffers` are the refs of the level converters that put 5 V logic on a
  * data line (see isDataBuffer); without it, any level converter counts.
@@ -851,6 +854,7 @@ export interface HostOption {
   id: string;
   path: string;
   name: string;
+  image?: string;
   status?: string;
   /** Logic level of its pins, when recorded */
   dataVoltage: number | null;
@@ -864,6 +868,7 @@ export function buildHostOption(entry: BaseEntry): HostOption {
     id: `mb-${entry.id}`,
     path: `/microboards/${entry.id}`,
     name: entry.name,
+    image: imagePath('microboards', entry),
     status: str(entry.status),
     dataVoltage: nominalVoltage(dict(entry.power).gpio_voltage),
     platformTokens: boardTokens(entry),
@@ -871,10 +876,14 @@ export function buildHostOption(entry: BaseEntry): HostOption {
   };
 }
 
-/** What an adapter takes from the boards it plugs into */
+/**
+ * What an adapter takes from the boards it plugs into, before one is chosen:
+ * firmware that runs on any of them counts, and unbuffered outputs have a
+ * known level only when every board agrees. withHost narrows this to one.
+ */
 function withHosts(adapter: ControllerOption, hosts: Map<string, HostOption>): ControllerOption {
   const known = adapter.hostIds.map((id) => hosts.get(id)).filter((h): h is HostOption => !!h);
-  // Boards still on sale first: the first is the one the parts list names
+  // Boards still on sale first: the first is the default host of a design
   const ordered = [...known].sort(
     (a, b) => Number(isRetired(a.status)) - Number(isRetired(b.status))
   );
@@ -887,6 +896,21 @@ function withHosts(adapter: ControllerOption, hosts: Map<string, HostOption>): C
     // known when every host agrees. Unrecorded stays unknown — most adapters
     // exist to add a 5 V buffer, so assuming 3.3 V would cry wolf.
     dataVoltage: adapter.buffered === false && levels.length === 1 ? levels[0] : null,
+  };
+}
+
+/**
+ * A controller as it behaves on one host board: the firmware it can run is
+ * that board's, and so is the logic level of outputs recorded as unbuffered
+ * (they are the board's own pins). Buffered or unrecorded outputs keep what
+ * the controller records.
+ */
+export function withHost(controller: ControllerOption, host: HostOption): ControllerOption {
+  return {
+    ...controller,
+    hostName: host.name,
+    platformTokens: host.platformTokens,
+    dataVoltage: controller.buffered === false ? host.dataVoltage : controller.dataVoltage,
   };
 }
 

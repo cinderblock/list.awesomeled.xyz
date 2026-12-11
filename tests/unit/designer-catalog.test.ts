@@ -20,6 +20,7 @@ import {
   pixelMaxAmps,
   pixelMaxWatts,
   unitPriceAt,
+  withHost,
 } from '../../app/lib/designer';
 import { loadCategoryData, getRelationGraph } from '../../app/lib/data';
 import { CATEGORIES } from '../../app/lib/types';
@@ -341,7 +342,7 @@ describe('adapters as controllers', () => {
 
   test('offered once the outputs and the host board are known', () => {
     const ids = catalog.controllers.filter((c) => c.kind === 'adapter').map((c) => c.id);
-    expect(ids).toEqual(['ad-breakout2', 'ad-dmxshield', 'ad-plain8', 'ad-shield4']);
+    expect(ids).toEqual(['ad-breakout2', 'ad-dmxshield', 'ad-duo2', 'ad-plain8', 'ad-shield4']);
     expect(adapter('ad-orphan')).toBeUndefined(); // no host link
     expect(adapter('ad-noouts')).toBeUndefined(); // no outputs
     expect(adapter('ad-panelcape')).toBeUndefined(); // panel outputs only
@@ -383,6 +384,23 @@ describe('adapters as controllers', () => {
   test('software platforms are matched through the host boards', () => {
     const tokens = adapter('ad-shield4')!.platformTokens;
     for (const token of ['esp32', 'esp8266', 'espboard']) expect(tokens).toContain(token);
+  });
+
+  test('on one board, an adapter takes that board’s platforms, and its level if unbuffered', () => {
+    const host = (id: string) => catalog.hosts.find((h) => h.id === id)!;
+    // Two boards at different levels: no single level until one is chosen
+    expect(adapter('ad-duo2')!.dataVoltage).toBeNull();
+    const onAvr = withHost(adapter('ad-duo2')!, host('mb-avr5'));
+    expect(onAvr.hostName).toBe('AVR Five');
+    expect(onAvr.dataVoltage).toBe(5);
+    expect(onAvr.platformTokens).toEqual(host('mb-avr5').platformTokens);
+    expect(onAvr.platformTokens).not.toContain('esp32');
+    // The catalog entry itself is left alone
+    expect(adapter('ad-duo2')!.hostName).toBeUndefined();
+    // A buffered adapter keeps its own output level
+    const shield = adapter('ad-shield4')!;
+    expect(withHost(shield, host('mb-oldboard')).dataVoltage).toBe(shield.dataVoltage);
+    expect(withHost(shield, host('mb-oldboard')).platformTokens).not.toContain('esp32');
   });
 
   test('every dev board is a possible host, with its level and platform names', () => {

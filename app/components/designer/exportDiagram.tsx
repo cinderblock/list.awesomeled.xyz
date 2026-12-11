@@ -69,6 +69,7 @@ function embedJson(analysis: Analysis): string {
         pixel: g.pixel?.name ?? null,
         layout: describeLayout(g.layout),
         controller: g.controller?.name ?? null,
+        ...(g.controller?.hostName ? { host: g.controller.hostName } : {}),
       })),
     })
   );

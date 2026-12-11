@@ -202,8 +202,8 @@ export function layoutDiagram(analysis: Analysis): DiagramModel {
     if (!use) continue;
     const c = use.controller;
     const textWidth = CONTROLLER.w - (c.image ? 76 : 24);
-    // The board the parts list names, else the host as the maker words it
-    const host = analysis.bom.lines.find((l) => l.key === `host:${c.id}`)?.name ?? c.requiresHost;
+    // The board the design sits on, else the host as the maker words it
+    const host = use.host?.name ?? c.requiresHost;
     const facts = [
       c.outputs != null
         ? `${fmtInt(use.strings)} of ${fmtInt(c.outputs * use.units)} outputs`

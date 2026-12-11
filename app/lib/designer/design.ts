@@ -10,7 +10,9 @@
  *   p   pixel id (`ic-<slug>` for a bare driver IC)
  *   x   number of strings
  *   n   pixels per string, or dot-separated lengths ("150.200.80")
- *   c   controller id (`mb-<slug>` for a dev board)
+ *   c   controller id (`mb-<slug>` for a dev board, `ad-<slug>` for an adapter)
+ *   h   host board id (`mb-<slug>`) the controller plugs into; absent = the
+ *       first board it fits that is still on sale
  *   v   string voltage override (driver ICs, wide-range pixels)
  *   l   level shifter id
  *   k   connector id
@@ -41,6 +43,12 @@ export interface GroupDesign {
   voltage: number | null;
   layout: Layout;
   controller: string;
+  /**
+   * Host board the controller plugs into (an adapter's dev board); '' = not
+   * chosen, the designer names the first one still on sale. Groups that share
+   * a controller share its host: see setHost.
+   */
+  host: string;
   shifter: string;
   connector: string;
   name: string;
@@ -98,6 +106,7 @@ export function emptyGroup(): GroupDesign {
     voltage: null,
     layout: { strings: 1, perString: DEFAULTS.perString },
     controller: '',
+    host: '',
     shifter: '',
     connector: '',
     name: '',
@@ -157,7 +166,7 @@ export function parseLayout(strings: string, perString: string): Layout {
 // ---------------------------------------------------------------------------
 // URL codec
 
-const GROUP_KEYS = ['p', 'x', 'n', 'c', 'v', 'l', 'k', 'gn'] as const;
+const GROUP_KEYS = ['p', 'x', 'n', 'c', 'h', 'v', 'l', 'k', 'gn'] as const;
 
 function trimNumber(n: number): string {
   return String(Number(n.toFixed(2)));
@@ -194,6 +203,7 @@ export function parseDesign(params: URLSearchParams): Design {
     voltage: positive(columns.v[i]),
     layout: parseLayout(columns.x[i] ?? '', columns.n[i] ?? ''),
     controller: (columns.c[i] ?? '').trim(),
+    host: (columns.h[i] ?? '').trim(),
     shifter: (columns.l[i] ?? '').trim(),
     connector: (columns.k[i] ?? '').trim(),
     name: cleanText(columns.gn[i], LIMITS.groupName),
@@ -215,6 +225,7 @@ function groupIsEmpty(g: GroupDesign): boolean {
   return (
     !g.pixel &&
     !g.controller &&
+    !g.host &&
     !g.shifter &&
     !g.connector &&
     !g.name &&
@@ -247,6 +258,7 @@ export function serializeDesign(design: Design): URLSearchParams {
   const groups = design.groups.slice(0, LIMITS.groups);
   // Optional per-group keys are all-or-none so positions stay aligned
   const any = {
+    h: groups.some((g) => g.host),
     v: groups.some((g) => g.voltage != null),
     l: groups.some((g) => g.shifter),
     k: groups.some((g) => g.connector),
@@ -257,6 +269,7 @@ export function serializeDesign(design: Design): URLSearchParams {
     params.append('x', String(g.layout.strings));
     params.append('n', g.layout.lengths ? g.layout.lengths.join('.') : String(g.layout.perString));
     params.append('c', g.controller);
+    if (any.h) params.append('h', g.host);
     if (any.v) params.append('v', g.voltage != null ? trimNumber(g.voltage) : '');
     if (any.l) params.append('l', g.shifter);
     if (any.k) params.append('k', g.connector);
@@ -284,6 +297,27 @@ export function updateGroup(design: Design, index: number, patch: Partial<GroupD
   return {
     ...design,
     groups: design.groups.map((g, i) => (i === index ? { ...g, ...patch } : g)),
+  };
+}
+
+/**
+ * Put a controller in a group's slot. The host board belongs to the
+ * controller: a group joining a controller another group already uses takes
+ * that group's host, and any other change of controller drops the old one.
+ */
+export function setController(design: Design, index: number, controller: string): Design {
+  const shared = controller
+    ? design.groups.find((g, i) => i !== index && g.controller === controller)
+    : undefined;
+  return updateGroup(design, index, { controller, host: shared?.host ?? '' });
+}
+
+/** Choose the host board of a controller, for every group that uses it ('' = back to the default) */
+export function setHost(design: Design, controller: string, host: string): Design {
+  if (!controller) return design;
+  return {
+    ...design,
+    groups: design.groups.map((g) => (g.controller === controller ? { ...g, host } : g)),
   };
 }
 

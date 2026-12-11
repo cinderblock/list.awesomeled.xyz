@@ -207,20 +207,18 @@ export function buildBom(input: BomInput): Bom {
       priceNote: p.priceNote,
     });
 
-    if (c.requiresHost) {
-      const hosts = c.hostIds
-        .map((id) => catalog.hosts.get(id))
-        .filter((h): h is NonNullable<typeof h> => h != null);
-      const host = hosts[0];
+    if (c.requiresHost || use.host) {
+      const host = use.host;
       const hp = host ? priced(host.price, use.units) : null;
-      // Other boards it fits: the parts list names one, the choice is the builder's
-      const others = hosts.slice(1, 4).map((h) => h.name);
-      const more = hosts.length - 1 - others.length;
+      // The other boards it fits, for whoever reads the list away from the designer
+      const rest = use.hosts.filter((h) => h !== host);
+      const others = rest.slice(0, 3).map((h) => h.name);
+      const more = rest.length - others.length;
       lines.push({
         key: `host:${c.id}`,
         section: 'parts',
         category: 'Host board',
-        name: host?.name ?? c.requiresHost,
+        name: host?.name ?? c.requiresHost ?? 'Host board',
         path: host?.path,
         detail:
           others.length > 0

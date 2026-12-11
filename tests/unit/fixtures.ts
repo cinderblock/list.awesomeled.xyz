@@ -340,6 +340,16 @@ export const ADAPTERS: BaseEntry[] = [
     related: [{ type: 'host', ref: 'microboards/pi' }],
     price: 20,
   }),
+  // Unbuffered, for two boards whose pins sit at different levels
+  entry('duo2', {
+    name: 'Duo 2',
+    outputs: { count: 2, clocked: false, driver: { buffered: false } },
+    parent: 'ESP Board or AVR Five',
+    related: [
+      { type: 'host', ref: 'microboards/esp' },
+      { type: 'host', ref: 'microboards/avr5' },
+    ],
+  }),
   // No host link: the designer can't say what it plugs into
   entry('orphan', { name: 'Orphan', outputs: { count: 8, clocked: false }, parent: 'Something' }),
   // No pixel outputs recorded

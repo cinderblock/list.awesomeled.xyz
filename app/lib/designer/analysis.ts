@@ -6,9 +6,11 @@
 
 import {
   isRetired,
+  withHost,
   type CatalogIndex,
   type ConnectorOption,
   type ControllerOption,
+  type HostOption,
   type PixelOption,
   type ShifterOption,
   type SourceOption,
@@ -70,7 +72,14 @@ export interface GroupAnalysis {
 
 /** A controller model used by the design, counted across the groups that share it */
 export interface ControllerUse {
+  /** The controller as it behaves on its host board, when it has one */
   controller: ControllerOption;
+  /** The board it plugs into: the builder's choice, else the first it fits that is still on sale */
+  host: HostOption | null;
+  /** The builder chose the host (the link carries it) */
+  hostChosen: boolean;
+  /** Boards the database lists it for, those still on sale first */
+  hosts: HostOption[];
   units: number;
   groups: number[];
   strings: number;
@@ -148,6 +157,9 @@ export function analyzeDesign(design: Design, catalog: CatalogIndex): Analysis {
     if (!g.controller) continue;
     const use = uses.get(g.controller.id) ?? {
       controller: g.controller,
+      host: null,
+      hostChosen: false,
+      hosts: [],
       units: 1,
       groups: [],
       strings: 0,
@@ -159,7 +171,50 @@ export function analyzeDesign(design: Design, catalog: CatalogIndex): Analysis {
     uses.set(g.controller.id, use);
   }
 
-  const groups: GroupAnalysis[] = resolved.map((g) => {
+  // Host boards: one per controller model, whichever group chose it. A
+  // controller that takes no host ignores the key.
+  const hostIssues = new Map<string, Omit<Issue, 'group'>[]>();
+  for (const use of uses.values()) {
+    const c = use.controller;
+    use.hosts = c.hostIds
+      .map((id) => catalog.hosts.get(id))
+      .filter((h): h is HostOption => h != null);
+    if (!c.requiresHost && use.hosts.length === 0) continue;
+    const notes: Omit<Issue, 'group'>[] = [];
+    const chosenId = use.groups.map((i) => design.groups[i].host).find(Boolean) ?? '';
+    const chosen = lookup(catalog.hosts, chosenId, 'host', use.groups[0]);
+    use.host = chosen ?? use.hosts[0] ?? null;
+    use.hostChosen = chosen != null;
+    if (chosen && use.hosts.length > 0 && !use.hosts.includes(chosen)) {
+      notes.push({
+        severity: 'warning',
+        code: 'host-unlisted',
+        slot: 'host',
+        message: `${c.name} isn't recorded as fitting ${chosen.name}.`,
+        fix: `It is listed for ${use.hosts.map((h) => h.name).join(', ')}. Confirm the fit before buying.`,
+      });
+    }
+    if (use.host && isRetired(use.host.status)) {
+      notes.push({
+        severity: 'warning',
+        code: 'retired',
+        slot: 'host',
+        message: `${use.host.name} is discontinued and may be hard to buy.`,
+        fix: use.hosts.some((h) => h !== use.host && !isRetired(h.status))
+          ? 'Another board it fits is still on sale.'
+          : undefined,
+      });
+    }
+    hostIssues.set(c.id, notes);
+    if (use.host) use.controller = withHost(c, use.host);
+  }
+
+  const groups: GroupAnalysis[] = resolved.map((raw) => {
+    // From here on the controller is the one on its host board
+    const g = {
+      ...raw,
+      controller: raw.controller ? uses.get(raw.controller.id)!.controller : null,
+    };
     const issues: Issue[] = [];
     const add = (issue: Omit<Issue, 'group'>) => issues.push({ ...issue, group: g.index });
     const { pixel, power, layout } = g;
@@ -270,6 +325,8 @@ export function analyzeDesign(design: Design, catalog: CatalogIndex): Analysis {
         if (issue.code === 'multiple-units' && use.groups[0] !== g.index) continue;
         add(issue);
       }
+      // ...and what there is to say about its host board
+      if (use.groups[0] === g.index) hostIssues.get(use.controller.id)?.forEach(add);
     }
 
     // Level shifter

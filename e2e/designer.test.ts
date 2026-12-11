@@ -14,6 +14,8 @@ const expect = baseExpect.configure({ timeout: 15_000 });
 const DESIGN = 'p=ws2812&x=8&n=500&c=falcon-f16v5&g=xlights';
 /** A design with something to say in every slot: warnings, notes, an outdoor check */
 const WARNINGS = 'p=apa102&x=2&n=144&c=mb-esp-32s&l=74hc245&k=dupont&o=1';
+/** A shield that fits several dev boards, some of them discontinued */
+const ADAPTER = 'p=ws2812&x=8&n=300&c=ad-octows2811-adaptor';
 
 /** The address bar follows the design a moment later: wait for it */
 function search(page: Page) {
@@ -235,6 +237,74 @@ test.describe('System Designer: building a design', () => {
     await expect(bom.locator('[data-key="host:ad-octows2811-adaptor"]')).toContainText('Teensy');
   });
 
+  test('the board under an adapter is yours to choose', async ({ page }) => {
+    const errors = collectErrors(page);
+    await open(page, `/designer?${ADAPTER}`);
+    const hostSlot = slot(page, 'g0-host');
+    const bomLine = page.locator('#designer-bom [data-key="host:ad-octows2811-adaptor"]');
+
+    // Left alone, the designer names a board still on sale and says there are others
+    await expect(hostSlot).toContainText(/one of \d+ boards it fits/);
+    await expect(hostSlot.locator('[data-code="retired"]')).toHaveCount(0);
+    expect(new URL(page.url()).searchParams.has('h')).toBe(false);
+
+    const hosts = await openPicker(page, 'g0-host');
+    await expect(hosts.locator('.designer-option--selected')).toHaveCount(1);
+    await expect(hosts.locator('[data-id="mb-teensy-4-1"]')).not.toHaveClass(
+      /designer-option--selected/
+    );
+    await hosts.locator('[data-id="mb-teensy-4-1"] > button').click();
+    await expect(hosts).toBeHidden();
+
+    // The choice is in the link, the slot, the parts list and the diagram
+    await search(page).toContain('c=ad-octows2811-adaptor&h=mb-teensy-4-1');
+    await expect(hostSlot.locator('.designer-part-name')).toHaveText('Teensy 4.1');
+    await expect(hostSlot).not.toContainText('boards it fits');
+    await expect(bomLine).toContainText('Teensy 4.1');
+    await expect(page.locator('#designer-diagram')).toContainText('on a Teensy 4.1');
+
+    // A discontinued board can be chosen; the slot says so
+    await openPicker(page, 'g0-host');
+    await expect(hosts.locator('[data-id="mb-teensy-4-1"]')).toHaveClass(
+      /designer-option--selected/
+    );
+    await expect(hosts.locator('[data-id="mb-teensy-3-2"]')).toContainText('discontinued');
+    await hosts.locator('[data-id="mb-teensy-3-2"] > button').click();
+    await search(page).toContain('h=mb-teensy-3-2');
+    await expect(hostSlot.locator('[data-code="retired"]')).toContainText('Teensy 3.2');
+    await expect(bomLine).toContainText('Teensy 3.2');
+
+    // The link alone brings the choice back
+    await open(page, page.url());
+    await expect(slot(page, 'g0-host').locator('.designer-part-name')).toHaveText('Teensy 3.2');
+
+    // Another controller in the slot takes the board with it
+    const controllers = await openPicker(page, 'g0-controller');
+    await controllers.getByLabel('Search controllers').fill('falcon f16v5');
+    await controllers.locator('[data-id="falcon-f16v5"] > button').click();
+    await expect(slot(page, 'g0-host')).toHaveCount(0);
+    await expect.poll(() => new URL(page.url()).searchParams.has('h')).toBe(false);
+    expect(errors).toEqual([]);
+  });
+
+  test('groups sharing an adapter share its board', async ({ page }) => {
+    await open(page, `/designer?${ADAPTER}&h=mb-teensy-4-1`);
+    await page.getByRole('button', { name: 'Duplicate Group 1' }).click();
+    await expect(page.locator('.designer-group[data-group]')).toHaveCount(2);
+    // One board, shown with the first group that uses it
+    await expect(slot(page, 'g0-host')).toBeVisible();
+    await expect(slot(page, 'g1-host')).toHaveCount(0);
+    await expect
+      .poll(() => new URL(page.url()).searchParams.getAll('h'))
+      .toEqual(['mb-teensy-4-1', 'mb-teensy-4-1']);
+
+    const hosts = await openPicker(page, 'g0-host');
+    await hosts.locator('[data-id="mb-teensy-4-0"] > button').click();
+    await expect
+      .poll(() => new URL(page.url()).searchParams.getAll('h'))
+      .toEqual(['mb-teensy-4-0', 'mb-teensy-4-0']);
+  });
+
   test('examples load as ordinary links', async ({ page }) => {
     await open(page, '/designer');
     await page.locator('.designer-examples a').first().click();
@@ -253,6 +323,26 @@ test.describe('System Designer: links', () => {
     await expect(slot(page, 'g0-controller')).toContainText('Falcon F16V5');
     await expect(slot(page, 'system-source')).toContainText('xLights');
     await expect(page.getByTestId('total-pixels')).toHaveText('4,000');
+  });
+
+  test('a board the adapter is not listed for is kept, with a warning', async ({ page }) => {
+    await open(page, `/designer?${ADAPTER}&h=mb-esp-32s`);
+    const hostSlot = slot(page, 'g0-host');
+    await expect(hostSlot.locator('.designer-part-name')).toHaveText('ESP-32S');
+    await expect(hostSlot.locator('[data-code="host-unlisted"]')).toBeVisible();
+    const hosts = await openPicker(page, 'g0-host');
+    await expect(hosts.locator('[data-id="mb-esp-32s"]')).toContainText('not listed');
+    await search(page).toContain('h=mb-esp-32s');
+  });
+
+  test('a host board that left the database is reported, and another stands in', async ({
+    page,
+  }) => {
+    await open(page, `/designer?${ADAPTER}&h=mb-no-such-board`);
+    await expect(page.locator('#designer-checks [data-code="missing-part"]')).toContainText(
+      'mb-no-such-board'
+    );
+    await expect(slot(page, 'g0-host').locator('.designer-part-name')).toContainText('Teensy');
   });
 
   test('a part that left the database is reported, not dropped silently', async ({ page }) => {
@@ -561,6 +651,17 @@ for (const theme of ['light', 'dark'] as const) {
       }
     });
 
+    test('an adapter design with the host board picker open, on a phone too', async ({ page }) => {
+      test.slow();
+      // A discontinued board, so the slot carries a warning as well
+      await open(page, `/designer?${ADAPTER}&h=mb-teensy-3-2&g=xlights`);
+      await openPicker(page, 'g0-host');
+      expect(await a11yViolations(page, '#slot-g0-host'), 'with the host picker open').toEqual([]);
+      await page.setViewportSize({ width: 390, height: 844 });
+      await expect(page.locator('#slot-g0-host-panel')).toBeVisible();
+      expect(await a11yViolations(page), 'on a phone').toEqual([]);
+    });
+
     test('a full design on a phone, where the diagram scrolls', async ({ page }) => {
       test.slow();
       await page.setViewportSize({ width: 390, height: 844 });
@@ -649,6 +750,26 @@ test.describe('System Designer: on a phone', () => {
       expect(sticking, `sticking out of the page with #${id} in view`).toEqual([]);
     }
     expect(errors).toEqual([]);
+  });
+
+  test('the host board is chosen by touch, and its picker fits the screen', async ({ page }) => {
+    await open(page, `/designer?${ADAPTER}`);
+    const hosts = await openPicker(page, 'g0-host');
+    const sticking = await hosts.evaluate((panel) => {
+      const frame = document.querySelector('.designer-page')!.getBoundingClientRect();
+      return [...panel.querySelectorAll('*')]
+        .filter((el) => {
+          const box = el.getBoundingClientRect();
+          return box.width > 0 && (box.right > frame.right + 1 || box.left < frame.left - 1);
+        })
+        .map((el) => `${el.tagName.toLowerCase()}.${String(el.getAttribute('class'))}`)
+        .slice(0, 5);
+    });
+    expect(sticking).toEqual([]);
+    await hosts.locator('[data-id="mb-teensy-4-1"] > button').tap();
+    await expect(hosts).toBeHidden();
+    await search(page).toContain('h=mb-teensy-4-1');
+    await expect(slot(page, 'g0-host').locator('.designer-part-name')).toHaveText('Teensy 4.1');
   });
 
   test('Escape closes an open picker', async ({ page }) => {

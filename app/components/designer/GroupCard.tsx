@@ -1,6 +1,15 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
-import { ArrowLeftRight, Cable, Copy, Cpu, Lightbulb, Rows3, Trash2 } from 'lucide-react';
+import {
+  ArrowLeftRight,
+  Cable,
+  CircuitBoard,
+  Copy,
+  Cpu,
+  Lightbulb,
+  Rows3,
+  Trash2,
+} from 'lucide-react';
 import {
   controllerPrice,
   dataVoltage,
@@ -30,7 +39,7 @@ import {
 } from '~/lib/designer';
 import { Tooltip } from '~/components/ui/Tooltip';
 import { ControllerPicker } from './ControllerPicker';
-import { ConnectorPicker, ShifterPicker } from './PartPickers';
+import { ConnectorPicker, HostPicker, ShifterPicker } from './PartPickers';
 import { PixelPicker } from './PixelPicker';
 import { IssueList, NumberField } from './parts';
 import { SlotRow } from './SlotRow';
@@ -52,6 +61,10 @@ interface GroupCardProps {
   open: Slot | null;
   onOpen: (slot: Slot | null) => void;
   onChange: (patch: Partial<GroupDesign>) => void;
+  /** Put a controller in this group's slot ('' clears it) */
+  onController: (id: string) => void;
+  /** Choose the host board of this group's controller */
+  onHost: (id: string) => void;
   onDuplicate: () => void;
   onRemove: () => void;
 }
@@ -193,6 +206,8 @@ export function GroupCard({
   open,
   onOpen,
   onChange,
+  onController,
+  onHost,
   onDuplicate,
   onRemove,
 }: GroupCardProps) {
@@ -223,6 +238,15 @@ export function GroupCard({
     controller && use
       ? controllerPrice(controller, use.units, Math.ceil(use.pixels / use.units))
       : null;
+  // The host board is the controller's: it shows once, in the first group that uses it
+  const hostUse =
+    use &&
+    !sharedWith &&
+    (use.host || use.hosts.length > 0 || (controller?.requiresHost && group.design.host))
+      ? use
+      : null;
+  const host = hostUse?.host ?? null;
+  const hostCost = host && hostUse ? costOf(host.price, hostUse.units) : null;
   const shifterCost =
     shifter && group.shifterFit ? costOf(shifter.price, group.shifterFit.qty) : null;
   const level = group.controllerFit?.level ?? 'unknown';
@@ -442,11 +466,74 @@ export function GroupCard({
           targetFps={design.targetFps}
           outdoor={design.outdoor}
           onSelect={(controllerId) => {
-            onChange({ controller: controllerId });
+            onController(controllerId);
             if (controllerId) onOpen(null);
           }}
         />
       </SlotRow>
+
+      {hostUse && controller && (
+        <SlotRow
+          id={`${id}-host`}
+          icon={<CircuitBoard size={18} />}
+          label="Host board"
+          filled={!!host}
+          open={open === 'host'}
+          onToggle={toggle('host')}
+          action={host ? 'Change' : 'Choose'}
+          issues={issuesFor(group, 'host')}
+          price={
+            host ? (
+              hostCost ? (
+                fmtCost(hostCost.totalUSD, hostCost.totalMaxUSD, hostCost.from)
+              ) : (
+                <span className="designer-slot-facts">no price</span>
+              )
+            ) : undefined
+          }
+          summary={
+            host ? (
+              <>
+                <Link className="designer-part-name" to={host.path}>
+                  {host.name}
+                </Link>
+                {hostUse.units > 1 && (
+                  <span className="designer-badge designer-badge--neutral">
+                    {hostUse.units} units
+                  </span>
+                )}
+                <span className="designer-slot-facts">
+                  {[
+                    `${controller.name} plugs into it`,
+                    host.dataVoltage != null ? `${fmtVolts(host.dataVoltage)} data pins` : null,
+                    !hostUse.hostChosen && hostUse.hosts.length > 1
+                      ? `one of ${fmtInt(hostUse.hosts.length)} boards it fits`
+                      : null,
+                  ]
+                    .filter(Boolean)
+                    .join(' · ')}
+                </span>
+              </>
+            ) : (
+              <span className="designer-slot-empty">
+                {group.design.host
+                  ? `“${group.design.host}” is no longer in the database.`
+                  : `The dev board ${controller.name} plugs into.`}
+              </span>
+            )
+          }
+        >
+          <HostPicker
+            use={hostUse}
+            group={group}
+            source={analysis.source}
+            onSelect={(hostId) => {
+              onHost(hostId);
+              onOpen(null);
+            }}
+          />
+        </SlotRow>
+      )}
 
       <SlotRow
         id={`${id}-shifter`}

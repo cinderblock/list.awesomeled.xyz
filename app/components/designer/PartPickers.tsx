@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
-import { CircleCheck, MonitorPlay, Search } from 'lucide-react';
+import { CircleCheck, CircuitBoard, MonitorPlay, Search } from 'lucide-react';
 import {
   evaluateConnector,
   evaluateShifter,
@@ -11,11 +11,15 @@ import {
   fmtPackages,
   fmtVolts,
   isRetired,
+  levelNeed,
   PROTOCOL_LABELS,
+  runsOn,
   STANDALONE,
   wiresNeeded,
+  withHost,
   type ConnectorOption,
   type ControllerOption,
+  type ControllerUse,
   type GroupAnalysis,
   type Issue,
   type ShifterOption,
@@ -33,6 +37,116 @@ function RowNote({ issues }: { issues: Issue[] }) {
     <span className={`designer-option-note designer-option-note--${issue.severity}`}>
       <SeverityIcon severity={issue.severity} size={13} /> {issue.message}
     </span>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Host boards
+
+interface HostPickerProps {
+  /** The controller that needs a host, with the boards it fits */
+  use: ControllerUse;
+  /** The group whose slot this is: its pixels decide whether a board's logic level is enough */
+  group: GroupAnalysis;
+  /** The design's pattern source, when it is software: boards that run it are marked */
+  source: SourceOption | null;
+  onSelect: (id: string) => void;
+}
+
+export function HostPicker({ use, group, source, onSelect }: HostPickerProps) {
+  const { controller, host: current } = use;
+  // A board named by a link stays in the list even when the adapter doesn't list it
+  const hosts = current && !use.hosts.includes(current) ? [current, ...use.hosts] : use.hosts;
+  const rows = hosts
+    .map((host) => {
+      const on = withHost(controller, host);
+      return {
+        host,
+        cost: costOf(host.price, use.units),
+        runs: source != null && runsOn(source, on),
+        // Outputs that are the board's own pins: is their level enough for these pixels?
+        needsShifter:
+          controller.buffered === false &&
+          group.pixel != null &&
+          !group.shifter &&
+          levelNeed(on, group.pixel) === 'required',
+      };
+    })
+    .sort(
+      (a, b) =>
+        Number(b.host === current) - Number(a.host === current) ||
+        Number(isRetired(a.host.status)) - Number(isRetired(b.host.status)) ||
+        Number(b.runs) - Number(a.runs) ||
+        (a.cost?.totalUSD ?? Infinity) - (b.cost?.totalUSD ?? Infinity) ||
+        a.host.name.localeCompare(b.host.name, 'en', { numeric: true })
+    );
+
+  return (
+    <div className="designer-picker">
+      <p className="designer-picker-count">
+        {controller.name} plugs into one of these boards. The board runs the firmware and is part of
+        the parts list.
+        {!use.hostChosen && current && hosts.length > 1 && (
+          <> Until you choose, the design uses {current.name}: the first one still on sale.</>
+        )}
+      </p>
+      <ul className="designer-options">
+        {rows.map(({ host: h, cost, runs, needsShifter }) => {
+          const selected = h === current;
+          return (
+            <li
+              key={h.id}
+              className={`designer-option${selected ? ' designer-option--selected' : ''}`}
+              data-id={h.id}
+            >
+              <button type="button" aria-pressed={selected} onClick={() => onSelect(h.id)}>
+                <Thumb src={h.image}>
+                  <CircuitBoard size={16} />
+                </Thumb>
+                <span className="designer-option-main">
+                  <span className="designer-option-name">
+                    {h.name}
+                    {runs && source && (
+                      <span className="designer-badge designer-badge--good">
+                        <CircleCheck size={12} aria-hidden="true" /> runs {source.name}
+                      </span>
+                    )}
+                    {!use.hosts.includes(h) && (
+                      <span className="designer-badge designer-badge--warn">not listed</span>
+                    )}
+                    {isRetired(h.status) && (
+                      <span className="designer-badge designer-badge--warn">discontinued</span>
+                    )}
+                  </span>
+                  <span className="designer-option-meta">
+                    {h.dataVoltage != null
+                      ? `${fmtVolts(h.dataVoltage)} data pins`
+                      : 'pin voltage not recorded'}
+                  </span>
+                  {needsShifter && group.pixel && (
+                    <span className="designer-option-note designer-option-note--warning">
+                      <SeverityIcon severity="warning" size={13} /> {controller.name} passes these
+                      pins straight through: {group.pixel.name} needs a level shifter.
+                    </span>
+                  )}
+                </span>
+                <span className="designer-option-price">
+                  {cost ? fmtCost(cost.totalUSD, cost.totalMaxUSD, cost.from) : '—'}
+                  {cost && use.units > 1 && (
+                    <small>
+                      {use.units} × {fmtCost(cost.unitUSD, cost.unitMaxUSD, cost.from)}
+                    </small>
+                  )}
+                </span>
+              </button>
+              <Link className="designer-option-link" to={h.path}>
+                details
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
   );
 }
 

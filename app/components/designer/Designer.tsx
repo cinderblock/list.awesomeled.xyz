@@ -31,6 +31,8 @@ import {
   LIMITS,
   PROTOCOL_LABELS,
   removeGroup,
+  setController,
+  setHost,
   STANDALONE,
   updateGroup,
   type Analysis,
@@ -487,6 +489,12 @@ export function Designer({ catalog }: { catalog: Catalog }) {
               open={open?.group === group.index ? open.slot : null}
               onOpen={toggleSlot(group.index)}
               onChange={changeGroup(group.index)}
+              onController={(id) => update((current) => setController(current, group.index, id))}
+              onHost={(id) =>
+                update((current) =>
+                  setHost(current, current.groups[group.index]?.controller ?? '', id)
+                )
+              }
               onDuplicate={() => update((current) => duplicateGroup(current, group.index))}
               onRemove={() => {
                 setOpen(null);
