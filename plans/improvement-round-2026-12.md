@@ -18,7 +18,8 @@ fast-forward.
 
 - [x] Data doubts: [data-doubts.md](data-doubts.md) (44 sourced fixes, `b1fa6307..49b46e2f`); nine owner questions there, relayed 2026-12-11
 - [x] Missing parts: [missing-parts.md](missing-parts.md) (64 new entries, aliases on 22; unresolved names 191 → 81); five owner questions there, relayed 2026-12-11
-- [ ] Designer upgrades: [designer.md](designer.md)
+- [x] Designer upgrades: [designer.md](designer.md) (host-board picker `fa66d544`; power supplies 35, fuses 17, wire 20 entries; the designer picks and prices them, `a95b6912..a9ca4393`)
+- [ ] Gemini 4 Neon copy review of the new public copy (host picker, three category pages, power pickers, datasheet editions labels): Antigravity quota exhausted until about 2026-12-12 2:00 PM PST; apply as a copy-only commit
 - [ ] Datasheet editions: [assets.md](assets.md) (open question 3)
 - [x] Site audit: [site-audit.md](site-audit.md) (`47bbf278`; 45 defects, plus ideas). Cameron picks what to fix; #1 (wrong "Reviewed" dates in production) and #6 (`/undefined` links) fixed and verified on production (`cbf5d9b7`, `0e891577`)
 - [ ] Pixel protocols: walkthrough sent 2026-12-10; migration waits on his answers
@@ -26,7 +27,9 @@ fast-forward.
 ## Open questions for the user
 
 1. The five pixel-protocol decisions (recommendations in the plan).
-2. Still open from earlier threads: link-rot buckets A–D ([link-rot-walkthrough.md](link-rot-walkthrough.md)); freezing the Google Sheet and contributor names for About ([spreadsheet-parity.md](spreadsheet-parity.md)); borderline image calls ([assets.md](assets.md), question 2).
+2. Site audit picks; data-doubts questions 1–9; missing-parts questions 1–5 (each in its plan, relayed 2026-12-11).
+3. Designer: show supplies, fuses and wire on the System overview diagram? (Recommended: yes, as its own change.)
+4. Still open from earlier threads: link-rot buckets A–D ([link-rot-walkthrough.md](link-rot-walkthrough.md)); freezing the Google Sheet and contributor names for About ([spreadsheet-parity.md](spreadsheet-parity.md)); borderline image calls ([assets.md](assets.md), question 2).
 
 ## Findings / gotchas
 
