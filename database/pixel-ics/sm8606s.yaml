@@ -1,0 +1,115 @@
+name: SM8606S
+status: active
+creator: Shenzhen Sunmoon Microelectronics
+notes: Six-output (two RGB groups) single-wire constant-current driver with gamma-corrected 65,536-level output, 4-bit current gain per colour (1-32mA) and 18kHz PWM
+aliases:
+  - SM8606
+color:
+  channel_bits: 8
+  brightness_control:
+    bits: 4
+    method: current
+    scope: per_channel
+    notes: 4-bit current gain for each of R, G and B, setting 1-32mA
+  pwm_frequency: 18kHz
+data:
+  clocked: false
+  channels: 6
+  bitrate: 800kHz
+  backup_line: false
+datasheet:
+  url: https://www.chinaasic.com/websiteManage/product/202504251340552564.pdf # Sunmoon SM8606S product brief, English ZIZZWZAV1.0 (1 page; full datasheet not public)
+  sources:
+    - url: https://www.chinaasic.com/websiteManage/product/202504251340512564.pdf
+      host: manufacturer
+      notes: SM8606S brief, Chinese edition ZIZZWZAV1.0
+    - url: https://www.chinaasic.com/websiteManage/product/20260527142127345.pdf
+      host: manufacturer
+      notes: SM8606SC brief, English ZIZZWZAV1.0 (same feature list and pinout)
+electrical:
+  output_voltage: 30V
+  output_voltage_notes: OUT withstand voltage from Sunmoon's product table; the brief gives no output rating. Advatek lists a 5-24V output pixel voltage
+  supply_voltage: 3-24V
+  max_current: 32mA
+  max_current_notes: Per output, set by the 4-bit current gain
+  current_programmable: true
+  current_range: 1-32mA
+other_links:
+  - https://www.advateklighting.com/pixel-protocols/sm8606
+physical:
+  packages:
+    - SSOP-10
+sources:
+  status:
+    url: https://www.chinaasic.com/en/chipDetails/detail_541.html
+    retrieved: '2026-12-10'
+    notes: 'Sunmoon product page for the SM8606S, with the brief as its manual download; the SM8606SC has its own page (detail_602)'
+  creator:
+    - url: https://www.chinaasic.com/websiteManage/product/202504251340552564.pdf
+      retrieved: '2026-12-10'
+      notes: "Page header '深圳市明微电子股份有限公司 SHENZHEN SUNMOON MICROELECTRONICS CO.,LTD.', www.chinaasic.com footer"
+    - url: https://www.advateklighting.com/pixel-protocols/sm8606
+      retrieved: '2026-12-10'
+      notes: "'This pixel protocol was designed by Sunmoon Microelectronics in China.'"
+  aliases:
+    - url: https://www.advateklighting.com/pixel-protocols/sm8606
+      retrieved: '2026-12-10'
+      notes: "Advatek writes SM8606 for Sunmoon's part: 'SM8606 receives 8-bit data, but upscales this to a gamma-corrected 16-bit curve ... The control circuit comes in a SOP10 package ... and can drive two LED pixels per chip', 4-bit current control per colour, 3-24V input, 18,000Hz PWM, 800kbps - the SM8606S brief's figures"
+    - url: https://www.chinaasic.com/en/chipDetails/detail_541.html
+      retrieved: '2026-12-10'
+      notes: "Sunmoon's catalog lists the SM8606S and SM8606SC, both SSOP10 with the same feature list; no part is named plain SM8606"
+  color.channel_bits:
+    - url: https://www.advateklighting.com/pixel-protocols/sm8606
+      retrieved: '2026-12-10'
+      notes: "'Color Resolution 8 Bits', 'Built-in Gamma Correction: Enhanced to 16 Bits (+8 Bits)'"
+    - url: https://www.chinaasic.com/websiteManage/product/202504251340552564.pdf
+      retrieved: '2026-12-10'
+      notes: "'SPWM gray scale: 65536 (GAMMA correction)'; the brief doesn't state the input word size"
+  color.brightness_control:
+    url: https://www.chinaasic.com/websiteManage/product/202504251340552564.pdf
+    retrieved: '2026-12-10'
+    notes: "'4-bit gain adjustment function of R/G/B output ports'; '4bit current gain of each OUT RGB adjust constant current value 1~32mA'"
+  color.pwm_frequency:
+    url: https://www.chinaasic.com/websiteManage/product/202504251340552564.pdf
+    retrieved: '2026-12-10'
+    notes: "'SM-PWM patented technology: OUT PWM frequency 18KHz'"
+  data.clocked:
+    url: https://www.chinaasic.com/websiteManage/product/202504251340552564.pdf
+    retrieved: '2026-12-10'
+    notes: "'Single line RZ code data protocol is adopted to synchronously refresh the display'; the pin diagram has DIN and DOUT, no clock"
+  data.channels:
+    url: https://www.chinaasic.com/websiteManage/product/202504251340552564.pdf
+    retrieved: '2026-12-10'
+    notes: "'SM8606S is a 6-channel constant current output driver chip'; outputs OUTR1, OUTG1, OUTB1, OUTR2, OUTG2, OUTB2"
+  data.bitrate:
+    url: https://www.chinaasic.com/websiteManage/product/202504251340552564.pdf
+    retrieved: '2026-12-10'
+    notes: "'using the return to zero code protocol, with a speed of 800Kbps'"
+  data.backup_line:
+    - url: https://www.chinaasic.com/websiteManage/product/202504251340552564.pdf
+      retrieved: '2026-12-10'
+      notes: 'Pin Definition: OUTB1, OUTG1, OUTR1, DIN, VIN, DOUT, GND, OUTB2, OUTG2, OUTR2; one data input and one data output'
+    - url: https://www.advateklighting.com/pixel-protocols/sm8606
+      retrieved: '2026-12-10'
+      notes: "'No redundancy in data'"
+  electrical.output_voltage:
+    url: https://www.chinaasic.com/en/chipDetails/detail_541.html
+    retrieved: '2026-12-10'
+    notes: "Product table row: SM8606S, SID, 6 channels, 65536, 30V, 1~32mA, SSOP10 (Advatek: 'Output Pixel Voltage 5 - 24V')"
+  electrical.supply_voltage:
+    url: https://www.chinaasic.com/websiteManage/product/202504251340552564.pdf
+    retrieved: '2026-12-10'
+    notes: "'Operating voltage: 3V~24V'"
+  electrical.max_current:
+    url: https://www.chinaasic.com/websiteManage/product/202504251340552564.pdf
+    retrieved: '2026-12-10'
+    notes: "'6 channel constant current, 1~32mA'; 'Constant current deviation: Between channels: <±3.0%; Between ICs: <±5.0%'"
+  physical.packages:
+    url: https://www.chinaasic.com/websiteManage/product/202504251340552564.pdf
+    retrieved: '2026-12-10'
+    notes: "'Package: SSOP10' (Advatek calls it SOP10)"
+technical_notes:
+  - "Sunmoon lists two part numbers, SM8606S and SM8606SC, with the same feature list and pinout; the briefs don't say how they differ"
+  - 'Pins (SSOP10): OUTB1, OUTG1, OUTR1, DIN, VIN, DOUT, GND, OUTB2, OUTG2, OUTR2'
+  - "Outputs are off at power-on; built-in dynamic energy saving; 'R/G/B switch hysteresis, reducing EMI interference'"
+  - The public brief doesn't show the frame layout or bit timing
