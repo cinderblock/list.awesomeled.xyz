@@ -6,6 +6,7 @@ notes: 5mm & 8mm epoxy leaded copy of WS2811/12
 aliases:
   - PL9823-F5
   - PL9823-F8
+  - P9823
 color:
   order: RGB
   channel_bits: 8
@@ -64,9 +65,15 @@ sources:
     retrieved: '2026-11-18'
     notes: The YAML's datasheet
   aliases:
-    url: https://web.archive.org/web/20220130150056/https://content.instructables.com/ORIG/FW0/YN1X/IHDUL683/FW0YN1XIHDUL683.pdf
-    retrieved: '2026-11-18'
-    notes: "'Package selection' table part numbers (8 mm, 5 mm through-hole; also PL9823-5050). Reviewer may prefer variants[]."
+    - url: https://web.archive.org/web/20220130150056/https://content.instructables.com/ORIG/FW0/YN1X/IHDUL683/FW0YN1XIHDUL683.pdf
+      retrieved: '2026-11-18'
+      notes: "'Package selection' table part numbers (8 mm, 5 mm through-hole; also PL9823-5050). Reviewer may prefer variants[]."
+    - url: https://web.archive.org/web/20240619122037/http://shop.boxtec.ch/pub/diverse/P9823.pdf
+      retrieved: '2026-12-11'
+      notes: "P9823: a datasheet titled 'P9823-F8/F5 RGB LED' (maker not named; copy hosted by the Swiss shop Boxtec, archived) whose dimension drawing on page 3 is stamped 'PL9823-F5 2014.03.18'. It repeats the PL9823 sheet's lead drawing and pinout ('1:GND 2:DO 3:VDD 4:DIN') and its timing table (T0H 0.35 us, T1H 1.36 us, T0L 1.36 us, T1L 0.35 us, each +/-150 ns, RES 50 us), and gives the 24-bit data order as R7-R0, G7-G0, B7-B0."
+    - url: https://web.archive.org/web/20210924031804/https://www.deskontrol.net/en/art-net-led-controller/362-art-net-led-controller-deskontroller-lite-16-universes.html
+      retrieved: '2026-12-11'
+      notes: "P9823: Deskontrol's 'LED types supported' list writes it with the same package codes, 'P9823(F8)(F5)'"
   status:
     url: https://www.aliexpress.us/item/2251832603710986.html
     retrieved: '2026-11-18'
