@@ -1,0 +1,165 @@
+name: TX1813
+status: active
+creator: TCWIN
+manufacturers:
+  - TCWIN
+notes: TCWIN 5V RGB LEDs with a built-in single-wire driver and a backup data input, sold in small packages from 1515 to 5050
+color:
+  order: GRB
+  channel_bits: 8
+  pwm_frequency: 4kHz
+data:
+  type: WS2811/12
+  clocked: false
+  bitrate: 800kHz
+  pixel_size_bits: 24
+  backup_line: true
+datasheet:
+  url: https://datasheet.lcsc.com/datasheet/pdf/97c1e0f86de62072502bf7828b075a5e.pdf # TCWIN TX1813N1 (2020) specification; LCSC's direct file (part C784565), TCWIN's own site hosts no datasheets
+  version: A2
+  language: zh-CN
+  date: '2023-03-27'
+  editions:
+    - url: https://datasheet.lcsc.com/datasheet/pdf/49a841db3124dd83661bb80c9925b89c.pdf
+      version: A2
+      language: zh-CN
+      date: '2023-03-27'
+      host: distributor
+      notes: TX1813Y5 (3010, 3.2 x 1.0 x 1.4 mm, 5 pins, 5 mA) specification, LCSC C3975084
+    - url: https://datasheet.lcsc.com/datasheet/pdf/2c3e14193038aac882ba56461d852a50.pdf
+      version: A2
+      language: zh-CN
+      date: '2023-03-27'
+      host: distributor
+      notes: TX1813M5 (1515, 1.6 x 1.5 x 0.68 mm, 5 pins, 5 mA) specification, LCSC C5137307
+    - url: https://datasheet.lcsc.com/datasheet/pdf/31b030abc38cffe6c1cdaf42dab9d8b5.pdf
+      version: A2
+      language: zh-CN
+      date: '2023-03-27'
+      host: distributor
+      notes: TX1813AXA-F02 (5050, 5.0 x 5.4 x 1.6 mm, 6 pins, 12 mA) specification, LCSC C7495083
+electrical:
+  supply_voltage: 5V
+  supply_voltage_notes: 'VDD 3.5-5.5 V'
+  gpio:
+    min: 3.5V
+    min_notes: 'VIH at least 0.7 VDD, VIL at most 0.3 VDD'
+    max: 5.5V
+  channel_current: 12mA
+  channel_current_notes: 'TX1813N1 and TX1813AXA-F02: 9.6-14.4 mA, typically 12 mA. TX1813Y5 and TX1813M5: 5 mA.'
+  quiescent_current: 0.8mA
+physical:
+  packages:
+    - '2020'
+    - '3010'
+    - '1515'
+    - '5050'
+  pin_count: 6
+sources:
+  status:
+    url: https://www.lcsc.com/product-detail/C3975084.html
+    retrieved: '2026-12-11'
+    notes: 'TX1813Y5 in stock at LCSC (2250 pcs); TX1813M5 (https://www.lcsc.com/product-detail/C5137307.html) 3390 pcs, TX1813AXA-F02 (https://www.lcsc.com/product-detail/C7495083.html) 3490 pcs; TX1813N1 (https://www.lcsc.com/product-detail/C784565.html) out of stock. TCWIN lists the part as 2020-TX1813N1 (https://www.tcwinled.com/h-pd-170.html).'
+  creator:
+    url: https://datasheet.lcsc.com/datasheet/pdf/97c1e0f86de62072502bf7828b075a5e.pdf
+    retrieved: '2026-12-11'
+    notes: "Cover: 深圳市天成照明有限公司 (Shenzhen Tiancheng Lighting), 天成照明 TCWIN, www.tcwinled.com, 产品型号 TX1813N1. Section 5 naming rule: 'TX' = 内置 IC 系列 (built-in IC series), '1813' = IC 型号 (IC type), 'N1' = 2020 六脚 (2020, six pins)."
+  data.type:
+    url: https://datasheet.lcsc.com/datasheet/pdf/97c1e0f86de62072502bf7828b075a5e.pdf
+    retrieved: '2026-12-11'
+    notes: "Section 1: '数据协议采用单极性归零码的通讯方式' (unipolar return-to-zero code), each pixel takes the first 24 bits and forwards the rest on DO. Section 11: T0H 245 / 295 / 345 ns, T0L 545 / 595 / 645 ns, T1H 545 / 595 / 645 ns, T1L 245 / 295 / 345 ns, reset low at least 80 us. Same framing as the WS2812, with timing inside the WS2812B's windows."
+  data.bitrate:
+    url: https://datasheet.lcsc.com/datasheet/pdf/97c1e0f86de62072502bf7828b075a5e.pdf
+    retrieved: '2026-12-11'
+    notes: "Section 3: '数据传输频率可达 800Kbps'; section 10: 数据传输速率 FDIN typical 800 kHz, maximum 1100 kHz"
+  data.pixel_size_bits:
+    url: https://datasheet.lcsc.com/datasheet/pdf/97c1e0f86de62072502bf7828b075a5e.pdf
+    retrieved: '2026-12-11'
+    notes: "Section 14 '24bit 数据结构': G7-G0, R7-R0, B7-B0"
+  data.backup_line:
+    url: https://datasheet.lcsc.com/datasheet/pdf/97c1e0f86de62072502bf7828b075a5e.pdf
+    retrieved: '2026-12-11'
+    notes: "Section 6 pin table: pin 4 FDIN '备用数据输入' (backup data input), pin 2 DO2 '备用数据级联输出（PCB需与5脚DIN相连）' (backup data output). The TX1813Y5, TX1813M5 and TX1813AXA-F02 sheets also list an FDIN pin."
+  color.order:
+    url: https://datasheet.lcsc.com/datasheet/pdf/97c1e0f86de62072502bf7828b075a5e.pdf
+    retrieved: '2026-12-11'
+    notes: "Section 14: '高位先发，按照 GRB 的顺序发送数据（G7→G6……B0）' (MSB first, sent in GRB order)"
+  color.channel_bits:
+    url: https://datasheet.lcsc.com/datasheet/pdf/97c1e0f86de62072502bf7828b075a5e.pdf
+    retrieved: '2026-12-11'
+    notes: "Section 3: '灰度调节电路（256 级灰度可调）' (256 gray levels)"
+  color.pwm_frequency:
+    url: https://datasheet.lcsc.com/datasheet/pdf/97c1e0f86de62072502bf7828b075a5e.pdf
+    retrieved: '2026-12-11'
+    notes: 'Section 9 IC electrical parameters: PWM 频率 FPWM 3 / 4 / 5 KHZ (min / typical / max)'
+  electrical.supply_voltage:
+    url: https://datasheet.lcsc.com/datasheet/pdf/97c1e0f86de62072502bf7828b075a5e.pdf
+    retrieved: '2026-12-11'
+    notes: "Section 6: pin 6 VDD '芯片供电管脚,接+5V电源' (supply pin, connect to +5V); section 8: 逻辑电源电压 VDD 3.5～5.5 V"
+  electrical.gpio:
+    url: https://datasheet.lcsc.com/datasheet/pdf/97c1e0f86de62072502bf7828b075a5e.pdf
+    retrieved: '2026-12-11'
+    notes: 'Section 9: 高电平输入电压 VIH 0.7VDD minimum, 低电平输入电压 VIL 0.3VDD maximum; section 8: 逻辑输入电压 VI -0.5～5.5 V'
+  electrical.channel_current:
+    - url: https://datasheet.lcsc.com/datasheet/pdf/97c1e0f86de62072502bf7828b075a5e.pdf
+      retrieved: '2026-12-11'
+      notes: 'TX1813N1 section 9: R/G/B输出驱动电流 IO 9.6 / 12 / 14.4 mA (min / typical / max). The TX1813AXA-F02 sheet gives the same row.'
+    - url: https://datasheet.lcsc.com/datasheet/pdf/49a841db3124dd83661bb80c9925b89c.pdf
+      retrieved: '2026-12-11'
+      notes: 'TX1813Y5 section 9: R/G/B输出驱动电流 IO typical 5 mA (no minimum or maximum given). The TX1813M5 sheet gives the same row.'
+  electrical.quiescent_current:
+    url: https://datasheet.lcsc.com/datasheet/pdf/97c1e0f86de62072502bf7828b075a5e.pdf
+    retrieved: '2026-12-11'
+    notes: 'Section 9: 静态功耗 IDD 0.6 / 0.8 / 1 mA (min / typical / max)'
+  physical.packages:
+    - url: https://datasheet.lcsc.com/datasheet/pdf/97c1e0f86de62072502bf7828b075a5e.pdf
+      retrieved: '2026-12-11'
+      notes: "TX1813N1 cover: '2020 内置 IC 幻彩 智能外控 LED 光源', 2.2 x 2.2 x 1.05 mm"
+    - url: https://datasheet.lcsc.com/datasheet/pdf/49a841db3124dd83661bb80c9925b89c.pdf
+      retrieved: '2026-12-11'
+      notes: "TX1813Y5 cover: '3010 内置 IC 幻彩 智能外控 LED 光源', 3.2 x 1.0 x 1.4 mm"
+    - url: https://datasheet.lcsc.com/datasheet/pdf/2c3e14193038aac882ba56461d852a50.pdf
+      retrieved: '2026-12-11'
+      notes: "TX1813M5 cover: '1515 内置 IC 幻彩 智能外控 LED 光源', 1.6 x 1.5 x 0.68 mm"
+    - url: https://datasheet.lcsc.com/datasheet/pdf/31b030abc38cffe6c1cdaf42dab9d8b5.pdf
+      retrieved: '2026-12-11'
+      notes: "TX1813AXA-F02 cover: '5050 内置 IC 幻彩 智能外控 LED 光源', 5.0 x 5.4 x 1.6 mm, 0.18W"
+  physical.pin_count:
+    url: https://datasheet.lcsc.com/datasheet/pdf/97c1e0f86de62072502bf7828b075a5e.pdf
+    retrieved: '2026-12-11'
+    notes: 'TX1813N1 section 6: six pins (DO, DO2, GND, FDIN, DIN, VDD). TX1813AXA-F02 also has six; TX1813Y5 and TX1813M5 have five.'
+  variants:
+    - url: https://datasheet.lcsc.com/datasheet/pdf/97c1e0f86de62072502bf7828b075a5e.pdf
+      retrieved: '2026-12-11'
+      notes: "TX1813N1: TCWIN specification A2 (2023-03-27), 产品型号 TX1813N1, '其外型与 2020LED 灯珠相同', 封装尺寸 2.2x2.2x1.05mm; pins 1 DO, 2 DO2, 3 GND, 4 FDIN, 5 DIN, 6 VDD; IF=12mA"
+    - url: https://datasheet.lcsc.com/datasheet/pdf/49a841db3124dd83661bb80c9925b89c.pdf
+      retrieved: '2026-12-11'
+      notes: "TX1813Y5: TCWIN specification A2 (2023-03-27), 产品型号 TX1813Y5, '其外型与 3010LED 灯珠相同', 封装尺寸 3.2x1.0x1.4mm; pins 1 DIN, 2 VDD, 3 FDIN, 4 DO, 5 GND; IF=5mA"
+    - url: https://datasheet.lcsc.com/datasheet/pdf/2c3e14193038aac882ba56461d852a50.pdf
+      retrieved: '2026-12-11'
+      notes: "TX1813M5: TCWIN specification A2 (2023-03-27), 产品型号 TX1813M5, '其外型与 1515LED 灯珠相同', 封装尺寸 1.6x1.5x0.68mm; pins 1 VDD, 2 FDIN, 3 DIN, 4 GND, 5 DO; IF=5mA"
+    - url: https://datasheet.lcsc.com/datasheet/pdf/31b030abc38cffe6c1cdaf42dab9d8b5.pdf
+      retrieved: '2026-12-11'
+      notes: 'TX1813AXA-F02: TCWIN specification A2 (2023-03-27), 产品型号 TX1813AXA-F02, 封装尺寸 5.0x5.4x1.6mm; pins 1 VDD, 2 VDD, 3 DO, 4 DIN, 5 GND, 6 FDIN; IF=12mA'
+  technical_notes:
+    url: https://github.com/FastLED/FastLED/blob/180218560aec55ac8883943db02d6dfbfb579f07/src/FastLED.h
+    retrieved: '2026-12-11'
+    notes: "FastLED.h: 'TX1813N1 controller class (2020-package 3-in-1 RGB). Protocol-compatible with TM1829 per reporter field-testing on 2.2 mm × 2.2 mm 2020-package parts. Uses the TM1829 800 kHz timing.' The other notes are from the TCWIN datasheets."
+technical_notes:
+  - "The TX1813N1, TX1813Y5 and TX1813M5 sheets list built-in power-on and power-down reset: '上电不亮灯' (LEDs stay off at power-up)"
+  - 'TCWIN recommends a 300 ohm resistor in series with the data input and a 0.1 uF capacitor between GND and VDD'
+  - 'LED chips: red 620-625 nm, green 520-525 nm, blue 465-470 nm'
+  - 'FastLED drives the TX1813N1 with its TM1829 800 kHz timing'
+variants:
+  - name: TX1813N1
+    suffix: N1
+    differences: '2020 (2.2 x 2.2 x 1.05 mm), 6 pins: DO, DO2 (backup data output), GND, FDIN (backup data input), DIN, VDD; 12 mA per channel'
+  - name: TX1813Y5
+    suffix: Y5
+    differences: '3010 (3.2 x 1.0 x 1.4 mm), 5 pins: DIN, VDD, FDIN, DO, GND; 5 mA per channel'
+  - name: TX1813M5
+    suffix: M5
+    differences: '1515 (1.6 x 1.5 x 0.68 mm), 5 pins: VDD, FDIN, DIN, GND, DO; 5 mA per channel'
+  - name: TX1813AXA-F02
+    suffix: AXA-F02
+    differences: '5050 (5.0 x 5.4 x 1.6 mm), 6 pins: VDD, VDD, DO, DIN, GND, FDIN; 12 mA per channel, 0.18 W'
