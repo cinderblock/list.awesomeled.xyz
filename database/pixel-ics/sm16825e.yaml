@@ -1,0 +1,136 @@
+name: SM16825E
+status: active
+release_year: 2020
+creator: Shenzhen Sunmoon Microelectronics
+notes: Single-wire 5-channel (RGB plus two whites) constant-current driver with 16-bit data per channel, a 5-bit current gain per channel (10-300mA) and 4kHz PWM
+aliases:
+  - SM16825
+color:
+  channel_bits: 16
+  brightness_control:
+    bits: 5
+    method: current
+    scope: per_channel
+    notes: One 5-bit current gain per output (R, G, B, W, Y), sent once per frame in a 32-bit word after the last chip's data
+  pwm_frequency: 4kHz
+data:
+  clocked: false
+  channels: 5
+  bitrate: 800kHz
+  pixel_size_bits: 80
+  backup_line: false
+datasheet:
+  url: https://www.chinaasic.com/websiteManage/product/202504011628422564.pdf # Sunmoon SM16825E product brief, English IBSSZIV1.1 (page 1 of the datasheet; chinaasic.com)
+  sources:
+    - url: https://www.lcsc.com/datasheet/C54300420.pdf
+      host: distributor
+      notes: Full 13-page Sunmoon SM16825E datasheet, English IBSSZIV1.1 (ratings, timing, frame format, gain table); LCSC C54300420, opens in LCSC's viewer
+    - url: https://www.chinaasic.com/websiteManage/product/202504011628332564.pdf
+      host: manufacturer
+      notes: SM16825E brief, Chinese edition IBSSZIV1.1
+electrical:
+  output_voltage: 40V
+  output_voltage_notes: OUT breakdown voltage, 40V minimum (absolute maximum 45V)
+  supply_voltage: 5-40V
+  supply_voltage_notes: VIN is fed through a 2.2K-4.7K series resistor into a built-in regulator (VDD 5V typical); the electrical table lists VIN 5-36V
+  gpio:
+    min: 2.8V
+    max: 5.5V
+    notes: 'DIN: VIH 2.8V minimum, VIL 1.5V maximum; absolute maximum -0.4 to 5.5V'
+  max_current: 300mA
+  max_current_notes: Per channel, set by the current gain in 32 steps of about 10mA (10.2mA at gain 00000, 310mA at gain 11111)
+  current_programmable: true
+  current_range: 10-300mA
+  quiescent_current: 0.6mA
+physical:
+  packages:
+    - ESOP-8
+    - EMSOP-8
+sources:
+  status:
+    url: https://www.chinaasic.com/en/chipDetails/detail_517.html
+    retrieved: '2026-12-10'
+    notes: "Sunmoon product page for the SM16825E ('A single-wire, RZ code protocol 5-channel constant current driver chip'), with the brief as its manual download; also listed under stage lighting (detail_534)"
+  release_year:
+    url: https://www.lcsc.com/datasheet/C54300420.pdf
+    retrieved: '2026-12-10'
+    notes: "Revision Record (page 12): '2020-06-01 IBSSZOV1.0 First edition', '2021-05-10 IBSSZIV1.1 Modify the current gain current value to 10.2~310 mA'"
+  creator:
+    url: https://www.chinaasic.com/websiteManage/product/202504011628422564.pdf
+    retrieved: '2026-12-10'
+    notes: "Page header '深圳市明微电子股份有限公司 SHENZHEN SUNMOON MICROELECTRONICS CO.,LTD.', www.chinaasic.com footer"
+  aliases:
+    url: https://www.lcsc.com/datasheet/C54300420.pdf
+    retrieved: '2026-12-10'
+    notes: "Sunmoon drops the suffix itself: 'With the SM16825 built-in temperature compensation function' (page 7); the order table has one type, SM16825E, in ESOP8 and EMSOP8"
+  color.channel_bits:
+    url: https://www.lcsc.com/datasheet/C54300420.pdf
+    retrieved: '2026-12-10'
+    notes: "Data Format (page 5): 'The SM16825E inputs 80 bits of data for a single chip, including 16 bits of grayscale data for each OUT RGBWY'; Features: 'Dimming gray level: 65536 level'"
+  color.brightness_control:
+    url: https://www.lcsc.com/datasheet/C54300420.pdf
+    retrieved: '2026-12-10'
+    notes: "'The 32-bit data at the end of each frame includes: 5-bit current gain data for each OUT RGBWY, a 2-bit standby enable bit (2b'10 into standby), and a 5-bit reserved bit (all 1 is recommended)'; 'Each current gain adjustment step is 10 mA'"
+  color.pwm_frequency:
+    url: https://www.lcsc.com/datasheet/C54300420.pdf
+    retrieved: '2026-12-10'
+    notes: "Electric Operating Parameter: fPWM 'PWM dimming frequency' 3.5 / 4.0 / 4.5 KHz (min / typ / max)"
+  data.clocked:
+    url: https://www.lcsc.com/datasheet/C54300420.pdf
+    retrieved: '2026-12-10'
+    notes: "'single-line, RZ code protocol'; pins are DIN ('RZ code data input') and DOUT ('Cascade data output'), no clock"
+  data.channels:
+    url: https://www.chinaasic.com/websiteManage/product/202504011628422564.pdf
+    retrieved: '2026-12-10'
+    notes: "'5-channel Low-voltage Linear Constant Current Driver IC'; outputs OUTR, OUTG, OUTB, OUTW, OUTY"
+  data.bitrate:
+    url: https://www.lcsc.com/datasheet/C54300420.pdf
+    retrieved: '2026-12-10'
+    notes: "'RZ code data rate: 800 Kbps'; Data Format table: code period T at least 1200ns, T0H 200/300/400ns, T0L 800ns min (900 typ), T1H 800/900/1000ns, T1L 200ns min (300 typ), Trst at least 200us"
+  data.pixel_size_bits:
+    url: https://www.lcsc.com/datasheet/C54300420.pdf
+    retrieved: '2026-12-10'
+    notes: "'The SM16825E inputs 80 bits of data for a single chip'; cascading figure: N x 80 bits, then one 32-bit word, then RESET"
+  data.backup_line:
+    url: https://www.lcsc.com/datasheet/C54300420.pdf
+    retrieved: '2026-12-10'
+    notes: 'Pin Description (page 2): one data input (DIN) and one cascade output (DOUT); the other pins are VIN, GND and the five outputs'
+  electrical.output_voltage:
+    url: https://www.lcsc.com/datasheet/C54300420.pdf
+    retrieved: '2026-12-10'
+    notes: "Electric Operating Parameter: BV_OUT 'Breakdown voltage of the OUT RGBWY' 40V minimum; Absolute Maximum Parameter: BVOUT 45V"
+  electrical.supply_voltage:
+    url: https://www.lcsc.com/datasheet/C54300420.pdf
+    retrieved: '2026-12-10'
+    notes: "Features: 'Operating voltage: 5~40V'; Electric Operating Parameter: VIN external power supply 5-36V, VDD 4.5 / 5.0 / 5.3V at 'VIN=24V, RIN=2.2K'; Typical Application: 'VIN port current-limiting resistor 2.2K~4.7K'"
+  electrical.gpio:
+    url: https://www.lcsc.com/datasheet/C54300420.pdf
+    retrieved: '2026-12-10'
+    notes: "VIH 'DIN input high level' 2.8V min, VIL 'DIN input low level' 1.5V max; Absolute Maximum Parameter: DIN logic input voltage -0.4~5.5V"
+  electrical.max_current:
+    url: https://www.lcsc.com/datasheet/C54300420.pdf
+    retrieved: '2026-12-10'
+    notes: "'Built-in current gain modifies the OUTR/G/B/W/Y current by 10~300 mA'; IOUT 10-300mA for 'current gain: 00000~11111'; IOUT_MAX 300mA; Current Gain Adjustment table runs from 10.2mA (gain 1, 00000) to 310mA (gain 32, 11111)"
+  electrical.quiescent_current:
+    url: https://www.lcsc.com/datasheet/C54300420.pdf
+    retrieved: '2026-12-10'
+    notes: "IDD1 'Quiescent operating current', 'OUT RGBWY all turn off': 0.6mA typical (3.0mA at IOUT 150mA); standby current at most 100uA at VIN 24V"
+  physical.packages:
+    url: https://www.lcsc.com/datasheet/C54300420.pdf
+    retrieved: '2026-12-10'
+    notes: "Order Information: SM16825E in ESOP8 and EMSOP8; Features: 'Packaging: ESOP8, EMSOP8'"
+  technical_notes:
+    - url: https://www.lcsc.com/datasheet/C54300420.pdf
+      retrieved: '2026-12-10'
+      notes: 'Data Format, Standby Mode, Wake-up Mode and Temperature Compensation sections (pages 5-7)'
+    - url: https://www.chinaasic.com/websiteManage/product/20230605140112082.pdf
+      retrieved: '2026-12-10'
+      notes: "Sunmoon SM15155E brief IBSSZZV1.6: '5-channel Low-voltage Linear Constant Current Drive IC', same feature list (5~40V, 10~300mA by 5-bit gain, 800Kbps RZ, 65536 levels, 160ns, 4KHz, standby under 2mW) and the same OUTW/OUTY/VIN/DIN/DOUT/OUTB/OUTG/OUTR pinout in ESOP8"
+technical_notes:
+  - 'Frame: 80 bits per chip (16 bits each for R, G, B, W, Y, high bit first), then one 32-bit word for the whole chain (five 5-bit current gains in R, G, B, W, Y order, a 2-bit standby field and 5 reserved bits, all 1 recommended), then a reset (low for at least 200µs); all chips update together after the reset'
+  - 'Bit timing: code period at least 1.2µs; 0 code 300ns high (200-400ns), 1 code 900ns high (800-1000ns)'
+  - Standby (at most 100µA) is entered by sending binary 10 in the standby field; the chip wakes on the next data, and the first frame after waking is ignored
+  - Over-temperature protection lowers the output current from a 125°C junction temperature
+  - 'Pins (ESOP8/EMSOP8): OUTW, OUTY, VIN, DIN, DOUT, OUTB, OUTG, OUTR, ground on the exposed pad'
+  - Outputs are off at power-on; the datasheet recommends resistors that leave 1-2V across each output
+  - "Sunmoon's LED-lighting line lists an SM15155E (ESOP8) with the same pinout and feature list"
