@@ -150,9 +150,44 @@ sources:
     - url: https://www.led-color.com/upload/202305/LC8812%20EN.pdf
       retrieved: '2026-12-10'
       notes: "Section 10 timing table; section 14: 'a value between 27-51 ohms is recommended'; feature list: 'No external components are required'"
+  variants:
+    - url: https://www.szledcolor.com/product/view/id/632
+      retrieved: '2026-12-11'
+      notes: "LC8812B: LED Color's product page '5050 LC8812 LC8812B LED', section 4 'Product Naming': 'LC8812 mean white surface, 12-13ma/channel, capacitor integrated in 5050 (standard version)', 'LC8812B mean white surface, 12-13ma/channel, without capacitor intergrated in 5050', 'LC8812-B mean black surface ...', 'LC8812B-B mean black surface ..., without capacitor'; the same table is in section 4 of the 2018 'LC8812 LED Series Specification'"
+    - url: https://www.led-color.com/upload/202210/LC8812B%20EN.pdf
+      retrieved: '2026-12-11'
+      notes: "LC8812B: LED Color 'Product specification', 'Product No. LC8812B', '5050 SMD 0.2W intelligent external control LED', A/20 (2020-9-1). Same text and tables as the LC8812 A/20 specification (12mA, 800Kbps, GRB, T0H 0.3 / T1H 0.6 / T0L 0.9 / T1L 0.6 us, pins 1 GND, 2 DIN, 3 DOUT, 4 VDD) except that the LC8812 feature list adds 'No external components are required, and the design is simpler'. Chinese edition: https://www.szledcolor.com/Public/editor/attached/file/20240226/LC8812B.pdf"
+    - url: https://www.szledcolor.com/Public/editor/attached/file/20200602/LC8812B-2020%20LED.pdf
+      retrieved: '2026-12-11'
+      notes: "LC8812B-2020: LED Color 'LC8812B-2020 LED Series Specification' (rev 01): 'Model No.: LC8812B-2020', 'Description: 2.0x2.0x0.78mm Intelligent control SMD LED', 'control circuit and light emitting circuit in one 2020 components'; product naming: 'LC8812B-2020 mean white surface, 12ma/channel'; pins 1 DIN, 2 VDD, 3 DOUT, 4 GND. Product page: https://www.szledcolor.com/product/view/id/616"
+    - url: https://www.szledcolor.com/Public/editor/attached/file/20240226/LC8812B-3535.pdf
+      retrieved: '2026-12-11'
+      notes: "LC8812B-3535: LED Color specification A/20 (2020-9-1), Chinese: product number 'LC8812B-3535', '3535SMD' 0.2W; default constant current OUTR/OUTG/OUTB 12mA; timing table as the LC8812B; pin table 1 DIN, 2 GND, 3 DOUT, 4 VDD. English product page 'LC8812B MINI 3535 LED': https://www.szledcolor.com/product/view/id/629"
+    - url: https://www.szledcolor.com/Public/editor/attached/file/20240226/LC8812B-4020.pdf
+      retrieved: '2026-12-11'
+      notes: "LC8812B-4020: LED Color specification A/20 (2020-9-1), Chinese: product number 'LC8812B-4020', '4020SMD' 0.2W; default constant current OUTR/OUTG/OUTB 12mA; timing table as the LC8812B; pin table 1 DIN, 2 VDD, 3 DOUT, 4 GND. English product page 'LC8812B Side 4020 LED' ('Its appearance is the same as a 4020 LED'): https://www.szledcolor.com/product/view/id/633"
+    - url: https://www.szledcolor.com/Public/editor/attached/file/20240226/LC8812B%203210.pdf
+      retrieved: '2026-12-11'
+      notes: "LC8812B-3210: LED Color specification A/20 (2020-9-1), Chinese: product number 'LC8812B-3210', '3210SMD' 0.2W; default constant current OUTR/OUTG/OUTB 12mA; timing table as the LC8812B; pin table 1 DIN, 2 VDD, 3 GND, 4 DOUT. English product page 'LC8812B Side 3210 LED' ('has the shape of a 3210 LED chip'): https://www.szledcolor.com/product/view/id/630"
 technical_notes:
   - 'Bit timing (1.25 µs period): T0H 0.3 µs, T0L 0.9 µs, T1H 0.6 µs, T1L 0.6 µs, each ±0.15 µs; reset low time 80 µs'
   - "Maker's naming: LC8812 has a white face and the capacitor inside the 5050 package (the standard version); LC8812B is the same without the capacitor; a -B suffix (LC8812-B, LC8812B-B) means a black face"
   - No external parts are needed; the application circuit for the LC8812B adds a 0.1 µF capacitor at each LED
   - 'Pins on the A/20 (2020) sheet: 1 GND, 2 DIN, 3 DOUT, 4 VDD; the 2018 rev 01 sheet numbers them 1 VDD, 2 DOUT, 3 VSS, 4 DIN'
   - A 27-51 Ω series resistor (about 33 Ω) is recommended on the data input and output
+variants:
+  - name: LC8812B
+    suffix: B
+    differences: The same 5050 LED without the capacitor inside the package; the application circuit adds a 0.1 µF capacitor at each LED
+  - name: LC8812B-2020
+    suffix: B-2020
+    differences: 2020 package (2.0 x 2.0 x 0.78mm), 12mA per channel
+  - name: LC8812B-3535
+    suffix: B-3535
+    differences: 3535 package, 12mA per channel
+  - name: LC8812B-4020
+    suffix: B-4020
+    differences: 4020 side-emitting package, 12mA per channel
+  - name: LC8812B-3210
+    suffix: B-3210
+    differences: 3210 side-emitting package, 12mA per channel
