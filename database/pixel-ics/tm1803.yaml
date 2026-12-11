@@ -22,11 +22,15 @@ datasheet:
     - url: https://www.ledyilighting.com/wp-content/uploads/2025/02/TM1803-datasheet.pdf
       host: community
       notes: Same LEDYi copy, older upload path
+electrical:
+  output_voltage: 24V
+  output_voltage_notes: OUT port rating; absolute maximum 30V
 other_links:
   - https://www.advateklighting.com/pixel-protocols/tm1803
 physical:
   packages:
     - SOP-8
+    - DIP-8
 price:
   - qty: 5
     price: 0.146
@@ -51,3 +55,11 @@ sources:
     url: https://www.lcsc.com/datasheet/C5159541.pdf
     retrieved: '2026-11-18'
     notes: Titan Micro TM1803 datasheet V1.5 (LCSC C5159541), 功能特点 + 低速模式时间 table.
+  electrical.output_voltage:
+    url: https://web.archive.org/web/20190220135348id_/http://www.titanmec.com:80/index.php/product/download/id/223.html
+    retrieved: '2026-12-10'
+    notes: "V1.5 p1 features: '输出端口耐压24V'; p3 recommended operating conditions: '驱动端口耐压 Vout' maximum 24.0V; p2 absolute maximum -0.5～+30.0V"
+  physical.packages:
+    url: https://web.archive.org/web/20190220135348id_/http://www.titanmec.com:80/index.php/product/download/id/223.html
+    retrieved: '2026-12-10'
+    notes: "V1.5 p1: '封装形式：SOP8、DIP8', with SOP8 and DIP8 package drawings"

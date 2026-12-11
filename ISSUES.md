@@ -256,12 +256,14 @@ What belongs to other streams is under "Hand-offs from the database review".
     `technical_notes` misname the szlcsc WS2808F file as "V1.2"), ld1510 has no
     `status` though the maker lists it in mass production.
   - [pass3-ledyi-superlighting.md](plans/assets-research/pass3-ledyi-superlighting.md):
-    tm1803 (sheet also lists DIP8),
     tm1934 (14 mA vs 15 mA), lb1908 is probably a relabelled Titan part and
     cs8812 a Genesis part (their sheets carry those makers' disclaimers).
     - **Fixed:** tm1809 now records `output_voltage: 24V`, the recommended
       maximum in V1.6 and V1.8, with the 30 V feature line and absolute
       maximum in its note (same reading as tm1804).
+    - **Fixed:** tm1803 lists DIP-8 beside SOP-8 and records its 24 V
+      output rating (V1.5: 24 V in the features and the recommended
+      conditions, 30 V absolute maximum).
 
 ## Datasheet URLs that serve HTML instead of a PDF (stream 2)
 
