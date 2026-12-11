@@ -1,0 +1,102 @@
+name: UCS6912
+notes: Twelve outputs driving four RGB groups over the LPD6803 clock + data protocol, 5-bit data mapped to 256 levels; the DIP18 part is the UCS6912, the SOP20 part the UCS6912S
+aliases:
+  - UCS6912S
+  - UCS6912S2
+color:
+  channel_bits: 5
+data:
+  type: LPD6803
+  clocked: true
+  channels: 12
+  bitrate: 15MHz
+  bitrate_notes: Maximum clock; recommended below 10MHz
+  pixel_size_bits: 16
+  backup_line: false
+datasheet:
+  url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS6912,UCS6912S,UCS6912S2.pdf # 'UCS6912 护栏管级联驱动电路说明书' (Chinese, 5 pages, maker not named); copy on the distributor icdemi.com (深圳市通络科技), which adds its own header and footer
+electrical:
+  output_voltage: 40V
+  supply_voltage: 4.5-5.5V
+  max_current: 25mA
+  max_current_notes: At least 25mA per output; recommended 25-35mA, generally kept under 30mA
+  current_programmable: false
+physical:
+  packages:
+    - DIP-18
+    - SOP-20
+related:
+  - type: variant
+    ref: pixel-ics/ucs6909
+    notes: 12-output (4-pixel) version of the 9-output (3-pixel) UCS6909, with the same frame, clock limit, voltages and gamma table
+    source:
+      url: https://www.icdemi.com/manual.aspx?id=417170
+      retrieved: '2026-12-10'
+      notes: "icdemi's page for this datasheet describes it as '三/四点级联护栏管驱动电路' (three/four-point cascade guardrail driver), 厂商 'UCS'. The two datasheets share one template: 'UCS6909 是一款有9路输出（3个像素点）' against 'UCS6912S 是一款有12路输出（4个像素点）', the rest of the text and the tables being the same."
+  - type: compatible
+    ref: pixel-ics/lpd6803
+    notes: Same clock + data frame as the LPD6803; SanDevices and Falcon drive it with their LPD6803 pixel type
+    source:
+      url: http://sandevices.com/wp-content/uploads/2017/11/E682_Operating_Manual.pdf
+      retrieved: '2026-12-10'
+      notes: "E682 Operating Manual, 'Full Pixel Type List', row LPD6803, column 'also equivalent to': 'D705, LPD1101, UCS6909, UCS6912'. Falcon's pixel-type table (https://pixelcontroller.com/store/PixelTypes.html) lists 'D705', 'LPD1101', 'LPD6803', 'UCS6909', 'UCS6912S' under its LPD6803 type."
+sources:
+  aliases:
+    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS6912,UCS6912S,UCS6912S2.pdf
+    retrieved: '2026-12-10'
+    notes: "One datasheet covers the three names (file 'UCS6912,UCS6912S,UCS6912S2.pdf'): title 'UCS6912 护栏管级联驱动电路说明书', overview 'UCS6912S 是一款有12路输出（4个像素点），可以级联的LED驱动电路', the SOP20 pin diagram is labelled UCS6912S2 and the DIP18 one UCS6912, and the SOP outline is headed '窄体贴片封装外形尺寸图(UCS6912S2)'."
+  color.channel_bits:
+    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS6912,UCS6912S,UCS6912S2.pdf
+    retrieved: '2026-12-10'
+    notes: "'直接输入灰度数据，经内部逻辑调制成带反伽码校正的256级输出'; 输出占空比对照表 maps the 5-bit input 0-31 to a duty of 0-256 (in 1/256)"
+  data.type:
+    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS6912,UCS6912S,UCS6912S2.pdf
+    retrieved: '2026-12-10'
+    notes: "基本应用时序: '首先输入32BIT的“0”作为起始帧，再输入各点数据，数据均是高位先输入，数据在时钟上升沿输入'; '其格式包括1bit起始位“1”和3组5bit的灰度值' (bit15 start, bit14-10 R, bit9-5 G, bit4-0 B); '依次输入各点数据后，需要继续输入对应点数的附加脉冲（N个时钟脉冲），新数据才能完全生效'. That is the LPD6803 frame."
+  data.clocked:
+    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS6912,UCS6912S,UCS6912S2.pdf
+    retrieved: '2026-12-10'
+    notes: '引脚功能描述: CKI 时钟输入, DI 串行数据输入, CKO 时钟输出, DO 串行数据输出'
+  data.channels:
+    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS6912,UCS6912S,UCS6912S2.pdf
+    retrieved: '2026-12-10'
+    notes: "'12路输出，每路输出驱动电流不小于25mA，LED灯电压可达40V'; pins R1-R4, G1-G4, B1-B4"
+  data.bitrate:
+    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS6912,UCS6912S,UCS6912S2.pdf
+    retrieved: '2026-12-10'
+    notes: "'最大工作频率15MHz'; 极限参数 数据时钟频率 Fclk <15 MHz; 建议工作参数 Fclk <10 MHz"
+  data.pixel_size_bits:
+    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS6912,UCS6912S,UCS6912S2.pdf
+    retrieved: '2026-12-10'
+    notes: '1 start bit + 3 x 5-bit gray per point (bit15 to bit0); a chip takes four such points'
+  data.backup_line:
+    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS6912,UCS6912S,UCS6912S2.pdf
+    retrieved: '2026-12-10'
+    notes: 'Pin diagrams: one DI and one CKI input, one DO and one CKO output'
+  electrical.output_voltage:
+    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS6912,UCS6912S,UCS6912S2.pdf
+    retrieved: '2026-12-10'
+    notes: "'输出端最高耐压可达40V'; LED灯电压 Vled 3~40 V"
+  electrical.supply_voltage:
+    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS6912,UCS6912S,UCS6912S2.pdf
+    retrieved: '2026-12-10'
+    notes: '极限参数 and 建议工作参数: 供电电压 VDD 4.5~5.5 V'
+  electrical.max_current:
+    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS6912,UCS6912S,UCS6912S2.pdf
+    retrieved: '2026-12-10'
+    notes: "'每路驱动电流不小于25mA'; 建议工作参数 最大驱动电流 Iomax 25~35 mA; '建议一般情况不要超过30mA'"
+  electrical.current_programmable:
+    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS6912,UCS6912S,UCS6912S2.pdf
+    retrieved: '2026-12-10'
+    notes: "应用说明 3: '适当调整LED端电阻可得到理想的输出电流' (the current is set by the resistor in series with the LEDs)"
+  physical.packages:
+    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS6912,UCS6912S,UCS6912S2.pdf
+    retrieved: '2026-12-10'
+    notes: "'管脚图：SOP20' and '管脚图：DIP18', with outline drawings for both"
+technical_notes:
+  - 'Pins: VDD, DI, CKI, CKO, DO, GND and twelve outputs (R1-R4, G1-G4, B1-B4); clock and data are regenerated for the next chip, and DI and CKI have built-in pull-ups'
+  - The SOP20 package has three GND pins (1, 4 and 20), which must all be grounded on the board
+  - The 5-bit value is mapped onto 256 duty steps through a fixed inverse-gamma table (0, 1, 2, 4, 6, 9, 13 ... 226, 240, 256)
+  - After the last point, one extra clock pulse per point makes the new data take effect
+  - In 12V and 24V guardrail tubes the datasheet asks for about 50 ohm in series on the data and clock lines where they enter and leave each tube
+  - No maker is named in the datasheet; the distributor icdemi.com lists the maker as 'UCS'
