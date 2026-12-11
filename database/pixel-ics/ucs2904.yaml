@@ -3,6 +3,8 @@ creator: Lianxinke Microelectronics
 notes: >-
   RGBW (4-channel) version of the UCS2903. Constant-current outputs preset to 17mA; current
   datasheets are for the UCS2904B.
+aliases:
+  - UCS2904B
 color:
   channel_bits: 8
   pwm_frequency: 1.8kHz
@@ -64,6 +66,13 @@ related:
       retrieved: '2026-11-18'
       notes: Maker product table, Shenzhen Lianxinke Microelectronics (深圳联芯科微电子, www.szucs.cn), 256-level single-wire cascade IC table (adjacent rows, same 1.8 kHz / 800K / SOP8 spec).
 sources:
+  aliases:
+    - url: https://www.superlightingled.com/PDF/UCS2904-Datasheet.pdf
+      retrieved: '2026-12-11'
+      notes: "This entry's datasheet is the UCS2904B sheet: it is headed 'UCS2904B Product overview' and opens 'UCS 2904B is a 4 channel LED driving and controlling' constant-current IC. The maker's Chinese sheet (VER1.0, 2011-3-25; https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS2904B.pdf) is likewise titled '4 通道LED 恒流驱动电路 UCS2904B'."
+    - url: http://szucs.cn/page136
+      retrieved: '2026-12-11'
+      notes: "The maker's product table lists its 4-channel 256-level single-wire part as 'UCS2904B | 4 | 1.8 | 恒流 | ±5% | 17 | 17 | 30 | 800K | 256 | 工业级 | SOP8'; the 2015 edition of the table (https://web.archive.org/web/20151128084908/http://www.szucs.cn:80/category.aspx?nid=2) has the same part as 'UCS2904 | 单线 | 工业级 | 4通道 | 17mA | 30V | 恒流 | SOP8'."
   notes:
     url: https://www.advateklighting.com/pixel-protocols/ucs2904
     retrieved: '2026-11-18'
