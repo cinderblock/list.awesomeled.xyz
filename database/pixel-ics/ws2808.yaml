@@ -51,6 +51,7 @@ physical:
   packages:
     - SOP-8
     - FSOP-8
+    - SOT-23-8
 sources:
   status:
     url: https://www.lcsc.com/product-detail/C22371539.html
@@ -81,11 +82,14 @@ sources:
     retrieved: '2026-11-18'
     notes: "'PWM 控制端能够实现256级调节，扫描频率4KHz'"
   physical.packages:
-    url: https://www.lcsc.com/datasheet/C22371539.pdf
-    retrieved: '2026-11-18'
-    notes: "'提供SOP8、FSOP8封装'; LCSC C22371539 is the SOP-8 part"
+    - url: https://www.lcsc.com/datasheet/C22371539.pdf
+      retrieved: '2026-11-18'
+      notes: "'提供SOP8、FSOP8封装'; LCSC C22371539 is the SOP-8 part"
+    - url: https://www.world-semi.com/downloads/datasheets/zh-CN/ws2808-1.2.pdf
+      retrieved: '2026-12-10'
+      notes: "WorldSemi's Chinese V1.2 (revision log: V1.2 '更新logo；增加应用电路' 20260716) p1: '提供SOP8、SOT23-8封装' (SOP8 and SOT23-8 offered). The English V1.1 still says 'SOP8 and FSOP8 package types available'."
 technical_notes:
   - 'Pins: OUT1-OUT3, DOUT, DIN1 (main data input), GND, DIN2 (auxiliary data input), VDD'
   - Up to 2 m between two points without extra circuitry; at least 1024 points at 30 frames/s
   - 'Outputs keep their previous values until a reset (280 us or more of low level) arrives'
-  - WorldSemi's V1.2 datasheet (2025-12-02, on szlcsc) is titled WS2808F and carries on the WS2808 revision log (V1.0 2022-10-28, V1.1 timing description, V1.2 application circuit)
+  - "Two files are labelled V1.2. WorldSemi's own Chinese WS2808 V1.2 (2026-07-16: new logo, added application circuit) offers SOP8 and SOT23-8. The file on szlcsc is titled WS2808F, logs its V1.2 as '修改应用电路' on 2025-12-02 and still offers SOP8 and FSOP8."

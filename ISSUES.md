@@ -267,9 +267,10 @@ What belongs to other streams is under "Hand-offs from the database review".
       [corrections.md](plans/pixel-protocols/corrections.md), which the
       pixel-protocols thread applies.
   - [pass3-aggregators-distributors.md](plans/assets-research/pass3-aggregators-distributors.md):
-    ws2808 (newest Chinese V1.2 lists SOP8 + SOT23-8, entry says FSOP8; its
-    `technical_notes` misname the szlcsc WS2808F file as "V1.2"), ld1510 has no
-    `status` though the maker lists it in mass production.
+    ld1510 has no `status` though the maker lists it in mass production.
+    - **Fixed:** ws2808 lists SOT-23-8 beside SOP-8 and FSOP-8 (WorldSemi's
+      Chinese V1.2, 2026-07-16), and its note now tells the two "V1.2" files
+      apart (the szlcsc one is titled WS2808F, dated 2025-12-02).
   - [pass3-ledyi-superlighting.md](plans/assets-research/pass3-ledyi-superlighting.md):
     tm1934 (14 mA vs 15 mA), lb1908 is probably a relabelled Titan part and
     cs8812 a Genesis part (their sheets carry those makers' disclaimers).
