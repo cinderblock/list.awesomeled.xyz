@@ -1,5 +1,7 @@
 name: UCS8904
 creator: Lianxinke Microelectronics
+aliases:
+  - UCS8904RGBW
 color:
   channel_bits: 16
   pwm_frequency: 1kHz
@@ -39,6 +41,13 @@ related:
       retrieved: '2026-11-18'
       notes: Maker product table, Shenzhen Lianxinke Microelectronics (深圳联芯科微电子, www.szucs.cn), 65536-level single-wire cascade IC table (adjacent rows, same spec except channel count).
 sources:
+  aliases:
+    - url: https://rc4wireless.com/shop/rc4magic-s3/dmxpix/
+      retrieved: '2026-12-11'
+      notes: "UCS8904RGBW is RC4 Wireless's spelling: Product Specifications, 'Pixel String Compatibility: WS2811/WS2812*, WS2801, SK6812RGBW*, UCS8904RGBW*, TM1814RGBW, APA102, APA104 (RGB, RGBW), ...' (it writes 4-channel string types with an RGBW suffix). No Lianxinke document uses this spelling."
+    - url: https://media.ledyi.com/ucs8904-datasheet_e73207d68ad5f39962d1c11e13dfe72a26f77df7b58a07abfc5ee963910941c7.pdf
+      retrieved: '2026-12-11'
+      notes: "The UCS8904 is the 4-channel R/G/B/W part the suffix describes: 'high gray scale display 4-channel LED constant current driver', outputs OUTR, OUTG, OUTB, OUTW, '64-bit data format ... The data is sent in the sequence of RGBW, and the MSB is sent first'"
   data.type:
     url: https://www.ledyilighting.com/wp-content/uploads/2025/02/UCS8904B-datasheet.pdf
     retrieved: '2026-11-18'
