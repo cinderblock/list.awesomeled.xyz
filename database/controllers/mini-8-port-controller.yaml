@@ -28,6 +28,8 @@ outputs:
     - WS2812
     - WS2811
     - WS2815
+  driver:
+    buffered: true
 power:
   voltage:
     max: 12
@@ -92,4 +94,8 @@ sources:
     url: https://www.tindie.com/products/k7bbr/wasatch-pixels-basic-eight-port-led-controller/
     retrieved: '2026-11-18'
     notes: Wasatch Pixels Basic Eight Port LED Controller
+  outputs.driver.buffered:
+    url: https://www.tindie.com/products/k7bbr/wasatch-pixels-basic-eight-port-led-controller/
+    retrieved: '2026-12-11'
+    notes: "'It uses an ESP32-based WT32-ETH01 board with a custom HAT that shifts the 3.3V signals from the ESP32 to 5V signals expected by strings and strips of LEDs.' No IC named."
 wled_compatible: true
