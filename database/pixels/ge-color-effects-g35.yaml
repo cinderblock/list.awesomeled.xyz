@@ -1,0 +1,124 @@
+name: GE Color Effects G-35
+status: discontinued
+release_year: 2010
+creator:
+  name: GE Holiday Lighting
+  page: https://web.archive.org/web/20111121025802/http://www.geholidaylighting.com:80/holiday-lighting/led/color-effects/color-changing-string-sets
+manufacturers:
+  - Santa's Best Craft
+notes: GE-brand colour-changing holiday light string with G-35 globe bulbs, sold in 25, 36 and 50 bulb sets with a control box and radio remote. Each bulb is one RGB pixel with its own address on a single self-clocked data wire; the protocol was never published and is known from reverse engineering.
+aliases:
+  - GE Color Effects
+  - GE ColorEffects
+  - GECE
+color:
+  order: BGR
+  channel_bits: 4
+  brightness_control:
+    bits: 8
+    scope: global
+    notes: Sent ahead of the colour in every frame and acts as a multiplier; the stock controller was never seen sending more than 0xCC
+data:
+  clocked: false
+  bitrate: ~33kHz
+  bitrate_notes: Each bit takes 30µs (10µs + 20µs)
+  pixel_size_bits: 26
+  pixel_size_notes: 6-bit bulb address, 8-bit brightness, then 4 bits each of blue, green and red, after a 10µs start bit
+  max_per_string: 63
+  max_per_string_notes: The 6-bit address gives bulbs 0 to 62; address 63 is a brightness-only broadcast. Stock strings have at most 50 bulbs
+electrical:
+  led_voltage: 5V
+  led_voltage_notes: The three wires between bulbs are +5V, data and ground; the stock supply was measured at a nominal 5.6V
+other_links:
+  - https://web.archive.org/web/20190322170653/http://www.deepdarc.com/2010/11/27/hacking-christmas-lights/
+  - https://web.archive.org/web/20131120133900/http://www.geholidaylighting.com:80/color-effects/us/items/72021
+  - https://web.archive.org/web/20160510051804/http://static1.squarespace.com/static/501190fdc4aa79d6e0d34e5e/t/51ed514de4b06c3168bde694/1374507341995/72021.pdf
+sources:
+  name:
+    - url: https://web.archive.org/web/20111121025802/http://www.geholidaylighting.com:80/holiday-lighting/led/color-effects/color-changing-string-sets
+      retrieved: '2026-12-11'
+      notes: "Wayback capture (2011-11-21) of GE Holiday Lighting's own product page 'Color Changing String Lights': 'GE Color Effects™ Color Changing LED string sets are prefect for decorating your home and yard'; heading 'G-35 String Sets'"
+    - url: https://web.archive.org/web/20190322170653/http://www.deepdarc.com/2010/11/27/hacking-christmas-lights/
+      retrieved: '2026-12-11'
+      notes: "Third party ('Hacking Christmas Lights' by darco, 2010-11-27; deepdarc.com now redirects to this capture): 'the most awesome christmas lights ever: the GE Color Effects G-35'"
+  status:
+    url: https://www.geholiday.com/sitemap.xml
+    retrieved: '2026-12-11'
+    notes: geholidaylighting.com now redirects to geholiday.com (GE holiday lighting under a later trademark licensee); its sitemap lists no Color Effects page and the old Color Effects product URL returns 404
+  release_year:
+    - url: https://www.ledinside.com/news/2010/11/news_GE_20101119
+      retrieved: '2026-12-11'
+      notes: "Third party (LEDinside, 2010-11-19): 'Santa's Best Craft, LTD., a GE Lighting licensee, is expanding its line of GE brand holiday lighting with Color Effects(TM) outdoor color-changing LEDs'"
+    - url: https://web.archive.org/web/20190322170653/http://www.deepdarc.com/2010/11/27/hacking-christmas-lights/
+      retrieved: '2026-12-11'
+      notes: 'Third party: a 50-bulb set bought at Costco and written up on 2010-11-27'
+  creator:
+    url: https://web.archive.org/web/20111121025802/http://www.geholidaylighting.com:80/holiday-lighting/led/color-effects/color-changing-string-sets
+    retrieved: '2026-12-11'
+    notes: "Page title 'Color Changing String Lights | GE Holiday Lighting' on geholidaylighting.com"
+  manufacturers:
+    url: https://www.ledinside.com/news/2010/11/news_GE_20101119
+    retrieved: '2026-12-11'
+    notes: "Third party (LEDinside, 2010-11-19): 'Santa's Best Craft, LTD., a GE Lighting licensee, is expanding its line of GE brand holiday lighting with Color Effects(TM) outdoor color-changing LEDs'. GE's 2013 use and care guide for the 25-light set instead names Nicolas Holiday Inc."
+  notes:
+    - url: https://web.archive.org/web/20111121025802/http://www.geholidaylighting.com:80/holiday-lighting/led/color-effects/color-changing-string-sets
+      retrieved: '2026-12-11'
+      notes: "GE Holiday Lighting (2011-11-21 capture): 'G-35 String Sets: Remote Control for easy operation. 25 lights, 20' lighted length; 36 lights, 29.17' lighted length; 50 lights, 40.83' lighted length'; 'Choose between multiple lighting functions and use the remote to synchronize multiple sets to the same lighting function'. The 2012-02-24 capture lists 16, 25 and 36 lights"
+    - url: https://web.archive.org/web/20190322170653/http://www.deepdarc.com/2010/11/27/hacking-christmas-lights/
+      retrieved: '2026-12-11'
+      notes: 'Third party: ''This string contains fifty "bulbs". Each bulb contains a red, green, and blue LED''; ''Each bulb has an address numbering from zero to fourty-nine'''
+  aliases:
+    - url: https://web.archive.org/web/20111121025802/http://www.geholidaylighting.com:80/holiday-lighting/led/color-effects/color-changing-string-sets
+      retrieved: '2026-12-11'
+      notes: "GE Color Effects is the maker's name for the line: 'GE Color Effects™ Color Changing LED string sets'"
+    - url: http://sandevices.com/wp-content/uploads/2017/11/E682_Operating_Manual.pdf
+      retrieved: '2026-12-11'
+      notes: "GE ColorEffects is SanDevices' spelling (E682 Operating Manual): 'WS2801, WS2811, LPD6803, 180X, GE ColorEffects, TLS3001 …'; 'If using the GE ColorEffects strings'; elsewhere in the same manual 'GE Color Effects'"
+    - url: https://github.com/forkineye/ESPixelStick/blob/main/include/output/OutputGECE.hpp
+      retrieved: '2026-12-11'
+      notes: "GECE is ESPixelStick's name for its driver: 'GECE driver code for ESPixelStick', '26 data bits', 'GECE_PIXEL_LIMIT 63', 'GECE_DEFAULT_BRIGHTNESS 0xCC'; the v3.2 readme lists the same output under Pixel Protocols as 'GE Color Effects' (https://github.com/forkineye/ESPixelStick/tree/v3.2#pixel-protocols)"
+  color.order:
+    url: https://web.archive.org/web/20190322170653/http://www.deepdarc.com/2010/11/27/hacking-christmas-lights/
+    retrieved: '2026-12-11'
+    notes: "Third party (reverse engineered): frame format 'Start bit; 6-Bit Bulb Address, MSB first; 8-Bit Brightness, MSB first; 4-Bit Blue, MSB first; 4-Bit Green, MSB first; 4-Bit Red, MSB first'"
+  color.channel_bits:
+    url: https://web.archive.org/web/20190322170653/http://www.deepdarc.com/2010/11/27/hacking-christmas-lights/
+    retrieved: '2026-12-11'
+    notes: "Third party (reverse engineered): '4-Bit Blue … 4-Bit Green … 4-Bit Red'; 'From this we can see that we have a color depth of 12 bits'"
+  color.brightness_control:
+    url: https://web.archive.org/web/20190322170653/http://www.deepdarc.com/2010/11/27/hacking-christmas-lights/
+    retrieved: '2026-12-11'
+    notes: "Third party (reverse engineered): '8-Bit Brightness, MSB first'; 'This field acts a bit like a multiplier and enables smooth fade-ins and fade-outs'; 'I've never seen the stock controller use a brightness level larger than 0xCC'"
+  data.clocked:
+    url: https://web.archive.org/web/20190322170653/http://www.deepdarc.com/2010/11/27/hacking-christmas-lights/
+    retrieved: '2026-12-11'
+    notes: 'Third party (reverse engineered): ''There are three wires connecting all of the "bulbs" in the string: +5V, Data, and Ground''; ''The protocol on the data line is simple and self-clocked'''
+  data.bitrate:
+    url: https://web.archive.org/web/20190322170653/http://www.deepdarc.com/2010/11/27/hacking-christmas-lights/
+    retrieved: '2026-12-11'
+    notes: "Third party (reverse engineered): 'Idle bus state: Low; Start Bit: High for 10µSeconds; 0 Bit: Low for 10µSeconds, High for 20µSeconds; 1 Bit: Low for 20µSeconds, High for 10µSeconds; Minimum quiet-time between frames: 30µSeconds'. 30µs per bit is about 33kHz"
+  data.pixel_size_bits:
+    - url: https://web.archive.org/web/20190322170653/http://www.deepdarc.com/2010/11/27/hacking-christmas-lights/
+      retrieved: '2026-12-11'
+      notes: "Third party (reverse engineered): 'Each frame is 26 bits long'; 'Each frame takes 820 µSeconds to transmit'"
+    - url: https://github.com/forkineye/ESPixelStick/blob/main/include/output/OutputGECE.hpp
+      retrieved: '2026-12-11'
+      notes: "Third party (ESPixelStick driver): '26 data bits'; GECE_PACKET_SIZE = 3 x 4 colour bits + 8 brightness bits + 6 address bits"
+  data.max_per_string:
+    - url: https://web.archive.org/web/20190322170653/http://www.deepdarc.com/2010/11/27/hacking-christmas-lights/
+      retrieved: '2026-12-11'
+      notes: 'Third party (reverse engineered): ''6-Bit Bulb Address''; ''Bulb address 63 can be thought of as the "broadcast" bulb, except that it only changes the brightness level''; ''Bulb addresses 50-62 are ignored under normal circumstances'''
+    - url: https://github.com/forkineye/ESPixelStick/blob/main/include/output/OutputGECE.hpp
+      retrieved: '2026-12-11'
+      notes: "Third party (ESPixelStick driver): '#define GECE_PIXEL_LIMIT 63 ///< Total pixel limit'"
+  electrical.led_voltage:
+    url: https://web.archive.org/web/20190322170653/http://www.deepdarc.com/2010/11/27/hacking-christmas-lights/
+    retrieved: '2026-12-11'
+    notes: 'Third party (reverse engineered): ''There are three wires connecting all of the "bulbs" in the string: +5V, Data, and Ground''; ''the power supply for the string is nominally 5.6 volts'''
+technical_notes:
+  - GE published no datasheet or protocol description. Product facts are from GE Holiday Lighting's own product pages (Wayback captures); every protocol and electrical value is from the 2010 reverse engineering of a 50-bulb set published on deepdarc.com and from the ESPixelStick driver written to it
+  - 'Frame, as reverse engineered: a 10µs high start bit, then 26 bits sent MSB first: 6-bit bulb address, 8-bit brightness, 4-bit blue, 4-bit green, 4-bit red. A 0 is 10µs low then 20µs high, a 1 is 20µs low then 10µs high; the bus idles low with at least 30µs between frames'
+  - Unlike shift-register pixels, every frame carries the address of the bulb it is for. A frame takes 820µs, so updating all 50 bulbs takes 41ms (about 24 updates a second)
+  - Bulbs take their addresses at power-up, each using the first frame it receives as its own address and passing later frames on, so a controller must enumerate the string first and may give several bulbs the same address
+  - The reverse-engineering write-up reports that 3.3V logic drives the data line without a level converter, and that changing brightness by more than one step at a time makes a bulb glitch for a few milliseconds
+  - "GE's 2013 site lists a 25-light G-35 set under Color Effects as item 72021; its use and care guide calls it 'LED 25L G35 Color Burst light show, Model No. RGB-G35-25' (Nicolas Holiday Inc., 2012). Whether that later set uses the same data protocol is not documented"
