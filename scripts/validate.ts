@@ -7,6 +7,8 @@
  * cross-reference must resolve. Each category's `_example.yaml` (multi-document
  * contributor documentation) is validated too, so the examples can't drift
  * from the schema; their refs are illustrative, so cross-refs aren't checked.
+ * Datasheet blocks get the consistency checks in app/lib/datasheet.ts, in
+ * entries and examples alike.
  *
  *   bun run validate                 # validate everything
  *   bun run validate controllers     # only one category folder
@@ -21,6 +23,7 @@ import sharp from 'sharp';
 import type { BaseEntry } from '../app/lib/types';
 import { buildRelationGraph, type DanglingRef } from '../app/lib/relations';
 import { USD_PER } from '../app/lib/currency';
+import { checkDatasheet } from '../app/lib/datasheet';
 
 const DB_DIR = 'database';
 const SCHEMA_DIR = 'database/_schema';
@@ -217,6 +220,7 @@ function loadAll(folders: string[]): Map<string, Map<string, BaseEntry | Error>>
 
 async function main() {
   const only = process.argv[2]; // optional category filter
+  const today = new Date().toISOString().slice(0, 10);
   // strict:false tolerates non-validation keywords in the schemas; formats
   // (uri, date) are real checks via ajv-formats.
   const ajv = new Ajv({ allErrors: true, strict: false });
@@ -283,6 +287,7 @@ async function main() {
           () => validate.errors ?? []
         ),
         ...checkCurrencies(data),
+        ...checkDatasheet((data as Record<string, unknown>)?.datasheet, today),
         ...(await checkImages(folder, data as Record<string, unknown>, referencedImages)),
       ];
       if (validate(data) && refProblems.length === 0) {
@@ -309,13 +314,18 @@ async function main() {
         if (doc.errors.length > 0) {
           errored++;
           console.log(`  ✗ ${label}: ${doc.errors[0].message}`);
-        } else if (validate(doc.toJS())) {
-          valid++;
         } else {
-          errored++;
-          console.log(`  ✗ ${label}`);
-          for (const err of validate.errors ?? []) {
-            console.log(`      ${err.instancePath || '/'}: ${err.message}`);
+          const example = doc.toJS();
+          const problems = checkDatasheet(example?.datasheet, today);
+          if (validate(example) && problems.length === 0) {
+            valid++;
+          } else {
+            errored++;
+            console.log(`  ✗ ${label}`);
+            for (const err of validate.errors ?? []) {
+              console.log(`      ${err.instancePath || '/'}: ${err.message}`);
+            }
+            for (const p of problems) console.log(`      ${p}`);
           }
         }
       });

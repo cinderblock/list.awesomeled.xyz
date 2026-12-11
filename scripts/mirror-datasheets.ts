@@ -22,6 +22,9 @@
  * recorded as `mirror.fetched_from`. `mirror.source` always records
  * `datasheet.url`, so changing the URL re-mirrors.
  *
+ * `datasheet.editions` (other revisions and translations) are different
+ * documents: they are neither mirrored nor used as fallbacks.
+ *
  * Storage stays bounded and visible:
  * - Keys are content-addressed, so an object already in the bucket is never
  *   uploaded twice.
@@ -330,9 +333,16 @@ export function insertMirrorBlock(text: string, mirror: Mirror): string {
     while (mEnd < end && /^ {4}/.test(lines[mEnd]!)) mEnd++;
     lines.splice(mirrorIdx, mEnd - mirrorIdx, ...block);
   } else {
-    // Right after `url:` (and any continuation lines of a long URL)
+    // Right after `url:` (and any continuation lines of a long URL) and the
+    // facts about that document (version, language, date), which stay together
     let at = urlIdx >= 0 ? urlIdx + 1 : dsIdx + 1;
-    while (urlIdx >= 0 && at < end && /^ {4}/.test(lines[at]!)) at++;
+    while (
+      urlIdx >= 0 &&
+      at < end &&
+      (/^ {4}/.test(lines[at]!) || /^ {2}(version|language|date):/.test(lines[at]!))
+    ) {
+      at++;
+    }
     lines.splice(at, 0, ...block);
   }
   return lines.join('\n');

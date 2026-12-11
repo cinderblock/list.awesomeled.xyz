@@ -555,7 +555,7 @@
     },
     "datasheet_sources": {
       "type": ["array", "null"],
-      "description": "Alternate hosts for the datasheet beyond datasheet.url, categorized by who hosts it. Manufacturer links are canonical but rot when sites restructure; distributor copies (LCSC, Pololu, Adafruit) are often more stable but may lag revisions — note the revision when known.",
+      "description": "The same file as datasheet.url on another host, categorized by who hosts it; the mirror falls back to these when datasheet.url fails. A different document (another revision, a translation) goes in datasheet.editions.",
       "items": {
         "type": "object",
         "additionalProperties": false,
@@ -566,7 +566,58 @@
             "type": "string",
             "enum": ["manufacturer", "distributor", "community"]
           },
-          "notes": { "type": "string", "description": "e.g. revision, distributor part number" }
+          "notes": { "type": "string", "description": "e.g. distributor part number" }
+        }
+      }
+    },
+    "language_tag": {
+      "type": "string",
+      "description": "BCP 47 language tag: `en`, `de`, `zh-CN` (Simplified Chinese), `zh-TW` (Traditional Chinese).",
+      "pattern": "^[a-z]{2,3}(-[A-Z][a-z]{3})?(-[A-Z]{2})?$"
+    },
+    "document_version": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Version or revision the document prints. Write a version as `V1.4` and a revision as `Rev C`, with the number or letter exactly as printed (`V1.0.1`, `Rev 04`); anything else stays as printed (`A.004`)."
+    },
+    "document_language": {
+      "description": "Language the document is written in; a list for one printed in several (`[zh-CN, en]`).",
+      "oneOf": [
+        { "$ref": "common.json#/definitions/language_tag" },
+        {
+          "type": "array",
+          "minItems": 2,
+          "uniqueItems": true,
+          "items": { "$ref": "common.json#/definitions/language_tag" }
+        }
+      ]
+    },
+    "document_date": {
+      "type": "string",
+      "description": "Date the document prints for itself, quoted: `'2023-05-08'`, or `'2023-05'` / `'2023'` when that is all it prints. Not the day it was downloaded.",
+      "pattern": "^\\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\\d|3[01]))?)?$"
+    },
+    "datasheet_editions": {
+      "type": ["array", "null"],
+      "description": "Other editions of the datasheet than the one at datasheet.url: older revisions and translations. The same file on another host goes in datasheet.sources.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["url", "host"],
+        "properties": {
+          "url": { "type": "string", "format": "uri" },
+          "version": { "$ref": "common.json#/definitions/document_version" },
+          "language": { "$ref": "common.json#/definitions/document_language" },
+          "date": { "$ref": "common.json#/definitions/document_date" },
+          "host": {
+            "type": "string",
+            "enum": ["manufacturer", "distributor", "community"],
+            "description": "Who hosts this copy"
+          },
+          "notes": {
+            "type": "string",
+            "description": "What sets this edition apart from the primary"
+          }
         }
       }
     },
@@ -602,12 +653,24 @@
     },
     "datasheet": {
       "type": ["object", "null"],
-      "description": "Datasheet for a part: the original/manufacturer URL (attribution), alternate hosts, and the CI-managed R2 mirror (docs/datasheet-mirroring.md).",
+      "description": "Datasheet for a part: the original/manufacturer URL (attribution) and what that document says about itself, alternate hosts, other editions, and the CI-managed R2 mirror (docs/datasheet-mirroring.md).",
       "additionalProperties": false,
       "properties": {
         "url": {
           "type": ["string", "null"],
-          "description": "Original/manufacturer datasheet URL (attribution)"
+          "description": "Original/manufacturer datasheet URL (attribution): the maker's newest edition"
+        },
+        "version": {
+          "$ref": "common.json#/definitions/document_version",
+          "description": "Version or revision printed on the linked datasheet"
+        },
+        "language": {
+          "$ref": "common.json#/definitions/document_language",
+          "description": "Language the linked datasheet is written in"
+        },
+        "date": {
+          "$ref": "common.json#/definitions/document_date",
+          "description": "Date printed on the linked datasheet"
         },
         "mirror": {
           "$ref": "common.json#/definitions/datasheet_mirror"
@@ -623,6 +686,9 @@
         },
         "sources": {
           "$ref": "common.json#/definitions/datasheet_sources"
+        },
+        "editions": {
+          "$ref": "common.json#/definitions/datasheet_editions"
         }
       }
     },

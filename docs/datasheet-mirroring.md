@@ -5,8 +5,15 @@ Datasheet PDFs are **not** stored in git. Each entry records:
 - `datasheet.url` — the original URL at the manufacturer/author (attribution;
   the only thing a contributor needs to provide). It must be a **direct PDF**,
   not a product page or an HTML viewer.
-- `datasheet.sources` — optional alternate hosts (`host: manufacturer |
-distributor | community`), tried by the mirror when `url` fails.
+- `datasheet.version`, `datasheet.language`, `datasheet.date` — optional:
+  what the document at `url` prints about itself (CONTRIBUTING.md,
+  "Datasheets").
+- `datasheet.sources` — optional alternate hosts of **the same file**
+  (`host: manufacturer | distributor | community`), tried by the mirror when
+  `url` fails.
+- `datasheet.editions` — optional other editions (older revisions,
+  translations). These are different documents: the mirror neither stores
+  them nor falls back to them. Only the primary is mirrored.
 - `datasheet.mirror` — a CI-managed copy on Cloudflare R2:
 
 ```yaml
@@ -65,8 +72,8 @@ Env: `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET`,
 `tests/unit/mirror-datasheets.test.ts` (`bun run test:unit`) runs the whole CLI
 against a local PDF host and a mock S3 endpoint. It covers uploads, keys,
 content type, the YAML written, the `sources` fallback, failures leaving YAML
-untouched, skipping objects already stored, the storage report and the budget
-stop.
+untouched, `editions` being left alone (never a fallback, never uploaded),
+skipping objects already stored, the storage report and the budget stop.
 
 ## Storage and usage
 

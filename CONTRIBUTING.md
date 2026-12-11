@@ -147,7 +147,7 @@ categories.
 | `notes`                 | One or two sentences: what it is and what sets it apart                     |
 | `aliases`               | Other names it is sold or listed under (search and links use them)          |
 | `images`                | `{file, source, credit, license?}`; see [Adding Images](#adding-images)     |
-| `datasheet`             | `{url, sources?}`; see [Datasheets](#datasheets)                            |
+| `datasheet`             | `{url, version?, language?, date?, …}`; see [Datasheets](#datasheets)       |
 | `price`, `price_source` | See [Prices](#prices)                                                       |
 | `related`               | Links to other entries; see [Links between entries](#links-between-entries) |
 | `other_links`           | Further pages: guides, protocol notes, forum threads                        |
@@ -526,10 +526,52 @@ decoders) record their datasheet as a direct PDF link; CI mirrors it to R2
 
 ```yaml
 datasheet:
-  url: https://manufacturer.example/part.pdf
+  url: https://manufacturer.example/part-v1.4.pdf
+  version: V1.4 # as printed: V1.4 for a version, Rev C for a revision
+  language: zh-CN # BCP 47: en, de, zh-CN, zh-TW; [zh-CN, en] for a bilingual sheet
+  date: '2023-05-08' # printed on the document; '2023-05' or '2023' if that is all it prints
 ```
 
 Check it with `bun run mirror-datasheets --check --only <category>/<id>`.
+
+`url` is the primary datasheet: the maker's newest edition. `version`,
+`language` and `date` say what that document prints about itself, on its
+title page, in its revision table or in its footer. Leave out whatever it
+doesn't print: a file's upload date or a guess from its file name is not the
+document's date. Write a version as `V1.4` and a revision as `Rev C`,
+keeping the number or letter exactly as printed (`V1.0.1`, `Rev 04`); a
+scheme of the maker's own stays as it is (`A.004`).
+
+Other copies go in one of two lists:
+
+```yaml
+datasheet:
+  url: https://manufacturer.example/part-v1.4.pdf
+  version: V1.4
+  language: zh-CN
+  sources: # the same file on another host
+    - url: https://distributor.example/datasheets/part-v1.4.pdf
+      host: distributor # manufacturer, distributor or community
+  editions: # another document: an older revision, a translation
+    - url: https://stripmaker.example/part-en.pdf
+      version: V1.2
+      language: en
+      host: community
+      notes: English translation of the earlier V1.2
+```
+
+- **`sources`** is the same file somewhere else. The mirror downloads from
+  these when `url` fails, so a different revision must not be listed here.
+- **`editions`** is every other edition worth keeping: an older revision
+  (designs in the field were built from it), a translation, the full sheet
+  when the maker's own site carries only a brief. Each takes the same
+  `version`, `language` and `date`, plus `host` and a `notes` line on what
+  sets it apart. Entry pages list them under the primary, and a translation
+  into a language the primary isn't in gets its own link beside it.
+
+When the maker publishes a newer edition, it becomes `url` and the old one
+moves to `editions`. `bun run validate` checks that an edition is not also
+the primary or a source, and that dates and language tags are well formed.
 
 ---
 
@@ -593,8 +635,8 @@ The database uses JSON Schema for validation. Schemas are located in `database/_
 Before submitting:
 
 - Run `bun run validate`: it checks every entry and every `_example.yaml`
-  against its schema, and that each `sources` and `measurements` key names a
-  field the entry has
+  against its schema, that each `sources` and `measurements` key names a
+  field the entry has, and that each `datasheet` block is consistent
 - Check that URLs are valid and accessible
 - Confirm the entry appears correctly on the site
 

@@ -33,6 +33,14 @@ How to write values (units, ranges, lists, `_notes`, directions) is in
 key names a field the entry has, and that each measured value fits its
 field's schema. Unresolved link names are reported as warnings.
 
+Some rules span fields, which JSON Schema can't say, so they live in code
+beside what renders the field. `datasheet` blocks are the example
+(`app/lib/datasheet.ts` `checkDatasheet`): a link in `editions` (another
+revision or translation) may not also be the primary `url`, the mirror or
+one of `sources` (the same file on another host); an edition must say how it
+differs; a `language` tag must have a name in that file's `LANGUAGE_NAMES`;
+a `date` must be a real day, not in the future.
+
 ## Changing a schema
 
 Change the entries with it, in the same commit:

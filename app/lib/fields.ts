@@ -215,6 +215,9 @@ const LABEL_OVERRIDES: Record<string, string> = {
   'data.max_per_string': 'Max pixels per string',
   'color.order': 'Color order',
   'datasheet.url': 'Datasheet',
+  'datasheet.version': 'Datasheet version',
+  'datasheet.language': 'Datasheet language',
+  'datasheet.date': 'Datasheet date',
   'datasheet.third_party_testing': 'Third-party testing',
   'links.product': 'Product page',
   'links.url': 'Website',
@@ -313,6 +316,7 @@ const SKIPPED_PATHS = [
   /^measurements$/, // measured values, shown beside the field they measure
   /^datasheet\.mirror(\.|$)/,
   /^datasheet\.sources$/,
+  /^datasheet\.editions$/, // listed on entry pages (app/lib/datasheet.ts)
   /(^|\.)source$/,
 ];
 

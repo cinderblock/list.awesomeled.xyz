@@ -19,6 +19,10 @@ datasheet:
     retrieved: '2026-11-28'
     source: https://web.archive.org/web/20221004071646id_/http://titanmec.com/index.php/en/project/download/id/672.html
   sources:
+    - url: https://www.lcsc.com/datasheet/C20622179.pdf
+      host: distributor
+      notes: LCSC C20622179, TM1812(TA1515), Chinese V1.6
+  editions:
     - url: https://media.ledyi.com/tm1812-datasheet_6ef0c9a77a3a4c46a743ccc71fea5742267b75eb1a8bb3ddd20854bc6f5df778.pdf
       host: community
       notes: LEDYi copy of the English V1.4
@@ -28,9 +32,6 @@ datasheet:
     - url: https://www.ledyilighting.com/wp-content/uploads/2025/02/TM1812-datasheet.pdf
       host: community
       notes: Same LEDYi copy, older upload path
-    - url: https://www.lcsc.com/datasheet/C20622179.pdf
-      host: distributor
-      notes: LCSC C20622179, TM1812(TA1515), Chinese V1.6
 electrical:
   output_voltage: 24V
   output_voltage_notes: 24V recommended maximum (V1.4 features '24V output port voltage endurance'); 30V absolute maximum, which the V1.6 feature list quotes

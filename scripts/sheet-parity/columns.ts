@@ -361,7 +361,11 @@ export const COLUMNS: Record<string, ColumnSpec[]> = {
     col('NOTES', text, ['notes', 'technical_notes']),
     col('3rd Party Testing', url, ['datasheet.third_party_testing']),
     col('Original Manufacturer', text, ['creator', 'manufacturers']),
-    col('Datasheet URL', url, ['datasheet.url', 'datasheet.sources[].url']),
+    col('Datasheet URL', url, [
+      'datasheet.url',
+      'datasheet.sources[].url',
+      'datasheet.editions[].url',
+    ]),
     col('Other Links', url, ['other_links'], {
       note: 'Cell text is the linked page title; the hyperlink is the data',
     }),
@@ -396,7 +400,11 @@ export const COLUMNS: Record<string, ColumnSpec[]> = {
     col('Release Year', num, ['release_year']),
     col('NOTES', text, ['notes', 'technical_notes']),
     col('3rd Party Testing', url, ['datasheet.third_party_testing']),
-    col('Datasheet URL', url, ['datasheet.url', 'datasheet.sources[].url']),
+    col('Datasheet URL', url, [
+      'datasheet.url',
+      'datasheet.sources[].url',
+      'datasheet.editions[].url',
+    ]),
     col('Other Links', url, ['other_links'], {
       note: 'Cell text is the linked page title; the hyperlink is the data',
     }),

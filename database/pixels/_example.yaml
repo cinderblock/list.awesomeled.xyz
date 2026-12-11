@@ -19,7 +19,16 @@ data:
   pixel_size_bits: 24 # pixel_rate_max is derived from bitrate / pixel_size_bits
   backup_line: false
 datasheet:
-  url: https://example.com/ex2812b.pdf
+  url: https://example.com/ex2812b.pdf # the maker's newest edition, a direct PDF
+  version: V1.1 # as printed on the document
+  language: en
+  date: '2021-07' # as printed: a day, a month or a year
+  editions: # older revisions and translations (see pixel-ics/_example.yaml)
+    - url: https://example.com/ex2812b-v1.0.pdf
+      version: V1.0
+      language: en
+      date: '2019'
+      host: manufacturer
 electrical:
   led_voltage: 5V
   supply_voltage: 5V # the built-in driver's VCC / VDD

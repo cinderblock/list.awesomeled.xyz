@@ -38,6 +38,15 @@ import { ImageViewer } from '~/components/entry/ImageViewer';
 import { pageMeta } from '~/lib/meta';
 import { entrySeo } from '~/lib/seo.server';
 import { LinkRecord, UrlText } from '~/components/entry/LinkRecord';
+import { DatasheetEditions } from '~/components/entry/DatasheetEditions';
+import {
+  editionLabel,
+  editionRows,
+  languageShortLabel,
+  languagesOf,
+  translations,
+  type Datasheet,
+} from '~/lib/datasheet';
 import { asLinkRecord } from '~/lib/url-label';
 import { humanizeKey } from '~/lib/fields';
 import { TIER_LABELS, tierRank, type Tier } from '~/lib/tiers';
@@ -219,14 +228,15 @@ function getEntryLinks(
     add(links.mouser, 'Mouser', ShoppingCart);
     add(links.mirror, 'Mirror', Globe);
   }
-  const datasheet = entry.datasheet as
-    | {
-        url?: string;
-        mirror?: { url?: string; retrieved?: string };
-        sources?: { url?: string; host?: string; notes?: string }[];
-      }
-    | undefined;
+  const datasheet = entry.datasheet as Datasheet | undefined;
   if (datasheet && typeof datasheet === 'object') {
+    // "Datasheet", or "Datasheet (Chinese)" when the maker's sheet isn't in
+    // English, so nobody opens it expecting to read it
+    const languages = languagesOf(datasheet.language);
+    const primaryLabel =
+      languages.length > 0 && !languages.includes('en')
+        ? `Datasheet (${languageShortLabel(datasheet.language)})`
+        : 'Datasheet';
     // Our R2 copy (scripts/mirror-datasheets.ts). When the original is dead,
     // it replaces the Wayback guess, unless an explicit archive was curated.
     const mirror = typeof datasheet.mirror?.url === 'string' ? datasheet.mirror.url : undefined;
@@ -239,14 +249,26 @@ function getEntryLinks(
       seen.add(mirror);
       out.push({
         url: mirror,
-        label: 'Datasheet (archived)',
+        label: `${primaryLabel} (archived)`,
         icon: Archive,
         deadOriginal: dead.url,
         note: mirrorNote,
       });
     } else {
-      add(datasheet.url, 'Datasheet', FileText);
+      add(datasheet.url, primaryLabel, FileText);
       add(mirror, 'Datasheet (mirror)', FileText, mirrorNote);
+    }
+    // A translation sits beside the primary; the other editions are listed in
+    // the Datasheet section
+    for (const edition of translations(datasheet)) {
+      add(
+        edition.url,
+        `Datasheet (${languageShortLabel(edition.language)})`,
+        FileText,
+        [editionLabel({ version: edition.version, date: edition.date }), edition.notes]
+          .filter(Boolean)
+          .join('. ')
+      );
     }
     if (Array.isArray(datasheet.sources)) {
       for (const s of datasheet.sources) {
@@ -318,6 +340,18 @@ const SECTION_ORDER = [
   'pricing',
   'datasheet',
 ];
+
+// Parts of the `datasheet` block shown as links and as the editions list, not
+// as rows of the Datasheet card
+const DATASHEET_LINK_KEYS = new Set([
+  'url',
+  'version',
+  'language',
+  'date',
+  'mirror',
+  'sources',
+  'editions',
+]);
 
 // Keys handled specially (not rendered as Overview rows or group cards)
 const SKIP_KEYS = new Set([
@@ -468,6 +502,12 @@ export default function EntryPage({ loaderData }: Route.ComponentProps) {
   let notes: string | null = null;
   const lists: [string, string[]][] = []; // technical_notes, datasheet_discrepancies
   let variants: Record<string, unknown>[] | null = null;
+  const editions = editionRows(entry.datasheet);
+  // An edition whose link is dead opens its archived copy
+  const archivedCopy = (url: string) => {
+    const dead = deadLinks.get(url);
+    return dead ? (dead.archive ?? waybackUrl(url)) : undefined;
+  };
 
   for (const [key, value] of Object.entries(entry)) {
     if (SKIP_KEYS.has(key)) continue;
@@ -495,12 +535,13 @@ export default function EntryPage({ loaderData }: Route.ComponentProps) {
     if (isGroup(value)) {
       // The datasheet, its mirror and its alternate hosts are all in the links
       // bar (source notes in their tooltips). As raw URLs and nested grids in a
-      // narrow card they were noise; the card keeps the rest.
+      // narrow card they were noise; the card lists the editions
+      // (DatasheetEditions) and keeps the rest.
       if (key === 'datasheet') {
         const rest = Object.fromEntries(
-          Object.entries(value).filter(([k]) => !['url', 'mirror', 'sources'].includes(k))
+          Object.entries(value).filter(([k]) => !DATASHEET_LINK_KEYS.has(k))
         );
-        if (isGroup(rest)) groups.push([key, rest]);
+        if (isGroup(rest) || editions.length > 0) groups.push([key, rest]);
         continue;
       }
       groups.push([key, value]);
@@ -669,16 +710,20 @@ export default function EntryPage({ loaderData }: Route.ComponentProps) {
 
         {groups.map(([key, group]) => (
           <Section key={key} title={humanize(key)}>
-            <KeyValueGrid
-              entries={Object.entries(group).filter(([, v]) => v != null)}
-              categoryPath={category.path}
-              filterableFields={filterableFields}
-              connectorNames={connectorNames}
-              nameLinks={nameLinks}
-              sources={fieldSources}
-              measurements={fieldMeasurements}
-              pathPrefix={key}
-            />
+            {key === 'datasheet' && <DatasheetEditions rows={editions} archived={archivedCopy} />}
+            {/* A Datasheet card can be its editions and nothing else */}
+            {Object.values(group).some((v) => v != null) && (
+              <KeyValueGrid
+                entries={Object.entries(group).filter(([, v]) => v != null)}
+                categoryPath={category.path}
+                filterableFields={filterableFields}
+                connectorNames={connectorNames}
+                nameLinks={nameLinks}
+                sources={fieldSources}
+                measurements={fieldMeasurements}
+                pathPrefix={key}
+              />
+            )}
           </Section>
         ))}
 

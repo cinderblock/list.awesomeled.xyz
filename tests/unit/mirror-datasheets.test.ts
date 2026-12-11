@@ -12,7 +12,12 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'fs'
 import { tmpdir } from 'os';
 import { join, resolve } from 'path';
 import { parse } from 'yaml';
-import { insertMirrorBlock, isPdf, type Mirror } from '../../scripts/mirror-datasheets';
+import {
+  findCandidates,
+  insertMirrorBlock,
+  isPdf,
+  type Mirror,
+} from '../../scripts/mirror-datasheets';
 
 const MIRROR: Mirror = {
   url: 'https://assets.example/datasheets/pixels/ws2812-0123abcd.pdf',
@@ -82,6 +87,54 @@ describe('insertMirrorBlock', () => {
     const data = parse(insertMirrorBlock(yaml, MIRROR));
     expect(data.datasheet.mirror.url).toBe(MIRROR.url);
     expect(data.price).toBe(1);
+  });
+
+  test('goes after the facts about the primary; other editions are left alone', () => {
+    const yaml = [
+      'name: TM1814',
+      'datasheet:',
+      '  url: https://maker.example/tm1814-zh.pdf',
+      '  version: V1.2',
+      '  language:',
+      '    - zh-CN',
+      '    - en',
+      "  date: '2019-03'",
+      '  sources:',
+      '    - url: https://shop.example/tm1814-zh.pdf',
+      '      host: distributor',
+      '  editions:',
+      '    - url: https://strips.example/tm1814-en.pdf',
+      '      version: V1.0',
+      '      language: en',
+      '      host: community',
+      'electrical:',
+      '  supply_voltage: 5V',
+      '',
+    ].join('\n');
+    const out = insertMirrorBlock(yaml, MIRROR);
+    const data = parse(out);
+    expect(Object.keys(data.datasheet)).toEqual([
+      'url',
+      'version',
+      'language',
+      'date',
+      'mirror',
+      'sources',
+      'editions',
+    ]);
+    expect(data.datasheet.mirror).toEqual(MIRROR);
+    // Nothing but the six mirror lines was added
+    const added = out.split('\n').filter((line) => !yaml.split('\n').includes(line));
+    expect(added.map((line) => line.trim().split(':')[0])).toEqual([
+      'mirror',
+      'url',
+      'sha256',
+      'retrieved',
+      'source',
+    ]);
+    // Replacing it later touches nothing else either
+    const again = insertMirrorBlock(out, { ...MIRROR, retrieved: '2026-12-10' });
+    expect(again.replace("'2026-12-10'", "'2026-11-18'")).toBe(out);
   });
 
   test('refuses flow-style or missing datasheet blocks', () => {
@@ -210,6 +263,79 @@ async function withFixture(
     rmSync(dir, { recursive: true, force: true });
   }
 }
+
+// Other editions (datasheet.editions) are different documents from the one at
+// datasheet.url: the mirror neither stores them nor falls back to them.
+const editionYaml = (base: string, primary: string) =>
+  [
+    'name: Editions',
+    'datasheet:',
+    `  url: ${base}/${primary}`,
+    '  version: V1.2',
+    '  language: zh-CN',
+    '  editions:',
+    `    - url: ${base}/alt.pdf`,
+    '      version: V1.0',
+    '      language: en',
+    '      host: community',
+    '      notes: English translation',
+    'price: 1',
+    '',
+  ].join('\n');
+
+describe('mirror-datasheets and other editions', () => {
+  test('an edition is not a fallback for the primary', async () => {
+    await withFixture({}, async ({ dir, pixels, base, puts, run }) => {
+      writeFileSync(join(pixels, 'dead-primary.yaml'), editionYaml(base, 'dead.pdf'));
+      const candidate = findCandidates(join(dir, 'database')).find((c) => c.id === 'dead-primary');
+      expect(candidate).toMatchObject({ url: `${base}/dead.pdf`, fallbacks: [] });
+
+      // The edition downloads fine, but it is not the primary document
+      const res = await run({}, '--only', 'pixels/dead-primary');
+      expect(res.code).toBe(0);
+      expect(puts).toEqual([]);
+      expect(readFileSync(join(pixels, 'dead-primary.yaml'), 'utf-8')).toBe(
+        editionYaml(base, 'dead.pdf')
+      );
+      expect(readFileSync(join(dir, 'summary.md'), 'utf-8')).toContain(
+        ':warning: `pixels/dead-primary` failed'
+      );
+    });
+  });
+
+  test('the primary is mirrored once and the editions block is untouched', async () => {
+    await withFixture({}, async ({ pixels, base, puts, run }) => {
+      const before = editionYaml(base, 'ok.pdf');
+      writeFileSync(join(pixels, 'both.yaml'), before);
+      const res = await run({}, '--only', 'pixels/both');
+      expect(res.code).toBe(0);
+      expect(puts.map((p) => p.path)).toEqual([`/bucket/${key('both')}`]);
+
+      const after = readFileSync(join(pixels, 'both.yaml'), 'utf-8');
+      const data = parse(after);
+      expect(data.datasheet.mirror).toMatchObject({ sha256: SHA, source: `${base}/ok.pdf` });
+      expect(data.datasheet.mirror.fetched_from).toBeUndefined();
+      expect(data.datasheet.editions).toEqual(parse(before).datasheet.editions);
+      // Only the mirror block was added, after the facts about the primary
+      expect(
+        after
+          .split('\n')
+          .filter((line) => !/^ {2}mirror:|^ {4}(url|sha256|retrieved|source):/.test(line))
+      ).toEqual(before.split('\n'));
+      expect(Object.keys(data.datasheet)).toEqual([
+        'url',
+        'version',
+        'language',
+        'mirror',
+        'editions',
+      ]);
+
+      // Mirrored: the next run has nothing to do for it, editions or not
+      const dry = await run({}, '--dry-run', '--only', 'pixels/both');
+      expect(dry.out).toContain('0 datasheet(s) to mirror');
+    });
+  });
+});
 
 describe('mirror-datasheets CLI (mock R2)', () => {
   test('uploads, falls back to sources, skips stored objects, reports storage', async () => {

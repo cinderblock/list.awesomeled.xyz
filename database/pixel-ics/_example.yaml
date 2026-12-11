@@ -18,7 +18,19 @@ data:
   pixel_size_bits: 24 # pixel_rate_max is derived from bitrate / pixel_size_bits
   backup_line: false
 datasheet:
-  url: https://example.com/ex2811.pdf
+  url: https://example.com/ex2811-v1.4.pdf # the maker's newest edition, a direct PDF
+  version: V1.4 # V1.4 or Rev C, number as printed; leave out what the document doesn't print
+  language: zh-CN # BCP 47; a list ([zh-CN, en]) for a bilingual sheet
+  date: '2023-05-08' # the date printed on it, or '2023-05' / '2023'
+  sources: # the same file on another host
+    - url: https://shop.example.com/datasheets/ex2811-v1.4.pdf
+      host: distributor # manufacturer, distributor or community
+  editions: # other documents: older revisions and translations
+    - url: https://strips.example.com/ex2811-en.pdf
+      version: V1.2
+      language: en
+      host: community
+      notes: English translation of the earlier V1.2 # what sets it apart
 electrical:
   output_voltage: 12V # highest LED-side voltage (Vds max)
   supply_voltage: 5V
