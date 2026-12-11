@@ -1,0 +1,116 @@
+name: SJ1221
+creator:
+  name: Shenzhen Shiji Lighting
+  url: https://www.shiji-led.com
+notes: 12-bit RGB driver with a backup data input and a 4-bit current setting per channel, from Shiji Lighting; its documents carry UCS5603A and UCS5603B labels for the two current grades
+aliases:
+  - SJ1221A
+  - SJ1221B
+color:
+  channel_bits: 12
+  brightness_control:
+    bits: 4
+    method: current
+    scope: per_channel
+    notes: 16 constant-current steps per colour, sent once per frame in the work code ahead of the pixel data
+  pwm_frequency: 2kHz
+data:
+  type: UCS5603
+  clocked: false
+  channels: 3
+  bitrate: 800kHz
+  bitrate_notes: The protocol document sets a 1.25 us bit (800K); the datasheet quotes 770K/s for the chip's data ports
+  pixel_size_bits: 36
+  backup_line: true
+datasheet:
+  url: https://github.com/FastLED/FastLED/files/1865670/SJ1221.IC.CHIP.DATASHEET.pdf # Shenzhen Shiji Lighting '3 CH 4096 gray Dual signal LED driver IC SJ1221' (English, 13 pages, 2017); attached to FastLED issue 589, not on shiji-led.com today
+  sources:
+    - url: https://github.com/FastLED/FastLED/files/1865669/SJ1221.control.protocol.pdf
+      host: community
+      notes: "'SJ1221 Control protocol' (English, 5 pages, 2017): work code, 36-bit frame, timing and channel-test code; attached to the same FastLED issue"
+electrical:
+  output_voltage: 30V
+  supply_voltage: 3-6V
+  supply_voltage_notes: Logic supply VDD, 5.5 V nominal, from a built-in 5 V regulator; the application diagrams cover 5 V and 12 V supplies
+  gpio:
+    notes: 'VIH 0.7 x VDD, VIL 0.3 x VDD'
+  max_current: 48mA
+  max_current_notes: SJ1221B; the SJ1221A tops out at 24mA
+  current_programmable: true
+  current_range: 1.5-24mA (SJ1221A) or 3-48mA (SJ1221B), 16 steps per channel
+other_links:
+  - https://github.com/FastLED/FastLED/issues/589
+physical:
+  packages:
+    - SOP-8
+related:
+  - type: compatible
+    ref: pixel-ics/ucs5603
+    notes: "Shiji's SJ1221 documents use UCS5603A / UCS5603B labels for the two current grades, and Falcon files the UCS5603 under its SJ1221 pixel type"
+    source:
+      url: https://github.com/FastLED/FastLED/files/1865669/SJ1221.control.protocol.pdf
+      retrieved: '2026-12-10'
+      notes: "Current table in 'SJ1221 CH current setting data': '1.5mA-24mA(SJ1221A) ... 3mA-48mA(UCS5603B)', columns headed 'UCS5603A' and 'UCS5603B'. The SJ1221 datasheet's test conditions read 'RGB-UCS5603A' / 'RGB-UCS5603B' and its constant-current section says 'UCS5603 output current is not affected'."
+sources:
+  creator:
+    url: https://github.com/FastLED/FastLED/files/1865670/SJ1221.IC.CHIP.DATASHEET.pdf
+    retrieved: '2026-12-10'
+    notes: "Header on every page: Shiji Lighting logo, 'Shenzhen Shiji Lighting Co., Ltd'; footer 'Web: www.shiji-led.com Email: contact@shiji-led.com'"
+  aliases:
+    url: https://github.com/FastLED/FastLED/files/1865670/SJ1221.IC.CHIP.DATASHEET.pdf
+    retrieved: '2026-12-10'
+    notes: "Two current grades: 'SJ1221A: 1.5mA-24mA ... the default power of 18mA', 'SJ1221B: 3mA-48mA ... power-on default current 36mA'"
+  data.type:
+    url: https://github.com/FastLED/FastLED/files/1865669/SJ1221.control.protocol.pdf
+    retrieved: '2026-12-10'
+    notes: "Frame: reset (>250 us low), a work code of four 12-bit all-ones words, '000000000001', a low 'W time' of one 12-bit slot and the 4-bit currents R3-R0 G3-G0 B3-B0, then 36 bits per pixel 'R11 ... R0 G11 ... G0 B11 ... B0', high bit first. T0H 0.35 us, T1H 0.7 us, period 1.25 us. The document's own current table is headed UCS5603A / UCS5603B, the part that defines this family."
+  data.channels:
+    url: https://github.com/FastLED/FastLED/files/1865670/SJ1221.IC.CHIP.DATASHEET.pdf
+    retrieved: '2026-12-10'
+    notes: "Title '3 CH 4096 gray Dual signal LED driver IC SJ1221'; pins OUTR, OUTG, OUTB"
+  data.bitrate:
+    url: https://github.com/FastLED/FastLED/files/1865669/SJ1221.control.protocol.pdf
+    retrieved: '2026-12-10'
+    notes: "'When time cycle=1.25uS, transmit frequency is 800K'. Datasheet: 'SJ1221 data transmission frequency 770K / s', pins labelled 770K, 'Data transfer rate Fd 800 Kbps' (min)"
+  data.pixel_size_bits:
+    url: https://github.com/FastLED/FastLED/files/1865669/SJ1221.control.protocol.pdf
+    retrieved: '2026-12-10'
+    notes: "'frame data: send high bits first, in R-G-B sequence', '36 bits data' table. Datasheet: 'After receiving the 36-bit data, the DO port will forward the data'"
+  data.backup_line:
+    url: https://github.com/FastLED/FastLED/files/1865670/SJ1221.IC.CHIP.DATASHEET.pdf
+    retrieved: '2026-12-10'
+    notes: "Pin 7 FDIN 'Assist display data input'; 'SJ1221 uses dual-channel input breakpoint resume function'"
+  color.channel_bits:
+    url: https://github.com/FastLED/FastLED/files/1865670/SJ1221.IC.CHIP.DATASHEET.pdf
+    retrieved: '2026-12-10'
+    notes: "'RGB output port can achieve 4096 gray level, port refresh rate 2K'"
+  color.brightness_control:
+    url: https://github.com/FastLED/FastLED/files/1865669/SJ1221.control.protocol.pdf
+    retrieved: '2026-12-10'
+    notes: "'R3R2R1R0: red 16 current (4 bits)', likewise green and blue; '[bit3~bit0] is setting OUTR, OUTG, OUTB output Constant current value', table of 16 values"
+  color.pwm_frequency:
+    url: https://github.com/FastLED/FastLED/files/1865670/SJ1221.IC.CHIP.DATASHEET.pdf
+    retrieved: '2026-12-10'
+    notes: "'port refresh rate 2K'; 'the signal cycle in about 0.5 ms'"
+  electrical.output_voltage:
+    url: https://github.com/FastLED/FastLED/files/1865670/SJ1221.IC.CHIP.DATASHEET.pdf
+    retrieved: '2026-12-10'
+    notes: "'chip VDD built-in 5V regulator, the output port voltage up to 30V'; maximum rating, output port withstand voltage 30 V"
+  electrical.supply_voltage:
+    url: https://github.com/FastLED/FastLED/files/1865670/SJ1221.IC.CHIP.DATASHEET.pdf
+    retrieved: '2026-12-10'
+    notes: 'Recommended working range: logic supply voltage Vdd 3 / 5.5 / 6 V (min / normal / max); maximum rating 6.5 V'
+  electrical.max_current:
+    url: https://github.com/FastLED/FastLED/files/1865670/SJ1221.IC.CHIP.DATASHEET.pdf
+    retrieved: '2026-12-10'
+    notes: "'Each color constant current value setting' table: 16 steps, SJ1221A 1.5-24 mA (1.5 mA steps), SJ1221B 3-48 mA (3 mA steps)"
+  physical.packages:
+    url: https://github.com/FastLED/FastLED/files/1865670/SJ1221.IC.CHIP.DATASHEET.pdf
+    retrieved: '2026-12-10'
+    notes: "'PIN MAP SOP8': OUTR, OUTG, OUTB, DOUT, DIN, GND, FDIN, VDD"
+technical_notes:
+  - Powers up with R, G and B at 50% gray (18mA on the SJ1221A, 36mA on the SJ1221B)
+  - 'Every frame starts with a work code that carries the three 4-bit current settings; a controller feeding the backup input (FDIN) of the first chip sends one extra 36-bit word between the work code and the pixel data'
+  - The low time between any two codes inside a frame must stay under 50 us
+  - 'A channel-test code lights red when only the main input receives it, green when only the backup input does, and red + green for both, at 25% brightness'
+  - The datasheet gives 700 pixels at 30 frames/s and 350 at 60 frames/s
