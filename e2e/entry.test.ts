@@ -34,3 +34,90 @@ test.describe('Entry page', () => {
     }
   });
 });
+
+// Datasheet editions (app/lib/datasheet.ts): the primary document and the
+// other revisions and translations kept beside it. Which parts have which
+// editions is the database's business; these two are long-standing cases.
+test.describe('Datasheet editions', () => {
+  test('the Datasheet section lists the editions, primary first', async ({ page }) => {
+    // WS2811: WorldSemi's current sheet, plus the original one on Adafruit
+    await gotoReady(page, '/pixel-ics/ws2811');
+    const list = page.getByRole('list', { name: 'Datasheet editions' });
+    const rows = list.getByRole('listitem');
+    expect(await rows.count()).toBeGreaterThan(1);
+
+    // Only the first is the primary, and it is the document the hero links
+    await expect(list.locator('.datasheet-edition-primary')).toHaveCount(1);
+    await expect(rows.first().locator('.datasheet-edition-primary')).toHaveText('Primary');
+    const primary = rows.first().locator('.datasheet-edition-link');
+    const hero = page.locator('.entry-links a', { hasText: /^Datasheet$/ });
+    expect(await primary.getAttribute('href')).toBe(await hero.getAttribute('href'));
+
+    // It is named for what the document says about itself: a version, a
+    // language, and a date written YYYY-MM-DD (or a month, or a year)
+    const label = (await primary.innerText()).trim();
+    expect(label).toMatch(/^V[\d.]+ · English · \d{4}(-\d{2}(-\d{2})?)?$/);
+
+    // Every edition opens a document in a new tab and says where it is hosted
+    for (const row of await rows.all()) {
+      const link = row.locator('.datasheet-edition-link');
+      await expect(link).toHaveAttribute('href', /^https?:\/\//);
+      await expect(link).toHaveAttribute('target', '_blank');
+      await expect(row.locator('.datasheet-edition-where')).not.toBeEmpty();
+    }
+    // The other editions say who hosts the copy
+    await expect(rows.nth(1).locator('.entry-link-record-host')).toHaveText(
+      /^(manufacturer|distributor|community)$/
+    );
+  });
+
+  test('a translation is linked beside a primary in another language', async ({ page }) => {
+    // TM1814: Titan Micro published it in Chinese; strip makers translated it
+    await gotoReady(page, '/pixel-ics/tm1814');
+    const links = page.locator('.entry-links');
+    await expect(links.getByRole('link', { name: 'Datasheet (Chinese)' })).toBeVisible();
+    const english = links.getByRole('link', { name: 'Datasheet (English)' });
+    await expect(english).toHaveCount(1);
+
+    const rows = page.getByRole('list', { name: 'Datasheet editions' }).getByRole('listitem');
+    await expect(rows.first()).toContainText('Chinese (Simplified)');
+    await expect(rows.first()).toContainText('Our copy');
+    // The translation in the hero is the first English edition in the list
+    const firstEnglish = rows.filter({ hasText: 'English' }).first();
+    expect(await firstEnglish.locator('.datasheet-edition-link').getAttribute('href')).toBe(
+      await english.getAttribute('href')
+    );
+  });
+
+  test('the list fits a phone, in light and dark', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 800 });
+    await gotoReady(page, '/pixel-ics/tm1814');
+    const list = page.getByRole('list', { name: 'Datasheet editions' });
+    await list.scrollIntoViewIfNeeded();
+    for (const theme of ['light', 'dark']) {
+      await page.evaluate((name) => {
+        document.documentElement.classList.remove('light', 'dark');
+        document.documentElement.classList.add(name);
+      }, theme);
+      await expect
+        .poll(() => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), {
+          message: theme,
+        })
+        .toBeLessThanOrEqual(0);
+      // No row is wider than its card, and the text stands out from the card
+      const fits = await list.evaluate((ul) => {
+        const card = ul.closest('.detail-section')!.getBoundingClientRect();
+        return [...ul.querySelectorAll('li')].every((li) => {
+          const box = li.getBoundingClientRect();
+          return box.left >= card.left && box.right <= card.right + 0.5;
+        });
+      });
+      expect(fits, theme).toBe(true);
+      const [text, card] = await list.evaluate((ul) => [
+        getComputedStyle(ul.querySelector('.datasheet-edition-notes')!).color,
+        getComputedStyle(ul.closest('.detail-section')!).backgroundColor,
+      ]);
+      expect(text, theme).not.toBe(card);
+    }
+  });
+});
