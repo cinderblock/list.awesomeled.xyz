@@ -42,7 +42,9 @@ written back into ISSUES.md.
        was applied.
 4. [x] Apply the children's findings, one commit per entry.
 5. [x] ISSUES.md: every item marked fixed, or left with what was searched.
-6. [ ] **(current)** Checks, rebase, push to master in batches; confirm CI.
+6. [x] Checks, rebase, push to master in batches; confirm CI. Pushed as
+       `b1fa6307..69bbe93e`; "Test, Build, and Deploy" succeeded on
+       `69bbe93e` (run 48772476240).
 
 ## Findings / gotchas
 
@@ -87,6 +89,12 @@ written back into ISSUES.md.
   none of the vocabulary's protocols (SD card, own app, video, private
   serial). The schema cannot say "checked, none": an empty list reads as
   missing.
+- **A data fix can break e2e.** `e2e/basic.test.ts` asserts SK9822's
+  datasheet PWM by value; correcting it to 4.6 kHz failed master's e2e job
+  ("unexpected value \"Datasheet4.6kHz\"") until the test was updated in
+  `69bbe93e`. Run `bun run test:e2e` before pushing a value a test names.
+  Locally the suite needs `--workers=1` to be trusted: ten unrelated tests
+  failed under parallel load and all passed serially.
 - gledopto.com and malighting.com need `curl --compressed`; without it the
   body comes back unreadable and a quote check falsely fails.
   lightfactory.net and pharoscontrols.com drop curl connections that send
