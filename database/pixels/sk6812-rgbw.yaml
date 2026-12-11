@@ -5,6 +5,7 @@ notes: 4-channel (RGB + dedicated white) version of the SK6812; a distinct part 
 aliases:
   - SK6812W
   - SKC6812RGBW
+  - SK6812GRBW
 color:
   order: GRBW
   channel_bits: 8
@@ -72,8 +73,22 @@ sources:
     retrieved: '2026-11-18'
     notes: "The YAML's datasheet: Opsco SK6812RGBW specification Rev."
   aliases:
-    url: https://github.com/vanvught/rpidmx512/blob/master/lib-pixel/include/pixeltype.h
-    retrieved: '2026-11-18'
-    notes: "SK6812W: Orange Pi DMX (drive-libraries/orange-pi-dmx, which lists 'SK6812W' in supported_ics) defines it as the 4-channel RGBW SK6812 type."
+    - url: https://github.com/vanvught/rpidmx512/blob/master/lib-pixel/include/pixeltype.h
+      retrieved: '2026-11-18'
+      notes: "SK6812W: Orange Pi DMX (drive-libraries/orange-pi-dmx, which lists 'SK6812W' in supported_ics) defines it as the 4-channel RGBW SK6812 type."
+    - url: https://smartshow.lighting/wp-content/uploads/2025/10/Pro-ONE-User-Guide-FW-V2.0.pdf
+      retrieved: '2026-12-11'
+      notes: "SK6812GRBW: SmartShow Pro ONE User Guide FW V2.0, 'Default Pixel Type': 'Note that some of the pixels have a different colour order, number of colour emitters ... One-Wire Pixel options: GS8208, SK6812GRB, SK6812GRBW, SK6812GRB+W*, UCS2903, UCS2904 ... Any pixels marked '+W' means that the white(fourth) pixel element is interpolated from the RGB components'; the suffix is the colour order, GRBW being the 4-emitter SK6812"
+  variants:
+    - url: https://www.normandled.com/upload/202005/SK6812RGBWP8%20LED%20Datasheet.pdf
+      retrieved: '2026-12-11'
+      notes: "SK6812RGBWP8: SPC / SK6812RGBXP8-XX Rev. No. 04 (2019-01-02), Normand's edition: 'SK6812RGBWP8 is a smart LED control circuit and light emitting circuit in one controlled LED source, which has the shape of a 5050 LED chip'; product naming 'SK 6812RGBX-P8-XX': 'R/G/B:9MA current version', 'W:18MA current version'; pins VSS, DOUT, DIN, VDD, OUTR, OUTG, OUTB, OUTW; 'The data structure of 32bit' R7...R0 G7...G0 B7...B0 W7...W0, 'in order to send data (R7 - R6 - ...... ..W0)'"
+    - url: https://www.opscoled.com/en/product/details.html?id=20
+      retrieved: '2026-12-11'
+      notes: "SK6812RGBWP8: Opsco product page: 'Within built SK6812(SK6818) IC 5050RGB(RGBW) SMD LED, 8PIN, It not only have the function of SOP8 IC, but also is a single led, collocate 5050RGB (RGBW), used in 12V (a P8, with 2 RGB (RGBW)), 24V (a P8, with 5 RGB (RGBW)) marquee'"
 technical_notes:
   - 32 bits per pixel (8 per channel including white), so runs update ~25% slower than RGB SK6812 strings of the same length
+variants:
+  - name: SK6812RGBWP8
+    suffix: P8
+    differences: '8-pin 5050 package that also brings out the four driver outputs (OUTR, OUTG, OUTB, OUTW), so one LED can drive plain RGBW LEDs in series on 12V or 24V; its datasheet gives the data order as R, G, B, W'
