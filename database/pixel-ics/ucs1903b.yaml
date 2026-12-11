@@ -1,0 +1,121 @@
+name: UCS1903B
+creator: Lianxinke Microelectronics
+notes: Constant-current revision of the UCS1903 with outputs preset to 17mA, 1.5kHz PWM and a single 800 kbps data rate (pin 7, the UCS1903's speed-select SET pin, is not connected)
+color:
+  channel_bits: 8
+  pwm_frequency: 1.5kHz
+  pwm_frequency_notes: Scan frequency in the feature list; the function description gives the output period as about 0.6 ms
+data:
+  type: UCS1903
+  clocked: false
+  channels: 3
+  bitrate: 800kHz
+  pixel_size_bits: 24
+  backup_line: false
+datasheet:
+  url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS1903B.pdf # '3 通道LED 恒流驱动电路 UCS1903B' (7 pages, maker not named); copy on the distributor icdemi.com (深圳市通络科技); maker (szucs.cn) hosts no PDFs
+  version: V2.2
+  language: zh-CN
+  date: '2012-03-25'
+electrical:
+  output_voltage: 24V
+  output_voltage_notes: Rated port withstand voltage in the VER2.2 datasheet, 30V absolute maximum; the maker's product table now lists 18V
+  supply_voltage: 4.5-5.5V
+  supply_voltage_notes: Range the electrical parameters are specified at; the recommended-range table gives VDD 6V typical, and the absolute maximum is 6-7V
+  gpio:
+    min: 3.5V
+    max: 5.5V
+    notes: VIH 0.7×VDD (3.5V at VDD 5V); logic input up to VDD+0.5V
+  max_current: 17mA
+  max_current_notes: Preset constant current, no setting pin; ±1.5% between channels, ±3% between chips
+  current_programmable: false
+  quiescent_current: 1mA
+physical:
+  packages:
+    - SOP-8
+    - DIP-8
+related:
+  - type: variant
+    ref: pixel-ics/ucs1903
+    notes: Revision of the UCS1903 with regulated 17mA outputs and a higher PWM rate; it keeps the 24-bit frame but drops the 400 kbps low-speed mode
+    source:
+      url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS1903B.pdf
+      retrieved: '2026-12-11'
+      notes: "UCS1903B pin table: pin 7 'NC', DIN '显示数据输入（800K）', '采用预置17mA/通道恒流模式', '扫描频率1.5KHz/s'. The UCS1903 datasheet (https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS1903.pdf) has SET on pin 7, '数据发送速度可达400Kbps 与800Kbps 两种模式' and '扫描频率不低于400Hz/s'. The maker's product table (http://szucs.cn/page136) lists UCS1903B as its 3-channel part of the 19 series. FastLED keeps separate UCS1903 (400 kHz) and UCS1903B (800 kHz) controllers."
+sources:
+  creator:
+    url: http://szucs.cn/page136
+    retrieved: '2026-12-11'
+    notes: "Product table '级联单线驱动IC -256级' on the site of 深圳联芯科微电子有限公司 (Lianxinke Microelectronics): 'UCS1903B | 3 | 1.5 | 恒流 | ±5% | 17 | 17 | 18 | 800K | 256 | 普通 | SOP8' (channels, refresh kHz, constant current, accuracy, default mA, maximum mA, withstand V, rate, gray levels, grade, package). The datasheet itself names no maker; the distributor icdemi.com lists it with 厂商 'UCS' (https://www.icdemi.com/manual.aspx?id=498179)."
+  color.channel_bits:
+    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS1903B.pdf
+    retrieved: '2026-12-11'
+    notes: "'PWM 控制端能够实现256 级调节，扫描频率1.5KHz/s'; 24bit 数据结构: R7-R0, G7-G0, B7-B0"
+  color.pwm_frequency:
+    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS1903B.pdf
+    retrieved: '2026-12-11'
+    notes: "'扫描频率1.5KHz/s'; 功能说明: '发出相应的不同占空比的信号，该信号周期在0.6ms 左右'. The maker's product table (http://szucs.cn/page136) also gives 端口刷新率 1.5 kHz."
+  data.type:
+    - url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS1903B.pdf
+      retrieved: '2026-12-11'
+      notes: "功能说明: '芯片采用单线通讯方式，采用归零码的方式发送信号 ... 接受够24bit 后，DO 端口开始转发数据 ... 当接受到24µs 以上低电平RESET 码后，芯片将刚才接收到的24bit PWM 数据脉宽输出到OUTR、OUTG、OUTB 引脚上'; 24bit 数据结构 R7...R0 G7...G0 B7...B0, '高位先发，按照RGB 的顺序发送数据'; 800K timing T0H 0.4 us, T1H 0.8 us, T0L 0.85 us, T1L 0.45 us. The same frame as the UCS1903 in its 800 kbps mode."
+    - url: http://szucs.cn/page148
+      retrieved: '2026-12-11'
+      notes: "Maker's forwarding-IC table (UCS512C0, UCS512EO), 转发支持型号: '单线256级灰度：19系列，29系列' - the 19 and 29 series as one single-wire 256-level protocol"
+  data.clocked:
+    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS1903B.pdf
+    retrieved: '2026-12-11'
+    notes: "'单线数据传输，可无限级联'"
+  data.channels:
+    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS1903B.pdf
+    retrieved: '2026-12-11'
+    notes: "'UCS1903B 是三通道LED 驱动控制专用电路'; pins 1-3 OUTR, OUTG, OUTB"
+  data.bitrate:
+    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS1903B.pdf
+    retrieved: '2026-12-11'
+    notes: "'数据传输频率800K/秒，可实现画面刷新速率30 帧/ 秒时，不小于1024 点'; 开关特性: 数据传输率 FMAX 800 Kbps"
+  data.pixel_size_bits:
+    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS1903B.pdf
+    retrieved: '2026-12-11'
+    notes: "'24bit 数据结构': R7-R0, G7-G0, B7-B0"
+  data.backup_line:
+    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS1903B.pdf
+    retrieved: '2026-12-11'
+    notes: 'Pin table: one data input (DIN, pin 6) and one cascade output (DOUT, pin 5); pin 7 is NC'
+  electrical.output_voltage:
+    - url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS1903B.pdf
+      retrieved: '2026-12-11'
+      notes: "'输出端口耐压大于24V'; 推荐工作范围: 输出端口耐压 VOUT 24 V; 最大额定值: 输出端口耐压 VOUT 30 V"
+    - url: http://szucs.cn/page136
+      retrieved: '2026-12-11'
+      notes: 'Maker product table: UCS1903B, 耐压（V） 18'
+  electrical.supply_voltage:
+    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS1903B.pdf
+    retrieved: '2026-12-11'
+    notes: "电气参数 and 开关特性 at 'VDD ＝4.5～5.5V'; 推荐工作范围: 逻辑电源电压 VDD 6 V typ; 最大额定值: 逻辑电源电压 VDD ＋6.0～＋7.0 V"
+  electrical.gpio:
+    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS1903B.pdf
+    retrieved: '2026-12-11'
+    notes: '推荐工作范围: 高电平输入电压 VIH 0.7VDD min, VDD max; 最大额定值: 逻辑输入电压 VI1 −0.5～VDD ＋0.5 V'
+  electrical.max_current:
+    - url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS1903B.pdf
+      retrieved: '2026-12-11'
+      notes: "'采用预置17mA/通道恒流模式。恒流精度高，片内误差《1.5%，片间误差《3%'; 电气参数: 低电平输出电流 IOL1 17 mA (R，G，B); pin 7 NC"
+    - url: http://szucs.cn/page136
+      retrieved: '2026-12-11'
+      notes: 'Maker product table: UCS1903B, 电流默认值 17 mA, 电流最大值 17 mA'
+  electrical.quiescent_current:
+    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS1903B.pdf
+    retrieved: '2026-12-11'
+    notes: '电气参数: 动态电流损耗 IDDdyn 1 mA (无负载)'
+  physical.packages:
+    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS1903B.pdf
+    retrieved: '2026-12-11'
+    notes: "'脚位图（DIP8,SOP8）'; 封装外形图和尺寸 has DIP8 and SOP8 drawings. The maker's product table lists SOP8."
+technical_notes:
+  - 'Frame: 24 bits per chip, MSB first, R7-R0 then G7-G0 then B7-B0, as return-to-zero codes; a chip keeps the first 24 bits and passes the rest on through DOUT'
+  - 'Timing regenerated by the chip (800 kbps): 0 code 0.4 us high + 0.85 us low, 1 code 0.8 us high + 0.45 us low; controllers are asked to send 0.4 us / 0.85 us highs with a bit period over 1.25 us'
+  - A low level over 24 us latches the data (reset code); a gap as short as 8 us inside a frame may already be taken as a reset
+  - The blue output lights when the chip powers up with no input signal
+  - "The feature list calls it 'designed for low voltage' ('传输性能:专为低压设计'), and the only application circuit shown is 5V with one LED per output"
+  - FastLED drives it with its own UCS1903B (800 kHz) controller, separate from its UCS1903 (400 kHz) one (https://github.com/FastLED/FastLED/blob/master/src/chipsets.h)
