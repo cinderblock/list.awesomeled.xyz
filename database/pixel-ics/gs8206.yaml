@@ -1,5 +1,7 @@
 name: GS8206
 creator: Genesis Systech
+aliases:
+  - '8206'
 color:
   channel_bits: 8
   channel_bits_notes: 12-bit gamma correction per colour
@@ -33,3 +35,7 @@ sources:
     url: https://www.ledyilighting.com/wp-content/uploads/2025/02/GS8206-datasheet.pdf
     retrieved: '2026-11-18'
     notes: "datasheet: 'June 12,2016 version0.2 Genesis Systech'"
+  aliases:
+    url: https://image.chukouplus.com/themes/simplebootx/Upload/W_1027/download/20210327/605f262e8bc7e.pdf
+    retrieved: '2026-12-11'
+    notes: "Bare '8206': AUTUNEER's K-16000S listing (https://www.amazon.com/dp/B09PKDLHQG) reads 'Support Single wire IC: UCS1912, TM1803, TM1804, TM1809, TM1812, UCS2903, UCS2909, UCS2912, 8205,8206,16703, WS2811 etc', and the K-16000S manual gives the same chips with their prefixes: 'Supported chip models: UCS19**, UCS29**, TM18**, WS281*, SM1670*, GS8205, GS8206, ...'"
