@@ -1,0 +1,186 @@
+name: LC8822
+status: active
+creator:
+  name: Shenzhen LED Color
+  url: https://www.szledcolor.com
+  page: https://www.szledcolor.com/product/view/id/610
+notes: 5050 RGB LED with a built-in two-wire (clock and data) driver that takes APA102-style frames, with a 5-bit brightness field that scales the LED current. Also made in 2020 (LC8822-2020-6) and 3535 (LC8822-3535) packages.
+color:
+  order: BGR
+  channel_bits: 8
+  brightness_control:
+    bits: 5
+    method: current
+    scope: global
+  pwm_frequency: 1.2kHz
+data:
+  type: APA102
+  clocked: true
+  bitrate: 30MHz
+  pixel_size_bits: 32
+  backup_line: false
+datasheet:
+  url: https://www.led-color.com/upload/202210/LC8822%20EN.pdf # LED Color 'LC8822 Product specification', SPC-TOP-A/20701, English, maker host
+  version: A/20
+  language: en
+  date: '2020-09-01'
+  discrepancies:
+    - "The A/20 sheets give 'Static current IDD 0.5 uA'; the older LC8822 LED Series sheet gives 'Static power consumption IDD 1 mA'"
+    - "The older LC8822-2020 sheet lists 'Rate of data signal FCLK 20 MHZ' and 'The max led output Current IOMAX 18 mA'; the A/20 LC8822-2020-6 sheet gives 30MHz and 19mA"
+  editions:
+    - url: https://www.szledcolor.com/Public/editor/attached/file/20240226/LC8822.pdf
+      version: A/20
+      language: zh-CN
+      date: '2020-09-01'
+      host: manufacturer
+      notes: Chinese edition of the same specification
+    - url: https://www.led-color.com/upload/202210/LC8822-2020-6%20EN.pdf
+      version: A/20
+      language: en
+      date: '2020-09-01'
+      host: manufacturer
+      notes: The LC8822-2020-6 specification (2.0 x 2.0mm package, 6 pins)
+    - url: https://www.szledcolor.com/Public/editor/attached/file/20240226/LC8822-2020-6.pdf
+      version: A/20
+      language: zh-CN
+      date: '2020-09-01'
+      host: manufacturer
+      notes: Chinese edition of the LC8822-2020-6 specification
+    - url: https://www.szledcolor.com/Public/editor/attached/file/20210520/LC8822-3535%20EN.pdf
+      version: A/20
+      language: en
+      date: '2020-09-01'
+      host: manufacturer
+      notes: The LC8822-3535 specification (3535 package)
+    - url: https://www.szledcolor.com/Public/editor/attached/file/20240312/LC8822-3535.pdf
+      version: A00
+      language: zh-CN
+      date: '2022-11-20'
+      host: manufacturer
+      notes: Newer Chinese LC8822-3535 specification (LC8822-3535RGB-SPC-0002-A00)
+    - url: https://www.szledcolor.com/Public/editor/attached/file/20201013/LC8822%20LED.pdf
+      version: Rev 02
+      language: en
+      date: '2018-07-09'
+      host: manufacturer
+      notes: "Older 'LC8822 LED Series' specification; has the grayscale and brightness tables and the application circuit"
+    - url: https://www.szledcolor.com/Public/editor/attached/file/20191016/LC8822%202020.pdf
+      language: en
+      host: manufacturer
+      notes: Older LC8822-2020 sheet in a different layout (bins, switching characteristics)
+electrical:
+  led_voltage: 5V
+  supply_voltage: 5V
+  supply_voltage_notes: VDD 5.0V typical; limit range -0.5 to +5.5V
+  channel_current: 19mA
+  channel_current_notes: 18mA min, 20mA max; the 5-bit brightness field scales it in 1/31 steps
+  wattage: 0.3W
+images:
+  - file: lc8822.webp
+    source: https://www.szledcolor.com/product/view/id/610
+    credit: Shenzhen LED Color
+physical:
+  packages:
+    - '5050'
+    - '2020'
+    - '3535'
+  pin_count: 6
+related:
+  - type: compatible
+    ref: pixels/apa102
+    notes: LED Color sells the LC8822 as its APA102-type LED
+    source:
+      url: https://www.led-color.com/index.php/product/view/id/759.html
+      retrieved: '2026-12-11'
+      notes: "Product page 'APA102 2020/LC8822 RGB LED Chip': 'APA102/LC8822-2020 SMD LED', 'IC type:APA102', with the LC8822-2020-6 specification as its download; the site's strip category is 'SK9822/APA102/LC8822 LED Strip'"
+sources:
+  status:
+    url: https://www.szledcolor.com/product/view/id/610
+    retrieved: '2026-12-11'
+    notes: "LED Color lists '5050 LC8822 LED' among its LED chips (inquiry, no price) and links the datasheet; 'LC8822 2020 LED' and 'LC8822 3535 LED' are listed beside it"
+  creator:
+    url: https://www.led-color.com/upload/202210/LC8822%20EN.pdf
+    retrieved: '2026-12-11'
+    notes: "Cover: 'Shenzhen LED Color Co.,LTD', 'Product No. LC8822'; the older sheet is headed 'Shenzhen LED Color Opto Electronic Co.,ltd'"
+  data.type:
+    url: https://www.led-color.com/upload/202210/LC8822%20EN.pdf
+    retrieved: '2026-12-11'
+    notes: "Section 9 'Data communication protocol description (the protocol uses a two-wire protocol)': Start Frame 32 bits of 0, then per LED a Data Frame of '111' (3 bits) + 'Brightness adjustment' (5 bits) + BLUE (8 bits) + GREEN (8 bits) + RED (8 bits), End Frame 32 bits of 1. Pins SDI / CKI in, SDO / CKO out"
+  data.clocked:
+    url: https://www.led-color.com/upload/202210/LC8822%20EN.pdf
+    retrieved: '2026-12-11'
+    notes: "'The data transmission adopts clock and data signal protocol'; pin table: 'CKI Clock input port', 'CKO Clock output port'"
+  data.bitrate:
+    url: https://www.led-color.com/upload/202210/LC8822%20EN.pdf
+    retrieved: '2026-12-11'
+    notes: "'Two-wire data transmission, unlimited cascading, the maximum serial input data frequency is 30MHz'"
+  data.pixel_size_bits:
+    url: https://www.led-color.com/upload/202210/LC8822%20EN.pdf
+    retrieved: '2026-12-11'
+    notes: 'Section 9: Data Frame = 3 + 5 + 8 + 8 + 8 bits; refresh rate formula: Frame rate=1/((64+(32*points))*CKI period)'
+  data.backup_line:
+    url: https://www.led-color.com/upload/202210/LC8822%20EN.pdf
+    retrieved: '2026-12-11'
+    notes: 'Section 5 pin table: 1 SDI, 2 CKI, 3 GND, 4 VCC, 5 CKO, 6 SDO (one data input, one clock input)'
+  color.order:
+    url: https://www.led-color.com/upload/202210/LC8822%20EN.pdf
+    retrieved: '2026-12-11'
+    notes: "Section 9 (5) 'Data structure': 'The high bit is sent first, and the data is sent in the order of (B7 B6 ......R0)'"
+  color.channel_bits:
+    url: https://www.led-color.com/upload/202210/LC8822%20EN.pdf
+    retrieved: '2026-12-11'
+    notes: "'Grayscale adjustment circuit (256-level grayscale is adjustable)'"
+  color.brightness_control:
+    - url: https://www.led-color.com/upload/202210/LC8822%20EN.pdf
+      retrieved: '2026-12-11'
+      notes: "Data Frame field 'Brightness adjustment 5Bits'; section 9 (3): 'Brightness adjustment (control the current of the three ports OUTR\\OUTG\\OUTB at the same time)'"
+    - url: https://www.szledcolor.com/Public/editor/attached/file/20201013/LC8822%20LED.pdf
+      retrieved: '2026-12-11'
+      notes: "Section 9 (4), read from the page render: '5-Bit (level 32) brightness adjustment (simultaneous control of OUTR\\OUTG\\OUTB three port current)', table Data 00000..11111 -> Driving Current 0/31..31/31"
+  color.pwm_frequency:
+    url: https://www.led-color.com/upload/202210/LC8822%20EN.pdf
+    retrieved: '2026-12-11'
+    notes: "Electrical characteristics: 'PWM output frequency Fpwm 1.2 KHz' (typical)"
+  electrical.led_voltage:
+    url: https://www.szledcolor.com/Public/editor/attached/file/20201013/LC8822%20LED.pdf
+    retrieved: '2026-12-11'
+    notes: "'5V application'; one supply pin (VCC, 'power supply pin') feeds the LEDs and the driver; application circuit, read from the page render, wires the controller's VDD to VCC of each LED"
+  electrical.supply_voltage:
+    url: https://www.led-color.com/upload/202210/LC8822%20EN.pdf
+    retrieved: '2026-12-11'
+    notes: "Electrical characteristics: 'The chip supply Voltage VDD 5.0 V' (typical); limit parameters 'Voltage VDD -0.5~+5.5 V'"
+  electrical.channel_current:
+    url: https://www.led-color.com/upload/202210/LC8822%20EN.pdf
+    retrieved: '2026-12-11'
+    notes: "'the default output constant current value OUTR/OUTG/OUTB is 19MA'; electrical characteristics: 'R/G/B port output current IOUT_R 18 / 19 / 20 mA' (min / typical / max)"
+  electrical.wattage:
+    url: https://www.led-color.com/upload/202210/LC8822%20EN.pdf
+    retrieved: '2026-12-11'
+    notes: "Cover: 'Description: 5050 SMD 0.3W intelligent external control LED'"
+  physical.packages:
+    - url: https://www.led-color.com/upload/202210/LC8822%20EN.pdf
+      retrieved: '2026-12-11'
+      notes: "'Its appearance is the same as a 5050 LED'; the older sheet: '5.5x5.0x1.6mm Intelligent control SMDLED'"
+    - url: https://www.led-color.com/upload/202210/LC8822-2020-6%20EN.pdf
+      retrieved: '2026-12-11'
+      notes: "'Product No. LC8822-2020-6', 'Description: 2020 SMD 0.3W intelligent external control LED'; same frame format, 19mA and 30MHz"
+    - url: https://www.szledcolor.com/Public/editor/attached/file/20210520/LC8822-3535%20EN.pdf
+      retrieved: '2026-12-11'
+      notes: "'Product No. LC8822-3535', 'Description: 3535 SMD 0.3W intelligent external control LED'; same frame format, 19mA and 30MHz"
+  physical.pin_count:
+    url: https://www.led-color.com/upload/202210/LC8822%20EN.pdf
+    retrieved: '2026-12-11'
+    notes: 'Section 5 pin table: 1 SDI, 2 CKI, 3 GND, 4 VCC, 5 CKO, 6 SDO; the LC8822-2020-6 and LC8822-3535 sheets also list six pins'
+  technical_notes:
+    - url: https://www.led-color.com/upload/202210/LC8822%20EN.pdf
+      retrieved: '2026-12-11'
+      notes: "Section 8: 'Clock high level width TCLKH 30 ns', 'Clock low level width TCLKL 30 ns', 'Data creation time TSETUP 10 ns' (each in the Max column; the older LC8822 LED Series sheet, read from the page render, has '>30', '>30' and '>10'); section 9 (4): 'Frame rate=1/((64+(32*points))*CKI period)', 'For example: 1024 points, CKI frequency is 1MZH, then frame rate = 30 frames/second'; section 10: 'a value between 27-51 ohms is recommended. The recommended value is around 33 ohms'"
+    - url: https://www.led-color.com/upload/202210/LC8822-2020-6%20EN.pdf
+      retrieved: '2026-12-11'
+      notes: 'Section 5 pin table: 1 VCC, 2 CKO, 3 SDO, 4 SDI, 5 CKI, 6 GND'
+technical_notes:
+  - 'Frame format: a start frame of 32 zero bits, then 32 bits per LED (111, 5 bits of brightness, 8 bits each of blue, green and red, high bit first), then an end frame of 32 one bits'
+  - "Clock high and low widths of more than 30 ns and a data setup time of more than 10 ns in the older sheet ('>30', '>10'); the A/20 table prints 30 and 10 in its Max column"
+  - 'Frame rate = 1 / ((64 + 32 × LEDs) × clock period): 1024 LEDs at a 1 MHz clock refresh 30 times a second'
+  - 'Pins (5050): 1 SDI, 2 CKI, 3 GND, 4 VCC, 5 CKO, 6 SDO; the LC8822-2020-6 numbers them 1 VCC, 2 CKO, 3 SDO, 4 SDI, 5 CKI, 6 GND'
+  - A 27-51 Ω series resistor (about 33 Ω) is recommended on the signal inputs and outputs
