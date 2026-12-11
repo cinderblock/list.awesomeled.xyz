@@ -475,3 +475,26 @@ in [plans/pixel-protocols/](plans/pixel-protocols/).
   `/designer`. After the migration, `compat.ts` can match on protocol ids
   instead of parsing "WS2811/12" (`familyTokens`); that change will be
   coordinated here first.
+
+## Found while resolving the data doubts (2026-12-10)
+
+Seen in the makers' sheets while checking other items
+([plans/data-doubts.md](plans/data-doubts.md)); not changed, each needs a
+decision or is another thread's.
+
+- **`gpio.min: 3V` on `pixel-ics/ws2811` and `pixels/ws2812`** (ws2811's
+  note says "0.6\*VDD at 5V supply"). Every WorldSemi sheet read prints VIH
+  0.7 VDD, which is 3.5 V at 5 V: the original WS2811 and WS2812 sheets
+  (p3) and the current WS2811 V1.52 and WS2812S V1.4 (p3). `ws2813` and
+  `ws2818b` carry the same 3 V and were not re-read. Left alone because
+  3.5 V makes the designer ask for a level shifter between a 3.3 V
+  controller and the most common pixels: right by the datasheet, but a
+  visible change in advice that wants a yes first.
+- **Import notes that no linked sheet supports:** "Datasheet claims max
+  49mA", "graph for 5050 package shows R=19mA, G,B=22mA" and "26V Vds, Max"
+  (`pixels/ws2812`, `apa104`, `apa105`, `sk6812`, `sk6812-wwa`; "17V" on
+  `sk9822`; the "26V" note also on `apa102` and `apa102c`). Neither WS2812
+  sheet, neither APA sheet nor SK9822 rev 07 prints any of those figures.
+  The `channel_current` values and notes on ws2812, apa102 and apa102c were
+  replaced with the sheets' own; the remaining `led_voltage_notes`,
+  `datasheet.discrepancies` and `technical_notes` lines still repeat them.
