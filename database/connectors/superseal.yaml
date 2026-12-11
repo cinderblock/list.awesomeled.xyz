@@ -5,6 +5,9 @@ aliases:
   - AMP SUPERSEAL 1.5
 datasheet:
   url: https://www.te.com/commerce/DocumentDelivery/DDEController?Action=srchrtrv&DocNm=108-20090&DocType=SS&DocLang=EN
+  version: Rev C3
+  language: en
+  date: '2014-03-26'
   mirror:
     url: https://assets.awesomeled.xyz/datasheets/connectors/superseal-2ea8b341.pdf
     sha256: 2ea8b341a44773d50b86dc4eb84799ff832a0943dbc925c32377e64a8abc402b

@@ -6,6 +6,7 @@ aliases:
   - STEMMA
 datasheet:
   url: https://www.jst.com/wp-content/uploads/2025/06/ePH.pdf
+  language: en
   mirror:
     url: https://assets.awesomeled.xyz/datasheets/connectors/ph-5878e549.pdf
     sha256: 5878e549f54c42a0d544d26fa75a666ad6f0f9486aaf4b4f44f1279cead9e524

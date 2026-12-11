@@ -4,6 +4,8 @@ aliases:
   - 9159-000
 datasheet:
   url: https://datasheets.kyocera-avx.com/StandardCardEdge_00-9159.pdf
+  version: Rev 3
+  language: en
   mirror:
     url: https://assets.awesomeled.xyz/datasheets/connectors/9159-d8bd9ed7.pdf
     sha256: d8bd9ed7a447446ea673e6454bc879a0b10e88d9e7728a49465aea84b881ff7d

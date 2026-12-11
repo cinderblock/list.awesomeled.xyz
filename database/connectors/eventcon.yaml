@@ -5,6 +5,7 @@ common_applications:
   - Combined power + DMX512 for event fixtures
 datasheet:
   url: https://web.archive.org/web/20240714093755/https://ehrgeiz.glp.de/downloads/eventcon/eventCON_DB_E_Rev13.pdf
+  language: en
   mirror:
     url: https://assets.awesomeled.xyz/datasheets/connectors/eventcon-fb380f46.pdf
     sha256: fb380f46a1b1457349bc60ddc0617cd1a79ecc0b7698003d8c911740342bebee
@@ -12,6 +13,7 @@ datasheet:
     source: https://web.archive.org/web/20240714093755/https://ehrgeiz.glp.de/downloads/eventcon/eventCON_DB_E_Rev13.pdf
   editions:
     - url: https://www.techni-lux.com/files/documents/Ehrgeiz_eventCON_DB_E_Rev10-1.pdf
+      language: en
       host: distributor
       notes: Techni-Lux (US distributor) copy, older Rev 10
 dead_links:

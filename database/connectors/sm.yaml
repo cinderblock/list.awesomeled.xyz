@@ -5,6 +5,7 @@ aliases:
   - JST SM
 datasheet:
   url: https://www.jst.com/wp-content/uploads/2025/06/eSM.pdf
+  language: en
   mirror:
     url: https://assets.awesomeled.xyz/datasheets/connectors/sm-05bb0ede.pdf
     sha256: 05bb0ede946ab6255692e007706c9ac87eece07e2ade4f6dd687723b4a7a3301

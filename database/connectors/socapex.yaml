@@ -5,6 +5,8 @@ aliases:
   - Soca
 datasheet:
   url: https://www.amphenol-socapex.com/sites/default/files/media/document/2023-07/dedicated%20solution%20for%20entertainment_datasheet.pdf
+  language: en
+  date: '2019-07'
   mirror:
     url: https://assets.awesomeled.xyz/datasheets/connectors/socapex-6cac5119.pdf
     sha256: 6cac5119f2c2913590ba206cd42e518ba9ade51cf9d49be8e5d8581fb13521ea

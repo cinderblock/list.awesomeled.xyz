@@ -4,6 +4,7 @@ aliases:
   - JST SH
 datasheet:
   url: https://www.jst.com/wp-content/uploads/2025/06/eSH.pdf
+  language: en
   mirror:
     url: https://assets.awesomeled.xyz/datasheets/connectors/sh-ea3071ca.pdf
     sha256: ea3071ca5ee5a6069eba534fa39a10f34c9fb742ee42135a69ab4156bfa0f5de

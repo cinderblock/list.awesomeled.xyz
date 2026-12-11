@@ -17,6 +17,8 @@ datasheet:
       notes: Nov 2023 revision of the series catalog
   editions:
     - url: https://cdn.components.ru/media/PDF/8050245.pdf
+      language: en
+      date: '2022-06'
       host: distributor
       notes: Jun 2022 revision of the series catalog
 images:
