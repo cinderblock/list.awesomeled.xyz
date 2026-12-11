@@ -1,0 +1,110 @@
+name: SM16705PD
+status: active
+creator: Shenzhen Sunmoon Microelectronics
+notes: Single-wire 5-channel (RGB plus two whites) driver with 65,536-level dimming whose outputs are low-resistance switches (constant voltage) rather than current sinks
+aliases:
+  - SM16705
+color:
+  channel_bits: 16
+  pwm_frequency: 4kHz
+data:
+  clocked: false
+  channels: 5
+  bitrate: 800kHz
+  backup_line: false
+datasheet:
+  url: https://www.chinaasic.com/websiteManage/product/202504020942342564.pdf # Sunmoon SM16705PD product brief, English IBSSZZV1.0 (1 page; full datasheet not public)
+  sources:
+    - url: https://www.chinaasic.com/websiteManage/product/202504020942262564.pdf
+      host: manufacturer
+      notes: Chinese edition, IBSSZZV1.0
+electrical:
+  output_voltage: 40V
+  output_voltage_notes: "'OUT port BV>40V'; Sunmoon's 2023 Q1 selection guide lists 30V"
+  supply_voltage: 5-40V
+  current_programmable: false
+other_links:
+  - https://www.advateklighting.com/pixel-protocols/sm16705
+physical:
+  packages:
+    - ESOP-8
+related:
+  - type: related
+    ref: pixel-ics/sm16825e
+    notes: The SM16825E is the constant-current counterpart (10-300mA by a 5-bit gain per channel) in the same ESOP8 pinout, with the same 5 outputs, 65,536 levels, 4kHz PWM and 800Kbps RZ code
+    source:
+      url: https://www.chinaasic.com/websiteManage/product/202504011628422564.pdf
+      retrieved: '2026-12-10'
+      notes: SM16825E brief IBSSZIV1.1 compared with the SM16705PD brief IBSSZZV1.0; both pin diagrams read OUTW, OUTY, VIN, DIN, DOUT, OUTB, OUTG, OUTR with a GND pad
+sources:
+  status:
+    url: https://www.chinaasic.com/en/chipDetails/detail_518.html
+    retrieved: '2026-12-10'
+    notes: 'Sunmoon product page for the SM16705PD, with the brief as its manual download; its product table row reads SM16705PD, SID, 5 channels, 16bits, 40V, constant voltage, ESOP8'
+  creator:
+    url: https://www.chinaasic.com/websiteManage/product/202504020942342564.pdf
+    retrieved: '2026-12-10'
+    notes: "Page header '深圳市明微电子股份有限公司 SHENZHEN SUNMOON MICROELECTRONICS CO.,LTD.', www.chinaasic.com footer"
+  aliases:
+    - url: https://www.advateklighting.com/pixel-protocols/sm16705
+      retrieved: '2026-12-10'
+      notes: "Advatek writes SM16705 and describes the SM16705PD: data-only, 16-bit, ESOP8, RGBCCT, output 5-40V, 4000Hz PWM, 800kbps, 'SM16705 is a constant voltage driver and therefore requires external current limiting and LED design'. The page doesn't name the maker; its sister page for the constant-current SM15055 names Shenzhen Sunmoon Microelectronics."
+    - url: https://www.chinaasic.com/en/chipDetails/detail_518.html
+      retrieved: '2026-12-10'
+      notes: "Sunmoon's catalog has one SM16705 part, the SM16705PD"
+  color.channel_bits:
+    - url: https://www.chinaasic.com/en/chipDetails/detail_518.html
+      retrieved: '2026-12-10'
+      notes: "Product table, gray level column: '16bits' (the gamma-corrected 8-bit parts such as the SM16823E read '65536' there); brief: 'Dimming grayscale: 65536 level'"
+    - url: https://www.advateklighting.com/pixel-protocols/sm16705
+      retrieved: '2026-12-10'
+      notes: "'Color Resolution 16-Bits'; '16-bit grayscale per channel enables extremely smooth dimming and color transitions'"
+  color.pwm_frequency:
+    url: https://www.chinaasic.com/websiteManage/product/202504020942342564.pdf
+    retrieved: '2026-12-10'
+    notes: "'PWM frequency of OUT output current dimming is 4KHz'"
+  data.clocked:
+    url: https://www.chinaasic.com/websiteManage/product/202504020942342564.pdf
+    retrieved: '2026-12-10'
+    notes: "'The SM16705PD is a single-line, 5-channel low-voltage liner driver'; 'Transfer data using the return-to-zero code protocol'; the pin diagram has DIN and DOUT, no clock"
+  data.channels:
+    url: https://www.chinaasic.com/websiteManage/product/202504020942342564.pdf
+    retrieved: '2026-12-10'
+    notes: "'single-line, 5-channel'; outputs OUTR, OUTG, OUTB, OUTW, OUTY"
+  data.bitrate:
+    url: https://www.chinaasic.com/websiteManage/product/202504020942342564.pdf
+    retrieved: '2026-12-10'
+    notes: "'RZ code data rate: 800Kbps'"
+  data.backup_line:
+    url: https://www.chinaasic.com/websiteManage/product/202504020942342564.pdf
+    retrieved: '2026-12-10'
+    notes: 'Pin Diagram: OUTW, OUTY, VIN, DIN, DOUT, OUTB, OUTG, OUTR and the GND pad; one data input and one data output'
+  electrical.output_voltage:
+    - url: https://www.chinaasic.com/websiteManage/product/202504020942342564.pdf
+      retrieved: '2026-12-10'
+      notes: "'OUT port BV>40V'"
+    - url: https://www.chinaasic.com/images/technology/%E6%98%8E%E5%BE%AE%E7%94%B5%E5%AD%90%E4%BA%A7%E5%93%81%E9%80%89%E5%9E%8B%E6%8C%87%E5%8D%972023%20Q1-V1.1.pdf
+      retrieved: '2026-12-10'
+      notes: 'Sunmoon 2023 Q1 selection guide row: SM16705PD, SID, 5 channels, 65536, 30V, 4KHz, ESOP8'
+  electrical.supply_voltage:
+    url: https://www.chinaasic.com/websiteManage/product/202504020942342564.pdf
+    retrieved: '2026-12-10'
+    notes: "'Input power-supply voltage: 5~40V'"
+  electrical.current_programmable:
+    - url: https://www.chinaasic.com/websiteManage/product/202504020942342564.pdf
+      retrieved: '2026-12-10'
+      notes: "'OUT constant voltage output'; 'The on-resistance of the NMOS tube of OUT: 1.5ohm@100mA'"
+    - url: https://www.advateklighting.com/pixel-protocols/sm16705
+      retrieved: '2026-12-10'
+      notes: "'Digital current controls not supported, so that color mix cannot be digitally tuned on-site'"
+  physical.packages:
+    url: https://www.chinaasic.com/websiteManage/product/202504020942342564.pdf
+    retrieved: '2026-12-10'
+    notes: "'Package: ESOP8'"
+technical_notes:
+  - "Outputs are NMOS switches (1.5 ohm on-resistance at 100mA), so the LED current is set outside the chip; the brief's title still reads '5-channel Low-voltage Linear Constant Current Drive IC'"
+  - Automatic energy-saving mode, entered and left by watching the DIN data; powers up in standby with the outputs off
+  - Over-temperature protection switches the outputs off until the chip cools
+  - Minimum output turn-on pulse width 60ns
+  - 'Pins (ESOP8): OUTW, OUTY, VIN, DIN, DOUT, OUTB, OUTG, OUTR, ground on the exposed pad'
+  - The public brief doesn't show the frame layout or bit timing
