@@ -1,0 +1,108 @@
+name: TM1925
+creator: Titan Micro Electronics
+notes: 9-channel fixed 20mA driver (three RGB pixels per IC) on Titan's idle-high single-wire code; plays a built-in seven-color pattern when the data signal stops
+color:
+  channel_bits: 8
+  pwm_frequency: 7kHz
+  pwm_frequency_notes: 6.5-7.5 kHz
+data:
+  type: TM1913
+  clocked: false
+  channels: 9
+  bitrate: 800kHz
+  bitrate_notes: 1.2 us bit period; the DIN rate is rated 400-900 kHz
+  pixel_size_bits: 24
+  backup_line: false
+datasheet:
+  url: https://web.archive.org/web/20200224200934id_/http://www.titanmec.com:80/index.php/project/download/id/668.html # Titan Micro TM1925 V1.1 (Chinese); Wayback copy of titanmec.com's old download. Titan's current site lists only the TM1925D
+  sources:
+    - url: https://www.lumikit.com.br/firmware/hslc-tm/datasheets/TM1925_V1.1.pdf
+      host: community
+      notes: Lumikit copy, byte-identical to the Wayback file
+electrical:
+  output_voltage: 24V
+  output_voltage_notes: OUT port rating with the output off; absolute maximum 30 V
+  supply_voltage: 5V
+  supply_voltage_notes: VDD 4.5-5.5 V; built-in 5 V regulator, so 6-24 V supplies feed VDD through a series resistor (50 ohm at 6 V, 350 ohm at 9 V, 650 ohm at 12 V, 1.8K at 24 V)
+  gpio:
+    min: 3.5V
+    notes: VIH 3.5 V to VDD, VIL 0-1.35 V at VDD 5 V
+  max_current: 20mA
+  max_current_notes: Fixed constant current, 19-21 mA; shorting the three outputs of a group together gives about 60 mA
+  current_programmable: false
+  quiescent_current: 3mA
+physical:
+  packages:
+    - SOP-14
+    - DIP-14
+sources:
+  creator:
+    url: https://web.archive.org/web/20200224200934id_/http://www.titanmec.com:80/index.php/project/download/id/668.html
+    retrieved: '2026-12-10'
+    notes: "'©Titan Micro Electronics', www.titanmec.com on every page; ESD note signed 天微电子"
+  data.type:
+    url: https://web.archive.org/web/20200224200934id_/http://www.titanmec.com:80/index.php/project/download/id/668.html
+    retrieved: '2026-12-10'
+    notes: "V1.1 功能说明 + 通讯速率: '采用归一码的方式发送信号', DO stays high until it forwards data ('在转发数据之前，DO口一直为高电平'), 0 and 1 codes told apart by their low time (T0L 150-450 ns, T1L 600-900 ns, 1200 ns period) and Reset is a high level of at least 140 us (500 us typical). Plain 24-bit R G B packets, no command packet: the TM1913's idle-high code, with the same 600 ms internal-control fallback. Titan's product table files it under 归1 with the TM1913."
+  data.channels:
+    url: https://web.archive.org/web/20200224200934id_/http://www.titanmec.com:80/index.php/project/download/id/668.html
+    retrieved: '2026-12-10'
+    notes: "'TM1925是九通道LED固定恒流驱动控制专用电路' (9 channels: OUTR1-3, OUTG1-3, OUTB1-3)"
+  data.bitrate:
+    url: https://web.archive.org/web/20200224200934id_/http://www.titanmec.com:80/index.php/project/download/id/668.html
+    retrieved: '2026-12-10'
+    notes: "'数据传输速率可达800Kbps'; 开关特性 Fosc DIN 800 KHz typical; '发送 1 码或 0 码的周期时间为 1200ns（频率 800KHz）'; absolute-maximum table Fosc 400～900 KHz"
+  data.pixel_size_bits:
+    url: https://web.archive.org/web/20200224200934id_/http://www.titanmec.com:80/index.php/project/download/id/668.html
+    retrieved: '2026-12-10'
+    notes: "数据结构: a 24-bit packet R7-R0, G7-G0, B7-B0 per RGB group, '设置一片 TM1925 要 3 组同样格式的数据包'; '24×3bit数据发送时高位先发，按照RGB的顺序发送数据'. The chip forwards on DO after taking its own 72 bits."
+  data.backup_line:
+    url: https://web.archive.org/web/20200224200934id_/http://www.titanmec.com:80/index.php/project/download/id/668.html
+    retrieved: '2026-12-10'
+    notes: '管脚功能: one data input (DIN, pin 14) and one data output (DO, pin 3); pin 2 is NC'
+  color.channel_bits:
+    url: https://web.archive.org/web/20200224200934id_/http://www.titanmec.com:80/index.php/project/download/id/668.html
+    retrieved: '2026-12-10'
+    notes: "'辉度调节电路，256级辉度可调'; 8 bits per output in the data packet"
+  color.pwm_frequency:
+    url: https://web.archive.org/web/20200224200934id_/http://www.titanmec.com:80/index.php/project/download/id/668.html
+    retrieved: '2026-12-10'
+    notes: "开关特性 table, FOUT 'OUT PWM 输出频率' 6.5 / 7 / 7.5 KHz; features '扫描频率7KHz'"
+  electrical.output_voltage:
+    url: https://web.archive.org/web/20200224200934id_/http://www.titanmec.com:80/index.php/project/download/id/668.html
+    retrieved: '2026-12-10'
+    notes: "Features 'OUT输出端口耐压24V'; 推荐工作条件 VOUT 'OUT 输出耐压范围' (OUT=OFF) maximum 24.0 V; 极限参数 Vout -0.4～+30.0 V"
+  electrical.supply_voltage:
+    url: https://web.archive.org/web/20200224200934id_/http://www.titanmec.com:80/index.php/project/download/id/668.html
+    retrieved: '2026-12-10'
+    notes: "推荐工作条件 VDD 4.5 / 5.0 / 5.5 V; 'VDD内置5V稳压管，串接电阻后电压支持6～24V'; 电源配置 table: 5V no resistor, 6V 50Ω, 9V 350Ω, 12V 650Ω, 24V 1.8KΩ"
+  electrical.gpio.min:
+    url: https://web.archive.org/web/20200224200934id_/http://www.titanmec.com:80/index.php/project/download/id/668.html
+    retrieved: '2026-12-10'
+    notes: '电气特性: VIH 3.5 V minimum to VDD, VIL 0 to 1.35 V, at VDD = 5.0 V'
+  electrical.max_current:
+    url: https://web.archive.org/web/20200224200934id_/http://www.titanmec.com:80/index.php/project/download/id/668.html
+    retrieved: '2026-12-10'
+    notes: "电气特性 Iolc '恒定输出电流范围' 19 / 20 / 21 mA at OUT = 3.0 V; 'TM1925每个OUT端最大只能输出20mA恒流 ... 三路短接后最高可恒流60mA左右'"
+  electrical.quiescent_current:
+    url: https://web.archive.org/web/20200224200934id_/http://www.titanmec.com:80/index.php/project/download/id/668.html
+    retrieved: '2026-12-10'
+    notes: "电气特性 Icco '逻辑电源电流（VDD）' 1.2 / 3.0 / 4.2 mA with the outputs, DIN and DO open"
+  physical.packages:
+    url: https://web.archive.org/web/20200224200934id_/http://www.titanmec.com:80/index.php/project/download/id/668.html
+    retrieved: '2026-12-10'
+    notes: "'封装形式：SOP14、DIP14'"
+  technical_notes:
+    - url: https://web.archive.org/web/20200224200934id_/http://www.titanmec.com:80/index.php/project/download/id/668.html
+      retrieved: '2026-12-10'
+      notes: "内控模式: '检测到DIN没有信号输入，或原来信号正常，之后信号突然丢失600mS后，芯片进入内控模式' with an 8-state R/G/B on-off table; 数据结构: '字节与字节之间的高电平时间不要超过RESET信号时间，否则芯片会复位'"
+    - url: https://web.archive.org/web/20191017052335/http://www.titanmec.com:80/index.php/product/viewlist/typeid/106.html
+      retrieved: '2026-12-10'
+      notes: "Titan's single-line series table (Wayback, 2019-10-17), columns protocol / model / channels / current / port voltage / package / gray levels / remarks: '归1 | TM1925 | 9 | 20mA | 30V | SOP14/DIP14 | 256 | 七彩内控', '归0 | TM1925C | 9 | 20mA | 30V | SOP14/DIP14 | 256', '归0 | TM1925D | 6或9 | 17mA | 24V | SOP14/DIP14 | 256'"
+    - url: https://www.titanmec.com/product/led-decorative-driver-chip/single-line-series/p/1.html
+      retrieved: '2026-12-10'
+      notes: "Titan's current single-line series list (two pages, 17 parts) has the TM1925D and TM1926D but no TM1925 or TM1925C. The TM1925D page (https://www.titanmec.com/product/led-decorative-driver-chip/single-line-series/20220825189.html) serves datasheet TM1925D_V1.2: '采用归零码的方式发送信号', T0H 250-450 ns, T1H 620-900 ns, Reset low at least 24 us, 'OUT端口固定恒流17mA', 'SET=1,6个通道有效；SET=0或悬空，9个通道有效', and no internal-control section"
+technical_notes:
+  - 'Internal-control mode: with no signal on DIN at power-up, or 600 ms after the signal stops, the chip cycles its outputs through the seven on/off combinations of R, G and B'
+  - Between bytes of one frame the line must not stay high for longer than the Reset time, or the chip resets
+  - Titan also made the TM1925C (9 channels, 20 mA) and TM1925D (6 or 9 channels by a SET pin, 17 mA), which use the ordinary return-to-zero code instead of this idle-high one and have no internal-control mode; only the TM1925D is in Titan's current catalog
