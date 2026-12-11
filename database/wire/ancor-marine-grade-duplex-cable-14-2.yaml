@@ -1,0 +1,100 @@
+name: Ancor Marine Grade Duplex Cable 14/2
+status: active
+creator:
+  name: Ancor
+  url: https://www.navico.com/ancor
+  page: https://docs.navico.com/view/362211770/12/
+vendors:
+  - name: Fisheries Supply
+    url: https://www.fisheriessupply.com
+    page: https://www.fisheriessupply.com/ancor-standard-tinned-duplex-boat-cable-flat/121510
+notes: 'Flat two-conductor 14 AWG tinned copper boat cable: a red and a black conductor in a white jacket.'
+aliases:
+  - '121510'
+conductor:
+  gauge: 14
+  area_mm2: 2.08
+  material: tinned copper
+  stranding: 41/30
+conductors: 2
+datasheet:
+  url: https://www.navico.com/content/dam/navico/integrated-sites/ancor/MAR-040-TL-1124-AWG%20Wire%20and%20Cable%20Specifications.pdf
+electrical:
+  resistance: 8.301mΩ
+  resistance_notes: 'Listed as 2.53 Ω per 1000 ft; the chart gives no temperature'
+  ampacity: 35A
+  ampacity_notes: "Per conductor outside engine spaces at 30 °C ambient, for 105 °C insulation (Ancor's chart of the CFR 183.425 limits); 30 A inside engine spaces at 50 °C. The chart is by conductor size and does not cover two conductors in one jacket"
+  max_voltage: 600V
+insulation:
+  material: PVC
+  max_temperature: 105
+  jacket: true
+outdoor: true
+price: 100.8
+price_source:
+  retrieved: '2026-12-11'
+  vendor: Fisheries Supply
+  part: ANC 121510
+  url: https://www.fisheriessupply.com/ancor-standard-tinned-duplex-boat-cable-flat/121510
+  notes: 100 ft spool (Fisheries Supply SKU 63383)
+series: Ancor Marine Grade Duplex Cable
+sources:
+  aliases:
+    url: https://docs.navico.com/view/362211770/12/
+    retrieved: '2026-12-10'
+    notes: "Ancor Catalog 2024, page 12, 'Duplex Cable' (conductor colors: black and red), flat cable: 14/2 AWG, 100 ft, part 121510"
+  conductor.area_mm2:
+    url: https://www.navico.com/content/dam/navico/integrated-sites/ancor/MAR-040-TL-1124-AWG%20Wire%20and%20Cable%20Specifications.pdf
+    retrieved: '2026-12-10'
+    notes: "14 AWG row: 'mm2' column 2.08"
+  conductor.material:
+    url: https://docs.navico.com/view/362211770/8/
+    retrieved: '2026-12-10'
+    notes: "Ancor Catalog 2024, page 8: Ancor Marine Grade wire and cable 'is manufactured from tinned copper stranding'"
+  conductor.stranding:
+    url: https://www.navico.com/content/dam/navico/integrated-sites/ancor/MAR-040-TL-1124-AWG%20Wire%20and%20Cable%20Specifications.pdf
+    retrieved: '2026-12-10'
+    notes: "'18-4/0 AWG Wire and Cable Specifications' (MAR-040-TL-1124), 14 AWG row: 'Stranding No. of 30 AWG' 41"
+  electrical.ampacity:
+    url: https://www.navico.com/content/dam/navico/integrated-sites/ancor/resources/temp-rating.pdf
+    retrieved: '2026-12-10'
+    notes: "'Temperature Rating of Conductor Insulation', conductor size 14: 'Ampacity Outside of Engine Space' 35, 'Ampacity Inside of Engine Space' 30; 'The ampacity values are based on an ambient temperature of 86°F / 30°C'; 'De-rating for engine space is 0.85 for 221°F / 105°C rated wire'"
+  electrical.max_voltage:
+    url: https://docs.navico.com/view/362211770/8/
+    retrieved: '2026-12-10'
+    notes: "Ancor Catalog 2024, page 8: 'Exclusive insulation is rated at 600 volts, 221°F / 105°C dry and 167°F / 75°C wet'"
+  electrical.resistance:
+    url: https://www.navico.com/content/dam/navico/integrated-sites/ancor/MAR-040-TL-1124-AWG%20Wire%20and%20Cable%20Specifications.pdf
+    retrieved: '2026-12-10'
+    notes: "'18-4/0 AWG Wire and Cable Specifications' (MAR-040-TL-1124), 14 AWG row: 'Ohms per 1000 ft' 2.53. 2.53 Ω / 304.8 m = 8.301 mΩ per metre"
+  insulation.jacket:
+    url: https://www.fisheriessupply.com/ancor-standard-tinned-duplex-boat-cable-flat/121510
+    retrieved: '2026-12-11'
+    notes: "Fisheries Supply listing: 'Flat white outer jacket is made for easy removal'; 'White Casing - Red/Black Wire'"
+  insulation.material:
+    url: https://docs.navico.com/view/362211770/8/
+    retrieved: '2026-12-10'
+    notes: "Ancor Catalog 2024, page 8: 'Ancor's proprietary premium vinyl insulation'"
+  insulation.max_temperature:
+    url: https://docs.navico.com/view/362211770/8/
+    retrieved: '2026-12-10'
+    notes: "Ancor Catalog 2024, page 8: 'Exclusive insulation is rated at 600 volts, 221°F / 105°C dry and 167°F / 75°C wet'"
+  outdoor:
+    url: https://docs.navico.com/view/362211770/8/
+    retrieved: '2026-12-10'
+    notes: "Ancor Catalog 2024, page 8: insulation 'resists salt water, battery acid, oil, gasoline and ultra-violet radiation', rated '167°F / 75°C wet'"
+  standards:
+    url: https://docs.navico.com/view/362211770/8/
+    retrieved: '2026-12-10'
+    notes: "Ancor Catalog 2024, page 8: 'Exceeds all UL 1426, US Coast Guard Charter boat (CFR Title 46) and ABYC standards'"
+  status:
+    url: https://docs.navico.com/view/362211770/12/
+    retrieved: '2026-12-10'
+    notes: "Ancor Catalog 2024, page 12, 'Duplex Cable', flat cable: 14/2 AWG, 100 ft, part 121510"
+spool_length: 30.48m
+standards:
+  - UL 1426
+  - ABYC
+technical_notes:
+  - Insulation is rated 105 °C dry and 75 °C wet.
+  - "Resistance and stranding come from Ancor's chart by conductor size, which covers all its 18 to 4/0 AWG wire and cable."

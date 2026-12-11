@@ -1,0 +1,104 @@
+name: Ancor Marine Grade Primary Wire 12 AWG
+status: active
+creator:
+  name: Ancor
+  url: https://www.navico.com/ancor
+  page: https://docs.navico.com/view/362211770/9/
+vendors:
+  - name: Fisheries Supply
+    url: https://www.fisheriessupply.com
+    page: https://www.fisheriessupply.com/ancor-12-awg-single-conductor-cable/106010
+notes: 'Single-conductor 12 AWG tinned copper boat cable with 105 °C PVC insulation, built from 65 strands of 30 AWG for flexibility.'
+aliases:
+  - '106010'
+conductor:
+  gauge: 12
+  area_mm2: 3.31
+  material: tinned copper
+  stranding: 65/30
+conductors: 1
+datasheet:
+  url: https://www.navico.com/content/dam/navico/integrated-sites/ancor/MAR-040-TL-1124-AWG%20Wire%20and%20Cable%20Specifications.pdf
+electrical:
+  resistance: 5.741mΩ
+  resistance_notes: 'Listed as 1.75 Ω per 1000 ft; the chart gives no temperature'
+  ampacity: 45A
+  ampacity_notes: "Per conductor outside engine spaces at 30 °C ambient, for 105 °C insulation (Ancor's chart of the CFR 183.425 limits); 38 A inside engine spaces at 50 °C"
+  max_voltage: 600V
+insulation:
+  material: PVC
+  max_temperature: 105
+  jacket: false
+outdoor: true
+physical:
+  outer_diameter: 4mm
+price: 58.08
+price_source:
+  retrieved: '2026-12-11'
+  vendor: Fisheries Supply
+  part: ANC 106010
+  url: https://www.fisheriessupply.com/ancor-12-awg-single-conductor-cable/106010
+  notes: 'Black, 100 ft spool (Fisheries Supply SKU 00770)'
+series: Ancor Marine Grade Primary Wire
+sources:
+  aliases:
+    url: https://www.fisheriessupply.com/ancor-12-awg-single-conductor-cable/106010
+    retrieved: '2026-12-11'
+    notes: "Fisheries Supply listing: 'MFG #: 106010', black, 12 gauge, 100 ft spool"
+  conductor.area_mm2:
+    url: https://www.navico.com/content/dam/navico/integrated-sites/ancor/MAR-040-TL-1124-AWG%20Wire%20and%20Cable%20Specifications.pdf
+    retrieved: '2026-12-10'
+    notes: "12 AWG row: 'mm2' column 3.31"
+  conductor.material:
+    url: https://www.navico.com/content/dam/navico/integrated-sites/ancor/resources/products/wire-and-cable/SPEC_Ancor_Primary_Wire_Battery_Cable_TCHDAT.pdf
+    retrieved: '2026-12-10'
+    notes: "Ancor Marine Grade Primary Wire & Battery Cable specification: 'Strands: Tinned stranded copper'"
+  conductor.stranding:
+    url: https://www.navico.com/content/dam/navico/integrated-sites/ancor/MAR-040-TL-1124-AWG%20Wire%20and%20Cable%20Specifications.pdf
+    retrieved: '2026-12-10'
+    notes: "'18-4/0 AWG Wire and Cable Specifications' (MAR-040-TL-1124), 12 AWG row: 'Stranding No. of 30 AWG' 65"
+  electrical.ampacity:
+    url: https://www.navico.com/content/dam/navico/integrated-sites/ancor/resources/temp-rating.pdf
+    retrieved: '2026-12-10'
+    notes: "'Temperature Rating of Conductor Insulation', conductor size 12: 'Ampacity Outside of Engine Space' 45, 'Ampacity Inside of Engine Space' 38; 'The ampacity values are based on an ambient temperature of 86°F / 30°C'; 'De-rating for engine space is 0.85 for 221°F / 105°C rated wire'"
+  electrical.max_voltage:
+    url: https://www.navico.com/content/dam/navico/integrated-sites/ancor/resources/products/wire-and-cable/SPEC_Ancor_Primary_Wire_Battery_Cable_TCHDAT.pdf
+    retrieved: '2026-12-10'
+    notes: "'Max. Voltage: 600V'"
+  electrical.resistance:
+    url: https://www.navico.com/content/dam/navico/integrated-sites/ancor/MAR-040-TL-1124-AWG%20Wire%20and%20Cable%20Specifications.pdf
+    retrieved: '2026-12-10'
+    notes: "'18-4/0 AWG Wire and Cable Specifications' (MAR-040-TL-1124), 12 AWG row: 'Ohms per 1000 ft' 1.75. 1.75 Ω / 304.8 m = 5.741 mΩ per metre"
+  insulation.material:
+    url: https://www.navico.com/content/dam/navico/integrated-sites/ancor/resources/products/wire-and-cable/SPEC_Ancor_Primary_Wire_Battery_Cable_TCHDAT.pdf
+    retrieved: '2026-12-10'
+    notes: "'Jacket: PVC'"
+  insulation.max_temperature:
+    url: https://www.navico.com/content/dam/navico/integrated-sites/ancor/resources/products/wire-and-cable/SPEC_Ancor_Primary_Wire_Battery_Cable_TCHDAT.pdf
+    retrieved: '2026-12-10'
+    notes: "'105°C (221°F) Dry, 75°C (167°F) Wet'"
+  outdoor:
+    url: https://docs.navico.com/view/362211770/8/
+    retrieved: '2026-12-10'
+    notes: "Ancor Catalog 2024, page 8: insulation 'resists salt water, battery acid, oil, gasoline and ultra-violet radiation', rated '167°F / 75°C wet'"
+  physical.outer_diameter:
+    url: https://www.navico.com/content/dam/navico/integrated-sites/ancor/MAR-040-TL-1124-AWG%20Wire%20and%20Cable%20Specifications.pdf
+    retrieved: '2026-12-10'
+    notes: "12 AWG row: 'Nominal O.D.' 5/32 in, 4.0 mm"
+  standards:
+    url: https://www.navico.com/content/dam/navico/integrated-sites/ancor/resources/products/wire-and-cable/SPEC_Ancor_Primary_Wire_Battery_Cable_TCHDAT.pdf
+    retrieved: '2026-12-10'
+    notes: "'Jacket Rating: TEW 600V', 'UL Listed: E67078 (UL1426)', 'ABYC: Yes', 'US Coast Guard: Title 33, Part 183.435'"
+  status:
+    url: https://docs.navico.com/view/362211770/9/
+    retrieved: '2026-12-10'
+    notes: "Ancor Catalog 2024, page 9, 'Primary Wire 12-6 AWG': 12 AWG listed with part numbers by colour and length"
+spool_length: 30.48m
+standards:
+  - UL 1426
+  - TEW
+  - ABYC
+  - US Coast Guard Title 33 Part 183.435
+technical_notes:
+  - Insulation is rated 105 °C dry and 75 °C wet.
+  - Sold in other colours and spool lengths under other Ancor part numbers.

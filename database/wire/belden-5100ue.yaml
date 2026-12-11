@@ -1,0 +1,100 @@
+name: Belden 5100UE Security & Sound Cable 14 AWG
+status: active
+creator:
+  name: Belden
+  url: https://www.belden.com
+  page: https://www.belden.com/products/cable/audio-cable/speaker-cable/5100ue
+vendors:
+  - name: Markertek
+    url: https://www.markertek.com
+    page: https://www.markertek.com/product/bl-5100ue-1000/belden-5100ue-2-14-awg-non-paired-unshielded-security-commercial-audio-cable-gray-1000-foot-reel
+notes: 'Two-conductor 14 AWG stranded bare copper cable with a PVC jacket and ripcord, riser rated (CL3R, FPLR) for indoor security, audio and control wiring.'
+aliases:
+  - 5100UE 0081000
+conductor:
+  gauge: 14
+  material: copper
+  stranding: 19x26
+conductors: 2
+datasheet:
+  url: https://catalog.belden.com/techdata/EN/5100UE_techdata.pdf
+electrical:
+  resistance: 8.301mΩ
+  resistance_notes: 'Listed as 2.53 Ω per 1000 ft, nominal; the datasheet gives no temperature'
+  ampacity: 25A
+  ampacity_notes: "Belden's 'Max. Current' per conductor at 30 °C"
+  max_voltage: 300V
+insulation:
+  material: Polypropylene
+  max_temperature: 75
+  jacket: true
+outdoor: false
+physical:
+  outer_diameter: 5.54mm
+price: 649
+price_source:
+  retrieved: '2026-12-11'
+  vendor: Markertek
+  part: BL-5100UE-1000
+  url: https://www.markertek.com/product/bl-5100ue-1000/belden-5100ue-2-14-awg-non-paired-unshielded-security-commercial-audio-cable-gray-1000-foot-reel
+  notes: "'Our Price' for 5100UE 0081000, 1000 ft gray reel; list price $854.80"
+series: Belden Security & Sound
+sources:
+  aliases:
+    url: https://www.markertek.com/product/bl-5100ue-1000/belden-5100ue-2-14-awg-non-paired-unshielded-security-commercial-audio-cable-gray-1000-foot-reel
+    retrieved: '2026-12-11'
+    notes: "Markertek listing: 'ITEM #: BL-5100UE-1000', 'MFG #: 5100UE 0081000'"
+  conductor.material:
+    url: https://catalog.belden.com/techdata/EN/5100UE_techdata.pdf
+    retrieved: '2026-12-10'
+    notes: "Belden 5100UE technical data sheet (revision 0.521, 02-20-2026), Conductor: 'BC - Bare Copper'"
+  conductor.stranding:
+    url: https://catalog.belden.com/techdata/EN/5100UE_techdata.pdf
+    retrieved: '2026-12-10'
+    notes: 'Belden 5100UE technical data sheet (revision 0.521, 02-20-2026), Conductor: size 14 AWG, stranding 19x26'
+  electrical.ampacity:
+    url: https://catalog.belden.com/techdata/EN/5100UE_techdata.pdf
+    retrieved: '2026-12-10'
+    notes: "Belden 5100UE technical data sheet (revision 0.521, 02-20-2026), Electrical Characteristics: 'Max. Current' 25 Amps per conductor @ 30°C"
+  electrical.max_voltage:
+    url: https://catalog.belden.com/techdata/EN/5100UE_techdata.pdf
+    retrieved: '2026-12-10'
+    notes: "'UL Voltage Rating: 300 V'"
+  electrical.resistance:
+    url: https://catalog.belden.com/techdata/EN/5100UE_techdata.pdf
+    retrieved: '2026-12-10'
+    notes: "Belden 5100UE technical data sheet (revision 0.521, 02-20-2026), Electrical Characteristics: 'Nom. Conductor DCR' 2.53 Ohm/1000ft. 2.53 Ω / 304.8 m = 8.301 mΩ per metre"
+  insulation.jacket:
+    url: https://catalog.belden.com/techdata/EN/5100UE_techdata.pdf
+    retrieved: '2026-12-10'
+    notes: "Outer Jacket: 'PVC - Polyvinyl Chloride', ripcord: yes"
+  insulation.material:
+    url: https://catalog.belden.com/techdata/EN/5100UE_techdata.pdf
+    retrieved: '2026-12-10'
+    notes: "Insulation: 'PP - Polypropylene'"
+  insulation.max_temperature:
+    url: https://catalog.belden.com/techdata/EN/5100UE_techdata.pdf
+    retrieved: '2026-12-10'
+    notes: "'UL Temperature: 75°C'"
+  outdoor:
+    url: https://catalog.belden.com/techdata/EN/5100UE_techdata.pdf
+    retrieved: '2026-12-10'
+    notes: "'Environmental Suitability: Indoor - Riser, Indoor'"
+  physical.outer_diameter:
+    url: https://catalog.belden.com/techdata/EN/5100UE_techdata.pdf
+    retrieved: '2026-12-10'
+    notes: "'Overall Cable Diameter (Nominal)': 0.218 in (5.54 mm)"
+  standards:
+    url: https://catalog.belden.com/techdata/EN/5100UE_techdata.pdf
+    retrieved: '2026-12-10'
+    notes: "'NEC / UL Compliance: Article 725, Article 760, CL3R, FPLR'"
+  status:
+    url: https://www.belden.com/products/cable/audio-cable/speaker-cable/5100ue
+    retrieved: '2026-12-11'
+    notes: "Belden product page: 'Availability: Global', 'Status: Active'"
+spool_length: 304.8m
+standards:
+  - CL3R
+  - FPLR
+technical_notes:
+  - The conductors are insulated separately inside a PVC outer jacket with a ripcord.

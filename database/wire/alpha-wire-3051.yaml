@@ -1,0 +1,72 @@
+name: Alpha Wire 3051 Hook-Up Wire 22 AWG
+status: active
+creator:
+  name: Alpha Wire
+  url: https://www.alphawire.com
+  page: https://www.alphawire.com/en/Products/Wire/Hook-Up-Wire/Premium/3051
+notes: 'Single-conductor 22 AWG stranded tinned copper hook-up wire with PVC insulation, recognized to UL styles 1007 (80 °C) and 1569 (105 °C) at 300 V.'
+conductor:
+  gauge: 22
+  material: tinned copper
+  stranding: 7/30
+conductors: 1
+datasheet:
+  url: https://www.alphawire.com/disteAPI/SpecPDF/DownloadProductSpecPdf?productPartNumber=3051
+electrical:
+  resistance: 53.15mΩ
+  resistance_notes: 'Listed as 16.2 Ω per 1000 ft at 20 °C, nominal'
+  max_voltage: 300V
+insulation:
+  material: PVC
+  max_temperature: 105
+  jacket: false
+physical:
+  outer_diameter: 1.57mm
+  outer_diameter_notes: 'Listed as 0.062 in ± 0.002 in'
+series: Alpha Wire Premium Hook-Up Wire
+sources:
+  conductor.material:
+    url: https://www.alphawire.com/disteAPI/SpecPDF/DownloadProductSpecPdf?productPartNumber=3051
+    retrieved: '2026-12-10'
+    notes: "Alpha Wire Customer Specification, part no. 3051, Construction, Conductor: '22 (7/30) AWG Tinned Copper'"
+  conductor.stranding:
+    url: https://www.alphawire.com/disteAPI/SpecPDF/DownloadProductSpecPdf?productPartNumber=3051
+    retrieved: '2026-12-10'
+    notes: "Alpha Wire Customer Specification, part no. 3051, Construction, Conductor: '22 (7/30) AWG Tinned Copper'"
+  electrical.max_voltage:
+    url: https://www.alphawire.com/disteAPI/SpecPDF/DownloadProductSpecPdf?productPartNumber=3051
+    retrieved: '2026-12-10'
+    notes: "Alpha Wire Customer Specification, part no. 3051, Electrical Properties: 'Voltage Rating: 300 VRMS'"
+  electrical.resistance:
+    url: https://www.alphawire.com/disteAPI/SpecPDF/DownloadProductSpecPdf?productPartNumber=3051
+    retrieved: '2026-12-10'
+    notes: "Alpha Wire Customer Specification, part no. 3051, Electrical Properties: 'Conductor DCR: 16.2 Ω/1000ft @20°C, Nominal'. 16.2 Ω / 304.8 m = 53.15 mΩ per metre"
+  insulation.material:
+    url: https://www.alphawire.com/disteAPI/SpecPDF/DownloadProductSpecPdf?productPartNumber=3051
+    retrieved: '2026-12-10'
+    notes: 'Alpha Wire Customer Specification, part no. 3051, Construction, Insulation: ''0.016" Wall, Nom. PVC'''
+  insulation.max_temperature:
+    url: https://www.alphawire.com/disteAPI/SpecPDF/DownloadProductSpecPdf?productPartNumber=3051
+    retrieved: '2026-12-10'
+    notes: "Alpha Wire Customer Specification, part no. 3051: 'Temperature Range: -40 to 105°C'; UL AWM style 1569 105°C / 300 VRMS, style 1007 80°C / 300 VRMS"
+  physical.outer_diameter:
+    url: https://www.alphawire.com/disteAPI/SpecPDF/DownloadProductSpecPdf?productPartNumber=3051
+    retrieved: '2026-12-10'
+    notes: 'Alpha Wire Customer Specification, part no. 3051, Construction, Insulation diameter: 0.062 +/- 0.002 in. 0.062 in x 25.4 = 1.57 mm'
+  standards:
+    url: https://www.alphawire.com/disteAPI/SpecPDF/DownloadProductSpecPdf?productPartNumber=3051
+    retrieved: '2026-12-10'
+    notes: "Alpha Wire Customer Specification, part no. 3051, print legend: 'RU AWM STYLES 1569 105C OR 1007 80C 300V VW-1 IEC 60332-2 22 AWG OR CRU TR-64 90C FT1 CE ROHS'"
+  status:
+    url: https://www.alphawire.com/en/Products/Wire/Hook-Up-Wire/Premium/3051
+    retrieved: '2026-12-11'
+    notes: 'Alpha Wire product page is live and offers samples, pricing and stocking distributors'
+standards:
+  - UL 1007
+  - UL 1569
+  - VW-1
+  - CSA TR-64
+  - FT1
+technical_notes:
+  - 'The 105 °C rating is UL style 1569; as UL style 1007 the same wire is rated 80 °C, and as CSA TR-64 90 °C.'
+  - "Alpha Wire's standard put-ups are 100 ft, 1000 ft and 5000 ft spools."

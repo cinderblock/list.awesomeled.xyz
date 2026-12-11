@@ -1,0 +1,100 @@
+name: Belden 5400UE Security & Sound Cable 20 AWG
+status: active
+creator:
+  name: Belden
+  url: https://www.belden.com
+  page: https://www.belden.com/products/cable/audio-cable/speaker-cable/5400ue
+vendors:
+  - name: Markertek
+    url: https://www.markertek.com
+    page: https://www.markertek.com/product/bl-5400ue-1000gy/belden-5400ue-cmr-riser-2-conductor-security-sound-commercial-audio-cable-bc-20awg-gray-1000-foot
+notes: 'Two-conductor 20 AWG stranded bare copper cable with a PVC jacket and ripcord, riser rated (CMR) for indoor security, audio and control wiring.'
+aliases:
+  - 5400UE 0081000
+conductor:
+  gauge: 20
+  material: copper
+  stranding: 7x28
+conductors: 2
+datasheet:
+  url: https://catalog.belden.com/techdata/EN/5400UE_techdata.pdf
+electrical:
+  resistance: 33.46mΩ
+  resistance_notes: 'Listed as 10.2 Ω per 1000 ft, nominal; the datasheet gives no temperature'
+  ampacity: 3A
+  ampacity_notes: "Belden's 'Max. Current' per conductor at 25 °C"
+  max_voltage: 300V
+insulation:
+  material: Polypropylene
+  max_temperature: 75
+  jacket: true
+outdoor: false
+physical:
+  outer_diameter: 3.51mm
+  outer_diameter_notes: Listed as 0.138 in
+price: 207.57
+price_source:
+  retrieved: '2026-12-11'
+  vendor: Markertek
+  part: BL-5400UE-1000GY
+  url: https://www.markertek.com/product/bl-5400ue-1000gy/belden-5400ue-cmr-riser-2-conductor-security-sound-commercial-audio-cable-bc-20awg-gray-1000-foot
+  notes: "'Our Price' for 5400UE 0081000, 1000 ft gray reel; list price $261.60"
+series: Belden Security & Sound
+sources:
+  aliases:
+    url: https://www.markertek.com/product/bl-5400ue-1000gy/belden-5400ue-cmr-riser-2-conductor-security-sound-commercial-audio-cable-bc-20awg-gray-1000-foot
+    retrieved: '2026-12-11'
+    notes: "Markertek listing: 'ITEM #: BL-5400UE-1000GY', 'MFG #: 5400UE 0081000'"
+  conductor.material:
+    url: https://catalog.belden.com/techdata/EN/5400UE_techdata.pdf
+    retrieved: '2026-12-10'
+    notes: "Belden 5400UE technical data sheet (revision 0.487, 02-20-2026), Conductor: 'BC - Bare Copper'"
+  conductor.stranding:
+    url: https://catalog.belden.com/techdata/EN/5400UE_techdata.pdf
+    retrieved: '2026-12-10'
+    notes: 'Belden 5400UE technical data sheet (revision 0.487, 02-20-2026), Conductor: size 20 AWG, stranding 7x28'
+  electrical.ampacity:
+    url: https://catalog.belden.com/techdata/EN/5400UE_techdata.pdf
+    retrieved: '2026-12-10'
+    notes: "Belden 5400UE technical data sheet (revision 0.487, 02-20-2026), Electrical Characteristics: 'Max. Current' 3 Amps per Conductor at 25°C"
+  electrical.max_voltage:
+    url: https://catalog.belden.com/techdata/EN/5400UE_techdata.pdf
+    retrieved: '2026-12-10'
+    notes: "'UL Voltage Rating: 300 V'"
+  electrical.resistance:
+    url: https://catalog.belden.com/techdata/EN/5400UE_techdata.pdf
+    retrieved: '2026-12-10'
+    notes: "Belden 5400UE technical data sheet (revision 0.487, 02-20-2026), Electrical Characteristics: 'Nom. Conductor DCR' 10.2 Ohm/1000ft. 10.2 Ω / 304.8 m = 33.46 mΩ per metre"
+  insulation.jacket:
+    url: https://catalog.belden.com/techdata/EN/5400UE_techdata.pdf
+    retrieved: '2026-12-10'
+    notes: "Outer Jacket: 'PVC - Polyvinyl Chloride', ripcord: yes"
+  insulation.material:
+    url: https://catalog.belden.com/techdata/EN/5400UE_techdata.pdf
+    retrieved: '2026-12-10'
+    notes: "Insulation table: 'PP - Polypropylene' (the product description says polyolefin)"
+  insulation.max_temperature:
+    url: https://catalog.belden.com/techdata/EN/5400UE_techdata.pdf
+    retrieved: '2026-12-10'
+    notes: "'UL Temperature: 75°C'"
+  outdoor:
+    url: https://catalog.belden.com/techdata/EN/5400UE_techdata.pdf
+    retrieved: '2026-12-10'
+    notes: "'Environmental Suitability: Indoor - Riser, Indoor'"
+  physical.outer_diameter:
+    url: https://catalog.belden.com/techdata/EN/5400UE_techdata.pdf
+    retrieved: '2026-12-10'
+    notes: "'Overall Cable Diameter (Nominal)': 0.138 in"
+  standards:
+    url: https://catalog.belden.com/techdata/EN/5400UE_techdata.pdf
+    retrieved: '2026-12-10'
+    notes: "'NEC / UL Compliance: Article 800, CMR'"
+  status:
+    url: https://www.belden.com/products/cable/audio-cable/speaker-cable/5400ue
+    retrieved: '2026-12-11'
+    notes: "Belden product page: 'Availability: Global', 'Status: Active'"
+spool_length: 304.8m
+standards:
+  - CMR
+technical_notes:
+  - The conductors are insulated separately inside a PVC outer jacket with a ripcord.

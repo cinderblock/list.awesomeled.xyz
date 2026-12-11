@@ -1,0 +1,98 @@
+name: Belden 5T00UP Audio Cable 10 AWG
+status: active
+creator:
+  name: Belden
+  url: https://www.belden.com
+  page: https://www.belden.com/products/cable/audio-cable/speaker-cable/5t00up
+vendors:
+  - name: Markertek
+    url: https://www.markertek.com
+    page: https://www.markertek.com/product/bl-5t00up-1000/belden-5t00up-cl2-high-flex-commercial-audio-2-conductor-str-bc-unshielded-speaker-cable-10-awg-gray-1000-foot
+notes: 'Two-conductor 10 AWG high-flex bare copper speaker cable with PVC insulation and a PVC jacket, CL2 rated for indoor use.'
+aliases:
+  - 5T00UP 0081000
+conductor:
+  gauge: 10
+  material: copper
+  stranding: 65x28
+conductors: 2
+datasheet:
+  url: https://catalog.belden.com/techdata/EN/5T00UP_techdata.pdf
+electrical:
+  resistance: 3.38mΩ
+  resistance_notes: 'Listed as 1.03 Ω/1000ft (3.38 Ω/km), nominal; the datasheet gives no temperature'
+  ampacity: 27.8A
+  ampacity_notes: "Belden's 'Max. Current' per conductor at 25 °C"
+  max_voltage: 300V
+insulation:
+  material: PVC
+  max_temperature: 75
+  jacket: true
+outdoor: false
+physical:
+  outer_diameter: 9.04mm
+price: 1889
+price_source:
+  retrieved: '2026-12-11'
+  vendor: Markertek
+  part: BL-5T00UP-1000
+  url: https://www.markertek.com/product/bl-5t00up-1000/belden-5t00up-cl2-high-flex-commercial-audio-2-conductor-str-bc-unshielded-speaker-cable-10-awg-gray-1000-foot
+  notes: "'Our Price' for 5T00UP 0081000, 1000 ft gray reel; list price $2,500.00"
+sources:
+  aliases:
+    url: https://www.markertek.com/product/bl-5t00up-1000/belden-5t00up-cl2-high-flex-commercial-audio-2-conductor-str-bc-unshielded-speaker-cable-10-awg-gray-1000-foot
+    retrieved: '2026-12-11'
+    notes: "Markertek listing: 'ITEM #: BL-5T00UP-1000', 'MFG #: 5T00UP 0081000'"
+  conductor.material:
+    url: https://catalog.belden.com/techdata/EN/5T00UP_techdata.pdf
+    retrieved: '2026-12-10'
+    notes: "Belden 5T00UP technical data sheet (revision 0.629, 01-15-2026), Conductor: 'BC - Bare Copper'"
+  conductor.stranding:
+    url: https://catalog.belden.com/techdata/EN/5T00UP_techdata.pdf
+    retrieved: '2026-12-10'
+    notes: 'Belden 5T00UP technical data sheet (revision 0.629, 01-15-2026), Conductor: size 10 AWG, stranding 65x28'
+  electrical.ampacity:
+    url: https://catalog.belden.com/techdata/EN/5T00UP_techdata.pdf
+    retrieved: '2026-12-10'
+    notes: "Belden 5T00UP technical data sheet (revision 0.629, 01-15-2026), Electrical Characteristics: 'Max. Current' 27.8 Amps per conductor @ 25°C"
+  electrical.max_voltage:
+    url: https://catalog.belden.com/techdata/EN/5T00UP_techdata.pdf
+    retrieved: '2026-12-10'
+    notes: "'UL Voltage Rating: 300 V'"
+  electrical.resistance:
+    url: https://catalog.belden.com/techdata/EN/5T00UP_techdata.pdf
+    retrieved: '2026-12-10'
+    notes: "Belden 5T00UP technical data sheet (revision 0.629, 01-15-2026), Electrical Characteristics: 'Nom. Conductor DCR' 1.03 Ohm/1000ft (3.38 Ohm/km)"
+  insulation.jacket:
+    url: https://catalog.belden.com/techdata/EN/5T00UP_techdata.pdf
+    retrieved: '2026-12-10'
+    notes: "Outer Jacket: 'PVC - Polyvinyl Chloride', ripcord: yes"
+  insulation.material:
+    url: https://catalog.belden.com/techdata/EN/5T00UP_techdata.pdf
+    retrieved: '2026-12-10'
+    notes: "Insulation: 'PVC - Polyvinyl Chloride'"
+  insulation.max_temperature:
+    url: https://catalog.belden.com/techdata/EN/5T00UP_techdata.pdf
+    retrieved: '2026-12-10'
+    notes: "'UL Temperature: 75°C'"
+  outdoor:
+    url: https://catalog.belden.com/techdata/EN/5T00UP_techdata.pdf
+    retrieved: '2026-12-10'
+    notes: "'Environmental Suitability: Indoor (Not Riser or Plenum), Indoor'"
+  physical.outer_diameter:
+    url: https://catalog.belden.com/techdata/EN/5T00UP_techdata.pdf
+    retrieved: '2026-12-10'
+    notes: "'Overall Cable Diameter (Nominal)': 0.356 in (9.04 mm)"
+  standards:
+    url: https://catalog.belden.com/techdata/EN/5T00UP_techdata.pdf
+    retrieved: '2026-12-10'
+    notes: "'NEC / UL Compliance: Article 725, CL2'"
+  status:
+    url: https://www.belden.com/products/cable/audio-cable/speaker-cable/5t00up
+    retrieved: '2026-12-11'
+    notes: "Belden product page: 'Availability: Global', 'Status: Active'"
+spool_length: 304.8m
+standards:
+  - CL2
+technical_notes:
+  - The conductors are insulated separately inside a PVC outer jacket with a ripcord.
