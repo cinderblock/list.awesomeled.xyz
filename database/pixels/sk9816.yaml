@@ -1,0 +1,170 @@
+name: SK9816
+release_year: 2015
+creator:
+  name: Opsco Optoelectronics
+  url: https://www.opscoled.com
+vendors:
+  - name: Shenzhen Normand Electronic
+    url: https://www.normandled.com
+    page: https://www.normandled.com/Product/view/id/874.html
+notes: >-
+  RGB LED with a built-in single-wire driver that takes 24-bit frames at 800kbps plus a 16-bit
+  current-gain word at the end of each frame, setting each colour's drive current in 16 steps
+  from 1.75mA to 19mA. Gamma-corrected internally to 65536 grey levels, with a 4kHz PWM.
+color:
+  order: RGB
+  channel_bits: 8
+  channel_bits_notes: 8 bits per colour on the wire; the datasheet claims 65536 grey levels after the built-in gamma correction
+  brightness_control:
+    bits: 4
+    method: current
+    scope: per_channel
+    notes: One 16-bit gain word (4 bits each for R, G and B, plus 4 reserved) follows the last pixel's data in every frame
+  pwm_frequency: 4kHz
+data:
+  clocked: false
+  bitrate: 800kHz
+  pixel_size_bits: 24
+  pixel_size_notes: Plus one 16-bit current-gain word per frame, after the last pixel's 24 bits
+  backup_line: false
+datasheet:
+  url: https://www.normandled.com/upload/201906/SK9816%205050%20LED%20Datasheet.pdf # SK9816 (5050) specification, Shenzhen Normand's edition of the Opsco sheet, on normandled.com
+  version: Rev 04
+  language: en
+  date: '2019-01-21'
+  editions:
+    - url: https://www.normandled.com/upload/202004/SK9816-EC20%20LED%20Datasheet.pdf
+      version: Rev 04
+      language: en
+      date: '2019-05-14'
+      host: distributor
+      notes: SK9816-EC20, the 2.0x2.0x0.65mm package (Normand edition)
+    - url: https://www.normandled.com/upload/201906/SK9816MICRO(SK9816-2427)%20LED%20Datasheet.pdf
+      version: Rev 02
+      language: en
+      date: '2019-01-21'
+      host: distributor
+      notes: SK9816MICRO / SK9816-2427, the 2.4x2.7x1.1mm package (Normand edition)
+electrical:
+  led_voltage: 5V
+  supply_voltage: 3.5-5.5V
+  gpio:
+    min: 3.5V
+    min_notes: VIH is 0.7 x VDD, so 3.5V at VDD 5V
+  channel_current: 19mA
+  channel_current_notes: Power-on default and maximum; the gain word sets 1.75mA to 19mA in 16 steps of 1.15mA
+  quiescent_current: 2.5mA
+  wattage: 300mW
+images:
+  - file: sk9816.webp
+    source: https://www.normandled.com/Product/view/id/848.html
+    credit: Shenzhen Normand Electronic
+physical:
+  packages:
+    - '5050'
+    - '2020'
+    - '2427'
+  pin_count: 4
+sources:
+  release_year:
+    url: https://www.normandled.com/upload/201906/SK9816%205050%20LED%20Datasheet.pdf
+    retrieved: '2026-12-11'
+    notes: "p1, change history: rev 01 'Initial Document' 2015-07-08"
+  creator:
+    - url: https://www.normandled.com/upload/202004/SK9816-EC20%20LED%20Datasheet.pdf
+      retrieved: '2026-12-11'
+      notes: "The Normand-branded sheet is Opsco's: its application notes read 'In testing, OPSCO has found EC20 LEDs to be compatible with JEDEC J-STD-020E' and 'OPSCO recommends that users follow the recommended soldering profile'"
+    - url: https://www.opscoled.com/en/product/details.html?id=38
+      retrieved: '2026-12-11'
+      notes: "Opsco's own catalogue lists 'SK9816MICRO-J' in its MICRO Series (a title-only product page, updated 2019-06-19)"
+    - url: https://www.opscoled.com/en/index/index.html
+      retrieved: '2026-12-11'
+      notes: "Dongguan OPSCO Optoelectronics, 'About us': 'New products including SK6812 ... PIXI-FLEX(SK6812LX-5/9, SK9816LX-5/9) ... are all researched and produced by ourselves'"
+  vendors:
+    url: https://www.normandled.com/Product/view/id/874.html
+    retrieved: '2026-12-11'
+    notes: "Normand product page 'SK9816-EC20 LED' (2020 Series); the SK9816MICRO page is https://www.normandled.com/Product/view/id/848.html"
+  color.order:
+    url: https://www.normandled.com/upload/201906/SK9816%205050%20LED%20Datasheet.pdf
+    retrieved: '2026-12-11'
+    notes: "p8, protocol data format: '24bits gray scale data structure: High levels first, sent by the order of RGB', bits R7...R0 G7...G0 B7...B0"
+  color.channel_bits:
+    url: https://www.normandled.com/upload/201906/SK9816%205050%20LED%20Datasheet.pdf
+    retrieved: '2026-12-11'
+    notes: "p8: 24 bits of grey-scale data per chip, 8 per colour; p3: 'grayscale adjustment circuit ((gamma correction) 65536 gray scale adjustable)'"
+  color.brightness_control:
+    url: https://www.normandled.com/upload/201906/SK9816%205050%20LED%20Datasheet.pdf
+    retrieved: '2026-12-11'
+    notes: "p8: 'Trst+ First chip 24bits data +Second chip 24bits data +......+ The N chip 24bits data +16bits current gain +Trst'; p9: 'Total current gain data:16bits, with 4 reserved bits and 4 bits RGB current gain adjustment for each color ... The system order is to send 4 bits of R first, then 4 bits G, 4bits of B, 4 bits of reserved'; the table runs from level 1 (1.75mA) to level 16 (19.00mA)"
+  color.pwm_frequency:
+    url: https://www.normandled.com/upload/201906/SK9816%205050%20LED%20Datasheet.pdf
+    retrieved: '2026-12-11'
+    notes: "p5, IC electrical parameters: 'The frequency of PWM FPWM' 4.0 KHZ typical"
+  data.bitrate:
+    url: https://www.normandled.com/upload/201906/SK9816%205050%20LED%20Datasheet.pdf
+    retrieved: '2026-12-11'
+    notes: "p3: 'signal transmission rate of 800Kbps'; p7: 'The protocol of the SK9816 adopts single polarity RZ code', code element period 1.20us minimum, T0H 0.2 / 0.3 / 0.4 us, T1H 0.8 / 0.9 / 1.0 us, reset low over 80us"
+  data.pixel_size_bits:
+    url: https://www.normandled.com/upload/201906/SK9816%205050%20LED%20Datasheet.pdf
+    retrieved: '2026-12-11'
+    notes: "p8: 'First chip 24bits data +Second chip 24bits data ... +16bits current gain'; the per-chip stream diagram shows every chip passing on the 16-bit gain word"
+  data.backup_line:
+    url: https://www.normandled.com/upload/201906/SK9816%205050%20LED%20Datasheet.pdf
+    retrieved: '2026-12-11'
+    notes: 'p4, pin configuration: four pins, VDD, DOUT, VSS and DIN (one data input)'
+  electrical.led_voltage:
+    url: https://www.normandled.com/upload/201906/SK9816%205050%20LED%20Datasheet.pdf
+    retrieved: '2026-12-11'
+    notes: "p3: '5V application'"
+  electrical.supply_voltage:
+    url: https://www.normandled.com/upload/201906/SK9816%205050%20LED%20Datasheet.pdf
+    retrieved: '2026-12-11'
+    notes: "p5, IC electrical parameters: 'The chip supply voltage VDD' 3.5 / 5.0 / 5.5 V; the limit table gives 'Power supply voltage VDD +3.7~+5.5'"
+  electrical.gpio:
+    url: https://www.normandled.com/upload/201906/SK9816%205050%20LED%20Datasheet.pdf
+    retrieved: '2026-12-11'
+    notes: "p5: 'The signal input flip threshold' VIH 0.7*VDD minimum, VIL 0.3*VDD maximum, at VDD=5.0V"
+  electrical.channel_current:
+    url: https://www.normandled.com/upload/201906/SK9816%205050%20LED%20Datasheet.pdf
+    retrieved: '2026-12-11'
+    notes: "p3: 'default output of three-channel constant current driver is 19mA ... setting the current 1.75mA ~ 19mA, a total of 16 current gain levels'"
+  electrical.quiescent_current:
+    url: https://www.normandled.com/upload/201906/SK9816%205050%20LED%20Datasheet.pdf
+    retrieved: '2026-12-11'
+    notes: "p5: 'Static power consumption IDD' 2.5 mA typical (VDD=4.5V, Iout OFF)"
+  electrical.wattage:
+    url: https://www.normandled.com/upload/201906/SK9816%205050%20LED%20Datasheet.pdf
+    retrieved: '2026-12-11'
+    notes: "Title, p1: '5.5x5.0x1.6mm Top SMD Type 0.3Watt Power Single line transmission'"
+  physical.packages:
+    - url: https://www.normandled.com/upload/201906/SK9816%205050%20LED%20Datasheet.pdf
+      retrieved: '2026-12-11'
+      notes: "p3: 'Control circuit and the RGB chip in SMD 5050 components'"
+    - url: https://www.normandled.com/upload/202004/SK9816-EC20%20LED%20Datasheet.pdf
+      retrieved: '2026-12-11'
+      notes: "Title: 'SK9816-EC20 2.0x2.0x0.65mm'; p3: 'Control circuit and the RGB chip in EC2020 components'"
+    - url: https://www.normandled.com/upload/201906/SK9816MICRO(SK9816-2427)%20LED%20Datasheet.pdf
+      retrieved: '2026-12-11'
+      notes: "Title: 'SK9816MICRO /SK9816-2427 2.4x2.7x1.1mm Top SMD Type'; p3: 'Control circuit and the RGB chip in SMD 2427 components'"
+  variants:
+    - url: https://www.normandled.com/upload/202004/SK9816-EC20%20LED%20Datasheet.pdf
+      retrieved: '2026-12-11'
+      notes: "SK9816-EC20: product naming 'SK 9816-EC20', where 9816 'Refers to the 9816 series IC' and EC20 is the '2.0x2.0x0.65mm PCB package outline'; same overview, gain table and timing as the 5050 sheet"
+    - url: https://www.normandled.com/upload/201906/SK9816MICRO(SK9816-2427)%20LED%20Datasheet.pdf
+      retrieved: '2026-12-11'
+      notes: "SK9816MICRO: 'SK9816MICRO(SK9816-2427) is an intelligent external control LED light source that integrates a single-wire transmission three-channel (RGB) drive control circuit'; product naming 'SK 9816-MICRO-X-X', package outline 2.4x2.7x1.1mm"
+technical_notes:
+  - 'Frame: reset, then 24 bits per pixel (R, G, B, most significant bit first), then one 16-bit current-gain word (4 bits R, 4 bits G, 4 bits B, 4 reserved), then reset (low for over 80us)'
+  - The reserved 4 gain bits must still be sent; any value will do
+  - Lights stay off at power-on until data arrives
+  - The capacitor-free application circuit is limited to 30 cascaded LEDs; otherwise each LED wants a 100nF decoupling capacitor
+variants:
+  - name: SK9816-EC20
+    suffix: -EC20
+    differences: 2.0x2.0x0.65mm (EC2020) package
+  - name: SK9816MICRO
+    suffix: MICRO
+    differences: 2.4x2.7x1.1mm (2427) package, also written SK9816-2427
+  - name: SK9816-2427
+    suffix: '-2427'
+    differences: Other name of the SK9816MICRO
