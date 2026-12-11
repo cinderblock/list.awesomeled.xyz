@@ -36,9 +36,10 @@ A comprehensive database of addressable LEDs, controllers, and related products 
 system out of the database, the way a parts picker does for a PC:
 
 - Pick **pixels** (or a bare driver IC), how many strings and how long, a
-  **controller** (off the shelf, a dev board, or a shield with the board it
-  plugs into), and optionally a level shifter, a connector and the software
-  that plays the patterns. Several pixel groups can share a controller.
+  **controller** (off the shelf, a dev board, or a shield and the board you
+  choose to plug it into), and optionally a level shifter, a connector and
+  the software that plays the patterns. Several pixel groups can share a
+  controller.
 - Everything is **checked as you go**: clocked vs. data-only, protocol
   support, voltage, output and pixel capacity, refresh rate against string
   length, logic levels and level shifting, connector ratings and sealing,

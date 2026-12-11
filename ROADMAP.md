@@ -15,11 +15,10 @@ history. This is what's next.
   points, fuses, wire gauge, the ~20 W / ~200 W warnings), a priced parts
   list with CSV / Markdown / text export, a diagram that downloads as SVG or
   PNG with the design inside it, the whole design in the page's link, and a
-  "Use in the designer" link on every part page it has a slot for.
+  "Use in the designer" link on every part page it has a slot for. Since
+  2026-12-11 the dev board under an adapter is the builder's choice (link
+  key `h`); left alone it is the first board still on sale.
   What's next for it:
-  - **Choose the host board** under an adapter: the parts list names the
-    first board still on sale and lists the others it fits; a picker would
-    let the builder choose
   - **Power supplies, fuses and wire as database entries**: today they are
     sized by the power plan but not priced, because the database has no such
     categories

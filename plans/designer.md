@@ -13,12 +13,13 @@ gets live compatibility checks, a power budget with injection and fusing guidanc
 materials with prices where known, a shareable URL, and SVG/PNG exports that carry their own
 re-importable source. It has to work well on a phone.
 
-**Status: shipped.** Everything in the brief is live on master; what could come next is listed in
-[ROADMAP.md](../ROADMAP.md) under "System Designer".
+**Status: the original brief shipped 2026-11-18.** A second round (owner-approved 2026-12-10) is in
+progress: (1) a host-board picker under adapters, (2) power supplies, fuses and wire as database
+categories that the designer picks from and prices. See steps 14 and 15.
 
 ## Environment
 
-- Worktree: `C:\Users\camer\.t3\worktrees\list.awesomeled.xyz\ws-designer-4898e829197c5f7d`, branch `ws/designer`.
+- Worktree (December round): `C:\Users\camer\.t3\worktrees\list.awesomeled.xyz\t3-692f3a65-de9cc2763ae73d09`, branch `t3/designer-host-board-power-parts`. A second worktree, `…\t3-692f3a65-power-parts-data` (branch `t3/power-parts-data`), holds the new categories' schemas and seed data until they are brought over; its `node_modules` is a junction to the first one's (`rmdir` the junction before removing the worktree).
 - Ship: rebase onto `origin/master`, then `git push origin HEAD:master` (fast-forward only, never force). Every push deploys production.
 - Bun 1.4.4, Node 26, Playwright 1.58.1 (Chromium already installed).
 - Checks before any push: `bun run validate`, `bun run lint`, `bun run format:check`, `bun run typecheck`, `bun run test:unit`, `bun run test:e2e`, `bun run build`, `bun run test:prod`. CI runs the same before it deploys.
@@ -39,7 +40,8 @@ re-importable source. It has to work well on a phone.
 - **The diagram's geometry is a pure function** (`app/lib/designer/diagram.ts`). The page paints it CSS-themed; exports paint it again with a literal light palette and inlined PNG thumbnails, serialized with `XMLSerializer` from a detached React root.
 - **Cross-category facts come from the relation graph** (`app/lib/relations.ts`, stream 4): listed pixel support, firmware, host boards, output connectors, the buffer IC inside an adapter. The designer does no name matching of its own beyond protocol-family wildcards ("WS281x").
 - **Driver ICs (`pixel-ics`) are selectable as pixels** (`p=ic-ws2811`) with a chosen string voltage. A chip with six or more outputs counts as several pixels (`pixelsPerPart`).
-- **An adapter is a controller that brings its host board** (`c=ad-<slug>`). It is offered once it has `outputs.count` and a `host` link to a /microboards entry. The parts list names the first host still on sale and lists the others it fits. Firmware that runs on the host counts as running on the adapter. An adapter that names a level converter able to put 5 V logic on a data line (`isDataBuffer`) sends 5 V data; an RS-485 transceiver on the board doesn't count.
+- **An adapter is a controller that brings its host board** (`c=ad-<slug>`). It is offered once it has `outputs.count` and a `host` link to a /microboards entry. Firmware that runs on the host counts as running on the adapter. An adapter that names a level converter able to put 5 V logic on a data line (`isDataBuffer`) sends 5 V data; an RS-485 transceiver on the board doesn't count.
+- **The host board is the builder's choice** (link key `h`, 2026-12-10). It belongs to the controller model, not the pixel group: groups that share a controller share its board (`setHost` writes every one of them; `setController` takes the board along when a group joins a controller and drops it otherwise), and the slot shows once, in the first group that uses the controller. With no `h` the design sits on the first board the adapter lists that is still on sale, exactly as before the picker, so old links read the same. On its chosen board an adapter takes that board's platform names and, when its outputs are recorded as unbuffered, that board's logic level (`withHost`): checks, firmware matching, parts list, exports and diagram all read the narrowed controller from `ControllerUse`. A board the adapter doesn't list is kept and flagged (`host-unlisted`), never swapped; a discontinued one is flagged (`retired`, slot `host`); an id the database no longer has is reported like any other missing part and the default stands in. A controller that takes no host ignores the key.
 - **Hardware with no pixel outputs on record is not offered** (`drivesNoPixelStrings`): a controller or adapter whose `outputs.protocols` lists only panel interfaces (HUB75, HUB75E, HUB08…), or whose `outputs` block lists nothing but `auxiliary` outputs (a DMX node, a show recorder). It is left out of the catalog and gets no "Use in the designer" link. An entry with no `outputs` block at all is unknown, not excluded: it stays, with a note to check.
 - **A level shifter is judged on two recorded facts**: its input-high threshold in the 3.3 V → 5 V role (`electrical.input_high_voltage`) and whether its outputs can drive a cable (`io.buffered`). Parts that fail either are flagged and sorted last, not hidden. Parts with a fact missing are not judged; they sort after the ones the database can vouch for. An auto-direction part (`io.direction: auto`) counts as weak-output even without `io.buffered`: it has to let the other side overdrive it. Parts recorded as differential (`io.differential`: a line receiver, an RS-485 transceiver) are set apart, not offered as buffers.
 - **A vendor list that names a maker's prefix alone ("WS", "SK", "APA") covers that maker's range**, the same way "WS281x" does. Without it every pixel was "not on the list" for those controllers.
@@ -82,7 +84,10 @@ re-importable source. It has to work well on a phone.
 12. ~~DMX-only devices~~ (2026-11-20): hardware that records only auxiliary outputs is not offered (see Decisions).
 13. ~~Accessibility~~ (2026-11-20, one finding handed over by browse UX, three more found by auditing every state): intro link, contrast of the advice text, target size of the pixel cards’ links, keyboard access to the scrolling diagram; held by axe tests.
 
-Nothing is in progress. Ideas that were considered and left for later are in ROADMAP.md.
+14. ~~Host-board picker~~ (2026-12-11): link key `h`, the "Host board" slot and its picker, host-aware checks, parts list, exports and diagram (see Decisions and the URL scheme).
+15. **Power supplies, fuses and wire as database categories** (in progress): schemas `power-supply.json`, `fuse.json`, `wire.json` and a `resistance` quantity kind; the categories registered across the site; a sourced starter set; then the designer picks real entries for supply, fuse and wire (auto-pick with an override picker), prices them in the parts list, and their entry pages get "Use in the designer". Planned link keys, all system-wide and additive: `s` (supply ids, repeated, matched to rails by output voltage), `fu` (fuse series), `fh` (fuse holder or block), `wr` (wire).
+
+Ideas that were considered and left for later are in ROADMAP.md.
 
 ## URL scheme
 
@@ -94,6 +99,7 @@ Per pixel group, repeated and aligned by position (every group writes every key 
 | `x`  | number of strings                                              | v1    |
 | `n`  | pixels per string, or dot-separated lengths `150.200.80`       | v1    |
 | `c`  | controller id; `mb-<id>` for a dev board, `ad-<id>` an adapter | v1    |
+| `h`  | host board under the controller, `mb-<id>`; absent = automatic | v3    |
 | `v`  | string voltage override (driver ICs, wide-range pixels)        | v2    |
 | `l`  | level shifter id                                               | v2    |
 | `k`  | connector id                                                   | v2    |
@@ -101,7 +107,9 @@ Per pixel group, repeated and aligned by position (every group writes every key 
 
 System-wide: `g` pattern source (`standalone` = on-controller playback), `b` design brightness %
 (default 100), `f` target fps (30), `a` max amps per power feed (4), `w` feed wire length in m (2),
-`o=1` outdoor, `t` title. Defaults are omitted from the URL. A link with a single key
+`o=1` outdoor, `t` title. Defaults are omitted from the URL. New keys are only ever added, and an
+optional per-group key is written for every group or for none, so a link made by any earlier
+version parses to the same design and serializes back byte for byte (held by unit tests). A link with a single key
 (`/designer?c=falcon-f16v5`) is a valid design with that one slot filled: entry pages use it.
 
 ## Code map
@@ -162,6 +170,8 @@ System-wide: `g` pattern source (`standalone` = on-controller playback), `b` des
 - [x] 2026-11-20: devices that record only DMX outputs (PixOut ArtNet DMX Recorder, Baldrick DMX) are no longer offered as pixel controllers.
 - [x] 2026-11-20 5:16 AM PST (13:16Z): pushed to master as `d92d1ad` (2 commits): step 12. Live two minutes later.
 - [x] 2026-11-20: accessibility pass over the designer and the system overview (step 13).
+
+- [x] 2026-12-11: host-board picker (step 14): library, slot and picker, 17 new unit tests, 7 new Playwright flows (two of them axe checks, one per theme, each on desktop and phone widths). The Gemini copy review could not run (Antigravity quota exhausted until about 2026-12-12 2 PM PST); the picker's copy is still owed one.
 
 ## Open questions for the user
 
