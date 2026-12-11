@@ -28,6 +28,8 @@ outputs:
     DMX512: 4 # two RJ45 ports can output four DMX universes
   protocols:
     - WS2811
+  driver:
+    buffered: true
 power:
   voltage:
     max: 5
@@ -80,3 +82,7 @@ sources:
     url: https://kulplights.com/manuals/boards/k40d-pb/
     retrieved: '2026-11-18'
     notes: requires_host is a single string; current 'PocketBeagle' is fine.
+  outputs.driver.buffered:
+    url: https://kulplights.com/manuals/boards/k40d-pb/
+    retrieved: '2026-12-11'
+    notes: "'Use one rated 4–5 A: the ten differential driver chips draw quite a bit.' No IC named."
