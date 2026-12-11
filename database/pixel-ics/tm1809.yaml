@@ -22,6 +22,9 @@ datasheet:
     - url: https://www.ledyilighting.com/wp-content/uploads/2025/02/TM1809-datasheet.pdf
       host: community
       notes: Same LEDYi copy, older upload path
+electrical:
+  output_voltage: 24V
+  output_voltage_notes: Recommended maximum on the OUT ports; the feature list and the absolute maximum say 30V
 other_links:
   - https://www.advateklighting.com/pixel-protocols/tm1809
 physical:
@@ -57,3 +60,11 @@ sources:
     url: https://www.lcsc.com/datasheet/C20622180.pdf
     retrieved: '2026-11-18'
     notes: "'9 通道LED 驱动控制专用电路 TM1809' (9-channel)"
+  electrical.output_voltage:
+    url: https://web.archive.org/web/20221004071520id_/http://titanmec.com/index.php/en/project/download/id/670.html
+    retrieved: '2026-12-10'
+    notes: "V1.6 p4, 推荐工作条件范围 (recommended operating range): 'VO 输出端耐压范围 OUT' maximum 24.0V. p1 features '输出端口耐压30V' and p3 absolute maximum -0.5～+30.0V. Titan's current V1.8 prints the same three figures."
+  physical.packages:
+    url: https://web.archive.org/web/20221004071520id_/http://titanmec.com/index.php/en/project/download/id/670.html
+    retrieved: '2026-12-10'
+    notes: "V1.6 p1: '封装形式：SOP14、DIP14'; the current V1.8 says the same"
