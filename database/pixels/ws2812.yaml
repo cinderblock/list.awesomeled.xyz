@@ -38,8 +38,8 @@ electrical:
   gpio:
     min: 3V
     max: 5V
-  channel_current: 18.5mA
-  channel_current_notes: Datasheet states max 49mA current, but graph for 5050 package shows R=19mA, G,B=22mA. 3535 package has lower current
+  channel_current: 16.5mA
+  channel_current_notes: RGB channel current of the 6-pin WS2812S (15.5-17.5mA); the original WS2812 sheet said 18.5mA
   quiescent_current: 0.7mA
 images:
   - file: ws2812.webp
@@ -78,6 +78,13 @@ related:
       url: https://web.archive.org/web/20180325050654/http://www.world-semi.com:80/Certifications/details-134-4.html
       retrieved: '2026-11-18'
 sources:
+  electrical.channel_current:
+    - url: https://www.world-semi.com/web/userfiles/productfile/WS2812S_V1.4_EN.pdf
+      retrieved: '2026-12-10'
+      notes: "WS2812S V1.4 p3: LED characteristics 'RGB Channel Current 16.5mA'; electrical characteristics 'Low-level output current IOL' 15.5 / 16.5 / 17.5 mA"
+    - url: https://cdn-shop.adafruit.com/datasheets/WS2812.pdf
+      retrieved: '2026-12-10'
+      notes: 'Original WS2812 sheet p3: low voltage output current IOL 18.5 mA typical'
   data.type:
     url: https://www.lcsc.com/datasheet/C2761795.pdf
     retrieved: '2026-11-18'

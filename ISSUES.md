@@ -246,7 +246,7 @@ What belongs to other streams is under "Hand-offs from the database review".
 - **Maker-first datasheet pass, 2026-11-27** (pass 3: values from the makers'
   own sheets that differ from the entries; spec fields not edited):
   - [pass3-vendor-cdn.md](plans/assets-research/pass3-vendor-cdn.md):
-    ws2812 (16.5 mA vs 18.5 mA), apa102/apa102c (APA: 18 mA per
+    apa102/apa102c (APA: 18 mA per
     channel vs 22 mA, 20 kHz PWM), sk9822 (~4.6 kHz PWM vs 1.2 kHz, uncertain),
     apa102's `third_party_testing` is APA's APA-109-RGBW product page, and the
     LPD entries' `creator: Greeled Electronic` looks doubtful.
@@ -255,6 +255,9 @@ What belongs to other streams is under "Hand-offs from the database review".
       the original) and 0.6 mA quiescent. The entry's "current set by an
       external resistor, 3-60 mA" was wrong: neither sheet has a
       current-setting pin.
+    - **Fixed:** ws2812's `channel_current` is the WS2812S V1.4 sheet's
+      16.5 mA (18.5 mA was the original WS2812 sheet's figure, kept in the
+      note).
     - **Not this section's:** ws2811's 2 kHz PWM (the sheet says 4 kHz) and
       ws2812's `pin_count: 4` are in
       [corrections.md](plans/pixel-protocols/corrections.md), which the
