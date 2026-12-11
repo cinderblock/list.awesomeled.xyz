@@ -287,8 +287,9 @@ What belongs to other streams is under "Hand-offs from the database review".
   - **Fixed:** grandma's link and two source URLs now point at
     `/special/grandma3-software/`, where the old address redirects; the
     quotes are still on that page.
-  - hls's notes may understate its last version (an `HLS_Install_26A.zip`
-    was published).
+  - **Fixed:** hls's notes now say a later installer, `HLS_Install_26A.zip`
+    (2018-08-21 in Joe Hinkle's directory listing), followed the last
+    release-notes entry, 25A. The file itself was never archived.
   - Nothing to fix: lightfactory's six URLs all answer 200. The site drops
     connections from curl sending a Chrome User-Agent (so does
     pharoscontrols.com) but answers Firefox's and curl's own, so a link

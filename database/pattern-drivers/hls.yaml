@@ -1,7 +1,7 @@
 name: HLS
 status: end-of-life
 creator: Joe Hinkle
-notes: Joe Hinkle's free Windows sequencer for Christmas light shows, released as a beta in February 2012 - RGB channels, PixelPlane pixel matrices, Nutcracker effects, a preview window, shows played by HLS Player and a video player. Converts Vixen and LOR sequences. The last release-notes entry is version 25A (8 Mar 2016) and the download page no longer exists.
+notes: Joe Hinkle's free Windows sequencer for Christmas light shows, released as a beta in February 2012 - RGB channels, PixelPlane pixel matrices, Nutcracker effects, a preview window, shows played by HLS Player and a video player. Converts Vixen and LOR sequences. The last release-notes entry is version 25A (8 Mar 2016); a later installer, HLS_Install_26A.zip, joined the download directory in 2018 with no release-notes entry. The download page no longer exists.
 outputs:
   protocols:
     sacn: Output
@@ -45,9 +45,12 @@ sources:
     retrieved: '2026-11-18'
     notes: "DIYC community wiki (archived): 'In February of 2012 Joe offered his sequencer in beta form to all who wanted to try it ( HLS Sequencer - Beta - Free to use ).'"
   notes:
-    url: https://web.archive.org/web/2019/http://joehinkle.com:80/HLS/HLS%20Release%20Notes.txt
-    retrieved: '2026-11-18'
-    notes: "Release notes: 'Added Pixel Matrix Animation', 'auto-create MegaTree PixelPlane', 'Fixed Nutcracker to PGN Pixel Mapping', 'Completed Video Player Implementation', 'Added support for HLS Player', 'Vixen and LOR Conversion'"
+    - url: https://web.archive.org/web/2019/http://joehinkle.com:80/HLS/HLS%20Release%20Notes.txt
+      retrieved: '2026-11-18'
+      notes: "Release notes: 'Added Pixel Matrix Animation', 'auto-create MegaTree PixelPlane', 'Fixed Nutcracker to PGN Pixel Mapping', 'Completed Video Player Implementation', 'Added support for HLS Player', 'Vixen and LOR Conversion'"
+    - url: https://web.archive.org/web/20190917203119/http://joehinkle.com:80/HLS/
+      retrieved: '2026-12-11'
+      notes: "Joe Hinkle's directory listing: 'HLS_Install_26A.zip 2018-08-21 15:38 5.6M'. The January 2018 capture of the same listing has only HLS_Install_25A.zip (08-Mar-2016); the September 2018 one has 26A, with the old file renamed 'HLS_Install_25A.zip.save_last _working'. The installer itself was never archived"
   outputs.protocols:
     url: https://web.archive.org/web/2019/http://joehinkle.com:80/HLS/HLS%20Release%20Notes.txt
     retrieved: '2026-11-18'
