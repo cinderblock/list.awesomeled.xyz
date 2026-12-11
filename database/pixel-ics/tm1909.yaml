@@ -1,0 +1,99 @@
+name: TM1909
+creator: Titan Micro Electronics
+notes: 9-channel constant-voltage driver (three RGB pixels per IC) with 32V outputs on Titan's idle-high single-wire code; plays a built-in seven-color pattern when no data arrives
+color:
+  channel_bits: 8
+  channel_bits_notes: 256 levels, equivalent to 1024 at low brightness
+  pwm_frequency: 1kHz
+  pwm_frequency_notes: PWM period 1 ms typical (0.8-1.2 ms); the feature list promises a scan frequency of at least 900 Hz
+data:
+  clocked: false
+  channels: 9
+  bitrate: 800kHz
+  bitrate_notes: 'SET pin floating: high-speed mode, 800 kHz (1.25 us bit); SET tied to VDD: low-speed mode, 400 kHz (2.5 us bit)'
+  pixel_size_bits: 24
+  backup_line: false
+datasheet:
+  url: https://web.archive.org/web/20200224200949id_/http://www.titanmec.com:80/index.php/project/download/id/671.html # Titan Micro TM1909 V1.0 (Chinese); Wayback copy of titanmec.com's old download. TM1909 is gone from Titan's current site
+  sources:
+    - url: https://www.lumikit.com.br/firmware/hslc-tm/datasheets/TM1909_V1.0.pdf
+      host: community
+      notes: Lumikit copy, byte-identical to the Wayback file
+electrical:
+  output_voltage: 32V
+  output_voltage_notes: RGB drive port rating; the data input and output ports withstand 32 V as well
+  supply_voltage: 5V
+  supply_voltage_notes: VDD 4.5-6.5 V; built-in 5 V regulator, so 6-32 V supplies feed VDD through a series resistor
+  gpio:
+    min: 3.8V
+    notes: VIH 3.8 V to VDD, VIL up to 1.5 V
+  current_programmable: false
+  quiescent_current: 3mA
+physical:
+  packages:
+    - SOP-14
+sources:
+  creator:
+    url: https://web.archive.org/web/20200224200949id_/http://www.titanmec.com:80/index.php/project/download/id/671.html
+    retrieved: '2026-12-10'
+    notes: "'©Titan Micro Electronics', www.titanmec.com on every page"
+  data.channels:
+    url: https://web.archive.org/web/20200224200949id_/http://www.titanmec.com:80/index.php/project/download/id/671.html
+    retrieved: '2026-12-10'
+    notes: "'TM1909是9通道外控+内控的LED恒压驱动控制专用电路'; outputs 1OUTR-3OUTB"
+  data.bitrate:
+    url: https://web.archive.org/web/20200224200949id_/http://www.titanmec.com:80/index.php/project/download/id/671.html
+    retrieved: '2026-12-10'
+    notes: "'数据发送速率可为400Kbps或800Kbps两种模式'; pin table SET '接VDD：低速模式；悬空：高速模式'; 开关特性 Fosc1 400 KHz, Fosc2 800 KHz; high-speed timing T0L 240 / 300 / 360 ns, T1L 800 / 900 / 1000 ns, period 1.25 us; low-speed T0L 500 / 700 / 900 ns, T1L 1600 / 1800 / 2000 ns, period 2.5 us; Reset high at least 150 us in both"
+  data.pixel_size_bits:
+    url: https://web.archive.org/web/20200224200949id_/http://www.titanmec.com:80/index.php/project/download/id/671.html
+    retrieved: '2026-12-10'
+    notes: "数据结构: 72 bits per chip, bit71-bit64 1OUTR down to bit7-bit0 3OUTB, '高位先发，按照RGB的顺序发送数据'; 应用信息: '每个像素点应接收的数据为 24 个 bit 位', '一个 TM1909 芯片控制三个像素点'"
+  data.backup_line:
+    url: https://web.archive.org/web/20200224200949id_/http://www.titanmec.com:80/index.php/project/download/id/671.html
+    retrieved: '2026-12-10'
+    notes: '管脚功能: one data input (DIN, pin 14) and one cascade output (DO, pin 3); SET (pin 2) only selects the speed'
+  color.channel_bits:
+    url: https://web.archive.org/web/20200224200949id_/http://www.titanmec.com:80/index.php/project/download/id/671.html
+    retrieved: '2026-12-10'
+    notes: "'辉度调节电路,256级辉度可调,低亮度时等效1024级'"
+  color.pwm_frequency:
+    url: https://web.archive.org/web/20200224200949id_/http://www.titanmec.com:80/index.php/project/download/id/671.html
+    retrieved: '2026-12-10'
+    notes: "电气特性 '驱动端口PWM周期' 0.8 / 1 / 1.2 ms; features 'PWM控制端能够实现256级调节，扫描频率不低于900Hz'"
+  electrical.output_voltage:
+    url: https://web.archive.org/web/20200224200949id_/http://www.titanmec.com:80/index.php/project/download/id/671.html
+    retrieved: '2026-12-10'
+    notes: "Features 'RGB驱动端口耐压32V', '数据输入输出端口耐压32V'; 极限参数: 驱动端口电压 Vout 32 V, DIN and DO 32 V"
+  electrical.supply_voltage:
+    url: https://web.archive.org/web/20200224200949id_/http://www.titanmec.com:80/index.php/project/download/id/671.html
+    retrieved: '2026-12-10'
+    notes: "推荐工作条件 VDD 4.5 / 5.0 / 6.5 V; 'VDD内部集成5V稳压管', '芯片VDD外接串联电阻，电压支持6～32V输入'"
+  electrical.gpio.min:
+    url: https://web.archive.org/web/20200224200949id_/http://www.titanmec.com:80/index.php/project/download/id/671.html
+    retrieved: '2026-12-10'
+    notes: '推荐工作条件: Vih 3.8 V minimum to VDD, Vil GND to 1.5 V'
+  electrical.quiescent_current:
+    url: https://web.archive.org/web/20200224200949id_/http://www.titanmec.com:80/index.php/project/download/id/671.html
+    retrieved: '2026-12-10'
+    notes: "电气特性 'VDD 电流 Idd' 1 / 3 / 5 mA with the outputs, DIN and DO open, VDD 5.0 V"
+  physical.packages:
+    url: https://web.archive.org/web/20200224200949id_/http://www.titanmec.com:80/index.php/project/download/id/671.html
+    retrieved: '2026-12-10'
+    notes: "'封装形式：SOP14'"
+  technical_notes:
+    - url: https://web.archive.org/web/20200224200949id_/http://www.titanmec.com:80/index.php/project/download/id/671.html
+      retrieved: '2026-12-10'
+      notes: "功能说明: '采用归一码的方式发送信号 ... 在转发数据之前，DO口一直为高电平'; '当DIN在60ms以上没有数据输入时，TM1909将会进入内控模式。内控模式时花样效果为七彩跳变，完成一个花样周期的时间约为13.5s'; 时序 note '字节之间的高电平时间不要超过 100μs，否则芯片可能复位'"
+    - url: https://web.archive.org/web/20191017052335/http://www.titanmec.com:80/index.php/product/viewlist/typeid/106.html
+      retrieved: '2026-12-10'
+      notes: "Titan's single-line series table (Wayback, 2019-10-17): '归1 | TM1909 | 9 | | 32V | SOP14 | 256 | 恒压七彩内控' beside '归0 | TM1809 | 9 | | 24V | SOP14/DIP14 | 256 | 恒压'"
+    - url: https://www.titanmec.com/product/led-decorative-driver-chip/single-line-series/p/1.html
+      retrieved: '2026-12-10'
+      notes: "Titan's current single-line series list (two pages, 17 parts) has the 12-channel TM1912 but no TM1909, and the site's product search for TM1909 returns nothing"
+technical_notes:
+  - 'The outputs are PWM switches (on-resistance 13-14 ohm), so series resistors set the LED current; the only current figure in the datasheet is the absolute maximum, 60 mA per output'
+  - 'Idle-high single-wire code: the line rests high, the 0 and 1 codes differ in their low time (300 ns and 900 ns in a 1.25 us bit at high speed) and Reset is a high level of at least 150 us'
+  - 'Internal-control mode: after 60 ms without data on DIN the chip steps its outputs through seven color combinations, one cycle taking about 13.5 s'
+  - Between bytes of one frame the line must not stay high for more than 100 us, or the chip may reset
+  - Titan's catalog pairs it with the TM1809, the 9-channel constant-voltage part on the ordinary return-to-zero code
