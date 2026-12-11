@@ -11,9 +11,16 @@
  * Voltage additionally allows a `min-max` range ("3-7.5V").
  */
 
-export type QuantityKind = 'frequency' | 'current' | 'power' | 'voltage' | 'memory' | 'length';
+export type QuantityKind =
+  | 'frequency'
+  | 'current'
+  | 'power'
+  | 'voltage'
+  | 'memory'
+  | 'length'
+  | 'resistance';
 
-// Multipliers to the SI base unit (Hz, A, W, V, B, m)
+// Multipliers to the SI base unit (Hz, A, W, V, B, m, Ω)
 const UNITS: Record<QuantityKind, Record<string, number>> = {
   frequency: { Hz: 1, kHz: 1e3, MHz: 1e6, GHz: 1e9 },
   current: { µA: 1e-6, uA: 1e-6, mA: 1e-3, A: 1 },
@@ -21,10 +28,21 @@ const UNITS: Record<QuantityKind, Record<string, number>> = {
   voltage: { mV: 1e-3, V: 1 },
   memory: { B: 1, kB: 1e3, KB: 1e3, kb: 1e3, MB: 1e6, GB: 1e9, TB: 1e12 },
   length: { µm: 1e-6, um: 1e-6, mm: 1e-3, cm: 1e-2, m: 1, in: 0.0254 },
+  // "ohm" spellings for keyboards without Ω
+  resistance: {
+    µΩ: 1e-6,
+    mΩ: 1e-3,
+    Ω: 1,
+    kΩ: 1e3,
+    uohm: 1e-6,
+    mohm: 1e-3,
+    ohm: 1,
+    kohm: 1e3,
+  },
 };
 
 export interface Quantity {
-  /** Value in the SI base unit (Hz, A, W, V, B, m). For ranges, the minimum. */
+  /** Value in the SI base unit (Hz, A, W, V, B, m, Ω). For ranges, the minimum. */
   value: number;
   /** Set for ranges like "3-7.5V" or "0.125-0.22in" (voltage, length) */
   max?: number;

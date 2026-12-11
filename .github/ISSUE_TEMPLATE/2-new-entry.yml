@@ -29,6 +29,9 @@ body:
         - Pixels
         - Pixel ICs
         - Pattern Drivers
+        - Power Supplies
+        - Fuses
+        - Wire
         - Connectors
         - DIY MicroBoards
         - Level Converters

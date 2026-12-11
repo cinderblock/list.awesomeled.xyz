@@ -174,6 +174,7 @@ const WORD_CASE: Record<string, string> = {
   youtube: 'YouTube',
   digikey: 'DigiKey',
   foss: 'FOSS',
+  pfc: 'PFC',
 };
 
 /** "max_per_output" → "Max per output"; "gpio_voltage" → "GPIO voltage". */
@@ -226,9 +227,35 @@ const LABEL_OVERRIDES: Record<string, string> = {
   diy_or_ots: 'DIY or off-the-shelf',
 };
 
+/**
+ * Labels that hold wherever the field is shown, entry pages included: plain
+ * numbers whose unit is in the field's name or its meaning, and abbreviations
+ * spelled out.
+ */
+const FIELD_LABELS: Record<string, string> = {
+  efficiency: 'Efficiency (%)',
+  warranty_years: 'Warranty (years)',
+  current_ratings: 'Current ratings (A)',
+  'environment.min_temperature': 'Min temperature (°C)',
+  'environment.max_temperature': 'Max temperature (°C)',
+  'environment.full_load_temperature': 'Full load up to (°C)',
+  'physical.weight_g': 'Weight (g)',
+  'input.pfc': 'Power factor correction',
+  'conductor.gauge': 'Gauge (AWG)',
+  'conductor.area_mm2': 'Area (mm²)',
+  'insulation.max_temperature': 'Max temperature (°C)',
+  'electrical.resistance': 'Resistance per metre',
+};
+
+/** The label a field carries everywhere, when the generic humanizer wouldn't do (dotted path) */
+export function fixedFieldLabel(path: string): string | undefined {
+  return FIELD_LABELS[path];
+}
+
 // "power.voltage.max" (in section "power") → "Max voltage"
 function labelForPath(path: string, section: string): string {
-  if (LABEL_OVERRIDES[path]) return LABEL_OVERRIDES[path];
+  const fixed = LABEL_OVERRIDES[path] ?? FIELD_LABELS[path];
+  if (fixed) return fixed;
   const rest = section ? path.slice(section.length + 1) : path;
   const parts = rest.split('.');
   const leaf = parts[parts.length - 1];

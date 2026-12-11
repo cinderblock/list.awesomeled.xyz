@@ -1,0 +1,114 @@
+# Example 1: Enclosed supply for a cabinet (all fields)
+name: Example PS-350-12 # maker and model; one entry per output voltage
+status: active
+release_year: 2015
+creator:
+  name: Example Power
+  url: https://example.com
+  page: https://example.com/ps-350-12
+vendors:
+  - name: Example Distributor
+    page: https://example.com/shop/ps-350-12
+notes: 350 W enclosed supply with a 115/230 V switch, common in pixel controller cabinets.
+aliases:
+  - PS350-12
+cooling: fan # convection (no fan), fan, conduction (sealed, through the case)
+cooling_notes: Fan starts above 50% load
+datasheet:
+  url: https://example.com/ps-350-12.pdf
+efficiency: 85 # percent, as the datasheet states it
+efficiency_notes: Typical, at 230 V AC and full load
+environment:
+  min_temperature: -25 # °C
+  max_temperature: 70 # °C, at reduced load
+  full_load_temperature: 50 # °C: full rated power up to here
+  derating_notes: 'Derates linearly from 100% at 50 °C to 50% at 70 °C'
+form: enclosed # enclosed, open-frame, sealed, desktop, wall-plug, din-rail
+images:
+  - file: example-ps-350-12.webp
+    source: https://example.com/ps-350-12
+    credit: Example Power
+input:
+  voltage: 90-264V # the whole span, even when a switch selects 115 or 230 V
+  voltage_notes: '90-132 V or 180-264 V AC, selected by switch'
+  selector_switch: true # false when the input is universal
+  current: 6.8A # at full load, at the lowest mains voltage the datasheet quotes
+  current_notes: At 115 V AC
+  inrush_current: 60A
+  inrush_current_notes: Cold start at 230 V AC
+  pfc: false
+  connection: screw terminals
+ip_rating: false # 'IP67' for sealed units
+output:
+  voltage: 12V # quantities carry their unit, without a space
+  current: 29A
+  power: 348W
+  voltage_adjust: 10.2-13.8V # leave out when the output is fixed
+  ripple: 150mV # peak to peak
+  connection: screw terminals # screw terminals, flying leads, barrel plug, connector
+physical:
+  length: 215mm
+  width: 115mm
+  height: 30mm
+  weight_g: 760
+price: 32.5
+price_source:
+  retrieved: '2026-12-10'
+  vendor: Example Distributor
+  part: PS-350-12
+  url: https://example.com/shop/ps-350-12
+protections:
+  - short-circuit
+  - overload
+  - over-voltage
+  - over-temperature
+safety:
+  standards:
+    - UL 62368-1
+    - EN 62368-1
+  class: I # I needs protective earth; II is double insulated
+series: PS-350
+sources:
+  output.current:
+    url: https://example.com/ps-350-12.pdf
+    retrieved: '2026-12-10'
+    notes: "Specification table: 'Rated current 29 A'"
+warranty_years: 3
+---
+# Example 2: Sealed outdoor supply
+name: Example Outdoor OD-150-24
+creator: Example Power
+cooling: conduction
+form: sealed
+input:
+  voltage: 90-305V
+  selector_switch: false
+  pfc: true
+  connection: flying leads
+ip_rating: IP67
+output:
+  voltage: 24V
+  current: 6.3A
+  power: 151.2W
+  connection: flying leads
+---
+# Example 3: Desktop adapter with a barrel plug
+name: Example Adapter AD-60-5
+creator: Example Power
+form: desktop
+input:
+  voltage: 90-264V
+  connection: IEC C14 inlet # IEC C14 / C8 / C6 inlet, mains plug
+output:
+  voltage: 5V
+  current: 6A
+  power: 30W
+  connection: barrel plug
+  connection_notes: '2.1 × 5.5 mm, centre positive'
+safety:
+  class: I
+  output_class_2: true # UL Class 2 / limited power source
+
+
+# disable URL checks on this file
+# textlint-disable

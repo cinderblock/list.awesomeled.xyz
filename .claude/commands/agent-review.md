@@ -58,6 +58,9 @@ Available categories:
 - pixels
 - pixel-ics
 - pattern-drivers
+- power-supplies
+- fuses
+- wire
 - connectors
 - microboards
 - level-converters

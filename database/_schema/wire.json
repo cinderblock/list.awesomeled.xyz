@@ -1,0 +1,153 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://awesomeled.xyz/schema/wire.json",
+  "title": "Wire",
+  "type": "object",
+  "required": ["name"],
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Maker, product line and size, one entry per gauge ('Ancor Marine Grade Duplex Cable 16/2')"
+    },
+    "status": {
+      "anyOf": [{ "$ref": "common.json#/definitions/status" }, { "type": "null" }]
+    },
+    "release_year": { "$ref": "common.json#/definitions/year" },
+    "creator": {
+      "$ref": "common.json#/definitions/creator",
+      "description": "Who makes it"
+    },
+    "manufacturers": {
+      "$ref": "common.json#/definitions/manufacturers",
+      "description": "Companies that build it, when they differ from the creator"
+    },
+    "vendors": { "$ref": "common.json#/definitions/vendors", "description": "Where it is sold" },
+    "notes": {
+      "type": ["string", "null"]
+    },
+    "aliases": {
+      "type": ["array", "null"],
+      "items": { "type": "string" },
+      "description": "Other names and part numbers for the same wire"
+    },
+    "series": {
+      "type": "string",
+      "description": "The product line it belongs to; entries of one line differ in gauge"
+    },
+    "conductors": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Insulated conductors in the cable: 1 for single hook-up wire, 2 for a power pair"
+    },
+    "conductor": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "gauge": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 40,
+          "description": "Conductor size as an AWG number (smaller is thicker)"
+        },
+        "area_mm2": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Conductor cross-section in mm², as the maker states it"
+        },
+        "material": {
+          "enum": ["copper", "tinned copper", "copper-clad aluminium", "aluminium"],
+          "description": "Conductor metal. Copper-clad aluminium (CCA) has about 1.6 times the resistance of copper at the same gauge."
+        },
+        "stranding": {
+          "type": "string",
+          "description": "Strand count and strand size as the maker writes it ('26/30' = 26 strands of 30 AWG, '41 x 0.16 mm'); 'solid' for a solid conductor"
+        }
+      }
+    },
+    "electrical": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "resistance": {
+          "description": "DC resistance of one conductor per metre, at 20 °C unless resistance_notes says otherwise. Ohms per kilometre and milliohms per metre are the same number: 21 Ω/km is '21mΩ'.",
+          "$ref": "common.json#/definitions/resistance"
+        },
+        "resistance_notes": { "type": ["string", "null"] },
+        "ampacity": {
+          "description": "Continuous current the maker rates it for; the conditions (ambient temperature, bundling, standard) go in ampacity_notes",
+          "$ref": "common.json#/definitions/current"
+        },
+        "ampacity_notes": { "type": ["string", "null"] },
+        "max_voltage": {
+          "description": "Voltage rating of the insulation",
+          "$ref": "common.json#/definitions/voltage"
+        }
+      }
+    },
+    "insulation": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "material": {
+          "type": "string",
+          "description": "Insulation material ('PVC', 'silicone', 'XLPE')"
+        },
+        "max_temperature": {
+          "type": "number",
+          "description": "Temperature rating of the insulation, °C"
+        },
+        "jacket": {
+          "type": "boolean",
+          "description": "The conductors share an outer jacket (true), or are single / bonded side by side (false)"
+        }
+      }
+    },
+    "physical": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "outer_diameter": {
+          "description": "Overall diameter; for a flat cable, its wider dimension (say so in outer_diameter_notes)",
+          "$ref": "common.json#/definitions/length"
+        },
+        "outer_diameter_notes": { "type": ["string", "null"] }
+      }
+    },
+    "outdoor": {
+      "type": "boolean",
+      "description": "Rated by its maker for outdoor or wet use (sunlight-resistant, direct burial, marine)"
+    },
+    "standards": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string" },
+      "description": "Wire styles and standards it is listed to, as the maker writes them ('UL 1007', 'SPT-2', 'UL 1426')"
+    },
+    "spool_length": {
+      "description": "Length of the spool or coil the price is for",
+      "$ref": "common.json#/definitions/length"
+    },
+    "datasheet": { "$ref": "common.json#/definitions/datasheet" },
+    "images": { "$ref": "common.json#/definitions/images" },
+    "other_links": { "$ref": "common.json#/definitions/other_links" },
+    "related": { "$ref": "common.json#/definitions/related" },
+    "technical_notes": {
+      "type": ["array", "null"],
+      "items": { "type": "string" }
+    },
+    "measurements": { "$ref": "common.json#/definitions/measurements" },
+    "sources": { "$ref": "common.json#/definitions/sources" },
+    "dead_links": { "$ref": "common.json#/definitions/dead_links" },
+    "price_source": { "$ref": "common.json#/definitions/price_source" },
+    "price": {
+      "description": "Price of one spool of spool_length: a single price (USD unless {amount, currency}) or published quantity tiers",
+      "oneOf": [
+        { "$ref": "common.json#/definitions/price" },
+        { "$ref": "common.json#/definitions/price_tiers" },
+        { "type": "null" }
+      ]
+    }
+  }
+}

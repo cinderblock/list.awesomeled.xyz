@@ -40,6 +40,12 @@ const DISPLAY_UNITS: Record<QuantityKind, [string, number][]> = {
     ['mm', 1e-3],
     ['µm', 1e-6],
   ],
+  resistance: [
+    ['kΩ', 1e3],
+    ['Ω', 1],
+    ['mΩ', 1e-3],
+    ['µΩ', 1e-6],
+  ],
 };
 
 export const QUANTITY_KINDS = Object.keys(DISPLAY_UNITS) as QuantityKind[];

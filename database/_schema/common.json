@@ -166,6 +166,11 @@
         { "type": "string", "pattern": "^\\d+(\\.\\d+)?-\\d+(\\.\\d+)?\\s?(µm|um|mm|cm|m|in)$" }
       ]
     },
+    "resistance": {
+      "description": "A resistance with its unit: '21mΩ', '4.7 Ω', '10kΩ' ('mohm', 'ohm' and 'kohm' are accepted for keyboards without Ω). Parsed by app/lib/quantity.ts.",
+      "type": "string",
+      "pattern": "^~?\\d+(\\.\\d+)?\\s?([µu]Ω|mΩ|Ω|kΩ|uohm|mohm|ohm|kohm)$"
+    },
     "ip_rating": {
       "description": "Ingress-protection rating ('IP67'), a range across variants ('IP20-IP65'), or false when not sealed",
       "oneOf": [

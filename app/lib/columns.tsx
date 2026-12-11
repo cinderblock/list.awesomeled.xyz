@@ -25,6 +25,9 @@ import { flattenPlatforms } from './platforms';
 const sortVoltage = quantitySortValue('voltage');
 const sortCurrent = quantitySortValue('current');
 const sortFrequency = quantitySortValue('frequency');
+const sortPower = quantitySortValue('power');
+const sortResistance = quantitySortValue('resistance');
+const sortLength = quantitySortValue('length');
 // lenient: "8MB PSRAM" sorts as 8 MB; "microSD" (not a size) sorts last
 const sortMemory = quantitySortValue('memory', true);
 
@@ -379,6 +382,9 @@ const formatVoltage = createUnitFormatter('1ch');
 const formatCurrent = createUnitFormatter('2ch');
 const formatFrequency = createUnitFormatter('3ch');
 const formatMemory = createUnitFormatter('5ch');
+const formatPower = createUnitFormatter('1ch');
+const formatResistance = createUnitFormatter('2ch');
+const formatLength = createUnitFormatter('2ch');
 
 // Helper for formatting plain numeric values (right-aligned, no unit)
 function formatNumericValue(v: unknown) {
@@ -779,13 +785,7 @@ export const connectorColumns: Column[] = [
   {
     key: 'ratings.ip_rating',
     label: 'IP Rating',
-    // common.json ip_rating: 'IP67', a range across variants, or false (unsealed)
-    render: (v) =>
-      v === false ? (
-        <span className="data-table-null">Unsealed</span>
-      ) : v == null ? null : (
-        <span>{String(v)}</span>
-      ),
+    render: renderIpRating,
     filterConfig: { type: 'select' },
   },
   { key: 'mechanical.locking', label: 'Locking', filterConfig: { type: 'select' } },
@@ -1227,6 +1227,246 @@ export const pixelDecoderColumns: Column[] = [
   },
 ];
 
+// common.json ip_rating: 'IP67', a range across variants, or false (unsealed)
+function renderIpRating(v: unknown) {
+  return v === false ? (
+    <span className="data-table-null">Unsealed</span>
+  ) : v == null ? null : (
+    <span>{String(v)}</span>
+  );
+}
+
+const SUPPLY_FORM_LABELS: Record<string, string> = {
+  enclosed: 'Enclosed',
+  'open-frame': 'Open frame',
+  sealed: 'Sealed',
+  desktop: 'Desktop',
+  'wall-plug': 'Wall plug',
+  'din-rail': 'DIN rail',
+};
+
+const SUPPLY_COOLING_LABELS: Record<string, string> = {
+  convection: 'Convection',
+  fan: 'Fan',
+  conduction: 'Conduction',
+};
+
+function enumColumn(
+  key: string,
+  label: string,
+  labels: Record<string, string>,
+  headerTip?: string
+): Column {
+  return {
+    key,
+    label,
+    render: (v) =>
+      v == null ? (
+        <span className="data-table-null">-</span>
+      ) : (
+        <span>{labels[String(v)] ?? String(v)}</span>
+      ),
+    filterConfig: { type: 'select' },
+    valueLabels: labels,
+    headerTip,
+  };
+}
+
+export const powerSupplyColumns: Column[] = [
+  {
+    key: 'links',
+    label: '',
+    sortable: false,
+    filterable: false,
+    render: (_, item) => renderLinks(item, partLinks),
+  },
+  { key: 'name', label: 'Name' },
+  { key: 'creator', label: 'Creator', render: renderCreator },
+  enumColumn(
+    'form',
+    'Form',
+    SUPPLY_FORM_LABELS,
+    'Enclosed: a metal case with screw terminals, for use inside a box. Sealed: potted, for outdoor runs. Desktop and wall plug: finished adapters with a DC lead.'
+  ),
+  {
+    key: 'output.voltage',
+    label: 'Output',
+    render: formatVoltage,
+    sortValue: sortVoltage,
+    className: 'data-table-cell--right',
+  },
+  {
+    key: 'output.current',
+    label: 'Current',
+    render: formatCurrent,
+    sortValue: sortCurrent,
+    defaultSortDir: 'desc',
+    className: 'data-table-cell--right',
+  },
+  {
+    key: 'output.power',
+    label: 'Power',
+    render: formatPower,
+    sortValue: sortPower,
+    defaultSortDir: 'desc',
+    className: 'data-table-cell--right',
+    headerTip: 'Rated output. Plan for about 80% of it as a continuous load.',
+  },
+  {
+    key: 'efficiency',
+    label: 'Efficiency',
+    render: (v) => formatNumericWithUnit(typeof v === 'number' ? `${v}%` : null, '1ch'),
+    defaultSortDir: 'desc',
+    className: 'data-table-cell--right',
+    filterConfig: { type: 'numeric', unit: '%' },
+    headerTip: 'Typical, as the datasheet states it',
+  },
+  enumColumn('cooling', 'Cooling', SUPPLY_COOLING_LABELS),
+  {
+    key: 'ip_rating',
+    label: 'IP Rating',
+    render: renderIpRating,
+    filterConfig: { type: 'select' },
+  },
+  partPriceColumn,
+];
+
+const FUSE_KIND_LABELS: Record<string, string> = {
+  fuse: 'Fuse',
+  holder: 'Holder',
+  block: 'Fuse block',
+};
+
+/** A fuse series' amp ratings, as the range they span ("1–40 A") */
+function renderCurrentRatings(v: unknown) {
+  const ratings = Array.isArray(v) ? v.filter((n): n is number => typeof n === 'number') : [];
+  if (ratings.length === 0) return formatNumericWithUnit(null);
+  const low = Math.min(...ratings);
+  const high = Math.max(...ratings);
+  return formatNumericWithUnit(low === high ? `${low}A` : `${low}-${high}A`, '2ch');
+}
+
+export const fuseColumns: Column[] = [
+  {
+    key: 'links',
+    label: '',
+    sortable: false,
+    filterable: false,
+    render: (_, item) => renderLinks(item, partLinks),
+  },
+  { key: 'name', label: 'Name' },
+  { key: 'creator', label: 'Creator', render: renderCreator },
+  enumColumn('kind', 'Kind', FUSE_KIND_LABELS),
+  {
+    key: 'fuse_type',
+    label: 'Fuse Type',
+    filterConfig: { type: 'select' },
+    headerTip: 'The fuse body: what a fuse is, or what a holder or block takes',
+  },
+  {
+    key: 'current_ratings',
+    label: 'Ratings',
+    filterable: false,
+    render: renderCurrentRatings,
+    sortValue: (v) => (Array.isArray(v) && v.length > 0 ? Math.max(...(v as number[])) : null),
+    defaultSortDir: 'desc',
+    className: 'data-table-cell--right',
+    headerTip: 'Amp ratings the fuse series comes in',
+  },
+  {
+    key: 'circuits',
+    label: 'Circuits',
+    render: formatNumericValue,
+    className: 'data-table-cell--right',
+    filterConfig: { type: 'numeric' },
+  },
+  {
+    key: 'electrical.max_current',
+    label: 'Max Current',
+    render: formatCurrent,
+    sortValue: sortCurrent,
+    defaultSortDir: 'desc',
+    className: 'data-table-cell--right',
+    headerTip: 'Per circuit, for a holder or a block',
+  },
+  {
+    key: 'electrical.max_voltage',
+    label: 'Max Voltage',
+    render: formatVoltage,
+    sortValue: sortVoltage,
+    className: 'data-table-cell--right',
+    headerTip: 'DC rating',
+  },
+  partPriceColumn,
+];
+
+const WIRE_MATERIAL_LABELS: Record<string, string> = {
+  copper: 'Copper',
+  'tinned copper': 'Tinned copper',
+  'copper-clad aluminium': 'CCA',
+  aluminium: 'Aluminium',
+};
+
+export const wireColumns: Column[] = [
+  {
+    key: 'links',
+    label: '',
+    sortable: false,
+    filterable: false,
+    render: (_, item) => renderLinks(item, partLinks),
+  },
+  { key: 'name', label: 'Name' },
+  { key: 'creator', label: 'Creator', render: renderCreator },
+  {
+    key: 'conductor.gauge',
+    label: 'AWG',
+    render: formatNumericValue,
+    className: 'data-table-cell--right',
+    filterConfig: { type: 'numeric' },
+    headerTip: 'American wire gauge: a smaller number is a thicker wire',
+  },
+  {
+    key: 'conductors',
+    label: 'Conductors',
+    render: formatNumericValue,
+    className: 'data-table-cell--right',
+    filterConfig: { type: 'numeric' },
+  },
+  enumColumn(
+    'conductor.material',
+    'Metal',
+    WIRE_MATERIAL_LABELS,
+    'CCA is copper-clad aluminium: about 1.6 times the resistance of copper at the same gauge'
+  ),
+  {
+    key: 'electrical.resistance',
+    label: 'Resistance',
+    render: formatResistance,
+    sortValue: sortResistance,
+    className: 'data-table-cell--right',
+    headerTip: 'One conductor, per metre',
+  },
+  {
+    key: 'electrical.ampacity',
+    label: 'Ampacity',
+    render: formatCurrent,
+    sortValue: sortCurrent,
+    defaultSortDir: 'desc',
+    className: 'data-table-cell--right',
+    headerTip: "The maker's continuous current rating, under the conditions on the entry page",
+  },
+  {
+    key: 'spool_length',
+    label: 'Spool',
+    render: formatLength,
+    sortValue: sortLength,
+    defaultSortDir: 'desc',
+    className: 'data-table-cell--right',
+    headerTip: 'The length the price is for',
+  },
+  partPriceColumn,
+];
+
 // Map category IDs to their column configurations
 export function getColumnsForCategory(categoryId: string): Column[] {
   const columnMap: Record<string, Column[]> = {
@@ -1234,6 +1474,9 @@ export function getColumnsForCategory(categoryId: string): Column[] {
     pixels: pixelColumns,
     'pixel-ics': pixelICColumns,
     'pattern-drivers': patternDriverColumns,
+    'power-supplies': powerSupplyColumns,
+    fuses: fuseColumns,
+    wire: wireColumns,
     connectors: connectorColumns,
     microboards: microboardColumns,
     'level-converters': levelConverterColumns,
@@ -1255,6 +1498,9 @@ export function getSearchKeysForCategory(categoryId: string): string[] {
     pixels: ['name', 'creator', 'notes'],
     'pixel-ics': ['name', 'notes'],
     'pattern-drivers': ['name', 'creator', 'notes'],
+    'power-supplies': ['name', 'creator', 'series', 'notes'],
+    fuses: ['name', 'creator', 'fuse_type', 'notes'],
+    wire: ['name', 'creator', 'series', 'notes'],
     connectors: ['name', 'creator', 'notes'],
     microboards: ['name', 'creator', 'compute.soc'],
     'level-converters': ['name', 'creator', 'notes'],

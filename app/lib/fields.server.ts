@@ -23,6 +23,9 @@ const CATEGORY_SCHEMAS: Record<string, string> = {
   'pixel-decoders': 'pixel-decoder.json',
   'diffusive-materials': 'diffusive-material.json',
   'commercial-systems': 'commercial-system.json',
+  'power-supplies': 'power-supply.json',
+  fuses: 'fuse.json',
+  wire: 'wire.json',
 };
 
 // Catalogs are cached only in production builds (prerendering asks for the

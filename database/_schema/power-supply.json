@@ -1,0 +1,230 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://awesomeled.xyz/schema/power-supply.json",
+  "title": "Power Supply",
+  "type": "object",
+  "required": ["name"],
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Maker and model, one entry per output voltage ('Mean Well LRS-350-12')"
+    },
+    "status": {
+      "anyOf": [{ "$ref": "common.json#/definitions/status" }, { "type": "null" }]
+    },
+    "release_year": { "$ref": "common.json#/definitions/year" },
+    "creator": {
+      "$ref": "common.json#/definitions/creator",
+      "description": "Who designed it"
+    },
+    "manufacturers": {
+      "$ref": "common.json#/definitions/manufacturers",
+      "description": "Companies that build it, when they differ from the creator"
+    },
+    "vendors": { "$ref": "common.json#/definitions/vendors", "description": "Where it is sold" },
+    "notes": {
+      "type": ["string", "null"]
+    },
+    "aliases": {
+      "type": ["array", "null"],
+      "items": { "type": "string" },
+      "description": "Other names and order codes for the same unit"
+    },
+    "series": {
+      "type": "string",
+      "description": "The maker's series it belongs to ('LRS-350'); models of a series differ in output voltage"
+    },
+    "form": {
+      "enum": ["enclosed", "open-frame", "sealed", "desktop", "wall-plug", "din-rail"],
+      "description": "enclosed: perforated metal case with screw terminals, for mounting inside a cabinet. open-frame: bare board. sealed: potted or gasketed case with leads, for outdoor or damp places. desktop: external brick with a mains cord and a DC lead. wall-plug: plugs straight into the outlet. din-rail: clips onto a DIN rail."
+    },
+    "input": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "voltage": {
+          "description": "AC input range as rated ('90-264V'); a unit with a 115/230 V switch records the whole span and says so in voltage_notes",
+          "$ref": "common.json#/definitions/voltage"
+        },
+        "voltage_notes": { "type": ["string", "null"] },
+        "selector_switch": {
+          "type": "boolean",
+          "description": "true when a switch has to be set for 115 V or 230 V mains; false when the input is universal"
+        },
+        "current": {
+          "description": "AC input current at full load, at the lowest rated mains voltage the datasheet quotes (say which in current_notes)",
+          "$ref": "common.json#/definitions/current"
+        },
+        "current_notes": { "type": ["string", "null"] },
+        "inrush_current": {
+          "description": "Cold-start inrush current; several supplies switched on together add up on one breaker",
+          "$ref": "common.json#/definitions/current"
+        },
+        "inrush_current_notes": { "type": ["string", "null"] },
+        "pfc": {
+          "type": "boolean",
+          "description": "Active power-factor correction"
+        },
+        "connection": {
+          "$ref": "#/definitions/connection",
+          "description": "How mains is connected"
+        }
+      }
+    },
+    "output": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "voltage": {
+          "description": "Nominal DC output voltage",
+          "$ref": "common.json#/definitions/voltage"
+        },
+        "current": {
+          "description": "Rated continuous output current",
+          "$ref": "common.json#/definitions/current"
+        },
+        "current_notes": { "type": ["string", "null"] },
+        "power": {
+          "description": "Rated continuous output power",
+          "$ref": "common.json#/definitions/power"
+        },
+        "power_notes": { "type": ["string", "null"] },
+        "voltage_adjust": {
+          "description": "Range the output can be trimmed over ('10.2-13.8V'); leave out when it is fixed",
+          "$ref": "common.json#/definitions/voltage"
+        },
+        "ripple": {
+          "description": "Ripple and noise, peak to peak",
+          "$ref": "common.json#/definitions/voltage"
+        },
+        "connection": {
+          "$ref": "#/definitions/connection",
+          "description": "How the DC output is connected"
+        },
+        "connection_notes": { "type": ["string", "null"] }
+      }
+    },
+    "efficiency": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 100,
+      "description": "Typical efficiency in percent, as the datasheet states it (conditions in efficiency_notes)"
+    },
+    "efficiency_notes": { "type": ["string", "null"] },
+    "cooling": {
+      "enum": ["convection", "fan", "conduction"],
+      "description": "convection: free air, no fan. fan: built-in fan. conduction: sealed, cooled through its case."
+    },
+    "cooling_notes": { "type": ["string", "null"] },
+    "protections": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "description": "Protections the datasheet lists",
+      "items": {
+        "enum": ["short-circuit", "overload", "over-voltage", "over-temperature"]
+      }
+    },
+    "ip_rating": {
+      "description": "Ingress-protection rating; false when the datasheet gives none",
+      "$ref": "common.json#/definitions/ip_rating"
+    },
+    "environment": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "min_temperature": {
+          "type": "number",
+          "description": "Lowest rated operating temperature, °C"
+        },
+        "max_temperature": {
+          "type": "number",
+          "description": "Highest rated operating temperature, °C (usually at reduced load: see derating_notes)"
+        },
+        "full_load_temperature": {
+          "type": "number",
+          "description": "Highest ambient temperature at which it still delivers its full rated power, °C"
+        },
+        "derating_notes": {
+          "type": ["string", "null"],
+          "description": "How the output derates with temperature or low mains, as the datasheet states it"
+        }
+      }
+    },
+    "physical": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "length": { "$ref": "common.json#/definitions/length" },
+        "width": { "$ref": "common.json#/definitions/length" },
+        "height": { "$ref": "common.json#/definitions/length" },
+        "weight_g": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Weight in grams"
+        }
+      }
+    },
+    "safety": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "standards": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string" },
+          "description": "Safety standards it is approved to, as the datasheet lists them ('UL 62368-1')"
+        },
+        "class": {
+          "enum": ["I", "II"],
+          "description": "Protection class: I needs a protective-earth connection, II is double insulated"
+        },
+        "output_class_2": {
+          "type": "boolean",
+          "description": "Output is a UL Class 2 / LPS limited-power source"
+        }
+      }
+    },
+    "warranty_years": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Maker's warranty in years"
+    },
+    "datasheet": { "$ref": "common.json#/definitions/datasheet" },
+    "images": { "$ref": "common.json#/definitions/images" },
+    "other_links": { "$ref": "common.json#/definitions/other_links" },
+    "related": { "$ref": "common.json#/definitions/related" },
+    "technical_notes": {
+      "type": ["array", "null"],
+      "items": { "type": "string" }
+    },
+    "measurements": { "$ref": "common.json#/definitions/measurements" },
+    "sources": { "$ref": "common.json#/definitions/sources" },
+    "dead_links": { "$ref": "common.json#/definitions/dead_links" },
+    "price_source": { "$ref": "common.json#/definitions/price_source" },
+    "price": {
+      "description": "Single price (USD unless {amount, currency}) or published quantity tiers",
+      "oneOf": [
+        { "$ref": "common.json#/definitions/price" },
+        { "$ref": "common.json#/definitions/price_tiers" },
+        { "type": "null" }
+      ]
+    }
+  },
+  "definitions": {
+    "connection": {
+      "enum": [
+        "screw terminals",
+        "flying leads",
+        "IEC C14 inlet",
+        "IEC C8 inlet",
+        "IEC C6 inlet",
+        "mains plug",
+        "barrel plug",
+        "connector"
+      ]
+    }
+  }
+}

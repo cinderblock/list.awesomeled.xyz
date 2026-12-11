@@ -20,11 +20,14 @@
     "./database/_schema/controller.json": "database/controllers/*.yaml",
     "./database/_schema/diffusive-material.json": "database/diffusive-materials/*.yaml",
     "./database/_schema/drive-library.json": "database/drive-libraries/*.yaml",
+    "./database/_schema/fuse.json": "database/fuses/*.yaml",
     "./database/_schema/level-converter.json": "database/level-converters/*.yaml",
     "./database/_schema/microboard.json": "database/microboards/*.yaml",
     "./database/_schema/pattern-driver.json": "database/pattern-drivers/*.yaml",
     "./database/_schema/pixel-decoder.json": "database/pixel-decoders/*.yaml",
     "./database/_schema/pixel-ic.json": "database/pixel-ics/*.yaml",
-    "./database/_schema/pixel.json": "database/pixels/*.yaml"
+    "./database/_schema/pixel.json": "database/pixels/*.yaml",
+    "./database/_schema/power-supply.json": "database/power-supplies/*.yaml",
+    "./database/_schema/wire.json": "database/wire/*.yaml"
   }
 }

@@ -1,0 +1,95 @@
+# Example 1: A fuse series (all fuse fields)
+name: Example Blade Fuse EB # maker and series; one entry covers every rating
+status: active
+release_year: 1995
+creator:
+  name: Example Fuses
+  url: https://example.com
+  page: https://example.com/eb
+vendors:
+  - name: Example Distributor
+    page: https://example.com/shop/eb
+notes: Regular-size automotive blade fuse, colour coded by rating.
+aliases:
+  - EB series
+current_ratings: # amps, every rating the series comes in
+  - 1
+  - 2
+  - 3
+  - 5
+  - 7.5
+  - 10
+  - 15
+  - 20
+  - 25
+  - 30
+datasheet:
+  url: https://example.com/eb.pdf
+electrical:
+  max_voltage: 32V # DC unless max_voltage_notes says otherwise
+  interrupting_rating: 1000A
+  interrupting_rating_notes: At 32 V DC
+  response: fast # fast, or slow (time delay)
+fuse_type: ATO # ATO, Mini, Low-profile Mini, Micro2, Maxi, 5x20mm, 6.3x32mm
+images:
+  - file: example-blade-fuse.webp
+    source: https://example.com/eb
+    credit: Example Fuses
+kind: fuse # fuse, holder (one fuse), block (several fuses)
+price: # per fuse
+  - qty: 1
+    price: 0.45
+  - qty: 100
+    price: 0.21
+price_source:
+  retrieved: '2026-12-10'
+  vendor: Example Distributor
+  url: https://example.com/shop/eb
+sources:
+  electrical.interrupting_rating:
+    url: https://example.com/eb.pdf
+    retrieved: '2026-12-10'
+    notes: "'Interrupting rating: 1000 A @ 32 VDC'"
+standards:
+  - SAE J1284
+  - ISO 8820-3
+---
+# Example 2: In-line holder for one fuse
+name: Example In-Line Holder EH-1
+creator: Example Fuses
+circuits: 1
+electrical:
+  max_voltage: 32V
+  max_current: 20A # the largest fuse it is rated for
+  max_current_notes: Limited by its 14 AWG leads
+features:
+  cover: true
+fuse_type: ATO # the size it takes
+ip_rating: IP66 # false when it isn't sealed
+kind: holder
+wiring:
+  termination: wire leads # wire leads, screw terminals, quick-connect tabs, crimp terminals, PCB
+  lead_gauge: 14 # AWG
+---
+# Example 3: Fuse block
+name: Example Fuse Block EFB-6
+creator: Example Fuses
+circuits: 6
+electrical:
+  max_voltage: 32V
+  max_current: 30A # per circuit
+  max_total_current: 100A # the whole block
+features:
+  cover: true
+  indicator: false # true when it lights up on a blown fuse
+fuse_type: ATO
+ip_rating: false
+kind: block
+wiring:
+  termination: screw terminals
+  smallest_gauge: 16 # AWG numbers: the thinnest wire it takes
+  largest_gauge: 8 # the thickest
+  negative_bus: true
+
+# disable URL checks on this file
+# textlint-disable

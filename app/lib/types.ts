@@ -12,7 +12,9 @@ export interface Category {
   color: CategoryColor;
 }
 
-// Rainbow colors distributed across 12 categories (30° apart on the color wheel)
+// Rainbow colors in wheel order (the tabs read as a rainbow). The original
+// twelve sit about 30° apart; the three power categories share the wide gap
+// that was left between lime and green.
 export const CATEGORIES: Category[] = [
   {
     id: 'controllers',
@@ -45,6 +47,30 @@ export const CATEGORIES: Category[] = [
     path: '/pattern-drivers',
     viewType: 'table',
     color: { hue: 85, name: 'lime' },
+  },
+  {
+    id: 'power-supplies',
+    name: 'Power Supplies',
+    description: 'Mains to low-voltage DC supplies for pixel power',
+    path: '/power-supplies',
+    viewType: 'table',
+    color: { hue: 100, name: 'chartreuse' },
+  },
+  {
+    id: 'fuses',
+    name: 'Fuses',
+    description: 'Fuses, fuse holders and fuse blocks for power feeds',
+    path: '/fuses',
+    viewType: 'table',
+    color: { hue: 115, name: 'leaf' },
+  },
+  {
+    id: 'wire',
+    name: 'Wire',
+    description: 'Wire and cable for power feeds, by gauge',
+    path: '/wire',
+    viewType: 'table',
+    color: { hue: 130, name: 'emerald' },
   },
   {
     id: 'connectors',

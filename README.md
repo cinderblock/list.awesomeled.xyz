@@ -13,6 +13,9 @@ A comprehensive database of addressable LEDs, controllers, and related products 
 - **Adapters** - Hardware that aids compatibility between commodity controller hardware and light strings/panels; likely cannot hold a frame on its own
 - **DIY MicroBoards** - Microprocessor boards that can usually be used directly with certain pixel types; pairing with an adapter is common
 - **Connectors** - Connectors commonly used in LED products
+- **Power Supplies** - Supplies that turn mains into the low-voltage DC that pixels run on
+- **Fuses** - Fuses, fuse holders, and fuse blocks that protect each power feed
+- **Wire** - Wire and cable for power feeds, by gauge, with resistance and current rating
 - **Drive Libraries** - Software to turn off-the-shelf or commodity hardware into controllers
 - **Diffusive Materials** - Materials the community has tested as light diffusers
 - **Commercial Systems** - Complete systems usually only compatible with a closed ecosystem; often based on common technologies but "cleaned up", "easy to use", or provided as a service

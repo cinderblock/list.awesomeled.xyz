@@ -48,7 +48,7 @@ import {
   type Datasheet,
 } from '~/lib/datasheet';
 import { asLinkRecord } from '~/lib/url-label';
-import { humanizeKey } from '~/lib/fields';
+import { fixedFieldLabel, humanizeKey } from '~/lib/fields';
 import { TIER_LABELS, tierRank, type Tier } from '~/lib/tiers';
 import { DatasheetLine, MeasurementLine } from '~/components/data/Measured';
 import type { Measurement } from '~/lib/types';
@@ -373,14 +373,17 @@ const SKIP_KEYS = new Set([
 ]);
 
 function humanize(key: string): string {
-  return SECTION_LABELS[key] ?? fieldLabel(key);
+  return SECTION_LABELS[key] ?? fieldLabel(key, key);
 }
 
 // A field's key as a label, worded like the tables, filters and compare page
 // word it: "gpio_voltage" -> "GPIO voltage", "soc" -> "SoC", not "Gpio
 // Voltage" and "Soc". Keys that are already names (the "Wi-Fi" and "2.4GHz"
-// of an open-ended map) are left as written.
-function fieldLabel(key: string): string {
+// of an open-ended map) are left as written. `path` is the field's dotted path,
+// for the few fields whose label is fixed ("Weight (g)").
+function fieldLabel(key: string, path?: string): string {
+  const fixed = path ? fixedFieldLabel(path) : undefined;
+  if (fixed) return fixed;
   return /^[a-z0-9_]+$/.test(key) ? humanizeKey(key) : key;
 }
 
@@ -841,7 +844,9 @@ function KeyValueGrid({
     <dl className="detail-grid">
       {entries.map(([key, value]) => (
         <div key={key} className="detail-row">
-          <dt className="detail-key detail-key--label">{fieldLabel(key)}</dt>
+          <dt className="detail-key detail-key--label">
+            {fieldLabel(key, pathPrefix ? `${pathPrefix}.${key}` : key)}
+          </dt>
           <dd className="detail-value">
             {key === 'price' && priceSource !== undefined ? (
               <>
@@ -1134,7 +1139,7 @@ function formatValue(
       <dl className="detail-subgrid">
         {keys.map((k) => (
           <div key={k} className="detail-row">
-            <dt className="detail-key detail-key--label">{fieldLabel(k)}</dt>
+            <dt className="detail-key detail-key--label">{fieldLabel(k, `${path}.${k}`)}</dt>
             <dd>
               <FieldDetail fieldKey={k} value={obj[k]} ctx={ctx} path={`${path}.${k}`} />
             </dd>

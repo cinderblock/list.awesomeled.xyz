@@ -39,7 +39,7 @@ bun run test:e2e
 
 ### Database Structure
 
-The database lives in the `database/` directory with 12 categories:
+The database lives in the `database/` directory with 15 categories:
 
 | Directory              | Category               |
 | ---------------------- | ---------------------- |
@@ -47,6 +47,9 @@ The database lives in the `database/` directory with 12 categories:
 | `pixels/`              | LED Pixels             |
 | `pixel-ics/`           | Pixel Driver ICs       |
 | `pattern-drivers/`     | Pattern Drivers        |
+| `power-supplies/`      | Power Supplies         |
+| `fuses/`               | Fuses, Holders, Blocks |
+| `wire/`                | Wire and Cable         |
 | `connectors/`          | Connectors             |
 | `microboards/`         | Microcontroller Boards |
 | `level-converters/`    | Level Converters       |
@@ -304,6 +307,9 @@ that each value fits that field (a current is a current).
 | Pixels              | [pixel.json](database/_schema/pixel.json)                           | [\_example.yaml](database/pixels/_example.yaml)              |
 | Pixel ICs           | [pixel-ic.json](database/_schema/pixel-ic.json)                     | [\_example.yaml](database/pixel-ics/_example.yaml)           |
 | Pattern Drivers     | [pattern-driver.json](database/_schema/pattern-driver.json)         | [\_example.yaml](database/pattern-drivers/_example.yaml)     |
+| Power Supplies      | [power-supply.json](database/_schema/power-supply.json)             | [\_example.yaml](database/power-supplies/_example.yaml)      |
+| Fuses               | [fuse.json](database/_schema/fuse.json)                             | [\_example.yaml](database/fuses/_example.yaml)               |
+| Wire                | [wire.json](database/_schema/wire.json)                             | [\_example.yaml](database/wire/_example.yaml)                |
 | Connectors          | [connector.json](database/_schema/connector.json)                   | [\_example.yaml](database/connectors/_example.yaml)          |
 | Microboards         | [microboard.json](database/_schema/microboard.json)                 | [\_example.yaml](database/microboards/_example.yaml)         |
 | Level Converters    | [level-converter.json](database/_schema/level-converter.json)       | [\_example.yaml](database/level-converters/_example.yaml)    |
@@ -375,22 +381,25 @@ All styles are in `app/app.css` using vanilla CSS with CSS custom properties.
 }
 ```
 
-#### Category Colors (12 hues, 30° apart)
+#### Category Colors (in wheel order)
 
-| Category            | Hue            |
-| ------------------- | -------------- |
-| Controllers         | 0° (red)       |
-| Pixels              | 30° (orange)   |
-| Pixel ICs           | 55° (gold)     |
-| Pattern Drivers     | 85° (lime)     |
-| Connectors          | 145° (green)   |
-| Microboards         | 175° (teal)    |
-| Level Converters    | 200° (cyan)    |
-| Adapters            | 230° (blue)    |
-| Drive Libraries     | 265° (indigo)  |
-| Pixel Decoders      | 295° (purple)  |
-| Diffusive Materials | 325° (magenta) |
-| Commercial Systems  | 350° (rose)    |
+| Category            | Hue               |
+| ------------------- | ----------------- |
+| Controllers         | 0° (red)          |
+| Pixels              | 30° (orange)      |
+| Pixel ICs           | 55° (gold)        |
+| Pattern Drivers     | 85° (lime)        |
+| Power Supplies      | 100° (chartreuse) |
+| Fuses               | 115° (leaf)       |
+| Wire                | 130° (emerald)    |
+| Connectors          | 145° (green)      |
+| Microboards         | 175° (teal)       |
+| Level Converters    | 200° (cyan)       |
+| Adapters            | 230° (blue)       |
+| Drive Libraries     | 265° (indigo)     |
+| Pixel Decoders      | 295° (purple)     |
+| Diffusive Materials | 325° (magenta)    |
+| Commercial Systems  | 350° (rose)       |
 
 #### Common CSS Classes
 

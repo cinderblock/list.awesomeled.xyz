@@ -42,6 +42,9 @@ const FOLDER_SCHEMAS: Record<string, string> = {
   'pixel-decoders': 'pixel-decoder.json',
   'diffusive-materials': 'diffusive-material.json',
   'commercial-systems': 'commercial-system.json',
+  'power-supplies': 'power-supply.json',
+  fuses: 'fuse.json',
+  wire: 'wire.json',
 };
 
 /**

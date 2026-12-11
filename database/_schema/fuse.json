@@ -1,0 +1,168 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://awesomeled.xyz/schema/fuse.json",
+  "title": "Fuse",
+  "type": "object",
+  "required": ["name", "kind"],
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Maker and series ('Littelfuse ATOF Blade Fuse'); one entry covers every current rating of a fuse series"
+    },
+    "status": {
+      "anyOf": [{ "$ref": "common.json#/definitions/status" }, { "type": "null" }]
+    },
+    "release_year": { "$ref": "common.json#/definitions/year" },
+    "creator": {
+      "$ref": "common.json#/definitions/creator",
+      "description": "Who designed it"
+    },
+    "manufacturers": {
+      "$ref": "common.json#/definitions/manufacturers",
+      "description": "Companies that build it, when they differ from the creator"
+    },
+    "vendors": { "$ref": "common.json#/definitions/vendors", "description": "Where it is sold" },
+    "notes": {
+      "type": ["string", "null"]
+    },
+    "aliases": {
+      "type": ["array", "null"],
+      "items": { "type": "string" },
+      "description": "Other names and series numbers it is sold under"
+    },
+    "kind": {
+      "enum": ["fuse", "holder", "block"],
+      "description": "fuse: the fuse itself. holder: holds one fuse, in line with a wire or on a panel. block: holds several fuses on a common feed."
+    },
+    "fuse_type": {
+      "$ref": "#/definitions/fuse_type",
+      "description": "Size of the fuse; for a holder or block, the size it takes"
+    },
+    "current_ratings": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "number", "exclusiveMinimum": 0 },
+      "description": "Fuses: every current rating the series comes in, in amps"
+    },
+    "circuits": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Holders and blocks: how many fuses it holds"
+    },
+    "electrical": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "max_voltage": {
+          "description": "Voltage rating (DC unless max_voltage_notes says otherwise)",
+          "$ref": "common.json#/definitions/voltage"
+        },
+        "max_voltage_notes": { "type": ["string", "null"] },
+        "interrupting_rating": {
+          "description": "Fuses: the fault current it can safely break at its rated voltage",
+          "$ref": "common.json#/definitions/current"
+        },
+        "interrupting_rating_notes": { "type": ["string", "null"] },
+        "max_current": {
+          "description": "Holders and blocks: the largest fuse, or continuous current, one circuit is rated for",
+          "$ref": "common.json#/definitions/current"
+        },
+        "max_current_notes": { "type": ["string", "null"] },
+        "max_total_current": {
+          "description": "Blocks: the most the whole block may carry",
+          "$ref": "common.json#/definitions/current"
+        },
+        "response": {
+          "enum": ["fast", "slow"],
+          "description": "Fuses: fast-acting, or slow (time delay)"
+        }
+      }
+    },
+    "wiring": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "termination": {
+          "enum": ["wire leads", "screw terminals", "quick-connect tabs", "crimp terminals", "PCB"],
+          "description": "Holders and blocks: how wires attach"
+        },
+        "termination_notes": { "type": ["string", "null"] },
+        "lead_gauge": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 40,
+          "description": "Holders with wire leads: the leads' gauge, as an AWG number"
+        },
+        "smallest_gauge": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 40,
+          "description": "Thinnest wire its terminals accept, as an AWG number (the larger number)"
+        },
+        "largest_gauge": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 40,
+          "description": "Thickest wire its terminals accept, as an AWG number (the smaller number)"
+        },
+        "negative_bus": {
+          "type": "boolean",
+          "description": "Blocks: has a common negative (ground) bus as well"
+        }
+      }
+    },
+    "features": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "cover": {
+          "type": "boolean",
+          "description": "Holders and blocks: comes with a cover or cap"
+        },
+        "indicator": {
+          "type": "boolean",
+          "description": "Lights up when the fuse has blown"
+        }
+      }
+    },
+    "ip_rating": {
+      "description": "Ingress-protection rating of a holder or block when closed; false when it isn't sealed",
+      "$ref": "common.json#/definitions/ip_rating"
+    },
+    "standards": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string" },
+      "description": "Standards it is made to, as the datasheet lists them ('SAE J1284', 'ISO 8820-3')"
+    },
+    "datasheet": { "$ref": "common.json#/definitions/datasheet" },
+    "images": { "$ref": "common.json#/definitions/images" },
+    "other_links": { "$ref": "common.json#/definitions/other_links" },
+    "related": { "$ref": "common.json#/definitions/related" },
+    "technical_notes": {
+      "type": ["array", "null"],
+      "items": { "type": "string" }
+    },
+    "measurements": { "$ref": "common.json#/definitions/measurements" },
+    "sources": { "$ref": "common.json#/definitions/sources" },
+    "dead_links": { "$ref": "common.json#/definitions/dead_links" },
+    "price_source": { "$ref": "common.json#/definitions/price_source" },
+    "price": {
+      "description": "Price of one piece (one fuse, one holder, one block): a single price (USD unless {amount, currency}) or published quantity tiers. Fuses sold in packs record the per-fuse price and name the pack in price_source.notes.",
+      "oneOf": [
+        { "$ref": "common.json#/definitions/price" },
+        { "$ref": "common.json#/definitions/price_tiers" },
+        { "type": "null" }
+      ]
+    }
+  },
+  "definitions": {
+    "fuse_type": {
+      "enum": ["ATO", "Mini", "Low-profile Mini", "Micro2", "Maxi", "5x20mm", "6.3x32mm"],
+      "description": "ATO: regular automotive blade, 19.1 mm wide (ATO, ATC, ATOF, APR). Mini: 10.9 mm wide blade (ATM, APM). Low-profile Mini: a Mini with short blades (APS). Micro2: 9.1 mm wide two-blade (ATR). Maxi: 29.2 mm wide blade (APX). 5x20mm and 6.3x32mm: glass or ceramic cartridge fuses."
+    }
+  }
+}

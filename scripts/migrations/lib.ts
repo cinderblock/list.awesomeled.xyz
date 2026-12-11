@@ -22,7 +22,7 @@ import {
 
 export const DB_DIR = 'database';
 
-/** The 12 category folders. */
+/** The category folders. */
 export const CATEGORIES = [
   'adapters',
   'commercial-systems',
@@ -30,12 +30,15 @@ export const CATEGORIES = [
   'controllers',
   'diffusive-materials',
   'drive-libraries',
+  'fuses',
   'level-converters',
   'microboards',
   'pattern-drivers',
   'pixel-decoders',
   'pixel-ics',
   'pixels',
+  'power-supplies',
+  'wire',
 ] as const;
 
 export interface EntryContext {

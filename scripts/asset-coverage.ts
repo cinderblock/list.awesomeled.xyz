@@ -24,6 +24,9 @@ const IMG_DIR = join('public', 'database-images');
 const SCHEMAS: Record<string, string> = {
   adapters: 'adapter.json',
   'commercial-systems': 'commercial-system.json',
+  'power-supplies': 'power-supply.json',
+  fuses: 'fuse.json',
+  wire: 'wire.json',
   connectors: 'connector.json',
   controllers: 'controller.json',
   'diffusive-materials': 'diffusive-material.json',
