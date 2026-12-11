@@ -245,12 +245,20 @@ What belongs to other streams is under "Hand-offs from the database review".
   call it dead; Pharos now announces Designer 3 (the entry describes 2).
 - **Maker-first datasheet pass, 2026-11-27** (pass 3: values from the makers'
   own sheets that differ from the entries; spec fields not edited):
-  - [pass3-vendor-cdn.md](plans/assets-research/pass3-vendor-cdn.md): ws2811
-    (Worldsemi: 20 V outputs, 4 kHz PWM vs 12 V / 2 kHz), ws2812 (`pin_count: 4`,
-    but the part has 6 pins; 16.5 mA vs 18.5 mA), apa102/apa102c (APA: 18 mA per
+  - [pass3-vendor-cdn.md](plans/assets-research/pass3-vendor-cdn.md):
+    ws2812 (16.5 mA vs 18.5 mA), apa102/apa102c (APA: 18 mA per
     channel vs 22 mA, 20 kHz PWM), sk9822 (~4.6 kHz PWM vs 1.2 kHz, uncertain),
     apa102's `third_party_testing` is APA's APA-109-RGBW product page, and the
     LPD entries' `creator: Greeled Electronic` looks doubtful.
+    - **Fixed:** ws2811. WorldSemi's current English sheet (V1.52): 20 V on
+      OUTR/G/B and DOUT (12 V in the original), a fixed 16.5 mA (18.5 mA in
+      the original) and 0.6 mA quiescent. The entry's "current set by an
+      external resistor, 3-60 mA" was wrong: neither sheet has a
+      current-setting pin.
+    - **Not this section's:** ws2811's 2 kHz PWM (the sheet says 4 kHz) and
+      ws2812's `pin_count: 4` are in
+      [corrections.md](plans/pixel-protocols/corrections.md), which the
+      pixel-protocols thread applies.
   - [pass3-aggregators-distributors.md](plans/assets-research/pass3-aggregators-distributors.md):
     ws2808 (newest Chinese V1.2 lists SOP8 + SOT23-8, entry says FSOP8; its
     `technical_notes` misname the szlcsc WS2808F file as "V1.2"), ld1510 has no

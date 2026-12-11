@@ -28,19 +28,18 @@ datasheet:
       host: distributor
       notes: Original pre-2017 WorldSemi WS2811 English sheet (400Hz PWM, 12V outputs, SOP8/DIP8), Adafruit copy
 electrical:
-  output_voltage: 12V
-  output_voltage_notes: Vds max - can drive LEDs at various voltages up to 12V via constant current
+  output_voltage: 20V
+  output_voltage_notes: OUTR/G/B and DOUT withstand voltage in the current sheet (also its absolute maximum); the original sheet said 12V
   supply_voltage: 5V
   supply_voltage_notes: VCC range 4.5-5.5V. Can use an external resistor to supply 5V Vdd from a higher system voltage
   gpio:
     min: 3V
     max: 5V
     notes: 0.6*VDD at 5V supply
-  max_current: 18.5mA
-  max_current_notes: Constant current driver, actual current set by external resistor
-  current_programmable: true
-  current_range: 3-60mA typical depending on Rext
-  quiescent_current: 0.7mA
+  max_current: 16.5mA
+  max_current_notes: Fixed constant current, 15.5-17.5mA with DIN at FFh; the original sheet said 18.5mA. No current-setting pin
+  current_programmable: false
+  quiescent_current: 0.6mA
 images:
   - file: ws2811.webp
     source: https://www.adafruit.com/product/1378
@@ -86,10 +85,32 @@ sources:
     url: https://cdn-shop.adafruit.com/datasheets/WS2811.pdf
     retrieved: 2026-11-18
     notes: 'Original WS2811 datasheet: "We offer two package SOP8 and DIP8", with DIP-8 and SOP-8 package drawings'
+  electrical.output_voltage:
+    - url: https://www.world-semi.com/downloads/datasheets/en/ws2811-2.5.pdf
+      retrieved: '2026-12-10'
+      notes: "V1.52 p1: 'The OUTR, G, B, and DOUT ports withstand a voltage of 20V, while the DIN port withstands 9.5 V'; p2 absolute maximum 'R/G/B Channel Output Port Withstand Voltage VOUT 20 V'"
+    - url: https://cdn-shop.adafruit.com/datasheets/WS2811.pdf
+      retrieved: '2026-12-10'
+      notes: "Original sheet p1: 'Output port compression 12V'; p2 absolute maximum 'Output voltage VOUT 12 V'"
+  electrical.max_current:
+    - url: https://www.world-semi.com/downloads/datasheets/en/ws2811-2.5.pdf
+      retrieved: '2026-12-10'
+      notes: "V1.52 p3 electrical parameters: 'R、G、B Low-level output current IOL' 15.5 / 16.5 / 17.5 mA (min / typ / max) at DC=5V, DIN (FFH)"
+    - url: https://cdn-shop.adafruit.com/datasheets/WS2811.pdf
+      retrieved: '2026-12-10'
+      notes: "Original sheet p3: IOL 18.5 mA typical; application circuits 'constant current (18.5mA) driving'"
+  electrical.current_programmable:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2811-2.5.pdf
+    retrieved: '2026-12-10'
+    notes: "V1.52 p2 pin table: OUTR, OUTG, OUTB, GND, DO, DIN, NC ('Empty Pin'), VDD. No REXT or other current-setting pin (the original sheet's pin 7 was SET, the speed select), and one IOL figure in both sheets"
+  electrical.quiescent_current:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2811-2.5.pdf
+    retrieved: '2026-12-10'
+    notes: "V1.52 p3: 'Quiescent current Io' 0.6 mA typical at DC=5V"
 technical_notes:
   - Standalone IC, not integrated with LEDs like WS2812
   - Commonly used for 12V pixels with 3 LEDs in series
-  - External resistor sets output current
+  - "Fixed constant-current outputs with no current-setting pin; the resistor in WorldSemi's 12 V and 24 V circuits feeds VDD"
   - PWM updated from 400Hz to 2kHz in newer silicon revisions
   - Widely cloned - many compatible ICs available
   - Specs updated in 2018 to match the other WS281x parts
