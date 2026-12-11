@@ -1,0 +1,113 @@
+name: TM1908
+status: active
+creator: Titan Micro Electronics
+notes: 3-channel driver made to be packaged inside the LED; 1.2MHz single-wire code with a backup data input, a 7-bit current setting per channel and 8-bit data gamma-corrected to 65,536 output levels
+color:
+  channel_bits: 8
+  channel_bits_notes: 8 bits per channel on the wire; the outputs have 65,536 levels after the built-in gamma 2.4 correction
+  brightness_control:
+    bits: 7
+    method: current
+    scope: per_channel
+    notes: 128 current levels per channel, 2-25 mA (I = 2 + 23 x D / 127 mA), sent in the C3 word of every frame
+  pwm_frequency: 2kHz
+data:
+  clocked: false
+  channels: 3
+  bitrate: 1.2MHz
+  bitrate_notes: Works with 0/1-code periods from 830 ns (1.2 MHz) to 2.5 us (400 kHz)
+  pixel_size_bits: 24
+  backup_line: true
+datasheet:
+  url: https://web.archive.org/web/20200224201140id_/http://www.titanmec.com:80/index.php/project/download/id/730.html # Titan Micro TM1908 V1.1 (Chinese); Wayback copy of titanmec.com's old download. Titan's current V1.4 is served only with a titanmec.com Referer and isn't archived
+electrical:
+  output_voltage: 5V
+  output_voltage_notes: OUT port rating with the output off; absolute maximum 5.5 V
+  supply_voltage: 4-5.5V
+  gpio:
+    min: 2.8V
+    notes: VIH 2.8 V to VDD (3.5 V in datasheet V1.1), VIL 0-1 V, at VDD 5 V
+  max_current: 25mA
+  max_current_notes: Per channel, set in 128 steps from 2 mA; +/-3% between channels, +/-5% between chips
+  current_programmable: true
+  current_range: 2-25mA
+  quiescent_current: 0.8mA
+sources:
+  status:
+    url: https://www.titanmec.com/product/led-decorative-driver-chip/double-line-series/20220825264.html
+    retrieved: '2026-12-10'
+    notes: "TM1908 has a product page in Titan's current double-line series ('TM1908 | 归0 | 3' in the list), serving datasheet TM1908_V1.4 (PDF created 2023-09-18)"
+  creator:
+    url: https://web.archive.org/web/20200224201140id_/http://www.titanmec.com:80/index.php/project/download/id/730.html
+    retrieved: '2026-12-10'
+    notes: "'©Titan Micro Electronics', www.titanmec.com on every page"
+  data.channels:
+    url: https://web.archive.org/web/20200224201140id_/http://www.titanmec.com:80/index.php/project/download/id/730.html
+    retrieved: '2026-12-10'
+    notes: "'单线高辉三通道 LED 恒流驱动芯片 TM1908'; outputs R, G, B"
+  data.bitrate:
+    url: https://web.archive.org/web/20200224201140id_/http://www.titanmec.com:80/index.php/project/download/id/730.html
+    retrieved: '2026-12-10'
+    notes: "'数据传输速率1.2MHz'; 时序特性: T0h 200 / 240 / 280 ns, T1h 400 / 480 / 560 ns, period 830 ns, Reset low at least 80 us; '0 码或 1 码周期在 830ns（频率 1.2MHz）至 2.5μs（频率 400KHz）范围内，芯片均可正常工作'"
+  data.pixel_size_bits:
+    url: https://web.archive.org/web/20200224201140id_/http://www.titanmec.com:80/index.php/project/download/id/730.html
+    retrieved: '2026-12-10'
+    notes: "Dn format R7-R0 G7-G0 B7-B0: '每个PWM设置命令包含8×3bit数据位，高位先发'"
+  data.backup_line:
+    url: https://web.archive.org/web/20200224201140id_/http://www.titanmec.com:80/index.php/project/download/id/730.html
+    retrieved: '2026-12-10'
+    notes: "管脚功能: FDIN '备用数据输入', DO1 and DO2 '数据级联转发输出'; '备用通讯端口，实现级联中某颗芯片损坏而不影响后级的正常使用'"
+  color.channel_bits:
+    - url: https://web.archive.org/web/20200224201140id_/http://www.titanmec.com:80/index.php/project/download/id/730.html
+      retrieved: '2026-12-10'
+      notes: "'R[7:0]:用于设置R输出的PWM占空比。全0码为关断，全1码为占空比最大，256级可调'; features 'R/G/B输出辉度等级：65536级（GAMA校正）'"
+    - url: https://www.titanmec.com/product/led-decorative-driver-chip/double-line-series/20220825264.html
+      retrieved: '2026-12-10'
+      notes: "Current datasheet V1.4 (linked from this page): 'R/G/B输出辉度等级为65536级，校正系数：伽马2.4'"
+  color.brightness_control:
+    - url: https://web.archive.org/web/20200224201140id_/http://www.titanmec.com:80/index.php/project/download/id/730.html
+      retrieved: '2026-12-10'
+      notes: "'每个通道可独立设置电流，恒流驱动输出2mA～25mA，128级可调'; C3 format: 'R[6:0]:用于设置R输出恒流值。全0码为2mA，全1码为25mA，128级可调' and the same for G, B"
+    - url: https://www.titanmec.com/product/led-decorative-driver-chip/double-line-series/20220825264.html
+      retrieved: '2026-12-10'
+      notes: "Current datasheet V1.4 adds '电流设定公式：I(mA)=2+23*D/127 (D=0～127)'"
+  color.pwm_frequency:
+    url: https://web.archive.org/web/20200224201140id_/http://www.titanmec.com:80/index.php/project/download/id/730.html
+    retrieved: '2026-12-10'
+    notes: 开关特性 table, Fout 'OUT PWM 输出频率' 2 KHz typical
+  electrical.output_voltage:
+    url: https://web.archive.org/web/20200224201140id_/http://www.titanmec.com:80/index.php/project/download/id/730.html
+    retrieved: '2026-12-10'
+    notes: "推荐工作条件: 'OUT 端口电压 Vout' (OUT=OFF) maximum 5 V; 极限参数 Vout -0.4～+5.5 V"
+  electrical.supply_voltage:
+    url: https://web.archive.org/web/20200224201140id_/http://www.titanmec.com:80/index.php/project/download/id/730.html
+    retrieved: '2026-12-10'
+    notes: "Features '工作电压4.0～5.5V'; 推荐工作条件 VDD 4.0 / 5.0 / 5.5 V"
+  electrical.gpio.min:
+    - url: https://www.titanmec.com/product/led-decorative-driver-chip/double-line-series/20220825264.html
+      retrieved: '2026-12-10'
+      notes: 'Current datasheet V1.4 (linked from this page), 电气特性: Vih 2.8 V minimum to VDD, Vil 0 to 1 V, at VDD = 5.0 V'
+    - url: https://web.archive.org/web/20200224201140id_/http://www.titanmec.com:80/index.php/project/download/id/730.html
+      retrieved: '2026-12-10'
+      notes: 'V1.1, 电气特性: Vih 3.5 V minimum to VDD, Vil 0 to 1 V, at VDD = 5.0 V'
+  electrical.max_current:
+    url: https://web.archive.org/web/20200224201140id_/http://www.titanmec.com:80/index.php/project/download/id/730.html
+    retrieved: '2026-12-10'
+    notes: "电气特性 Iout 'OUT 输出电流' 2 to 25 mA at Vout = 3.0 V; channel-to-channel error ±3%, chip-to-chip ±5%"
+  electrical.quiescent_current:
+    url: https://web.archive.org/web/20200224201140id_/http://www.titanmec.com:80/index.php/project/download/id/730.html
+    retrieved: '2026-12-10'
+    notes: 电气特性 IDD 静态电流 0.8 mA typical at VDD 4.0 V with the other pins floating
+  technical_notes:
+    - url: https://web.archive.org/web/20200224201140id_/http://www.titanmec.com:80/index.php/project/download/id/730.html
+      retrieved: '2026-12-10'
+      notes: "功能说明: '采用归零码的方式发送信号'; '模式设置命令共48bit，其中前24bit为命令码，后24bit为检验反码' with the four commands 0XFFFFFF_000000, 0XFFFFFA_000005, 0XFFFFF5_00000A, 0XFFFFF0_00000F; '如果超过160ms未接收到数据，则切换到FDIN接收数据'; frame 'C1 C2 C3 D1 D2 D3 D4 … Dn Reset', 'C3 为恒流值设置命令，每个芯片都会接收并转发 C1、C2、C3'; 时序特性 note 2 '字节之间的低电平时间不要超过 25μs'; features '封装形式：灯芯一体封装' and '引入DENL端口，在外大屏幕应用时，保证数据正常通信的同时，大幅度减少布线数目'; 应用信息 2 '通过 DENL 端口与 DIN 端口，形成矩阵布线，大幅度减少布线通道，可以实现对多根灯带分时控制'; pin table DIN, FDIN, DENL, DO1, DO2, R, G, B, GND, VDD (1-10)"
+    - url: https://web.archive.org/web/20191017052340/http://www.titanmec.com:80/index.php/product/viewlist/typeid/107.html
+      retrieved: '2026-12-10'
+      notes: "Titan's double-line series table (Wayback, 2019-10-17): '归0 | TM1908 | 3 | 2-25mA | 24V | SOP8 灯芯合封 | 65536'. The 24V in the port-voltage column disagrees with the datasheet's 5 V OUT rating."
+technical_notes:
+  - 'Every frame starts with three 24-bit words that each chip takes and forwards: C1 and C2 (a mode command and its bitwise complement) and C3 (a 7-bit current setting for each of R, G, B); the 24-bit R G B packets follow, one per chip, and a low level of at least 80 us latches them'
+  - 'Mode commands: 0xFFFFFF_000000 normal (listens on DIN and switches to FDIN, and back, after 160 ms without data), 0xFFFFFA_000005 DIN only, 0xFFFFF5_00000A FDIN only, 0xFFFFF0_00000F test'
+  - 'Return-to-zero code: the line rests low, the 0 code is 240 ns high and the 1 code 480 ns high in an 830 ns bit; between bytes of one frame the line must not stay low for more than 25 us'
+  - 'DENL is an active-low data-input enable: with one DENL line per group of strips and shared DIN lines, a controller can address a matrix of strips with few wires'
+  - "Sold for packaging inside the LED ('灯芯一体封装'), with ten pads: DIN, FDIN, DENL, DO1, DO2, R, G, B, GND, VDD"
