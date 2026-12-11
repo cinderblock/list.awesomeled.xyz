@@ -1,0 +1,165 @@
+name: SK6808
+release_year: 2021
+creator:
+  name: Opsco Optoelectronics
+  url: https://www.opscoled.com
+vendors:
+  - name: Shenzhen Normand Electronic
+    url: https://www.normandled.com
+    page: https://www.normandled.com/Product/view/id/914.html
+notes: >-
+  The 8mA member of the SK68xx family of RGB LEDs with a built-in single-wire driver, between the
+  5mA SK6805 and the 12mA SK6812. Sold in small packages: SK6808MICRO (2.4x2.7mm) and
+  SK6808D-EC3227 (3.2x2.7mm).
+color:
+  order: GRB
+  channel_bits: 8
+  pwm_frequency: 1.2kHz
+  pwm_frequency_notes: SK6808MICRO; the SK6808D-EC3227 sheet gives 1kHz
+data:
+  type: WS2811/12
+  clocked: false
+  bitrate: 800kHz
+  pixel_size_bits: 24
+  backup_line: false
+datasheet:
+  url: https://www.normandled.com/upload/202302/SK6808MICRO%20LED%20Datasheet.pdf # SK6808MICRO-000 specification, Shenzhen Normand's edition, on normandled.com
+  version: Rev A/0
+  language:
+    - zh-CN
+    - en
+  date: '2022-12-17'
+  editions:
+    - url: https://www.normandled.com/upload/202112/SK6808D-EC3227%20LED%20Datasheet.pdf
+      version: Rev 01
+      language: en
+      date: '2021-05-31'
+      host: distributor
+      notes: SK6808D-EC3227, the 3.2x2.7x1.08mm package (Normand edition); 1kHz PWM, 0.65mA static current, reset 200us
+electrical:
+  led_voltage: 5V
+  supply_voltage: 3.7-5.5V
+  supply_voltage_notes: 5.2V typical
+  gpio:
+    min: 3.5V
+    min_notes: VIH is 0.7 x VDD, so 3.5V at VDD 5V
+  channel_current: 8mA
+  quiescent_current: 1mA
+  wattage: 100mW
+images:
+  - file: sk6808.webp
+    source: https://www.normandled.com/Product/view/id/900.html
+    credit: Shenzhen Normand Electronic
+other_links:
+  - https://www.advateklighting.com/pixel-protocols/sk6808
+physical:
+  packages:
+    - '2427'
+    - '3227'
+  pin_count: 4
+related:
+  - type: variant
+    ref: pixels/sk6812
+    notes: 12mA member of the same SK68xx family
+    source:
+      url: https://www.normandled.com/upload/201805/SK6812%205050%20Datasheet.pdf
+      retrieved: '2026-12-11'
+      notes: "The SK6812 sheet's product naming reads 'Refers to the 68 series IC 12MA current version'; the SK6808MICRO sheet's (p5) 'Refers to the 68 series IC 8MA current version'"
+  - type: variant
+    ref: pixels/sk6805
+    notes: 5mA member of the same SK68xx family
+    source:
+      url: https://www.normandled.com/upload/202003/SK6805-EC15%20LED%20Datasheet.pdf
+      retrieved: '2026-12-11'
+      notes: "The SK6805-EC15 sheet's product naming reads 'Refers to the 68 series IC 5MA current version'; the SK6808MICRO sheet's (p5) 'Refers to the 68 series IC 8MA current version'"
+sources:
+  release_year:
+    url: https://www.normandled.com/upload/202112/SK6808D-EC3227%20LED%20Datasheet.pdf
+    retrieved: '2026-12-11'
+    notes: "Earliest dated SK6808 document found: SK6808D-EC3227 'Version number: 01', 'Time: 2021-05-31'"
+  creator:
+    url: https://www.advateklighting.com/pixel-protocols/sk6808
+    retrieved: '2026-12-11'
+    notes: "Advatek: 'This pixel protocol was designed by OPSCO in China.' The datasheets found are Shenzhen Normand's editions, which use Opsco's part naming ('Refers to the 68 series IC 8MA current version') and do not name Opsco"
+  vendors:
+    url: https://www.normandled.com/Product/view/id/914.html
+    retrieved: '2026-12-11'
+    notes: "Normand product page 'SK6808MICRO LED'; the SK6808D-EC3227 page is https://www.normandled.com/Product/view/id/900.html"
+  color.order:
+    url: https://www.normandled.com/upload/202302/SK6808MICRO%20LED%20Datasheet.pdf
+    retrieved: '2026-12-11'
+    notes: "p9, the data structure of 24bit: G7...G0 R7...R0 B7...B0, 'Note: high starting, in order to send data (G7 - G6 - ...... ..B0)'"
+  color.channel_bits:
+    url: https://www.normandled.com/upload/202302/SK6808MICRO%20LED%20Datasheet.pdf
+    retrieved: '2026-12-11'
+    notes: "p4: 'gray level adjusting circuit (256 level gray scale adjustable)'"
+  color.pwm_frequency:
+    - url: https://www.normandled.com/upload/202302/SK6808MICRO%20LED%20Datasheet.pdf
+      retrieved: '2026-12-11'
+      notes: "p6, IC electrical parameters: 'The frequency of PWM FPWM' 1.2 KHZ typical"
+    - url: https://www.normandled.com/upload/202112/SK6808D-EC3227%20LED%20Datasheet.pdf
+      retrieved: '2026-12-11'
+      notes: "p6: 'The frequency of PWM FPWM' 1.0 KHZ typical"
+  data.type:
+    url: https://www.normandled.com/upload/202302/SK6808MICRO%20LED%20Datasheet.pdf
+    retrieved: '2026-12-11'
+    notes: "p3: 'The data protocol being used is unipolar RZ communication mode. The 24-bit data is transmitted from the controller to DIN of the first element ... the remaining data is passed through the internal amplification circuit and sent out on the DO port'; p7, data transmission time: code period 1.20us minimum, T0H 0.2 / 0.32 / 0.4 us, T1H 0.58 / 0.64 / 1.0 us, reset low over 80us; 'The speed of data transmission fDIN' 800 KHZ"
+  data.backup_line:
+    url: https://www.normandled.com/upload/202302/SK6808MICRO%20LED%20Datasheet.pdf
+    retrieved: '2026-12-11'
+    notes: 'p5, pin configuration: four pins, DOUT, VSS, DIN and VDD (one data input)'
+  electrical.led_voltage:
+    url: https://www.normandled.com/upload/202302/SK6808MICRO%20LED%20Datasheet.pdf
+    retrieved: '2026-12-11'
+    notes: "p5, pin 4 VDD: 'Power supply LED'; switching characteristics given at VCC=5V"
+  electrical.supply_voltage:
+    url: https://www.normandled.com/upload/202302/SK6808MICRO%20LED%20Datasheet.pdf
+    retrieved: '2026-12-11'
+    notes: "p6, electrical parameters: 'Power supply voltage VDD +3.7~+5.5 V'; IC electrical parameters: 'The chip supply voltage VDD' 5.2 V typical"
+  electrical.gpio:
+    url: https://www.normandled.com/upload/202302/SK6808MICRO%20LED%20Datasheet.pdf
+    retrieved: '2026-12-11'
+    notes: "p6: 'The signal input flip threshold' VIH 0.7*VDD minimum, VIL 0.3*VDD maximum, at VDD=5.0V"
+  electrical.channel_current:
+    - url: https://www.normandled.com/upload/202302/SK6808MICRO%20LED%20Datasheet.pdf
+      retrieved: '2026-12-11'
+      notes: "p5, product naming: 'Refers to the 68 series IC 8MA current version'; optical characteristics headed 'SK6808MICRO-000 8mA'"
+    - url: https://www.normandled.com/upload/202112/SK6808D-EC3227%20LED%20Datasheet.pdf
+      retrieved: '2026-12-11'
+      notes: "p5, product naming: 'Refers to the 68 series IC 8mA current version'"
+  electrical.quiescent_current:
+    url: https://www.normandled.com/upload/202302/SK6808MICRO%20LED%20Datasheet.pdf
+    retrieved: '2026-12-11'
+    notes: "p6: 'Static power consumption IDD' 1 mA typical (0.65 mA in the SK6808D-EC3227 sheet)"
+  electrical.wattage:
+    url: https://www.normandled.com/upload/202302/SK6808MICRO%20LED%20Datasheet.pdf
+    retrieved: '2026-12-11'
+    notes: "Title, p1: '2.4*2.7*1.1mm Top SMD Type 0.1Watt Power' (the SK6808D-EC3227 title says '3.2x2.7x1.08mm Type 0.12Watt Power Embedded')"
+  physical.packages:
+    - url: https://www.normandled.com/upload/202302/SK6808MICRO%20LED%20Datasheet.pdf
+      retrieved: '2026-12-11'
+      notes: "p3: 'which has the shape of a 2427 LED chip'; description '2.4x2.7x1.1 0.1W SMD LED'"
+    - url: https://www.normandled.com/upload/202112/SK6808D-EC3227%20LED%20Datasheet.pdf
+      retrieved: '2026-12-11'
+      notes: "p3: 'control circuit and the RGB chip in EC3227 components'; package outline 3.2x2.7x1.08mm"
+  variants:
+    - url: https://www.normandled.com/upload/202302/SK6808MICRO%20LED%20Datasheet.pdf
+      retrieved: '2026-12-11'
+      notes: "SK6808MICRO: 'Product No: SK6808MICRO-000'; product naming: 68 series IC, 8mA current version, '2.4x2.7x1.1 Package Outline', '000: Represents Internal Cooding'"
+    - url: https://www.normandled.com/upload/202112/SK6808D-EC3227%20LED%20Datasheet.pdf
+      retrieved: '2026-12-11'
+      notes: "SK6808D-EC3227: product naming 'SK 6808 D-EC3227': 'Refers to the 68 series IC 8mA current version', 'D indicates that the epoxy resin color is foggy and opaque', '3.2x2.7x1.08mm PCB package outline'; data transmission time T0H 0.3us, T1H 0.9us (+-0.05us), reset 200us; 24 bits G7...B0"
+  technical_notes:
+    url: https://www.advateklighting.com/pixel-protocols/sk6808
+    retrieved: '2026-12-11'
+    notes: "Advatek's SK6808 page: 'Sometimes referred to as SKC6808, it uses 12V as its main power input for each chip ... It is dedicated to RGBW, and the control circuit and LEDs are integrated in a 5050 SMD package'; PWM rate 8000Hz, 800kbps"
+technical_notes:
+  - "Advatek's SK6808 protocol page describes a different part under this name: a 12V RGBW 5050 pixel with an 8kHz PWM, 'sometimes referred to as SKC6808'. The Normand SK6808 datasheets are for the 5V RGB parts described here"
+  - The SK6808D-EC3227 sheet asks for a reset of 200us; the SK6808MICRO sheet for over 80us
+variants:
+  - name: SK6808MICRO
+    suffix: MICRO
+    differences: 2.4x2.7x1.1mm (2427) package, 0.1W
+  - name: SK6808D-EC3227
+    suffix: D-EC3227
+    differences: 3.2x2.7x1.08mm (EC3227) package with diffused epoxy, 0.12W; 1kHz PWM and a 200us reset
