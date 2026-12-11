@@ -1,0 +1,85 @@
+name: UCS512D
+status: active
+creator: Lianxinke Microelectronics
+notes: 4-channel (RGBW) constant-current DMX512 decoder and driver with a differential A/B input, 8-bit data gamma-corrected to 65536 levels, a 4kHz port refresh and a 64-step current setting per channel; the UCS512D-H is the high-current version in a heat-sink package
+color:
+  channel_bits: 8
+  channel_bits_notes: 256-level data corrected to 65536 output levels with gamma 2.2
+  pwm_frequency: 4kHz
+  pwm_frequency_notes: Unchanged when the PWM pin selects reversed output polarity
+data:
+  clocked: false
+  channels: 4
+  bitrate: 750kHz
+  bitrate_notes: Self-adapting 200-750 kbps (standard DMX512 is 250 kbps)
+electrical:
+  output_voltage: 28V
+  supply_voltage: 5V
+  supply_voltage_notes: Built-in 5V regulator; stable down to 2.5V
+  max_current: 80mA
+  max_current_notes: Per channel on the UCS512D (SOP16), set by one external resistor and scaled in 64 steps per channel by software; the UCS512D-H (ESOP16) goes to 200mA
+  current_programmable: true
+  current_range: 10-80mA
+other_links:
+  - https://cn.made-in-china.com/gongying/szucs1-PXsQRtDMhLVq.html
+  - https://cn.made-in-china.com/gongying/szucs1-JSCnpNHxgzco.html
+  - http://szucs.cn/page151
+  - http://szucs.cn/page165?article_id=17
+physical:
+  packages:
+    - SOP-16
+sources:
+  status:
+    url: https://cn.made-in-china.com/gongying/szucs1-PXsQRtDMhLVq.html
+    retrieved: '2026-12-10'
+    notes: "The maker's own listing (seller 深圳联芯科微电子有限公司) 'UCS512D 高灰高刷DMX512驱动IC': '是否有现货：是' (in stock: yes). Also in the product table on the maker's site (http://szucs.cn/page151) as 'UCS512D/DH'."
+  creator:
+    url: http://szucs.cn/page151
+    retrieved: '2026-12-10'
+    notes: "深圳联芯科微电子有限公司 (Shenzhen Lianxinke Microelectronics, www.szucs.cn) product table 'DMX512 差分并联 IC -65536 级' lists UCS512D/DH"
+  color.channel_bits:
+    url: https://cn.made-in-china.com/gongying/szucs1-PXsQRtDMhLVq.html
+    retrieved: '2026-12-10'
+    notes: "'UCS512D将256级灰度校正为65536级，校正系数：伽马2.2'"
+  color.pwm_frequency:
+    url: https://cn.made-in-china.com/gongying/szucs1-PXsQRtDMhLVq.html
+    retrieved: '2026-12-10'
+    notes: "'端口刷新频率高达4K，手机/摄像机拍摄无条纹'; 'PWM 选择端可选择反极性功能，反极性输出时不改变端口刷新率'. Maker product table: 端口刷新率（KHZ） 4."
+  data.channels:
+    url: https://cn.made-in-china.com/gongying/szucs1-PXsQRtDMhLVq.html
+    retrieved: '2026-12-10'
+    notes: "'UCS512D是DMX512差分并联协议LED驱动芯片，可选择1/2/3/4通道高精度恒流输出'; 'R/G/B/W 四位恒流輸出通道'. Maker product table: 通道数 4."
+  data.clocked:
+    url: https://cn.made-in-china.com/gongying/szucs1-PXsQRtDMhLVq.html
+    retrieved: '2026-12-10'
+    notes: "'控制方式：差分并联，最大支持4096个通道'; '内置485模块': asynchronous DMX512 on an RS-485 A/B pair, no clock"
+  data.bitrate:
+    url: https://cn.made-in-china.com/gongying/szucs1-JSCnpNHxgzco.html
+    retrieved: '2026-12-10'
+    notes: "The maker's UCS512D-H listing, describing both parts: 'UCS512D对传输频率在200K-750K以内的DMX512信号完全自适应解码，无需进行任何速度设置'"
+  electrical.output_voltage:
+    url: https://cn.made-in-china.com/gongying/szucs1-JSCnpNHxgzco.html
+    retrieved: '2026-12-10'
+    notes: "The maker's UCS512D-H listing, describing both parts: '芯片提供4个耐压28V以上的可达200毫安的高精度恒流输出通道'"
+  electrical.supply_voltage:
+    url: http://szucs.cn/page165?article_id=17
+    retrieved: '2026-12-10'
+    notes: "Maker application note 'UCS512D在城市景观工程亮化中的应用', 特性: '内置5V稳压管，RGBW输出端口耐压' (the withstand value is missing from the page), '低压增强功能，可在2.5V电压下稳定工作，大大提高5V供电系统稳定性'"
+  electrical.max_current:
+    - url: https://cn.made-in-china.com/gongying/szucs1-PXsQRtDMhLVq.html
+      retrieved: '2026-12-10'
+      notes: "'外置输出恒流可调电阻，UCS512D每通道电流范围10~80mA'; '电流档参数：电流调节电阻设定了电流最大值，电流档参数可对电流最大值分级，1-64级任意设定'; parameter table 输出电流 80mA, 规格 SOP16"
+    - url: https://cn.made-in-china.com/gongying/szucs1-JSCnpNHxgzco.html
+      retrieved: '2026-12-10'
+      notes: "'UCS512D-H为带散热片封装的大电流输出版本'; 'UCS512D/UCS512D-H每通道电流范围10~200mA'; parameter table 输出电流 200mA, 规格 ESOP16"
+  physical.packages:
+    url: http://szucs.cn/page165?article_id=17
+    retrieved: '2026-12-10'
+    notes: "Maker application note, 管脚图: '1. UCS512D SOP16', 'UCS512D-H ESOP16'. The maker's product table (http://szucs.cn/page151) gives 'SOP16/ESOP16' for 'UCS512D/DH'."
+technical_notes:
+  - 'Addressing: up to 4096 channels; the address is written over the A/B lines, so the programmer does not connect to the address line'
+  - 'Field modes 1, 2 or 4 (the listing text also says 1/2/3/4-channel output)'
+  - 'SET pin: triples the W output current (4-colour mode)'
+  - 'COM pin: a resistor to ground sets a turn-off delay compensation on the outputs, for use with external high-power constant-current drivers'
+  - 'Stored parameters: power-on colour, field mode, hold last frame or return to the power-on colour after 1 s without signal, and the current step; built-in over-temperature protection'
+  - "No maker datasheet PDF was found; values are from the maker's own made-in-china.com listings for the UCS512D and UCS512D-H, and the product table and a 2020 application note on its site"
