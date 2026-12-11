@@ -26,6 +26,8 @@ connectivity:
   serial: true
 datasheet:
   url: https://docs.beagleboard.org/pocketbeagle-2.pdf
+  language: en
+  date: '2026-06-04'
   mirror:
     url: https://assets.awesomeled.xyz/datasheets/microboards/pocketbeagle-2-afee5285.pdf
     sha256: afee528575e59a2222008a5085945e082fbacc3a7f306d554cc7f0a951aba15d

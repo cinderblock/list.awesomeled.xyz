@@ -28,6 +28,9 @@ connectivity:
   poe: true
 datasheet:
   url: https://raw.githubusercontent.com/OLIMEX/ESP32-POE/master/DOCUMENTS/ESP32-POE-user-manual.pdf
+  version: Rev 2.7
+  language: en
+  date: '2026-09'
   mirror:
     url: https://assets.awesomeled.xyz/datasheets/microboards/esp32-poe-d102342b.pdf
     sha256: d102342bce1d737a4c16d8562c1498ce7aa0070595c66d72d7e550227642d2d3

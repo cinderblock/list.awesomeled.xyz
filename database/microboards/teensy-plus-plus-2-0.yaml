@@ -20,6 +20,9 @@ connectivity:
   serial: true
 datasheet:
   url: https://www.pjrc.com/teensy/at90usb1286.pdf
+  version: Rev 7593K
+  language: en
+  date: '2009-11'
   mirror:
     url: https://assets.awesomeled.xyz/datasheets/microboards/teensy-plus-plus-2-0-87ceb859.pdf
     sha256: 87ceb8597e3b06ef7faa916492bef58650dfc977cb42ab90b959d76f0d3e22d4
@@ -27,6 +30,9 @@ datasheet:
     source: https://www.pjrc.com/teensy/at90usb1286.pdf
   editions:
     - url: https://ww1.microchip.com/downloads/en/DeviceDoc/doc7593.pdf
+      version: Rev 7593L
+      language: en
+      date: '2012-09'
       host: manufacturer
       notes: Microchip (Atmel) AT90USB646/647/1286/1287 datasheet
 images:

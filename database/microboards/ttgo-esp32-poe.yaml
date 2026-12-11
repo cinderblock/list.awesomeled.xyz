@@ -23,6 +23,8 @@ connectivity:
   poe: true
 datasheet:
   url: https://www.espressif.com/sites/default/files/documentation/esp32-wroom-32e_esp32-wroom-32ue_datasheet_en.pdf
+  version: V2.1
+  language: en
   mirror:
     url: https://assets.awesomeled.xyz/datasheets/microboards/ttgo-esp32-poe-4c7a345d.pdf
     sha256: 4c7a345d1c1bfec34c38665639e39a7f43b79a35a12f6adcc2c7c0f83850f8b8

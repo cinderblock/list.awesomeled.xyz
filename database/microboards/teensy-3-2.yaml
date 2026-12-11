@@ -21,6 +21,9 @@ connectivity:
   serial: true
 datasheet:
   url: https://www.pjrc.com/teensy/K20P64M72SF1.pdf
+  version: Rev 3
+  language: en
+  date: '2012-11'
   mirror:
     url: https://assets.awesomeled.xyz/datasheets/microboards/teensy-3-2-8338849b.pdf
     sha256: 8338849b8214b00b9ee8b6dd04f2a769ed1dbba6745ee75a924ce2f108de2ad1

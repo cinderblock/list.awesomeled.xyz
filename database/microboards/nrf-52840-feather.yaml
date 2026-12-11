@@ -21,6 +21,9 @@ connectivity:
   usb: Power + UART
 datasheet:
   url: https://www.raytac.com/download/index.php?index_id=43
+  version: Version L
+  language: en
+  date: '2023-05-24'
   mirror:
     url: https://assets.awesomeled.xyz/datasheets/microboards/nrf-52840-feather-61fec8c0.pdf
     sha256: 61fec8c0c9f8c33175be2237a8ebba73c6cfc0a3572fe3835fd341079c103d03
@@ -28,6 +31,9 @@ datasheet:
     source: https://www.raytac.com/download/index.php?index_id=43
   editions:
     - url: https://cdn-learn.adafruit.com/assets/assets/000/068/544/original/Raytac_MDBT50Q.pdf
+      version: Version B
+      language: en
+      date: '2018-06-12'
       host: distributor
       notes: Adafruit-hosted copy (older revision) linked from the Feather nRF52840 guide
 images:

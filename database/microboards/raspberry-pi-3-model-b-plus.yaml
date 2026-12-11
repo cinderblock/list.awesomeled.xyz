@@ -28,6 +28,8 @@ connectivity:
   serial: true
 datasheet:
   url: https://datasheets.raspberrypi.com/rpi3/raspberry-pi-3-b-plus-product-brief.pdf
+  language: en
+  date: '2025-10'
   mirror:
     url: https://assets.awesomeled.xyz/datasheets/microboards/raspberry-pi-3-model-b-plus-345192be.pdf
     sha256: 345192be568ea8ab2f1f7bdb43ca5edf36e20bdd9b1bf96081299a91a2a88f3f

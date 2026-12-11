@@ -28,6 +28,8 @@ connectivity:
   serial: true
 datasheet:
   url: https://datasheets.raspberrypi.com/bcm2835/bcm2835-peripherals.pdf
+  language: en
+  date: '2012-02-06'
   mirror:
     url: https://assets.awesomeled.xyz/datasheets/microboards/raspberry-pi-1-model-b-5e446658.pdf
     sha256: 5e446658d154c4447381ef62c1a3ce4102715e437fe488e2b93e798b60c4004e

@@ -32,6 +32,9 @@ connectivity:
   serial: true
 datasheet:
   url: https://files.seeedstudio.com/wiki/BeagleBone_Green/resources/BBG_SRM_V1a_20151009.pdf
+  version: Rev V1a
+  language: en
+  date: '2015-10-09'
   mirror:
     url: https://assets.awesomeled.xyz/datasheets/microboards/beaglebone-green-3bbdd352.pdf
     sha256: 3bbdd352f908baf8dba64d2399926cdd48c1fd7da8d6f16849d8121250ecc07d

@@ -21,6 +21,9 @@ connectivity:
   wifi: false
 datasheet:
   url: https://www.pjrc.com/teensy/KL26P64M48SF5.pdf
+  version: Rev 5
+  language: en
+  date: '2014-08'
   mirror:
     url: https://assets.awesomeled.xyz/datasheets/microboards/teensy-lc-770ef3e3.pdf
     sha256: 770ef3e3c9b8b9d4eb1f44899f515fbfe328f4f5de0b8af0e3bc231566bc900f

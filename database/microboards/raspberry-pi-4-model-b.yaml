@@ -34,6 +34,9 @@ connectivity:
   serial: true
 datasheet:
   url: https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-datasheet.pdf
+  version: Release 1.1
+  language: en
+  date: '2024-03-12'
   mirror:
     url: https://assets.awesomeled.xyz/datasheets/microboards/raspberry-pi-4-model-b-8febd042.pdf
     sha256: 8febd042d004c7a2897a60fe6e1b2c007a941c3c4119f4fb791dc0afb669a860
