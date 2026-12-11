@@ -2,12 +2,12 @@
 
 ## Top picks
 
-1. **Every "Reviewed" date is the last deploy's time** (#1, high, S): 605 of 605 sitemap `lastmod`s, every entry page, table, and export.
+1. **Every "Reviewed" date is the last deploy's time** (#1, high, S; fixed in `cbf5d9b7`): 605 of 605 sitemap `lastmod`s, every entry page, table, and export.
 2. **Search treats spelling variants as different words** (#2, high, M): "artnet" 17 results, "art-net" 128; "12v" 26, "12 v" 287.
 3. **Every page but the home page redirects to a trailing slash** (#3, high, M): canonical, sitemap, and all internal links point at URLs that 308.
 4. **The designer's pixel picker does not know aliases** (#4, medium, S): "ws2812b" finds nothing there, though global search finds it.
 5. **`/designer` scrolls sideways on phones** (#5, medium, S): one `white-space: nowrap` link, up to 98 px too wide.
-6. **The last entry of each category links to `/<category>/undefined`** (#6, medium, S): 12 broken links, one line of code.
+6. **The last entry of each category links to `/<category>/undefined`** (#6, medium, S; fixed in `0e891577`): 12 broken links, one line of code.
 7. **The home page has 14 invisible keyboard stops before the search box** (#7, medium, S).
 8. **Route data is served uncompressed and nothing is cached past 4 hours** (#8, medium, S): `controllers.data` is 267 kB on the wire.
 9. **Table thumbnails are six times larger than shown** (#9, medium, S): about 1 MB of images on the desktop controllers table.
@@ -27,6 +27,7 @@
 
 ### 1. Every "Reviewed" date is the last deploy's time
 
+- **Fixed:** `cbf5d9b7`, 2026-12-11. The build deepens a shallow clone itself and fails if it cannot; a committed entry with no reviewing commit fails the build too. No Cloudflare setting was needed. Proven on a Cloudflare branch preview before `master`.
 - **Severity / effort:** high / S
 - **Seen:** `/pixels/ws2851` shows "Reviewed 2026-12-11" (`dateTime="2026-12-11T10:49:43.000Z"`, the author time of head commit `7ef24a23`), but `database/pixels/ws2851.yaml` was last committed 2026-11-20 (`f8749eae`). The same wrong time is on every entry page, every table "Reviewed" cell ("today"), the compare page, the CSV and JSON exports, the home page ("last review today", and "Recently reviewed" is just the first entries by name), and all 605 `<lastmod>` values in `sitemap.xml`.
 - **Cause:** the production build runs in a shallow clone, so `git log` in `getGitTimestamps()` (`app/lib/data.ts:192-226`) sees only the head commit, in which every file counts as added. The GitHub build job is shallow too (`.github/workflows/deploy.yml:92` and `:128` have no `fetch-depth: 0`; only the lint job does).
@@ -69,6 +70,7 @@
 
 ### 6. The last entry of each category links to `/<category>/undefined`
 
+- **Fixed:** `0e891577`, 2026-12-11, with an e2e test.
 - **Severity / effort:** medium / S
 - **Seen:** the crawl found 12 broken internal links, one per category, for example `/pixels/ws2851` links to `/pixels/undefined` (404). `app/routes/entry.tsx:410` builds `nextEntry` whenever `orderIndex >= 0`, so the last entry gets `{ id: undefined }`.
 - **Why it matters:** pressing `j` or the "next" arrow on the last entry lands on a 404, and crawlers follow the link.

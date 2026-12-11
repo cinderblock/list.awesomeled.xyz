@@ -45,6 +45,13 @@ enrichment derived from the entries' own notes (e.g. family cross-links). Do
 NOT ignore externally verified facts (vendor-confirmed statuses, published
 prices, corrected values) or per-entry research commits.
 
+The dates need the whole git history. A build in a shallow clone (Cloudflare
+Pages, a default `actions/checkout`) deepens it itself with
+`git fetch --unshallow`, and fails if it cannot. A committed entry with no
+reviewing commit also fails the build, so never ignore the only commit that
+ever touched an entry (the one that added it). A file that is not committed yet
+is dated "now", with a warning.
+
 ## Simple mistakes
 
 The "Simple Browser" in VS Code doesn't support URL editing features.
