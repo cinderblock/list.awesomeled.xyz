@@ -31,18 +31,19 @@ datasheet:
     sha256: 28a938b7badad5c077dce08e29c4df907cb661d8abe61ba4e187c29aef297edd
     retrieved: '2026-11-28'
     source: https://www.rose-lighting.com/wp-content/uploads/sites/53/2021/03/HD108-5050-LED-Specificaion-V1.1.0-Rose-Lighting.pdf
-  discrepancies:
-    - Newstar's NS108 spec (Rev. 04) gives VDD 5.1 V (max 5.5 V), input high from 3.0 V, and 18 mA per output with REXT floating (up to 60 mA with an external resistor). Rose Lighting's HD108 spec (V1.1.0) gives input high 3.4-5.3 V and 17 mA typical.
   sources:
     - url: https://web.archive.org/web/20220216182230id_/https://www.rose-lighting.com/wp-content/uploads/sites/53/2021/03/HD108-5050-LED-Specificaion-V1.1.0-Rose-Lighting.pdf
       host: manufacturer
       notes: Wayback Machine copy of the Rose Lighting original (V1.1.0); rose-lighting.com returned HTTP 522 in Nov 2026
+  editions:
     - url: https://web.archive.org/web/20230131080044id_/http://newstar-ledstrip.com/product/20220705164520116.pdf
       host: manufacturer
       notes: Newstar's NS108 spec (SPC/NS108 Rev. 04), from the IC's developer, Wayback capture
     - url: https://voron.ua/files/pdf/led/NS108_5050.pdf
       host: distributor
       notes: Newstar NS108-5050-16bit spec (Rev. 04), distributor copy (Voron, UA)
+  discrepancies:
+    - Newstar's NS108 spec (Rev. 04) gives VDD 5.1 V (max 5.5 V), input high from 3.0 V, and 18 mA per output with REXT floating (up to 60 mA with an external resistor). Rose Lighting's HD108 spec (V1.1.0) gives input high 3.4-5.3 V and 17 mA typical.
 electrical:
   led_voltage: 5V
   supply_voltage: 5V

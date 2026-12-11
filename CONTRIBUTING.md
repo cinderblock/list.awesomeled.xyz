@@ -577,6 +577,8 @@ datasheet:
   `version`, `language` and `date`, plus `host` and a `notes` line on what
   sets it apart. Entry pages list them under the primary, and a translation
   into a language the primary isn't in gets its own link beside it.
+- A manual, an application note or the sheet for the chip inside is not an
+  edition of the datasheet: it goes in `other_links`.
 
 When the maker publishes a newer edition, it becomes `url` and the old one
 moves to `editions`. `bun run validate` checks that an edition is not also

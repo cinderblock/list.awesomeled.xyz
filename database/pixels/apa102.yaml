@@ -34,6 +34,7 @@ datasheet:
     - url: https://web.archive.org/web/20250420225135id_/https://neon-world.com/uploads/soft/20200310/1583823021.pdf
       host: manufacturer
       notes: Wayback Machine copy, byte-identical (neon-world.com is slow and sometimes times out)
+  editions:
     - url: https://cdn-shop.adafruit.com/datasheets/APA102.pdf
       host: distributor
       notes: iPixel LED (Shiji Lighting) sheet titled APA102C, Adafruit copy

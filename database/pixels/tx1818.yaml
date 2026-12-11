@@ -25,6 +25,7 @@ datasheet:
     - url: https://www.lcsc.com/datasheet/C784552.pdf
       host: distributor
       notes: LCSC viewer page for the same TX1818BJJ-F01 file (serves HTML to non-browsers)
+  editions:
     - url: https://datasheet.lcsc.com/datasheet/pdf/ccf6c4ce438971261bcd22da2dbd0270.pdf
       host: distributor
       notes: TX1818HLJ-F01 (3535) specification A2, same driver figures, no FDIN pin (LCSC C784557, viewer https://www.lcsc.com/datasheet/C784557.pdf)

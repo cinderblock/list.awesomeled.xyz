@@ -13,6 +13,7 @@ datasheet:
     - url: https://static.chipdip.ru/lib/054/DOC034054920.pdf
       host: distributor
       notes: PS-5556-001 Rev G2 (2020-11-12) copy
+  editions:
     - url: https://www.farnell.com/datasheets/328793.pdf
       host: distributor
       notes: PS-5556-001 Rev E1 (2008-08-07) copy

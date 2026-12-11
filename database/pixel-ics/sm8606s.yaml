@@ -19,7 +19,7 @@ data:
   backup_line: false
 datasheet:
   url: https://www.chinaasic.com/websiteManage/product/202504251340552564.pdf # Sunmoon SM8606S product brief, English ZIZZWZAV1.0 (1 page; full datasheet not public)
-  sources:
+  editions:
     - url: https://www.chinaasic.com/websiteManage/product/202504251340512564.pdf
       host: manufacturer
       notes: SM8606S brief, Chinese edition ZIZZWZAV1.0

@@ -85,13 +85,12 @@ datasheet:
     - url: https://www.ledstripstudio.com/download/tech-specs/LEC_3_tech_specs.pdf
       host: manufacturer
       notes: older site path, same file
-    - url: https://www.ledstripstudio.com/download/LEC3HardwareManual.pdf
-      host: manufacturer
-      notes: 46-page hardware manual
 images:
   - file: led-ethernet-controller-3.webp
     source: https://ledstripstudio.com/shop/product/led-ethernet-controller-3/
     credit: LED Strip Studio
+other_links:
+  - https://www.ledstripstudio.com/download/LEC3HardwareManual.pdf # 46-page hardware manual
 price:
   - name: 1024 pixels
     price:

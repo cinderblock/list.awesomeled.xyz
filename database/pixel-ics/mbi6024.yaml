@@ -25,7 +25,7 @@ datasheet:
     sha256: f8c63cac43f5c5e3ccdf76bf6916ac9a1c38956fef7f471bb867cfcb17de2211
     retrieved: '2026-11-28'
     source: https://www.mblock.com.tw/upload/Datasheet/RGB/MBI6024/MBI6024%20Datasheet%20VB.00_EN.pdf
-  sources:
+  editions:
     - url: https://www.neumueller.com/datenblatt/macroblock/MBI6024%20Datenblatt%20-%20Datasheet.pdf
       host: distributor
       notes: Full preliminary datasheet V2.00 (October 2011), Neumüller (authorized distributor) copy

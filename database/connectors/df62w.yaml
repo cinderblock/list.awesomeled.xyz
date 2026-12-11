@@ -15,6 +15,7 @@ datasheet:
     - url: https://www.tme.com/Document/c2111c3d14588770d14b2160bbeb0df9/DF62W.pdf
       host: distributor
       notes: Nov 2023 revision of the series catalog
+  editions:
     - url: https://cdn.components.ru/media/PDF/8050245.pdf
       host: distributor
       notes: Jun 2022 revision of the series catalog

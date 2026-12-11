@@ -21,15 +21,16 @@ datasheet:
     retrieved: '2026-11-28'
     source: https://web.archive.org/web/20250504080907id_/http://www.siti.com.tw/product/spec/LED/SP-DM412-A.004.pdf
   sources:
+    - url: https://www.alldatasheet.com/datasheet-pdf/pdf/307120/SITI/DM412.html
+      host: community
+      notes: alldatasheet.com copy (SITI, 35 pages)
+  editions:
     - url: https://web.archive.org/web/20250602135647id_/http://www.siti.com.tw/product/spec/LED/SP-DM412-A.003.pdf
       host: manufacturer
       notes: Silicon Touch's version A.003 (2007-08-27), Wayback copy; same figures, A.004 adds the DIE option and pad layout
     - url: https://datasheet4u.com/pdf/664190/DM412.pdf
       host: community
       notes: datasheet4u copy of version A.003 (2007-08-27)
-    - url: https://www.alldatasheet.com/datasheet-pdf/pdf/307120/SITI/DM412.html
-      host: community
-      notes: alldatasheet.com copy (SITI, 35 pages)
 electrical:
   output_voltage: 17V
   output_voltage_notes: 'Driver-off maximum; 1-10 V across the output while driving'

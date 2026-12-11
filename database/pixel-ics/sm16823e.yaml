@@ -22,7 +22,7 @@ data:
   backup_line: false
 datasheet:
   url: https://www.chinaasic.com/websiteManage/product/20230523135441341.pdf # Sunmoon SM16823E product brief, English IBZOZIV1.5 (1 page; full datasheet not public)
-  sources:
+  editions:
     - url: https://www.chinaasic.com/websiteManage/product/20201228163129065.pdf
       host: manufacturer
       notes: Chinese edition, IBZOZOV1.4

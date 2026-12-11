@@ -23,7 +23,7 @@ datasheet:
     sha256: 5abda6670b053011fa6d2043c3c6d681077268be35590c603b0e9d28413dde6c
     retrieved: '2026-11-28'
     source: https://www.world-semi.com/downloads/datasheets/en/ws2815b-v1-v1.pdf
-  sources:
+  editions:
     - url: https://www.normandled.com/upload/201808/WS2815%20LED%20Datasheet.pdf
       host: distributor
       notes: Original 2018 WS2815 datasheet (the 0.7*VDD VIH spec), Normand copy

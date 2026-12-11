@@ -22,7 +22,7 @@ datasheet:
     sha256: 66d5d322ff22b400a4c168fe252855302523c60ed04a0e66a7a5f93c4fec6129
     retrieved: '2026-11-28'
     source: https://www.chinaasic.com/websiteManage/product/20230523140052341.pdf
-  sources:
+  editions:
     - url: https://www.chinaasic.com/websiteManage/product/20201228163204065.pdf
       host: manufacturer
       notes: Chinese edition, IBZOZOV1.2

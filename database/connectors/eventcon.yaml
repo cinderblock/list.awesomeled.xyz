@@ -10,7 +10,7 @@ datasheet:
     sha256: fb380f46a1b1457349bc60ddc0617cd1a79ecc0b7698003d8c911740342bebee
     retrieved: '2026-11-28'
     source: https://web.archive.org/web/20240714093755/https://ehrgeiz.glp.de/downloads/eventcon/eventCON_DB_E_Rev13.pdf
-  sources:
+  editions:
     - url: https://www.techni-lux.com/files/documents/Ehrgeiz_eventCON_DB_E_Rev10-1.pdf
       host: distributor
       notes: Techni-Lux (US distributor) copy, older Rev 10

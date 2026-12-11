@@ -17,12 +17,13 @@ datasheet:
     retrieved: '2026-11-28'
     source: https://www.world-semi.com/web/userfiles/productfile/WS2805_V1.3_EN.pdf
   sources:
-    - url: https://www.superlightingled.com/PDF/WS2805-IC-Specification.pdf
-      host: community
-      notes: Superlighting LED copy, older revision
     - url: https://www.lcsc.com/datasheet/lcsc_datasheet_2306301035_Worldsemi-WS2805_C5446697.pdf
       host: distributor
       notes: LCSC copy
+  editions:
+    - url: https://www.superlightingled.com/PDF/WS2805-IC-Specification.pdf
+      host: community
+      notes: Superlighting LED copy, older revision
 price:
   - qty: 5
     price: 0.1592

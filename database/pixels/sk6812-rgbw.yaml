@@ -21,7 +21,7 @@ datasheet:
     sha256: 8ab34d73cb28a223a0dabff7e16abbb02e8eb36cf718d48a4f2d697f08e14e34
     retrieved: '2026-11-28'
     source: https://www.normandled.com/upload/201805/SK6812RGBX-XX%20Datasheet.pdf
-  sources:
+  editions:
     - url: https://cdn-shop.adafruit.com/product-files/2757/p2757_SK6812RGBW_REV01.pdf
       host: distributor
       notes: Opsco SK6812RGBW rev 01 (2015-07-31), Adafruit copy

@@ -14,7 +14,7 @@ data:
   backup_line: false
 datasheet:
   url: https://www.chinaasic.com/websiteManage/product/202504020942342564.pdf # Sunmoon SM16705PD product brief, English IBSSZZV1.0 (1 page; full datasheet not public)
-  sources:
+  editions:
     - url: https://www.chinaasic.com/websiteManage/product/202504020942262564.pdf
       host: manufacturer
       notes: Chinese edition, IBSSZZV1.0

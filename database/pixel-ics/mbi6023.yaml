@@ -26,7 +26,7 @@ datasheet:
     sha256: cc6afde4eff8a90d3607431005710d88ba33804712f0564626a154c6cf2e9996
     retrieved: '2026-11-28'
     source: https://www.neumueller.com/datenblatt/macroblock/MBI6023%20Datasheet%20VB.01-EN.pdf
-  sources:
+  editions:
     - url: https://www.neumueller.com/datenblatt/macroblock/MBI6023%20Datenblatt%20-%20Datasheet.pdf
       host: distributor
       notes: Preliminary datasheet V1.00 (October 2011), Neumüller copy

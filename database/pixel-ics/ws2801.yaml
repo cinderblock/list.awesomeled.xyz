@@ -23,7 +23,7 @@ datasheet:
     sha256: 9fd34332654e2bab9e95974d03f05e975c8747547fea6e281d511e57c3a47750
     retrieved: '2026-11-28'
     source: https://www.world-semi.com/web/userfiles/productfile/WS2801S_V2.0_EN.pdf
-  sources:
+  editions:
     - url: https://cdn-shop.adafruit.com/datasheets/WS2801.pdf
       host: distributor
       notes: Adafruit, older revision

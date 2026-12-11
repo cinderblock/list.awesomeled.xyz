@@ -24,7 +24,7 @@ datasheet:
     sha256: 4922e64f210d00937407592822ac0fd60091fbc1a6e4cd2909e22a07f48f681b
     retrieved: '2026-11-28'
     source: https://www.world-semi.com/web/userfiles/productfile/WS2812S_V1.4_EN.pdf
-  sources:
+  editions:
     - url: https://cdn-shop.adafruit.com/datasheets/WS2812.pdf
       host: distributor
       notes: Original WorldSemi WS2812 (6-pin 5050) sheet, 400Hz PWM, Adafruit copy

@@ -21,7 +21,7 @@ data:
   backup_line: false
 datasheet:
   url: https://www.chinaasic.com/websiteManage/product/202504011628422564.pdf # Sunmoon SM16825E product brief, English IBSSZIV1.1 (page 1 of the datasheet; chinaasic.com)
-  sources:
+  editions:
     - url: https://www.lcsc.com/datasheet/C54300420.pdf
       host: distributor
       notes: Full 13-page Sunmoon SM16825E datasheet, English IBSSZIV1.1 (ratings, timing, frame format, gain table); LCSC C54300420, opens in LCSC's viewer

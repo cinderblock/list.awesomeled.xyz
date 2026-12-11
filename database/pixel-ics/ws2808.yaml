@@ -20,7 +20,7 @@ datasheet:
     sha256: c45cee366a24d048739164f9be4d21954baa5b0657454976134b1ef03d74c973
     retrieved: '2026-11-28'
     source: https://www.world-semi.com/downloads/datasheets/en/ws2808-v1.1.pdf
-  sources:
+  editions:
     - url: https://www.world-semi.com/downloads/datasheets/zh-CN/ws2808-1.2.pdf
       host: manufacturer
       notes: "WorldSemi's Chinese V1.2 (2026-07-16, new logo and added application circuit; scanned, no text layer). Lists SOP8 and SOT23-8 packages, where V1.0/V1.1 say SOP8 and FSOP8"

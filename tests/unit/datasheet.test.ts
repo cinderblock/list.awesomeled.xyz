@@ -16,7 +16,10 @@ import {
 } from '../../app/lib/datasheet';
 import { buildFieldCatalog, fieldText, getPath } from '../../app/lib/fields';
 import type { BaseEntry } from '../../app/lib/types';
-import { moveToEditions } from '../../scripts/migrations/2026-12-10-datasheet-editions';
+import {
+  moveToEditions,
+  moveToOtherLinks,
+} from '../../scripts/migrations/2026-12-10-datasheet-editions';
 import { renderPreserving } from '../../scripts/migrations/lib';
 
 // Datasheet editions: the primary document's version, language and date, and
@@ -326,5 +329,32 @@ describe('migration: sources that are other documents move to editions', () => {
     expect(() => migrate(ENTRY, ['https://gone.example/x.pdf'])).toThrow(
       'in neither datasheet.sources nor datasheet.editions'
     );
+  });
+
+  // A manual beside the spec sheet is not a datasheet at all
+  const manual = (text: string, urls: string[]) => {
+    const doc = parseDocument(text);
+    const moved = moveToOtherLinks(doc, urls, 'controllers/example');
+    return { moved, text: renderPreserving(text, doc), data: doc.toJS() };
+  };
+
+  test('a manual moves to other_links, its note kept as a comment', () => {
+    const { moved, text, data } = manual(ENTRY, [EN]);
+    expect(moved).toBe(true);
+    expect(data.other_links).toEqual([EN]);
+    expect(data.datasheet.sources).toEqual([{ url: ZH, host: 'distributor' }]);
+    expect(data.datasheet.editions).toBeUndefined();
+    expect(text).toContain(`other_links:\n  - ${EN} # English V1.0\n`);
+    // other_links takes its place in the key order, after electrical
+    expect(Object.keys(data)).toEqual(['name', 'datasheet', 'electrical', 'other_links']);
+    const again = manual(text, [EN]);
+    expect(again.moved).toBe(false);
+    expect(again.text).toBe(text);
+  });
+
+  test('a manual joins the links already there', () => {
+    const { data } = manual(`${ENTRY}other_links:\n  - https://blog.example/teardown\n`, [EN, ZH]);
+    expect(data.other_links).toEqual(['https://blog.example/teardown', EN, ZH]);
+    expect(data.datasheet.sources).toBeUndefined();
   });
 });

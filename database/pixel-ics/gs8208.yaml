@@ -15,14 +15,15 @@ datasheet:
     sha256: d7eeffbc8fc4c3a885c88babe6e51968677716f49f625b7b4043cf2162e8affa
     retrieved: '2026-11-28'
     source: https://media.ledyi.com/gs8208-datasheet_d7eeffbc8fc4c3a885c88babe6e51968677716f49f625b7b4043cf2162e8affa.pdf
-  third_party_testing: https://www.advateklighting.com/pixel-protocols/gs8208
   sources:
     - url: https://www.ledyilighting.com/wp-content/uploads/2025/02/GS8208-datasheet.pdf
       host: community
       notes: Same LEDYi copy, older upload path
+  editions:
     - url: https://www.artleds.com/images/Specs/gs8208-datasheet.pdf
       host: community
       notes: ArtLEDs copy
+  third_party_testing: https://www.advateklighting.com/pixel-protocols/gs8208
 physical:
   packages:
     - SOP-8

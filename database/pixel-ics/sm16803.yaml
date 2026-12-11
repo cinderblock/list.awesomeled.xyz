@@ -19,7 +19,7 @@ datasheet:
     sha256: e36081e3792ab2f74de7ded39842bdcf657064b7ce012e4fe13e7d5d61420da4
     retrieved: '2026-11-28'
     source: https://www.chinaasic.com/websiteManage/product/20230523111339341.pdf
-  sources:
+  editions:
     - url: https://www.chinaasic.com/websiteManage/product/20201228162956065.pdf
       host: manufacturer
       notes: SM16803PB brief, Chinese edition

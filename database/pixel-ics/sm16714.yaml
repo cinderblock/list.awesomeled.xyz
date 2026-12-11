@@ -20,7 +20,7 @@ datasheet:
     sha256: c594d780f4763c2bc0a7ab7649d7b2eff1cc90621ca778126ae19b83bbd601ec
     retrieved: '2026-11-28'
     source: https://www.chinaasic.com/websiteManage/product/202504021552422564.pdf
-  sources:
+  editions:
     - url: https://www.chinaasic.com/websiteManage/product/202504021552382564.pdf
       host: manufacturer
       notes: SM16714PHT brief, Chinese edition

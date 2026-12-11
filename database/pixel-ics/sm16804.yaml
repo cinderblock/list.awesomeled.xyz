@@ -20,7 +20,7 @@ datasheet:
     sha256: cb5384e4f132be87939c9502f23c99f02a63263ebfa7939c12dfe3b66e35b0f6
     retrieved: '2026-11-28'
     source: https://www.chinaasic.com/websiteManage/product/20230523111738341.pdf
-  sources:
+  editions:
     - url: http://www.jad-leds.com/web/userfiles/download/SM16804PB-Datasheet.pdf
       host: community
       notes: Full SM16804PB datasheet IBSZZIV1.1 (ratings, timing, frame format), copy watermarked by JIAANDA, an LED strip maker

@@ -50,10 +50,6 @@ datasheet:
     sha256: ab64ba9ad77f3fc991ceb28cb0e44f84bcc6fa6c9cdf4ba272a48312d9c256c6
     retrieved: '2026-11-28'
     source: https://cdn.enttec.com/pdf/assets/70060/70060_PIXELATOR_REV_C_DATASHEET.pdf
-  sources:
-    - url: https://cdn.enttec.com/pdf/assets/70060/70060_PIXELATOR_REV_C_USER_MANUAL.pdf
-      host: manufacturer
-      notes: Rev C user manual
 dead_links:
   - url: https://www.enttec.co.uk/product/controls-gb/addressable-led-pixel-control-gb/24-port-ethernet-pixel-controller/
     archive: https://web.archive.org/web/20220629132059/https://www.enttec.co.uk/product/controls/addressable-led-pixel-control/24-port-ethernet-pixel-controller/
@@ -67,6 +63,8 @@ images:
   - file: pixelator.webp
     source: https://cdn.enttec.com/pdf/assets/70060/70060_PIXELATOR_REV_C_DATASHEET.pdf
     credit: ENTTEC
+other_links:
+  - https://cdn.enttec.com/pdf/assets/70060/70060_PIXELATOR_REV_C_USER_MANUAL.pdf # Rev C user manual
 price:
   amount: 1475
   currency: GBP

@@ -48,15 +48,16 @@ datasheet:
     retrieved: '2026-11-28'
     source: https://www.diamex-shop.de/mediafiles/LG/LED-Player-M_Anleitung.pdf
   sources:
+    - url: https://www.led-genial.de/mediafiles/Sonstiges/LED-Player-M_Anleitung.pdf
+      host: manufacturer
+      notes: German manual (led-genial copy)
+  editions:
     - url: https://media.elv.com/file/121060_led_player_um.pdf
       host: distributor
       notes: ELV copy of the 2015 V1.0 manual
     - url: https://www.led-genial.de/mediafiles//Sonstiges/ENG_LED_Player_M.pdf
       host: manufacturer
       notes: English manual
-    - url: https://www.led-genial.de/mediafiles/Sonstiges/LED-Player-M_Anleitung.pdf
-      host: manufacturer
-      notes: German manual (led-genial copy)
 images:
   - file: led-player-m.webp
     source: https://web.archive.org/web/20230603144022/https://www.led-genial.de/LED-Player-M-fuer-Stripes-und-Panels-bis-2048-LEDs

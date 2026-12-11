@@ -18,7 +18,7 @@ datasheet:
     sha256: a5131258bba9da1200e2c6c4c6822ecd69055562c862cf2e1f8f8e01a3e0ae69
     retrieved: '2026-11-28'
     source: https://www.chinaasic.com/websiteManage/product/20230523095347341.pdf
-  sources:
+  editions:
     - url: https://www.chinaasic.com/websiteManage/product/20201228150516065.pdf
       host: manufacturer
       notes: Chinese edition, V1.2

@@ -21,7 +21,7 @@ datasheet:
     sha256: 39225d98bcda132d769a773a2afd65140723a861d25b78bf38ca1c34c5216c80
     retrieved: '2026-11-28'
     source: https://www.chinaasic.com/websiteManage/product/20230523101647341.pdf
-  sources:
+  editions:
     - url: https://www.ledyilighting.com/wp-content/uploads/2025/02/SM16704PB-datasheet.pdf
       host: community
       notes: LEDYi copy of the full SM16704PB datasheet IBIBZIV1.3 (ratings, timing, frame format)
