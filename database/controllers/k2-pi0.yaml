@@ -31,6 +31,8 @@ outputs:
   protocols:
     - WS2811
     - WS2812
+  driver:
+    buffered: true
 power:
   voltage:
     min: 5
@@ -123,3 +125,10 @@ sources:
     url: https://kulplights.com/manuals/boards/k2-pi0/
     retrieved: '2026-11-18'
     notes: requires_host is a single string in the schema
+  outputs.driver.buffered:
+    - url: https://kulplights.com/manuals/hardware/pixel-outputs/
+      retrieved: '2026-12-11'
+      notes: "Data signal: 'The data output is 5 V logic on every board, whatever the pixel voltage.' No IC named."
+    - url: https://kulplights.com/manuals/boards/k2-pi0/
+      retrieved: '2026-12-11'
+      notes: "The Pi GPIO pins it breaks out: 'They are 3.3 V only.' So the 5 V pixel data is level-shifted on the board."
