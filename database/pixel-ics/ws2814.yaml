@@ -1,6 +1,8 @@
 name: WS2814
 status: active
 creator: WorldSemi
+aliases:
+  - WS2814F
 color:
   channel_bits: 8
   pwm_frequency: 2kHz
@@ -59,5 +61,12 @@ sources:
     url: https://www.world-semi.com/downloads/datasheets/en/ws2814b-1.3.pdf
     retrieved: '2026-11-18'
     notes: SOP10 package
+  aliases:
+    - url: https://www.world-semi.com/products-led-driver-ic.html
+      retrieved: '2026-12-11'
+      notes: "WorldSemi's current driver-IC catalog (page data in /assets/modules/data/products.js) lists three WS2814 parts under 4-channel '8-bit LED Driver IC': WS2814A 'Single-Wire RZ Protocol', '5-48V · 16mA per RGB channel · SOP8 package'; WS2814B 'Single-Wire Self-Bypass Protocol', '5-24V · 16mA per RGB channel · SOP10 package'; WS2814F 'Single-Wire RZ Protocol', '5-48V · 16mA per RGB channel · FSOP8 package'. WS2814F is the FSOP-8 member of this family: single data input (no BIN), same specification line as WS2814A"
+    - url: https://www.world-semi.com/downloads/datasheets/en/ws2814f-2.1.pdf
+      retrieved: '2026-12-11'
+      notes: "WS2814F datasheet V2.1 (scanned, read from page renders) p1: 'WS2814F Single wire, 256 grayscale, 4 Channels Constant Current LED Drive IC', 'the first IC collect initial 32bit data then sent to the internal data latch', 'Data transmission speed can reach up to 800 Kbps', RESET 'above 280μs'; p2: 8 pins OUTR, OUTG, OUTB, GND, DOUT, DIN, VDD, OUTW; p7 revision log 'V1.0 New 20221027', 'V1.1 Modify PIN configuration 20230328'. The WS2814A datasheet V1.4 (https://www.world-semi.com/web/userfiles/productfile/WS2814A_V1.4_EN.pdf) says 'There are SOP8 and FSOP8 packages available', 'V1.4 Added FSOP8 package 20230328'"
 technical_notes:
   - 'Variants: WS2814A (SOP-8; its FSOP-8 version became WS2814F in 2023), WS2814B (SOP-10, adds a BIN backup data input), WS2814C (SOP-8), WS2814F (FSOP-8); the listed prices are for WS2814F.'
