@@ -1,0 +1,62 @@
+name: DycoLED PB3
+creator:
+  name: KIRRON light components
+  page: https://web.archive.org/web/20181013001241/https://www.kirronlightcomponents.com/en/leds/dyco-led/data-facts
+notes: The 5-bit version of KIRRON light components' DycoLED, an LED with an integrated control chip. It is clocked over two wires at up to 15MHz and was made in 5V and 12V versions.
+color:
+  channel_bits: 5
+data:
+  clocked: true
+  bitrate: 15MHz
+electrical:
+  led_voltage: 5-12V
+  led_voltage_notes: Two versions, 5V (PB3XS301V050A) and 12V (PB3XS721V120A)
+related:
+  - type: compatible
+    ref: pixel-ics/lpd6803
+    notes: DMX4ALL's controllers drive it with the same LED-type setting as the LPD6803
+    source:
+      url: https://www.dmx4all.de/download/manuals_english/dmx_multipixx_control_english.pdf
+      retrieved: '2026-12-11'
+      notes: "Third party (controller maker DMX4ALL, DMX-MultiPixx Control manual): one LED-type setting 'DycoLED PB3 / APA-101 / LPD1101 / LPD6803'; DMX configuration value '110 LPD6803 / DycoLED PB3 / APA-101'"
+sources:
+  name:
+    url: https://web.archive.org/web/20181013001241/https://www.kirronlightcomponents.com/en/leds/dyco-led/data-facts
+    retrieved: '2026-12-11'
+    notes: "Wayback capture (2018-10-13) of KIRRON light components' own page 'DycoLED - Data & facts', Product Versions: 'PB3 (5bit, 2 wire control, 15 MHz)'"
+  creator:
+    url: https://web.archive.org/web/20181013001241/https://www.kirronlightcomponents.com/en/leds/dyco-led/data-facts
+    retrieved: '2026-12-11'
+    notes: "Page title 'Data & Facts - KIRRON light components GmbH und Co KG'; the parent page describes DycoLED as a 'Functional LED with integrated control chip'"
+  color.channel_bits:
+    url: https://web.archive.org/web/20181013001241/https://www.kirronlightcomponents.com/en/leds/dyco-led/data-facts
+    retrieved: '2026-12-11'
+    notes: "Product Versions: 'PB3 (5bit, 2 wire control, 15 MHz)'"
+  data.clocked:
+    - url: https://web.archive.org/web/20181013001241/https://www.kirronlightcomponents.com/en/leds/dyco-led/data-facts
+      retrieved: '2026-12-11'
+      notes: "'PB3 (5bit, 2 wire control, 15 MHz)'; 'DycoLED is connected with only 3 or 4 lines and gated by a data-protocol'"
+    - url: https://www.dmx4all.de/download/manuals_english/artnet_multi_pixxcontrol_english.pdf
+      retrieved: '2026-12-11'
+      notes: "Third party (DMX4ALL, ArtNet Multi PixxControl manual), control output assignment: 'Dyco LED PB3 / PC5: NC, CLK, GND, DATA'"
+  data.bitrate:
+    url: https://web.archive.org/web/20181013001241/https://www.kirronlightcomponents.com/en/leds/dyco-led/data-facts
+    retrieved: '2026-12-11'
+    notes: "Product Versions: 'PB3 (5bit, 2 wire control, 15 MHz)'"
+  electrical.led_voltage:
+    url: https://web.archive.org/web/20181013001241/https://www.kirronlightcomponents.com/en/leds/dyco-led/data-facts
+    retrieved: '2026-12-11'
+    notes: "Product Versions, PB3: '5 V RGB KLC110000', '12 V RGB KLC110016', '12 V white KLC110018'"
+  variants:
+    url: https://web.archive.org/web/20181013001241/https://www.kirronlightcomponents.com/en/leds/dyco-led/data-facts
+    retrieved: '2026-12-11'
+    notes: "Datasheets list: 'PB3 XS301V050A 5V 5bit … V1.4' (file RD-TEDS-0038-PB3XS301V050A_v1.4.pdf) and 'PB3 XS721V120A 12V 5bit … V2.1' (file RD-TEDS-0038-PB3XS721V120A_v2.1.pdf)"
+technical_notes:
+  - No maker datasheet PDF was found; values are from the product table on KIRRON light components' 'DycoLED - Data & facts' page (Wayback capture). The page linked a datasheet for each version (PB3XS301V050A V1.4 and PB3XS721V120A V2.1), but neither file was archived
+  - "KIRRON's order numbers: KLC110000 (5V RGB), KLC110016 (12V RGB) and KLC110018 (12V white, 'neutral white 4500K')"
+  - 'KIRRON gives all DycoLEDs a temperature range of -40 to +100°C and describes them as pre-binned and white light balanced'
+variants:
+  - name: PB3XS301V050A
+    differences: 5V version
+  - name: PB3XS721V120A
+    differences: 12V version
