@@ -1,0 +1,87 @@
+name: TLS3008
+creator: Teralane Semiconductor
+notes: Single-wire RGB constant-current driver with Manchester-coded data, the 8-bit, 3-6 V sibling of the 12-bit TLS3001.
+color:
+  channel_bits: 8
+data:
+  clocked: false
+  channels: 3
+  bitrate: 1MHz
+  bitrate_notes: Data rate 100 kHz to 1 MHz; the chips measure it from a sync frame
+  pixel_size_bits: 27
+  max_per_string: 1024
+datasheet:
+  url: https://datasheet4u.com/pdf/905219/TLS3008.pdf # Teralane "TLS3008 三通道LED恒流驱动芯片" V1.0, 10 pages, Chinese, no date printed; copy on the aggregator Datasheet4U, no maker-hosted file found
+  version: V1.0
+  language: zh-CN
+electrical:
+  output_voltage: 6V
+  supply_voltage: 3-6V
+  supply_voltage_notes: Built-in regulator; the application notes on the last page say 4-6 V
+  max_current: 40mA
+  max_current_notes: 'Per channel; 20 mA by default with a 620 ohm resistor on the VR pin'
+  current_programmable: true
+  current_range: 0-40mA
+physical:
+  packages:
+    - SOP-8
+related:
+  - type: related
+    ref: pixel-ics/tls3001
+    notes: Same maker and the same sync, reset and data frame headers, but 27 bits per chip (3 x 8-bit) where the TLS3001 takes 39 (3 x 12-bit)
+    source:
+      url: https://raw.githubusercontent.com/TimGremalm/TLS3001_LED_ESP32/de664475644a003fdabe154c10d4f84a5c1fe32a/datasheets/TLS3001_datasheet_V2.0_chinese.pdf
+      retrieved: '2026-12-11'
+      notes: "Teralane TLS3001 V2.0 (Chinese), data protocol: '数据帧格式为：15’b111111111111111+4’b0010（数据头）+ 第一个芯片39bit 数据 ...', each chip '1’b0(标识位) + 12’bxxxxxxxxxxxx' three times. The TLS3008 sheet has the same paragraph with '27bit 数据' and '8’bxxxxxxxx'."
+sources:
+  creator:
+    url: https://datasheet4u.com/pdf/905219/TLS3008.pdf
+    retrieved: '2026-12-11'
+    notes: "Cover: 'TLS3008 三通道LED 恒流驱动芯片 （V1.0）', '天利半导体有限公司 TERALANE SEMICONDUCTOR INC.', address 深圳市南山区科技园南区高新南一道中国科技开发院3 号塔楼7 楼; Teralane logo in every page header"
+  color.channel_bits:
+    url: https://datasheet4u.com/pdf/905219/TLS3008.pdf
+    retrieved: '2026-12-11'
+    notes: "p2: 'TLS3008 是单线传输、三通道LED 恒流驱动芯片，内置256 级的灰阶控制PWM 调变功能'; '256 级PWM 灰阶控制'"
+  data.clocked:
+    url: https://datasheet4u.com/pdf/905219/TLS3008.pdf
+    retrieved: '2026-12-11'
+    notes: "p2: '曼彻斯特通信接口' (Manchester interface), '单线传输数据' (single-wire data), '3 路恒流输出通道'; p8 pins: SDI, VR, GND, SDO, VDD, OUT3, OUT2, OUT1"
+  data.bitrate:
+    url: https://datasheet4u.com/pdf/905219/TLS3008.pdf
+    retrieved: '2026-12-11'
+    notes: "p2: '数据传送范围100KHz～1MHz'; p3: 数据时钟频率 FDCLK 0.1～1 MHz; p10: '输入数据的时钟频率须在100KHz～1MHz之间'"
+  data.pixel_size_bits:
+    url: https://datasheet4u.com/pdf/905219/TLS3008.pdf
+    retrieved: '2026-12-11'
+    notes: "p6 数据通讯协议: 'd. 数据帧格式为：15’b111111111111111+4’b0010（数据头）+ 第一个芯片27bit 数据 + 第二个芯片27bit 数据 + …… + 第n 个芯片27bit 数据'; 'e. ... 芯片的数据格式为：1’b0(标识位) + 8’bxxxxxxxx（输出端口1 数据） + 1’b0(标识位) + 8’bxxxxxxxx（输出端口2数据） + 1’b0(标识位) + 8’bxxxxxxxx（输出端口3 数据）'"
+  data.max_per_string:
+    url: https://datasheet4u.com/pdf/905219/TLS3008.pdf
+    retrieved: '2026-12-11'
+    notes: "p2: '单线级联最大级联数为1024' (at most 1024 cascaded on one line)"
+  electrical.output_voltage:
+    url: https://datasheet4u.com/pdf/905219/TLS3008.pdf
+    retrieved: '2026-12-11'
+    notes: "p3 最大限定范围: 输出端耐受电压 VDS 6 V; p10: '输出端VOUT1，2，3的电压应控制在1～6V之内'"
+  electrical.supply_voltage:
+    url: https://datasheet4u.com/pdf/905219/TLS3008.pdf
+    retrieved: '2026-12-11'
+    notes: "p2: '内建电压调节器使电源电压工作范围：3~6 V'; p4 DC characteristics: 电源电压 VDD min 3, max 6 V; p10: 'VDD供电电压范围：4-6V'"
+  electrical.max_current:
+    url: https://datasheet4u.com/pdf/905219/TLS3008.pdf
+    retrieved: '2026-12-11'
+    notes: "p2: '输出电流范围：0～40mA', '典型电流为20mA，外接电阻为620Ω'; p4: 输出电流 IOUT 0 / 20 / 40 mA; p6: 'Iout = (Vref/R)*2*13.8, Vref ≈ 0.46V, 当电阻是620Ω的时候，输出电流约为20mA'"
+  physical.packages:
+    url: https://datasheet4u.com/pdf/905219/TLS3008.pdf
+    retrieved: '2026-12-11'
+    notes: "p2 封装信息: 'SOP8', '客户定制' (custom on request); p9 'SOP8 封装信息'"
+  technical_notes:
+    url: https://datasheet4u.com/pdf/905219/TLS3008.pdf
+    retrieved: '2026-12-11'
+    notes: 'p6: ''a. 有效输入数据必须为曼彻斯特编码，信号从高到低跳变表示"1"，从低到高跳变表示"0"''; ''b. 在芯片上电后必须先发一次同步帧，以便芯片检测通讯的波特率。同步帧的格式为： 15’b111111111111111+4’b0001+11’b00000000000 ... 延时时间（us）大于：连接芯片数÷通讯波率(MHz)×30''; ''c. ... 复位帧格式为：15’b111111111111111+4’b0100''; ''f. 数据先发送MSB''; ''g. ... 节点间数据IDLE 时间不能超过100uS，发送频率也不能改变''; ''h. 帧间idle SDI 输入脚需为低电平，且最少保持500us 以上''; p7: ''OUT1、OUT2、OUT3依照40ns的延迟时间依序输出电流'', ''发完M 帧数据需要大概3 秒钟的时候发送一次复位帧，然后延时1ms，再发送同步帧''; p2: ''低耗电量：<100mW'', ''ESD > 7KV''; p4: 内建时钟频率 OSC 13 to 27 MHz, 输出通道间的交错迟滞时间 80 ns'
+technical_notes:
+  - 'Manchester coding: a high-to-low transition is a 1, low-to-high a 0. Every frame starts with fifteen 1 bits and a 4-bit header'
+  - 'Sync frame (header 0001, then eleven 0 bits) must be sent after power-up so the chips can measure the bit rate; wait at least (chips / bit rate in MHz) x 30 µs before sending data'
+  - 'Data frame (header 0010) carries 27 bits per chip: a 0 flag bit before each of the three 8-bit values, MSB first. Gaps inside a frame must stay under 100 µs and the bit rate must not change'
+  - 'Reset frame (header 0100): the datasheet says to send reset, wait 1 ms and sync again about every 3 seconds to clear accumulated timing error. The line idles low for at least 500 µs between frames'
+  - The three outputs switch on 40 ns apart to cut current spikes (the dynamic-characteristics table prints 80 ns)
+  - Built-in oscillator of 13-27 MHz; power dissipation under 100 mW; ESD rating above 7 kV
