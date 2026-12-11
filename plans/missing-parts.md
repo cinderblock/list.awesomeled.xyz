@@ -41,6 +41,8 @@ tail").
 
 After wave 1 (2026-12-11): **175 distinct, 426 uses**; 623 entries valid.
 
+After wave 2 (2026-12-11): **138 distinct, 311 uses**; 643 entries valid.
+
 ## Per-name disposition
 
 ### Wave 1 (committed)
@@ -59,6 +61,33 @@ After wave 1 (2026-12-11): **175 distinct, 426 uses**; 623 entries valid.
 | 16703                                 | alias on `pixel-ics/sm16703`                                | K-16000S listing "8205,8206,16703" vs its manual "SM1670\*"                                      |
 | UCS512C4                              | new `pixel-ics/ucs512c4`                                    | Lianxinke datasheet ver 1.5 (Art LED copy)                                                       |
 | UCS512CN, UCS512D, UCS512G4, UCS512G6 | new `pixel-ics/ucs512cn`, `ucs512d`, `ucs512g4`, `ucs512g6` | no datasheet PDF; the maker's own made-in-china.com listings + szucs.cn product table            |
+
+### Wave 2 (committed 2026-12-11)
+
+| Name                                                         | Disposition                                          | Source                                                                                                |
+| ------------------------------------------------------------ | ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| LPD1101                                                      | new `pixel-ics/lpd1101` (LPD6803 frame)              | 千彩科技 / Qiancai datasheet 2009-08 (dzsc.com copy)                                                  |
+| UCS6912, UCS6912S                                            | new `pixel-ics/ucs6912` + alias                      | maker datasheet 'UCS6912 护栏管级联驱动电路说明书' (icdemi.com copy, covers UCS6912 / S / S2)         |
+| LPD1882, LPD1882S                                            | new `pixel-ics/lpd1882` + alias                      | ColorWay manual (led2000.com via Wayback / datasheet4u); distributor listing for the S code           |
+| GS8304, GS8304D                                              | new `pixel-ics/gs8304` (alias GS8304S), `gs8304d`    | Genesis Systech product table (no PDF)                                                                |
+| GS8303                                                       | alias of new `pixel-ics/gs8303d`                     | Genesis Systech datasheet V0.4 (SuntechLite copy); ENTTEC / Advatek GS8303 pages describe the GS8303D |
+| GS8205, 8205, 8206                                           | new `pixel-ics/gs8205` + alias; alias on `gs8206`    | maker's 2018-2022 pages (Wayback); K-16000S listing vs manual                                         |
+| GW6205                                                       | new `pixel-ics/gw6205`                               | GW Semi product table + 3-page public datasheet V2.0                                                  |
+| GW6201                                                       | alias of new `pixel-ics/gw6201b`                     | GW Semi product table (one GW6201 part)                                                               |
+| FW1935                                                       | new `pixel-ics/fw1935`                               | Fuwei user manual V1.1 (maker-hosted)                                                                 |
+| SJ1221                                                       | new `pixel-ics/sj1221` (UCS5603 family)              | Shiji datasheet + protocol document (FastLED issue 589 attachments)                                   |
+| GS8208B                                                      | new `pixels/gs8208b`                                 | A/20 (2020-9-1) specification, LEDYi / Superlighting copies                                           |
+| TM1815                                                       | alias of new `pixel-ics/tm1815b`; also new `tm1815a` | Titan datasheets V1.2; WLED 'TYPE_TM1815 ... (half speed TM1814)'                                     |
+| TM1904, TM1908, TM1909, TM1912, TM1925, TM1926               | new `pixel-ics/tm19xx` entries                       | Wayback copies of titanmec.com's old downloads                                                        |
+| TM1814RGBW                                                   | alias on `pixel-ics/tm1814`                          | RC4 Wireless pixel list (its RGBW-suffix spelling)                                                    |
+| TM1914A                                                      | alias on `pixel-ics/tm1914`                          | Titan double-line table + TM1914A datasheet V1.2                                                      |
+| WS2812D, WS2812-V4, WS2812B-V5, WS2812B-Mini-V3, WS2812-2020 | variants on `pixels/ws2812`                          | WorldSemi datasheets + catalog; NLED timing sheet for its 'WS2812-V4' spelling                        |
+| WS2813A, B, C, D                                             | variants on `pixels/ws2813`                          | WorldSemi WS2813 datasheet V1.4 (four-column table)                                                   |
+| WS2811S, WS2811M, WS2811F                                    | aliases on `pixel-ics/ws2811`                        | WorldSemi 2014 / 2017 pages, LCSC C3034986, WS2811 datasheet V2.2 (FSOP8)                             |
+| WS2814F                                                      | alias on `pixel-ics/ws2814`                          | WorldSemi catalog + WS2814A datasheet V1.4                                                            |
+| WS2818M                                                      | alias on `pixel-ics/ws2818a`                         | WorldSemi 2017 WS2818M page (CPC8, 5V) matching the WS2818A page; inferred, the note says so          |
+
+Left for want of a source (searches in the agents' reports, summarized under Names left): LX1203, HC1816, GS8207, GS1903, SC6803, D707, D708, LPD6813, LPD8809, TM1825, TM1826, TM1814A, TM1834, WS2852, the bare 1101 / 6909 / 6912.
 
 ## Findings / gotchas
 
