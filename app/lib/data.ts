@@ -10,6 +10,10 @@ import { buildRelationGraph, type RelationGraph } from './relations';
 
 // Cache for git timestamps (file path -> Date)
 let gitTimestampCache: Map<string, Date> | null = null;
+// Database files in the head commit (full paths), read alongside the timestamps
+let committedFiles: Set<string> | null = null;
+// Uncommitted drafts already reported, so each is named once per process
+const draftsWarned = new Set<string>();
 
 // Parsed category data. Production builds cache it for good: prerendering
 // reads every category for each entry page's links, which would otherwise
@@ -146,10 +150,6 @@ export const IGNORED_COMMITS = new Set([
 ]);
 
 /**
- * Get git last-modified timestamps for all database YAML files in a single batch call.
- * Results are cached for the lifetime of the process.
- */
-/**
  * Newest reviewing commit per database file, from `git log --name-status -M`
  * output (newest first). A rename carries the file's history to its new path:
  * commits older than the rename count for the renamed file, while a file
@@ -185,44 +185,110 @@ export function lastReviewTimes(log: string, ignored: Set<string>): Map<string, 
   return times;
 }
 
+type Git = (args: string[], repoRoot: string) => string;
+
+const runGit: Git = (args, repoRoot) =>
+  execFileSync('git', args, {
+    encoding: 'utf-8',
+    cwd: repoRoot,
+    maxBuffer: 64 * 1024 * 1024,
+    // git's own progress and errors go straight to the build log
+    stdio: ['ignore', 'pipe', 'inherit'],
+  });
+
+/**
+ * Review dates come from the whole history. Build hosts (Cloudflare Pages,
+ * `actions/checkout` by default) clone only the head commit, where every file
+ * looks added just now, so a shallow clone is deepened here. If it cannot be,
+ * this throws: a build that dated every entry "today" is worse than no build.
+ */
+export function ensureFullHistory(repoRoot: string, git: Git = runGit): void {
+  const isShallow = () =>
+    git(['rev-parse', '--is-shallow-repository'], repoRoot).trim() !== 'false';
+  if (!isShallow()) return;
+
+  console.log('Shallow clone: fetching the full git history for review dates...');
+  let cause: unknown;
+  try {
+    git(['fetch', '--unshallow'], repoRoot);
+  } catch (e) {
+    cause = e;
+  }
+  if (!isShallow()) return;
+
+  throw new Error(
+    'Review dates need the full git history, but this clone is shallow and ' +
+      '`git fetch --unshallow` did not deepen it. Clone with full history ' +
+      '(`fetch-depth: 0` for actions/checkout) or make `git fetch --unshallow` work here.',
+    { cause }
+  );
+}
+
+/**
+ * Last review time of every database YAML file (full path -> Date), from one
+ * `git log` over the whole history. Cached for the lifetime of the process.
+ */
 export function getGitTimestamps(): Map<string, Date> {
   if (gitTimestampCache) {
     return gitTimestampCache;
   }
 
-  gitTimestampCache = new Map();
   const repoRoot = resolve(getDatabasePath(), '..');
+  ensureFullHistory(repoRoot);
 
-  try {
-    // A `Not-A-Review: <reason>` commit trailer works like IGNORED_COMMITS for
-    // commits whose hash isn't known in advance (CI bots, e.g. the datasheet
-    // mirror's PR, which may be rebased or squashed on merge).
-    const output = execFileSync(
-      'git',
-      [
-        'log',
-        '--format=%H %aI %(trailers:key=Not-A-Review,valueonly,separator=%x2C)',
-        '--name-status',
-        '-M',
-        '--diff-filter=ACMR',
-        '--',
-        'database/**/*.yaml',
-      ],
-      {
-        encoding: 'utf-8',
-        cwd: repoRoot,
-        maxBuffer: 10 * 1024 * 1024,
-      }
-    );
-
-    for (const [path, time] of lastReviewTimes(output, IGNORED_COMMITS)) {
-      gitTimestampCache.set(resolve(repoRoot, path), new Date(time));
-    }
-  } catch (e) {
-    console.warn('Failed to get git timestamps:', e);
+  // A `Not-A-Review: <reason>` commit trailer works like IGNORED_COMMITS for
+  // commits whose hash isn't known in advance (CI bots, e.g. the datasheet
+  // mirror's PR, which may be rebased or squashed on merge).
+  const output = runGit(
+    [
+      'log',
+      '--format=%H %aI %(trailers:key=Not-A-Review,valueonly,separator=%x2C)',
+      '--name-status',
+      '-M',
+      '--diff-filter=ACMR',
+      '--',
+      'database/**/*.yaml',
+    ],
+    repoRoot
+  );
+  const timestamps = new Map<string, Date>();
+  for (const [path, time] of lastReviewTimes(output, IGNORED_COMMITS)) {
+    timestamps.set(resolve(repoRoot, path), new Date(time));
   }
 
-  return gitTimestampCache;
+  const tree = runGit(['ls-tree', '-r', '-z', '--name-only', 'HEAD', '--', 'database'], repoRoot);
+  committedFiles = new Set(
+    tree
+      .split('\0')
+      .filter(Boolean)
+      .map((path) => resolve(repoRoot, path))
+  );
+
+  return (gitTimestampCache = timestamps);
+}
+
+/**
+ * When an entry's facts were last checked: its newest reviewing commit. A file
+ * that is not committed yet is a draft being written now. A committed file
+ * with no reviewing commit has no honest date, so it throws instead of
+ * claiming today's.
+ */
+export function reviewedAt(filePath: string): Date {
+  const reviewed = getGitTimestamps().get(filePath);
+  if (reviewed) return reviewed;
+
+  if (committedFiles?.has(filePath)) {
+    throw new Error(
+      `${filePath} has no reviewing commit: every commit that touched it is in ` +
+        'IGNORED_COMMITS or carries a Not-A-Review trailer. Review the entry in a ' +
+        'commit of its own, or stop ignoring the commit that added it.'
+    );
+  }
+  if (!draftsWarned.has(filePath)) {
+    draftsWarned.add(filePath);
+    console.warn(`${filePath} is not committed yet: showing it as reviewed now.`);
+  }
+  return new Date();
 }
 
 // Get the database directory path
@@ -340,18 +406,17 @@ function readCategory(categoryId: string): BaseEntry[] {
     return cached.entries;
   }
 
-  const timestamps = getGitTimestamps();
-
   for (const file of files) {
     const filePath = resolve(categoryDir, file);
+    // Outside the try: a missing review date fails the build, not just this file
+    const updated = reviewedAt(filePath);
     try {
       const content = readFileSync(filePath, 'utf-8');
       const parsed = parse(content) as BaseEntry;
       if (parsed) {
         // Infer id from filename
         parsed.id = file.replace(/\.yaml$/, '');
-        // Use git timestamp if available, otherwise use current date (for new/uncommitted files)
-        parsed.updated = timestamps.get(filePath) ?? new Date();
+        parsed.updated = updated;
         deriveFields(categoryId, parsed);
         entries.push(parsed);
       }
@@ -380,13 +445,14 @@ export function loadEntry(categoryId: string, entryId: string): BaseEntry | null
     return null;
   }
 
+  // Outside the try: a missing review date fails the build, not just this entry
+  const updated = reviewedAt(filePath);
   try {
     const content = readFileSync(filePath, 'utf-8');
     const parsed = parse(content) as BaseEntry;
     // Infer id from the entryId parameter (which comes from the filename)
     parsed.id = entryId;
-    // Use git timestamp if available, otherwise use current date (for new/uncommitted files)
-    parsed.updated = getGitTimestamps().get(filePath) ?? new Date();
+    parsed.updated = updated;
     deriveFields(categoryId, parsed);
     const summary = getRelationGraph().linked.get(`${categoryId}/${entryId}`);
     if (summary) parsed.linked = summary;
