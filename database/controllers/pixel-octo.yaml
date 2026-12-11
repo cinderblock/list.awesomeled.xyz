@@ -51,6 +51,8 @@ case:
   waterproof: IP20
 datasheet:
   url: https://dol2kh495zr52.cloudfront.net/pdf/datasheets/Pixel+Octo_DS+(Feb+2019).pdf
+  language: en
+  date: '2019-02-25'
   mirror:
     url: https://assets.awesomeled.xyz/datasheets/controllers/pixel-octo-55c126a9.pdf
     sha256: 55c126a9ca0e6e66cd6f566e4ed24fd776b9f9ece3d44fc146141ac6ad3203ce

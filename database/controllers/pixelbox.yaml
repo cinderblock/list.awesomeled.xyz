@@ -41,6 +41,9 @@ data:
     - type: USB
 datasheet:
   url: https://www.lumikit.com.br/help.br/LumikitPixelBOXDMX(br).pdf # user manual (Portuguese); has a spec list
+  version: Rev 5
+  language: pt
+  date: '2019-07-30'
 images:
   - file: pixelbox.webp
     source: https://lumikit.com.br/pixelbox

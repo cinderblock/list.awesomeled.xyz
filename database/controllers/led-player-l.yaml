@@ -39,6 +39,8 @@ data:
     - type: USB
 datasheet:
   url: https://www.diamex-shop.de/mediafiles/LG/LED-Player-L_Info.pdf # product info sheet (German) with Technische Daten
+  version: V1.0
+  language: de
   mirror:
     url: https://assets.awesomeled.xyz/datasheets/controllers/led-player-l-180eda3f.pdf
     sha256: 180eda3fb2237d5ba0493ef88a4f285200f5bd02f26e829b446229c65ad5726f

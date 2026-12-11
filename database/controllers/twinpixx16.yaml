@@ -60,6 +60,8 @@ power:
     max: 5
 datasheet:
   url: https://www.dmx4all.de/download/manuals_english/artnet_twinpixx_16_english.pdf # user manual; has a technical data section
+  language: en
+  date: '2018-11-13'
   mirror:
     url: https://assets.awesomeled.xyz/datasheets/controllers/twinpixx16-ea7093c4.pdf
     sha256: ea7093c448a9cb570fded49aa64135c7c13a1f979ea2fd944980958d841b5735

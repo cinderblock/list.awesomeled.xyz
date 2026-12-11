@@ -42,6 +42,7 @@ data:
     - type: microSD # firmware updates via micro-SD card
 datasheet:
   url: https://www.citytheatrical.com/docs/default-source/cut-sheets/5850-qolorpix-tape-controller.pdf # cut sheet (spec sheet)
+  language: en
   mirror:
     url: https://assets.awesomeled.xyz/datasheets/controllers/qolorpix-cea4921a.pdf
     sha256: cea4921abbe92e6c1b5b23f0a71499223fe29bc950c44d2870522db51254d677

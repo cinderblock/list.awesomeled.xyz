@@ -33,6 +33,9 @@ power:
     max: 25
 datasheet:
   url: https://www.nledshop.com/downloads/datasheets/nled-pixel-controller-mini-v4a.pdf
+  version: Rev 6
+  language: en
+  date: '2016-07-13'
   mirror:
     url: https://assets.awesomeled.xyz/datasheets/controllers/nled-pixel-controller-mini-7eaed28e.pdf
     sha256: 7eaed28edfd007741c39b22a08f0a8485c4d0b4b95da461a360c8b3136224110

@@ -35,6 +35,9 @@ data:
       max_size: 32 # FAT32
 datasheet:
   url: https://www.diamex-shop.de/mediafiles/LG/LED-Player-DMX.pdf # user manual v1.4 (German); has a Technische Daten section
+  version: V1.4
+  language: de
+  date: '2017-11'
   mirror:
     url: https://assets.awesomeled.xyz/datasheets/controllers/led-player-dmx-e46ec465.pdf
     sha256: e46ec465aa1f5ded9915f91afb1874c03e7890417a962320e9bbf79a52a0568f

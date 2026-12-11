@@ -73,6 +73,7 @@ data:
       max_size: 32
 datasheet:
   url: https://www.ledstripstudio.com/shop/wp-content/uploads/2026/09/SPI-MATRIX_tech.specs_.pdf # tech specs sheet
+  language: en
   mirror:
     url: https://assets.awesomeled.xyz/datasheets/controllers/spi-matrix-78c7047d.pdf
     sha256: 78c7047d26d72d59de36bf24dfd5f13b326ffac08ca4895f453ff7a89c8c5119
@@ -80,6 +81,7 @@ datasheet:
     source: https://www.ledstripstudio.com/shop/wp-content/uploads/2026/09/SPI-MATRIX_tech.specs_.pdf
   editions:
     - url: https://www.ledstripstudio.com/download/tech-specs/SPI_MATRIX_tech.specs.pdf
+      language: en
       host: manufacturer
       notes: older revision (6 Art-Net universes per output, 24 total; the current sheet says 7 and 28)
 images:

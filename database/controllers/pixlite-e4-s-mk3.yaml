@@ -135,6 +135,8 @@ data:
     - type: microSD
 datasheet:
   url: https://cdn.sanity.io/files/3y31615s/production/b9a02c7c76b3772eb138b375c6957d9dd52573c3.pdf
+  language: en
+  date: '2026-02-26'
   mirror:
     url: https://assets.awesomeled.xyz/datasheets/controllers/pixlite-e4-s-mk3-561ad0e1.pdf
     sha256: 561ad0e1c3d53404861b3577ca63357a41c8879505fd634653b39be76c39b20d
