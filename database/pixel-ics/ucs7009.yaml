@@ -1,0 +1,97 @@
+name: UCS7009
+notes: Nine outputs driving three RGB groups over the LPD6803 clock + data protocol; pin-compatible with the UCS6909 but with a regulator on VDD, so it runs from 12V or 24V through one resistor. The DIP16 part is the UCS7009, the SOP16 part the UCS7009S
+aliases:
+  - UCS7009S
+color:
+  channel_bits: 5
+  channel_bits_notes: 32 input levels per color, mapped through a fixed inverse-gamma table onto duty steps of 1/256
+data:
+  type: LPD6803
+  clocked: true
+  channels: 9
+  bitrate: 15MHz
+  bitrate_notes: Maximum working frequency in the feature list; the parameter tables give a clock below 10MHz
+  pixel_size_bits: 16
+  backup_line: false
+datasheet:
+  url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS7009.pdf # 'UCS7009 说明书' (5 pages, no version or date, maker not named); copy on the distributor icdemi.com (深圳市通络科技), which adds its own header; maker (szucs.cn) hosts no PDFs
+  language: zh-CN
+electrical:
+  output_voltage: 40V
+  output_voltage_notes: Highest withstand voltage of the outputs; the LED supply is specified at 5-35V
+  supply_voltage: 4.5-5.5V
+  supply_voltage_notes: Built-in regulator on VDD; above 5V the chip is fed through a series resistor (2.7-3.3k at 12V, 8.2-9.1k at 24V)
+  max_current: 25mA
+  max_current_notes: At least 25mA per output; recommended 25-35mA
+  current_programmable: false
+physical:
+  packages:
+    - DIP-16
+    - SOP-16
+related:
+  - type: compatible
+    ref: pixel-ics/ucs6909
+    notes: Pin-compatible with the UCS6909, with the same frame and gamma table; adds the regulator on VDD
+    source:
+      url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS7009.pdf
+      retrieved: '2026-12-11'
+      notes: "特点: '管脚可兼容UCS6909，芯片VDD 内置稳压管，串联电阻后可以直接接24V，无须外加稳压，但必须选择匹配的串联电阻值'"
+sources:
+  aliases:
+    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS7009.pdf
+    retrieved: '2026-12-11'
+    notes: "管脚图 'DIP16/SOP16': the DIP16 drawing is labelled UCS7009 and the SOP16 drawing UCS7009S. icdemi serves this same file as UCS7009S.pdf and lists it as 'UCS7009.pdf,UCS7009S.pdf' (https://www.icdemi.com/manual.aspx?id=405692)."
+  color.channel_bits:
+    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS7009.pdf
+    retrieved: '2026-12-11'
+    notes: "'直接输入灰度数据，经内部逻辑调制成带反伽码校正的32 级输出'; 输出占空比对照表 maps the 5-bit input 0-31 to a duty of 0-256 (in 1/256)"
+  data.type:
+    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS7009.pdf
+    retrieved: '2026-12-11'
+    notes: "基本应用时序: '首先输入32BIT 的“0”作为起始帧，再输入各点数据，数据均是高位先输入，数据在时钟上升沿输入'; '数据格式包括1bit 起始位“1”和3 组5bit 的灰度值' (bit15 start, bit14-10 R, bit9-5 G, bit4-0 B); '依次输入各点数据后，需要继续输入对应点数的附加脉冲（N 个时钟脉冲），新数据才能完全生效'. That is the LPD6803 frame."
+  data.clocked:
+    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS7009.pdf
+    retrieved: '2026-12-11'
+    notes: '引脚功能描述: DI 串行数据输入, CKI 时钟输入, CKO 时钟输出, DO 串行数据输出'
+  data.channels:
+    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS7009.pdf
+    retrieved: '2026-12-11'
+    notes: "'UCS7009 是一款有9 路输出（3 个像素点），可以级联的LED 驱动电路'; pins 8-16 R, G, B (R1-R3, G1-G3, B1-B3)"
+  data.bitrate:
+    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS7009.pdf
+    retrieved: '2026-12-11'
+    notes: "特点: '最大工作频率15MHz'; 极限参数 and 建议工作参数: 数据时钟频率 Fclk <10 MHz"
+  data.pixel_size_bits:
+    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS7009.pdf
+    retrieved: '2026-12-11'
+    notes: '1 start bit + 3 x 5-bit gray per point (bit15 to bit0); a chip takes three such points'
+  data.backup_line:
+    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS7009.pdf
+    retrieved: '2026-12-11'
+    notes: 'Pin table: one DI and one CKI input, one DO and one CKO output'
+  electrical.output_voltage:
+    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS7009.pdf
+    retrieved: '2026-12-11'
+    notes: "概述: '输出端最高耐压可达40V'; 特点: 'LED 灯电压可达35V'; 极限参数 LED 灯电压 Vled 5~35 V"
+  electrical.supply_voltage:
+    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS7009.pdf
+    retrieved: '2026-12-11'
+    notes: "'工作电压5V（内置稳压管）'; 极限参数 and 建议工作参数: 供电电压 VDD 4.5~5.5 V; 应用说明 5: 'R1=（VCC-5V）/Idd。Idd 是芯片工作电流，按2~2.5mA 计算', table 12V 2.7-3.3K, 24V 8.2-9.1K"
+  electrical.max_current:
+    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS7009.pdf
+    retrieved: '2026-12-11'
+    notes: "'9 路输出，每路输出驱动电流不小于25mA'; 极限参数 最大驱动电流 Iomax >25 mA; 建议工作参数 Iomax 25~35 mA"
+  electrical.current_programmable:
+    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS7009.pdf
+    retrieved: '2026-12-11'
+    notes: "应用说明 3: '适当调整LED 端电阻值可得到理想的输出电流' (the current is set by the resistor in series with the LEDs)"
+  physical.packages:
+    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS7009.pdf
+    retrieved: '2026-12-11'
+    notes: "'DIP16/SOP16 封装', with outline drawings for both"
+technical_notes:
+  - 'Pins (DIP16): VDD, DI, CKI, GND (digital ground), VSS (analog ground), CKO, DO and nine outputs (R1-R3, G1-G3, B1-B3); clock and data are regenerated for the next chip, and DI and CKI have built-in pull-ups. Both grounds must be connected'
+  - The 5-bit value is mapped onto 256 duty steps through a fixed inverse-gamma table (0, 1, 2, 4, 6, 9, 13 ... 226, 240, 256)
+  - After the last point, one extra clock pulse per point makes the new data take effect
+  - The datasheet asks for a 39-47 ohm resistor in series with the data and clock inputs and outputs
+  - "No maker is named in the datasheet; the distributor icdemi.com lists the maker as 'UCS'. The 2012 T-1000S controller manual (https://www.nikom.biz/pdf/A404013.pdf) groups UCS7009 with UCS6909, UCS6912 and UCS5903 under one 32-gray-level program type"
