@@ -26,6 +26,10 @@ outputs:
     - UCS1903
     - PL9823
     - APA102
+  driver:
+    IC: 74HC541
+    replaceable: true
+    buffered: true
 power:
   voltage:
     max: 5
@@ -76,3 +80,7 @@ sources:
     url: https://www.diamex-shop.de/mediafiles/LG/LED-Player-L_Anleitung.pdf
     retrieved: '2026-11-18'
     notes: "Maker manual intro and Links section ('JINX – LED-Matrix Control'). Unlike the M, the L accepts only TPM2 over USB (comparison table: Datenprotokolle M 'TPM2, Glediator', L 'TPM2'), so GLEDIATOR is not named for it."
+  outputs.driver:
+    url: https://www.diamex-shop.de/mediafiles/LG/LED-Player-L_Anleitung.pdf
+    retrieved: '2026-12-11'
+    notes: "Manual p10, Ausgangstreiber (output drivers): 'Die beiden großen ICs im DIL-Format sind vom Typ 74HC541' (the two large DIL ICs are 74HC541s), which 'mit wenigen Handgriffen austauschen lassen' (can be swapped in a few steps). p2: 'LED-Ausgangstreiber auswechselbar mit DIL-Fassungen', 'Ausgangspegel: 5 Volt'."
