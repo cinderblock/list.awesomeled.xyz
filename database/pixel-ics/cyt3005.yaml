@@ -1,0 +1,109 @@
+name: CYT3005
+creator: Shenzhen CYT Opto-Electronic Technology
+notes: Single-wire RGB constant-current driver with 12-bit PWM that runs from 5-17 V. A second data input and output let a string be fed from both ends, so pixels beyond a break keep working.
+aliases:
+  - CYT3005A
+  - CYT3005B
+  - CY3005
+color:
+  channel_bits: 12
+data:
+  clocked: false
+  channels: 3
+  bitrate: 1MHz
+  bitrate_notes: Data rate 100 kbps to 1 Mbps
+  max_per_string: 512
+  max_per_string_notes: Datasheet figure; the maker's product page says 1024
+datasheet:
+  url: https://web.archive.org/web/20120524054123id_/http://www.szcyt.com:80/UploadFiles/File/LEDStippling/CYT3005/CYT3005.pdf # CYT "CYT3005" datasheet, 18 pages, Chinese, V1.2 (footer dated June 2010); Wayback copy of the maker's file, szcyt.com no longer answers
+  version: V1.2
+  language: zh-CN
+  date: '2010-05-05'
+electrical:
+  output_voltage: 17V
+  output_voltage_notes: Absolute maximum on the R, G and B pins; the operating-range table gives an output withstand voltage (VDS) of 10 V
+  supply_voltage: 5-17V
+  supply_voltage_notes: The DC table gives 4 V as the minimum. A built-in regulator supplies the logic (3.15 V on the CAP pin); a series resistor on VCC is advised above 10 V
+  gpio:
+    notes: Data inputs take up to Vcap + 0.4 V, where Vcap is the 3.15 V regulator output; data outputs swing 3.3 V
+  max_current: 30mA
+  max_current_notes: Per channel; one resistor on the VR pin sets all three channels
+  current_programmable: true
+  current_range: 0-30mA
+physical:
+  packages:
+    - TSSOP-14
+    - SOP-14
+related:
+  - type: compatible
+    ref: pixel-ics/tls3001
+    notes: SanDevices and Falcon controllers drive it with their TLS3001 pixel type
+    source:
+      url: http://sandevices.com/wp-content/uploads/2017/11/E682_Operating_Manual.pdf
+      retrieved: '2026-12-11'
+      notes: 'E682 Operating Manual: ''Note that many common pixel types are "clones" of others. Some common examples are: WS2811 = 1804, CYT3005 = TLS3001''; ''Full Pixel Type List'': ''TLS3001 — TLS3002, CYT3005''. Falcon''s pixel-type table (https://pixelcontroller.com/store/PixelTypes.html) lists ''CY3005'', ''TLS3001'', ''TLS3002'', ''QED3001'' as the alternatives of its TLS3001 type.'
+sources:
+  creator:
+    url: https://web.archive.org/web/20120524054123/http://www.szcyt.com:80/UploadFiles/File/LEDStippling/CYT3005/CYT3005.pdf
+    retrieved: '2026-12-11'
+    notes: "Footer on every page: 'SHENZHEN CYT OPTO-ELECTRONIC TECHNOLOGY CO.,LTD www.szcyt.com'; p1: 'CYT3005 单线数据传输芯片是长运通集成电路设计有限公司专门为点光源市场设计的专用恒流驱动芯片'"
+  aliases:
+    - url: https://web.archive.org/web/20120524054123/http://www.szcyt.com:80/UploadFiles/File/LEDStippling/CYT3005/CYT3005.pdf
+      retrieved: '2026-12-11'
+      notes: "CYT3005A, CYT3005B: p1 订购信息 (ordering information): 'CYT3005A TSSOP14 2500', 'CYT3005B SOP14 2500'"
+    - url: https://pixelcontroller.com/store/PixelTypes.html
+      retrieved: '2026-12-11'
+      notes: "CY3005: Falcon's spelling. Its pixel-type table lists 'CY3005', 'TLS3001', 'TLS3002', 'QED3001' under the TLS3001 type; SanDevices' E682 manual (http://sandevices.com/wp-content/uploads/2017/11/E682_Operating_Manual.pdf) writes the same group as 'TLS3001 — TLS3002, CYT3005'. No other chip named CY3005 or CYT3005 was found; CYT's is the only part of that number."
+  color.channel_bits:
+    url: https://web.archive.org/web/20120524054123/http://www.szcyt.com:80/UploadFiles/File/LEDStippling/CYT3005/CYT3005.pdf
+    retrieved: '2026-12-11'
+    notes: "p1 芯片特性: '内置12 位PWM 灰阶控制' (built-in 12-bit PWM grayscale control)"
+  data.clocked:
+    url: https://web.archive.org/web/20120524054123/http://www.szcyt.com:80/UploadFiles/File/LEDStippling/CYT3005/CYT3005.pdf
+    retrieved: '2026-12-11'
+    notes: "p1 title: '单线（双向）传输3 通道30mA 恒流驱动器' (single-wire (bidirectional) 3-channel 30mA constant-current driver); '采用单总线传输技术'; '3 通道恒流输出'"
+  data.bitrate:
+    url: https://web.archive.org/web/20120524054123/http://www.szcyt.com:80/UploadFiles/File/LEDStippling/CYT3005/CYT3005.pdf
+    retrieved: '2026-12-11'
+    notes: "p1: '数据传送速率100Kbps～1Mbps'; p3 operating range: 数据时钟频率 FDCLK 0.1～1.0 MHz"
+  data.max_per_string:
+    - url: https://web.archive.org/web/20120524054123/http://www.szcyt.com:80/UploadFiles/File/LEDStippling/CYT3005/CYT3005.pdf
+      retrieved: '2026-12-11'
+      notes: "p1: '单线级联最大级联数为512 点' (at most 512 points cascaded on one line)"
+    - url: https://web.archive.org/web/20120524054132/http://www.szcyt.com:80/html/LEDdcjjfa/5.html
+      retrieved: '2026-12-11'
+      notes: "CYT's CYT3005 product page: '单线级联最大级联数为1024'"
+  electrical.output_voltage:
+    url: https://web.archive.org/web/20120524054123/http://www.szcyt.com:80/UploadFiles/File/LEDStippling/CYT3005/CYT3005.pdf
+    retrieved: '2026-12-11'
+    notes: "p2 最大值范围 (absolute maximum): 'R 到GND -0.3V to +17V', same for G and B; p3 最大使用范围: 输出端耐压 VDS 10 V"
+  electrical.supply_voltage:
+    url: https://web.archive.org/web/20120524054123/http://www.szcyt.com:80/UploadFiles/File/LEDStippling/CYT3005/CYT3005.pdf
+    retrieved: '2026-12-11'
+    notes: "p1: '电源工作范围，5～17v'; p2: VDD_MAX 17.0V; p3 DC characteristics: 电源电压 VDD min 4.0, max 17V; CAP 脚输出电压 Vcap 3.00 / 3.15 / 3.32 V; p8: '当电压10V 以上时，建议VCC 串接电阻降压'"
+  electrical.gpio:
+    url: https://web.archive.org/web/20120524054123/http://www.szcyt.com:80/UploadFiles/File/LEDStippling/CYT3005/CYT3005.pdf
+    retrieved: '2026-12-11'
+    notes: "p3: 输入端电压（SDI） VIN -0.4～Vcap＋0.4 V; p14: 'CYT3005 数据输出是3.3V 幅度值'"
+  electrical.max_current:
+    url: https://web.archive.org/web/20120524054123/http://www.szcyt.com:80/UploadFiles/File/LEDStippling/CYT3005/CYT3005.pdf
+    retrieved: '2026-12-11'
+    notes: "p1: '输出电流范围，0～30mA'; p3: 输出电流 IOUT 0 / 20 / 30 mA; p4: IOUT = Vref / R x 2 x 13.8, '当电阻是620Ω 的时候，输出电流则为20mA'; p9 measured table: 510Ω 27mA, 620Ω 22mA, 680Ω 20mA, 1K 13.9mA, 2K 7mA"
+  physical.packages:
+    url: https://web.archive.org/web/20120524054123/http://www.szcyt.com:80/UploadFiles/File/LEDStippling/CYT3005/CYT3005.pdf
+    retrieved: '2026-12-11'
+    notes: "p5: 'CYT3005 有SOP14 和TSSOP14 两种小型化封装形式'"
+  technical_notes:
+    - url: https://web.archive.org/web/20120524054123/http://www.szcyt.com:80/UploadFiles/File/LEDStippling/CYT3005/CYT3005.pdf
+      retrieved: '2026-12-11'
+      notes: "p9: 'CYT3005 支持单线双向数据传输功能，数据从灯带的第一个灯点和灯带的最后一颗灯点同时发送，CYT3005 先接收来至IN1 数据，当未收到数据时自动接收IN2 数据 ... 实行数据双向传输需要增加一倍的控制器数量'; p2 pin table: IN 1, OUT 1, IN 2, OUT 2, VR, CAP; p10: '当电源电压为12V 时，G、B可以正常串接3 颗LED，R 因驱动电压较低最多可以串接5 颗LED'; p14: 'CYT3005 可以直接驱动长达6 米数据点间距', RS-485 with MAX3486 for longer runs; p1: 'CYT3005 可以与CYT9000 系列控制器搭配使用', 'ESD > 6KV'; p3: 内建时钟频率 OSC 13 / 16 / 27 MHz"
+    - url: https://www.lightstrade.com/view/16214/LED-Display-Driver.html
+      retrieved: '2026-12-11'
+      notes: "Trade listing by the maker (seller 'SHENZHEN CYT OPTO-ELECTRINIC TECHNOLOGY CO,LTD.', sic): '3-ch LED Drive IC CYT3005 ... Adopt Manchester encoding ... Support bidirectional data transmission ... Transmission distance chips is up to 5m'"
+technical_notes:
+  - 'Two data inputs and two data outputs (IN1/OUT1, IN2/OUT2): a string can be fed from both ends at once. A chip listens on IN1 and switches to IN2 by itself when nothing arrives, which needs a controller at each end'
+  - Data is Manchester encoded, according to the maker's trade listing; the datasheet gives no frame format or bit timing
+  - "Up to 6 m of cable between pixels in the maker's own test; for longer runs the datasheet suggests RS-485 transceivers (MAX3486) between pixels"
+  - At 12 V the green and blue outputs can each drive 3 LEDs in series and the red output up to 5
+  - Built-in oscillator of 13-27 MHz (16 MHz typical); ESD rating above 6 kV
+  - Made to work with CYT's CYT9000-series controllers
