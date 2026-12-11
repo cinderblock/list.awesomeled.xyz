@@ -20,7 +20,7 @@ fast-forward.
 - [ ] Missing parts: `plans/missing-parts.md`
 - [ ] Designer upgrades: [designer.md](designer.md)
 - [ ] Datasheet editions: [assets.md](assets.md) (open question 3)
-- [ ] Site audit: `plans/site-audit.md`, then Cameron picks what to fix
+- [x] Site audit: [site-audit.md](site-audit.md) (`47bbf278`; 45 defects, plus ideas). Cameron picks what to fix; #1 (wrong "Reviewed" dates in production) and #6 (`/undefined` links) are being fixed now as plain bugs
 - [ ] Pixel protocols: walkthrough sent 2026-12-10; migration waits on his answers
 
 ## Open questions for the user
@@ -29,6 +29,8 @@ fast-forward.
 2. Still open from earlier threads: link-rot buckets A–D ([link-rot-walkthrough.md](link-rot-walkthrough.md)); freezing the Google Sheet and contributor names for About ([spreadsheet-parity.md](spreadsheet-parity.md)); borderline image calls ([assets.md](assets.md), question 2).
 
 ## Findings / gotchas
+
+- 2026-12-10 evening: all five streams stopped on the account's weekly usage limit (reset 2:00 AM PST); restarted 2:41 AM PST (10:41Z) in their own threads. Their subagents died without reports, so each was told to review half-done work first and push in small batches.
 
 - `.claude/skills/deploy/check-deploy.ts` has no `.env.local` on noook, so Cloudflare Pages build status can't be read here; deploys are confirmed by the GitHub Actions run and by probing https://awesomeled.xyz.
 
