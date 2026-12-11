@@ -607,6 +607,23 @@ and date.
   `https://www.artleds.com/images/Specs/gs8208-datasheet.pdf` with eight
   downloads in flight. It matters because one slow host would fail the
   "Mirror datasheets to R2" workflow for every entry after it.
+- **The NS108 datasheet is a cut-off file.** `pixel-ics/ns108`'s
+  `datasheet.url` (a Wayback capture of Newstar's
+  `20220705164520116.pdf`) and our mirror of it are exactly 1,048,576 bytes
+  and end mid-stream, with no `%%EOF`; `pypdf` reports "Stream has ended
+  unexpectedly" and no page opens. To reproduce: download
+  `datasheet.mirror.url` and open it. The same capture is an edition on
+  `pixels/hd108`. The Voron copy (`voron.ua/files/pdf/led/NS108_5050.pdf`,
+  18 pages, Rev. No. 04) is complete. It matters because the entry's primary
+  datasheet link opens a broken PDF.
+- **`pixel-ics/ws2811-v1-4` is named "WS2811 V1.4" but links the V1.5
+  sheet.** `WS2811_V1.5_EN.pdf` prints "V1.4" in its page footers, and its
+  Modify Records table ends at "V1.5 M Typical Application Circuit 20190920".
+  The entry now records `version: V1.5`. To reproduce: open the datasheet,
+  last page. It matters if the entry is meant to describe V1.4 specifically.
+- **`microboards/teensy-plus-plus-2-0`'s primary is not the newest
+  edition.** PJRC's copy of the AT90USB1286 datasheet is revision 7593K
+  (11/09); Microchip's own (`doc7593.pdf`, now an edition) is 7593L (09/12).
 
 ## Power supplies, fuses and wire: schema notes (2026-12-11, designer power-parts thread)
 
