@@ -23,10 +23,33 @@ datasheet:
       notes: LCSC C19188610 copy (Chinese, V0.1)
 electrical:
   led_voltage: 12V
+  supply_voltage: 12V
+  gpio:
+    min: 3V
+    max: 5.7V
+  channel_current: 12mA
+  channel_current_notes: Working current of each colour, white included
+  quiescent_current: 2mA
 related:
   - type: variant
     ref: pixels/ws2815
 sources:
+  electrical.supply_voltage:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2815b-rgbw-v1-1.0.pdf
+    retrieved: '2026-12-10'
+    notes: "WS2815B-RGBW-V1 V1.3 p1: 'The 12V power supply voltage effectively reduces the working current of the entire pixel point'; p3 absolute maximum VDD +9.5~+13.5 V"
+  electrical.gpio:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2815b-rgbw-v1-1.0.pdf
+    retrieved: '2026-12-10'
+    notes: "V1.3 p3, electrical characteristics: 'High-level Input VIH' 3.0 V minimum, 5.7 V maximum (DIN); 'Low-level Input VIL' 1.5 V maximum"
+  electrical.channel_current:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2815b-rgbw-v1-1.0.pdf
+    retrieved: '2026-12-10'
+    notes: "V1.3 p4, LED characteristics: brightness and wavelength of Red, Green, Blue and W at 'Working current' 12mA; colour temperature at 'W=12mA'"
+  electrical.quiescent_current:
+    url: https://www.world-semi.com/downloads/datasheets/en/ws2815b-rgbw-v1-1.0.pdf
+    retrieved: '2026-12-10'
+    notes: "V1.3 p3: 'Quiescent Current Io' 2 mA typical at DC=12V"
   status:
     url: https://www.world-semi.com/products-rgbic-led.html
     retrieved: '2026-11-18'

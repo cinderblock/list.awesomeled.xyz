@@ -400,7 +400,10 @@ in the named file under [plans/database-review-fixes/](plans/database-review-fix
   are still budgeted as parallel channels, two to three times high if they
   are series parts too; recording `electrical.wattage` settles each one.
   **2026-12-10:** `sk6813-hv` now has its maker's 0.2 W (with 9 mA per
-  channel, 2 mA idle, VIH 4 V).
+  channel, 2 mA idle, VIH 4 V). WorldSemi's WS2815B-RGBW-V1 sheet (V1.3)
+  prints no power figure: `ws2815-rgbw` gains its 12 mA working current,
+  2 mA idle and 3.0 V input threshold, but still no `wattage`. `ws2851`
+  has no datasheet at all (see corrections.md).
 - Stream 5 (datasheets, images):
   - `pixels/apa102`: its image's source page (Adafruit 2343) now sells the
     SK9822 (pixels.yaml, stream5-parts.yaml). Its `third_party_testing`
