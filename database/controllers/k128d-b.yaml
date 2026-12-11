@@ -62,6 +62,8 @@ outputs:
     - PL9823
     - UCS1912
     - GE8822
+  driver:
+    buffered: true
 power:
   voltage:
     max: 5
@@ -125,6 +127,10 @@ sources:
     url: https://kulplights.com/product/k128d-b/
     retrieved: '2026-11-18'
     notes: "Manual: '| Requires | BeagleBone Black or compatible, FPP 9.5 or later |'."
+  outputs.driver.buffered:
+    url: https://kulplights.com/manuals/boards/k128d-b/
+    retrieved: '2026-12-11'
+    notes: "'It powers the BeagleBone and all of the logic, including the thirty-two differential driver chips.' 'Differential ports only.' No IC named."
 technical_notes:
   - ~80k pixel practical limit from the single-core AM3358 in the BeagleBone Black
   - Two UART differential outputs for DMX/Renard/LOR/PixelNet
