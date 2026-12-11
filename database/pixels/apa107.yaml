@@ -3,6 +3,8 @@ status: active
 release_year: 2017
 creator: Newstar LED Co.
 notes: Economic type of APA102, cheaper with lower PWM; produced by Newstar
+aliases:
+  - NS107
 color:
   order: BGR
   channel_bits: 8
@@ -57,6 +59,10 @@ related:
       url: https://web.archive.org/web/20220216185116/http://www.newstar-ledstrip.com/product/20180820112602493.pdf
       retrieved: '2026-11-18'
 sources:
+  aliases:
+    url: https://www.newstarleds.com/APA107-HD107-NS107-digital-LED-Chip-with-clock-wire-replace-APA102-SK9822-p6304060.html
+    retrieved: '2026-12-11'
+    notes: "Newstar's own listing of this LED is titled 'APA107 HD107 NS107 digital LED Chip with clock wire replace APA102 SK9822' (Product Name 'APA107', 'the upgrade type of APA102 with 9khz fresh rate'); its 27 kHz successor is listed the same way as 'HD107S NS107S'. Archived at https://web.archive.org/web/20260509131719/https://www.newstarleds.com/APA107-HD107-NS107-digital-LED-Chip-with-clock-wire-replace-APA102-SK9822-p6304060.html"
   data.type:
     url: https://web.archive.org/web/20220216185116/http://www.newstar-ledstrip.com/product/20180820112602493.pdf
     retrieved: '2026-11-18'
