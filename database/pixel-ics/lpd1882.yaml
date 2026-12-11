@@ -1,0 +1,112 @@
+name: LPD1882
+creator: ColorWay
+notes: Single-wire 12-channel constant-current driver (four RGB groups per chip) with 8-bit PWM per channel and a fixed 17mA output
+aliases:
+  - LPD1882S
+color:
+  channel_bits: 8
+  pwm_frequency: 600Hz
+  pwm_frequency_notes: "Datasheet: free-run refresh 'greater than 600Hz'"
+data:
+  clocked: false
+  channels: 12
+  bitrate: 1.25MHz
+  bitrate_notes: 0.1-1.25MHz
+  pixel_size_bits: 24
+  backup_line: false
+datasheet:
+  url: https://datasheet4u.com/pdf/905216/LPD1882.pdf # ColorWay 'LPD1882 数据应用手册' (Chinese, 11 pages, footer 'Application Note for LPD Series Products, WWW.LED2000.COM'); datasheet4u copy, the maker's site offered it as a .rar download
+  sources:
+    - url: https://web.archive.org/web/20131001115927id_/http://led2000.com/UploadFiles/201222514112972.rar
+      host: manufacturer
+      notes: "Wayback capture (2013-10-01) of the maker's own download, a .rar holding LPD1882.pdf (11 pages, created 2012-02-16); the datasheet4u copy has the same text page for page"
+    - url: https://datasheet4u.com/pdf/905215/LPD1882.pdf
+      host: community
+      notes: Text-only edition (4 pages) headed 深圳市英盛美半导体技术有限公司, the company named beside ColorWay in the led2000.com footer; same wording and values, no figures
+electrical:
+  output_voltage: 40V
+  supply_voltage: 4.5-5.5V
+  supply_voltage_notes: 'VDD 5V; 6-40V supplies feed VDD through a series resistor (100 ohm at 6V, 1K-3K at 12V, 3K-10K at 24V) with a decoupling capacitor to ground'
+  gpio:
+    notes: 'VIH 0.7 x VDD, VIL 0.3 x VDD'
+  max_current: 17mA
+  max_current_notes: Fixed constant current per output (absolute maximum 20mA); the output needs more than 1.4V across it to regulate
+  current_programmable: false
+other_links:
+  - https://datasheet4u.com/datasheets/ColorWay/LPD1882/905216
+physical:
+  packages:
+    - DIP-16
+    - SOP-16
+sources:
+  creator:
+    - url: https://datasheet4u.com/pdf/905216/LPD1882.pdf
+      retrieved: '2026-12-10'
+      notes: "ColorWay logo in the header of every page ('高性能灯光驱动芯片LPD1882 数据应用手册'), footer 'Application Note for LPD Series Products WWW.LED2000.COM'"
+    - url: https://web.archive.org/web/20131001113335/http://led2000.com/Download.asp
+      retrieved: '2026-12-10'
+      notes: "led2000.com (title '深圳市彩拓科技开发有限公司', footer '深圳市彩拓科技开发有限公司 深圳市英盛美半导体技术有限公司') lists 'LPD1882数据手册' in its download centre, with the LPD1886, LPD1889, LPD6812, LPD6803 and LPD880X manuals"
+  aliases:
+    url: https://www.icdemi.com/LPD1882S_100500.html
+    retrieved: '2026-12-10'
+    notes: "Distributor listing, not a maker page: '产品型号 LPD1882S 品牌 LPD 封装 SOP16 描述 256级单线12通道带PWM恒流LED驱动器', with the product text 'LPD1882是十二通道LED驱动控制专用电路...' taken from the LPD1882 datasheet. The datasheet itself offers DIP16 and SOP16 without naming order codes. MADRIX lists the chip as LPD1882S (https://www.madrix.com/products/nebula, 'Supported LEDs')."
+  color.channel_bits:
+    url: https://datasheet4u.com/pdf/905216/LPD1882.pdf
+    retrieved: '2026-12-10'
+    notes: "'每个通道独立的线性PWM灰度控制电路，实现真正256级灰度'; '每路需要8位灰度数据'"
+  color.pwm_frequency:
+    url: https://datasheet4u.com/pdf/905216/LPD1882.pdf
+    retrieved: '2026-12-10'
+    notes: "'内建双振荡电路，支持FREE-RUN模式，刷新频率大于600Hz'"
+  data.clocked:
+    url: https://datasheet4u.com/pdf/905216/LPD1882.pdf
+    retrieved: '2026-12-10'
+    notes: "'电路采用单线通讯方式级联，数据采用归零编码方式'; pins SDI and SDO, no clock"
+  data.channels:
+    url: https://datasheet4u.com/pdf/905216/LPD1882.pdf
+    retrieved: '2026-12-10'
+    notes: "'LPD1882是十二通道LED驱动控制专用电路'; '每个芯片有12路输出（4组RGB）'; pins R1-R4, G1-G4, B1-B4"
+  data.bitrate:
+    url: https://datasheet4u.com/pdf/905216/LPD1882.pdf
+    retrieved: '2026-12-10'
+    notes: "'单线传输模式，数据速率可变，最高数据速率1.25MHz'; 开关参数: 数据速率 TDAT 0.1~1.25 MHz"
+  data.pixel_size_bits:
+    url: https://datasheet4u.com/pdf/905216/LPD1882.pdf
+    retrieved: '2026-12-10'
+    notes: "'每路需要8位灰度数据，一共需要96位' per chip, four 24-bit RGB points; '1.25M的数据可实现1250000/每点24位/每秒30帧=1736点的像素控制'"
+  data.backup_line:
+    url: https://datasheet4u.com/pdf/905216/LPD1882.pdf
+    retrieved: '2026-12-10'
+    notes: '管脚说明: SDI 串行数据输入, SDO 串行数据经驱动级联输出, R1-R4, G1-G4, B1-B4, VDD, GND; one data input'
+  electrical.output_voltage:
+    url: https://datasheet4u.com/pdf/905216/LPD1882.pdf
+    retrieved: '2026-12-10'
+    notes: "'十二路恒流驱动输出，固定驱动电流17mA，输出端口耐压达40V'; 极限参数: LED灯电压 VLED 5~40 V"
+  electrical.supply_voltage:
+    url: https://datasheet4u.com/pdf/905216/LPD1882.pdf
+    retrieved: '2026-12-10'
+    notes: "极限参数: 供电电压 VCC 4.5~5.5 V; 建议工作参数: VDD 5 V; VDD pin '电源,直接接电范围在4.5～5.5V,高压供电情况下必须串接一个降压电阻'; 电源配置 table: 6V 100, 12V 1K-3K, 24V 3K-10K ohm"
+  electrical.gpio:
+    url: https://datasheet4u.com/pdf/905216/LPD1882.pdf
+    retrieved: '2026-12-10'
+    notes: '建议工作参数: 高电平输入电压 VIH 0.7*VDD~VDD, 低电平输入电压 VIL 0~0.3*VDD'
+  electrical.max_current:
+    url: https://datasheet4u.com/pdf/905216/LPD1882.pdf
+    retrieved: '2026-12-10'
+    notes: "'固定驱动电流17mA'; 极限参数: 最大驱动电流 IOMAX 20 mA; '恒流时 ILED=17mA（注意导通后输出口的对地电压VOUT必须大于1.4V才能进入恒流状态）'"
+  electrical.current_programmable:
+    url: https://datasheet4u.com/pdf/905216/LPD1882.pdf
+    retrieved: '2026-12-10'
+    notes: "'这里LED灯串接的电阻不能调整ILED的大小，主要用于分担芯片耗散功率PD'"
+  physical.packages:
+    url: https://datasheet4u.com/pdf/905216/LPD1882.pdf
+    retrieved: '2026-12-10'
+    notes: "'封装形式：DIP16、SOP16'"
+technical_notes:
+  - 'Single-wire return-to-zero code: recommended 0 code 200ns high + 600ns low, 1 code 600ns high + 200ns low (T0H 150-340ns, T1H 450-9000ns, each bit at least 800ns)'
+  - 'Each chip takes 96 bits (R1 G1 B1 ... R4 G4 B4, 8 bits each) and then forwards the rest on SDO; the datasheet says each byte is sent low bit first'
+  - Each frame latches automatically 10us after the last bit; a low of more than 24us (reset code) marks the start of a new frame
+  - Each output switches 30ns after the previous one to spread the supply current spikes
+  - SDO is a regenerated push-pull output said to drive more than 10m of cable; 33-100 ohm in series is recommended
+  - "Falcon's pixel-type table lists LPD1882 among the chips driven by its WS2811 type (https://pixelcontroller.com/store/PixelTypes.html)"
+  - 'Pins (16): VDD, SDO, R4, G4, B4, R3, G3, B3 down one side; SDI, R1, G1, B1, R2, G2, B2, GND down the other'
