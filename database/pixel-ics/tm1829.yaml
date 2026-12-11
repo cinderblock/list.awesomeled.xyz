@@ -10,6 +10,8 @@ data:
   type: TM1829
 datasheet:
   url: https://web.archive.org/web/20221129143749id_/http://titanmec.com/index.php/en/project/download/id/664.html # Titan Micro TM1829 V1.5 (English, TM1829_V1.5_EN.pdf); Wayback copy of titanmec.com's old English download. TM1829 is gone from Titan's current site
+  version: V1.5
+  language: en
   mirror:
     url: https://assets.awesomeled.xyz/datasheets/pixel-ics/tm1829-02f7cffa.pdf
     sha256: 02f7cffaf7eddb6571c59ab7d10c3343a5bd2ec4f9cb91f9a17e0f5204122f3f

@@ -12,6 +12,9 @@ data:
   type: 4chWS2811/12
 datasheet:
   url: https://www.superlightingled.com/PDF/SPEC/WS2814-RGBW-Datasheet.pdf # Worldsemi WS2814 (SOP12, dual input) V1.4; Superlighting LED copy, not on world-semi.com
+  version: V1.4
+  language: en
+  date: '2022-07-26'
   mirror:
     url: https://assets.awesomeled.xyz/datasheets/pixel-ics/ws2814-57fd4ca2.pdf
     sha256: 57fd4ca2e76b0f3b8712eef739a55550a0e2d62388f913d66c27b9f034e0f2b4

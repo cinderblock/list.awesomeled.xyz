@@ -21,6 +21,9 @@ data:
   backup_line: false
 datasheet:
   url: https://www.neumueller.com/datenblatt/macroblock/MBI6023%20Datasheet%20VB.01-EN.pdf # Macroblock MBI6023 datasheet VB.01 (November 2016); Neumüller (authorized distributor) copy
+  version: VB.01
+  language: en
+  date: '2016-11'
   mirror:
     url: https://assets.awesomeled.xyz/datasheets/pixel-ics/mbi6023-cc6afde4.pdf
     sha256: cc6afde4eff8a90d3607431005710d88ba33804712f0564626a154c6cf2e9996
@@ -28,6 +31,9 @@ datasheet:
     source: https://www.neumueller.com/datenblatt/macroblock/MBI6023%20Datasheet%20VB.01-EN.pdf
   editions:
     - url: https://www.neumueller.com/datenblatt/macroblock/MBI6023%20Datenblatt%20-%20Datasheet.pdf
+      version: V1.00
+      language: en
+      date: '2011-10'
       host: distributor
       notes: Preliminary datasheet V1.00 (October 2011), Neumüller copy
 electrical:

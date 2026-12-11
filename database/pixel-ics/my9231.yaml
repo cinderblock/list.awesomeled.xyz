@@ -19,6 +19,9 @@ data:
   max_per_string: 2010
 datasheet:
   url: http://www.my-semi.com/file/MY9231_BF_0.91.pdf
+  version: V0.91
+  language: en
+  date: '2011-03'
   mirror:
     url: https://assets.awesomeled.xyz/datasheets/pixel-ics/my9231-1c325137.pdf
     sha256: 1c3251370f6191d36216a2eb6508d6beceeced44f3e0f7e8365e64e7e7461f36

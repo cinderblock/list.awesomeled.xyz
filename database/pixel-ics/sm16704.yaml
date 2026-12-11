@@ -16,6 +16,8 @@ data:
   backup_line: false
 datasheet:
   url: https://www.chinaasic.com/websiteManage/product/20230523101647341.pdf # Sunmoon SM16704PB product brief, English V1.3 (1 page)
+  version: IBIBZIV1.3
+  language: en
   mirror:
     url: https://assets.awesomeled.xyz/datasheets/pixel-ics/sm16704-39225d98.pdf
     sha256: 39225d98bcda132d769a773a2afd65140723a861d25b78bf38ca1c34c5216c80
@@ -23,12 +25,17 @@ datasheet:
     source: https://www.chinaasic.com/websiteManage/product/20230523101647341.pdf
   editions:
     - url: https://www.ledyilighting.com/wp-content/uploads/2025/02/SM16704PB-datasheet.pdf
+      version: IBIBZIV1.3
+      language: en
       host: community
       notes: LEDYi copy of the full SM16704PB datasheet IBIBZIV1.3 (ratings, timing, frame format)
     - url: https://www.chinaasic.com/websiteManage/product/20201228161625065.pdf
+      version: IBIBIBV1.2
+      language: zh-CN
       host: manufacturer
       notes: SM16704PB brief, Chinese edition
     - url: https://www.superlightingled.com/PDF/sm16704-datasheet-en.pdf
+      language: en
       host: community
       notes: Older 'SM16704' datasheet without suffix (Greeled Electronic watermark), Superlighting LED copy
 electrical:

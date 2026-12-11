@@ -16,6 +16,8 @@ data:
   max_per_string_notes: Up to 1024 chips in parallel on one A/B bus (300 m at 250 kbps without a repeater)
 datasheet:
   url: https://www.artleds.com/images/Specs/ucs512c4.pdf # 'DMX512 解码及驱动IC UCS512C4', ver 1.5 (Chinese), maker imprint 联芯科（深圳）微电子 www.szucs.cn; Art LED copy, maker (szucs.cn) hosts no PDFs
+  version: V1.5
+  language: zh-CN
 electrical:
   output_voltage: 30V
   supply_voltage: 5V

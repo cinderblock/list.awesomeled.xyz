@@ -11,6 +11,9 @@ data:
   type: 5chWS2811/12
 datasheet:
   url: https://www.world-semi.com/web/userfiles/productfile/WS2805_V1.3_EN.pdf # Worldsemi V1.3
+  version: V1.3
+  language: en
+  date: '2024-09-04'
   mirror:
     url: https://assets.awesomeled.xyz/datasheets/pixel-ics/ws2805-faac8690.pdf
     sha256: faac86908e11dfe39e3eedd69cdad406ce6096d2456a4e8638383472707e5d25
@@ -22,6 +25,9 @@ datasheet:
       notes: LCSC copy
   editions:
     - url: https://www.superlightingled.com/PDF/WS2805-IC-Specification.pdf
+      version: V0.3
+      language: en
+      date: '2023-03-24'
       host: community
       notes: Superlighting LED copy, older revision
 price:

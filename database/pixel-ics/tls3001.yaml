@@ -9,6 +9,8 @@ data:
   type: TLS3001
 datasheet:
   url: https://raw.githubusercontent.com/TimGremalm/TLS3001_LED_ESP32/de664475644a003fdabe154c10d4f84a5c1fe32a/datasheets/TLS3001_datasheet_V2.2_english_missingprotocol.pdf # Teralane V2.2 English, community copy (TLS3001_LED_ESP32 repo); no maker-hosted PDF found
+  version: V2.2
+  language: en
   mirror:
     url: https://assets.awesomeled.xyz/datasheets/pixel-ics/tls3001-53c5b069.pdf
     sha256: 53c5b069e73b619595beffc4e8a982a41e78958064bb895a315ab5db1c2902b5
@@ -20,6 +22,8 @@ datasheet:
       notes: Same V2.2 English document (esp32_TLS3001_spi repository)
   editions:
     - url: https://raw.githubusercontent.com/TimGremalm/TLS3001_LED_ESP32/de664475644a003fdabe154c10d4f84a5c1fe32a/datasheets/TLS3001_datasheet_V2.0_chinese.pdf
+      version: V2.0
+      language: zh-CN
       host: community
       notes: Chinese V2.0, includes the protocol section missing from the English V2.2
   discrepancies:

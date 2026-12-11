@@ -12,6 +12,9 @@ data:
   type: WS2811/12
 datasheet:
   url: https://www.normandled.com/upload/201805/SK6812%205050%20Datasheet.pdf # Shenzhen Normand SK6812 (5050), rev 06 (2019-01-02)
+  version: Rev 06
+  language: en
+  date: '2019-01-02'
   mirror:
     url: https://assets.awesomeled.xyz/datasheets/pixel-ics/sk6812-5050-046dfcc2.pdf
     sha256: 046dfcc274d90f758c436684df46648c58e8729e7475af479c327e5f122d9116
@@ -19,6 +22,8 @@ datasheet:
     source: https://www.normandled.com/upload/201805/SK6812%205050%20Datasheet.pdf
   editions:
     - url: https://cdn-shop.adafruit.com/product-files/1138/SK6812+LED+datasheet+.pdf
+      version: Rev 01
+      language: en
       host: distributor
       notes: SK6812 rev 01, Adafruit copy
 electrical:

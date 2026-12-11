@@ -15,6 +15,7 @@ data:
   backup_line: false
 datasheet:
   url: https://www.dmx4all.de/download/manuals_english/datasheet_lpd1886_english.pdf # Insomnia Lighting LPD1886 IC Datasheet (English); DMX4ALL copy
+  language: en
   mirror:
     url: https://assets.awesomeled.xyz/datasheets/pixel-ics/lpd1886-9596ff31.pdf
     sha256: 9596ff31f84a40121f02aea73e7283cf8d70714ad693786f848e072682cf281c

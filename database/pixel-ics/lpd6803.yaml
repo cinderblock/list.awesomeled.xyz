@@ -15,6 +15,7 @@ data:
   bitrate_notes: 'The datasheet is ambiguous: it lists 15MHz, 24MHz and 25MHz maximums'
 datasheet:
   url: https://cdn-shop.adafruit.com/datasheets/LPD6803.pdf
+  language: en
   mirror:
     url: https://assets.awesomeled.xyz/datasheets/pixel-ics/lpd6803-96288ad8.pdf
     sha256: 96288ad8d261b831df0bbd260435311cbd4045366103613fe125ce3041fc12b4

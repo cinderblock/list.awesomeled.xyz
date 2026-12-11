@@ -18,6 +18,7 @@ data:
   max_per_string: 1024
 datasheet:
   url: https://www.world-semi.com/web/userfiles/productfile/WS2801S_V2.0_EN.pdf # Worldsemi WS2801S V2.0
+  language: en
   mirror:
     url: https://assets.awesomeled.xyz/datasheets/pixel-ics/ws2801-9fd34332.pdf
     sha256: 9fd34332654e2bab9e95974d03f05e975c8747547fea6e281d511e57c3a47750
@@ -25,6 +26,9 @@ datasheet:
     source: https://www.world-semi.com/web/userfiles/productfile/WS2801S_V2.0_EN.pdf
   editions:
     - url: https://cdn-shop.adafruit.com/datasheets/WS2801.pdf
+      version: Preliminary V0.3
+      language: en
+      date: '2008-11'
       host: distributor
       notes: Adafruit, older revision
 electrical:

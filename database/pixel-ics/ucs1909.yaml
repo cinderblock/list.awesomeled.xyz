@@ -18,6 +18,7 @@ data:
   backup_line: false
 datasheet:
   url: https://datasheet4u.com/pdf/905175/UCS1909.pdf # '9 路 LED 驱动电路-UCS1909' (Chinese, distributor copy, maker not named); datasheet4u mirror
+  language: zh-CN
   mirror:
     url: https://assets.awesomeled.xyz/datasheets/pixel-ics/ucs1909-76f99151.pdf
     sha256: 76f99151f8a99bdd1b1b403c5274f86a8a3a20988be6878fd002048692525644

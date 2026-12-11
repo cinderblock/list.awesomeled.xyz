@@ -20,6 +20,9 @@ data:
   backup_line: false
 datasheet:
   url: https://www.mblock.com.tw/upload/Datasheet/RGB/MBI6024/MBI6024%20Datasheet%20VB.00_EN.pdf # Macroblock MBI6024 datasheet VB.00 (June 2016), 2-page public summary
+  version: VB.00
+  language: en
+  date: '2016-06'
   mirror:
     url: https://assets.awesomeled.xyz/datasheets/pixel-ics/mbi6024-f8c63cac.pdf
     sha256: f8c63cac43f5c5e3ccdf76bf6916ac9a1c38956fef7f471bb867cfcb17de2211
@@ -27,6 +30,9 @@ datasheet:
     source: https://www.mblock.com.tw/upload/Datasheet/RGB/MBI6024/MBI6024%20Datasheet%20VB.00_EN.pdf
   editions:
     - url: https://www.neumueller.com/datenblatt/macroblock/MBI6024%20Datenblatt%20-%20Datasheet.pdf
+      version: V2.00
+      language: en
+      date: '2011-10'
       host: distributor
       notes: Full preliminary datasheet V2.00 (October 2011), Neumüller (authorized distributor) copy
 electrical:

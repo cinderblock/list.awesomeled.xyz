@@ -19,6 +19,9 @@ data:
   backup_line: false
 datasheet:
   url: https://www.ti.com/lit/ds/symlink/tlc5973.pdf # Texas Instruments TLC5973 datasheet SBVS225B (March 2013, revised May 2014), English, ti.com
+  version: Rev B
+  language: en
+  date: '2014-05'
 electrical:
   output_voltage: 21V
   supply_voltage: 3-6V

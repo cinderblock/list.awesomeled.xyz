@@ -15,6 +15,7 @@ data:
   type: 4chUCS1903
 datasheet:
   url: https://www.superlightingled.com/PDF/UCS2904-Datasheet.pdf # Covers UCS2904B; Superlighting LED copy, maker (szucs.cn) hosts no PDFs
+  language: en
   mirror:
     url: https://assets.awesomeled.xyz/datasheets/pixel-ics/ucs2904-67d004e1.pdf
     sha256: 67d004e1132c54d3854dc6044a9362d46a96404317c4f4219138d17ab8587a3c
@@ -22,9 +23,11 @@ datasheet:
     source: https://www.superlightingled.com/PDF/UCS2904-Datasheet.pdf
   editions:
     - url: https://www.ledyilighting.com/wp-content/uploads/2022/02/UCS2904-Specification_English.pdf
+      language: en
       host: community
       notes: LEDYi copy of an older UCS2904B specification (24V rated, 28V absolute maximum output)
     - url: https://www.gree-leds.com/web/userfiles/download/UCS2904BGreeledEnglish.pdf
+      language: en
       host: distributor
       notes: Greeled copy of the UCS2904B datasheet
 electrical:

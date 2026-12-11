@@ -9,6 +9,9 @@ data:
   type: UCS9812
 datasheet:
   url: https://media.ledyi.com/ucs9812-datasheet_3d133995e06893238670090b158d1da99ba5b2bbc1f6b4038b9a9c85ed2b753b.pdf # LEDYi copy, maker (szucs.cn) hosts no PDFs
+  version: V1.0
+  language: en
+  date: '2012-02-15'
   mirror:
     url: https://assets.awesomeled.xyz/datasheets/pixel-ics/ucs9812-3d133995.pdf
     sha256: 3d133995e06893238670090b158d1da99ba5b2bbc1f6b4038b9a9c85ed2b753b

@@ -13,6 +13,8 @@ data:
   backup_line: false
 datasheet:
   url: https://www.lumikit.com.br/firmware/hslc-tm/datasheets/TM1804_V1.9.pdf # Titan Micro TM1804 V1.9 (Chinese); Lumikit copy, identical to LCSC's file apart from a leading BOM. Titan's own V2.3 download only works with a titanmec.com Referer
+  version: V1.9
+  language: zh-CN
   mirror:
     url: https://assets.awesomeled.xyz/datasheets/pixel-ics/tm1804-7ed0e6fb.pdf
     sha256: 7ed0e6fb8e61a950c106421f24054aa5475f823c9f9bf441a3521d3cb8c9cba3
@@ -28,6 +30,7 @@ datasheet:
       notes: LCSC viewer page for the V1.9 file (serves HTML to non-browsers)
   editions:
     - url: https://media.ledyi.com/tm1804-datasheet_58c656eae88e684e5fc0bb39b47ea8668c1825a43072c464a3a19284676787f4.pdf
+      language: en
       host: community
       notes: Older English translation (24 V outputs, 5-24 V supply); LEDYi copy
 electrical:

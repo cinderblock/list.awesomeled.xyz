@@ -15,6 +15,8 @@ data:
   backup_line: false
 datasheet:
   url: https://www.chinaasic.com/websiteManage/product/20230523111738341.pdf # Sunmoon SM16804PB product brief, English IBSZZIV1.1 (1 page)
+  version: IBSZZIV1.1
+  language: en
   mirror:
     url: https://assets.awesomeled.xyz/datasheets/pixel-ics/sm16804-cb5384e4.pdf
     sha256: cb5384e4f132be87939c9502f23c99f02a63263ebfa7939c12dfe3b66e35b0f6
@@ -22,12 +24,18 @@ datasheet:
     source: https://www.chinaasic.com/websiteManage/product/20230523111738341.pdf
   editions:
     - url: http://www.jad-leds.com/web/userfiles/download/SM16804PB-Datasheet.pdf
+      version: IBSZZIV1.1
+      language: en
       host: community
       notes: Full SM16804PB datasheet IBSZZIV1.1 (ratings, timing, frame format), copy watermarked by JIAANDA, an LED strip maker
     - url: https://www.chinaasic.com/websiteManage/product/20201228163028065.pdf
+      version: IBSZZOV1.0
+      language: zh-CN
       host: manufacturer
       notes: SM16804PB brief, Chinese edition
     - url: https://www.chinaasic.com/websiteManage/product/20230523114051341.pdf
+      version: IBSZZIV1.1
+      language: en
       host: manufacturer
       notes: SM16804EB (ESOP8) brief, English
 electrical:

@@ -15,6 +15,9 @@ data:
   backup_line: true
 datasheet:
   url: https://www.world-semi.com/web/userfiles/productfile/WS2818B_V1.5_EN.pdf # Worldsemi V1.5
+  version: V1.5
+  language: en
+  date: '2022-10-27'
   mirror:
     url: https://assets.awesomeled.xyz/datasheets/pixel-ics/ws2818b-665aba34.pdf
     sha256: 665aba34b5260a21d3e078b9f372d277380bfbbceae9553beee9d5516eeec66b

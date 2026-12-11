@@ -14,6 +14,8 @@ data:
   backup_line: false
 datasheet:
   url: https://media.ledyi.com/tm1903-datasheet_102d51ddfa211a8055eed209fab8fb5a4145d05f6a27dbc5880a3b8e7a2a3417.pdf # Titan Micro TM1903 V1.2 (English); LEDYi copy, not on titanmec.com
+  version: V1.2
+  language: en
   mirror:
     url: https://assets.awesomeled.xyz/datasheets/pixel-ics/tm1903-102d51dd.pdf
     sha256: 102d51ddfa211a8055eed209fab8fb5a4145d05f6a27dbc5880a3b8e7a2a3417
@@ -28,6 +30,8 @@ datasheet:
       host: distributor
       notes: LCSC C5352786, Chinese V1.3 (adds the SOT23-8 package)
     - url: https://www.lumikit.com.br/firmware/hslc-tm/datasheets/TM1903_V1.0.pdf
+      version: V1.0
+      language: zh-CN
       host: community
       notes: Lumikit copy, Chinese V1.0
   discrepancies:

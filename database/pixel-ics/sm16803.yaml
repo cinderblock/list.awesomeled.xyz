@@ -14,6 +14,8 @@ data:
   backup_line: false
 datasheet:
   url: https://www.chinaasic.com/websiteManage/product/20230523111339341.pdf # Sunmoon SM16803PB product brief, English IBSZZIV1.1 (1 page; full datasheet not public)
+  version: IBSZZIV1.1
+  language: en
   mirror:
     url: https://assets.awesomeled.xyz/datasheets/pixel-ics/sm16803-e36081e3.pdf
     sha256: e36081e3792ab2f74de7ded39842bdcf657064b7ce012e4fe13e7d5d61420da4
@@ -21,9 +23,13 @@ datasheet:
     source: https://www.chinaasic.com/websiteManage/product/20230523111339341.pdf
   editions:
     - url: https://www.chinaasic.com/websiteManage/product/20201228162956065.pdf
+      version: IBSZZOV1.0
+      language: zh-CN
       host: manufacturer
       notes: SM16803PB brief, Chinese edition
     - url: https://www.chinaasic.com/websiteManage/product/202503271124042564.pdf
+      version: IBSZZAV1.0
+      language: zh-CN
       host: manufacturer
       notes: SM16803PH brief (2025, Chinese)
 electrical:

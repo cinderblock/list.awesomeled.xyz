@@ -17,6 +17,9 @@ data:
   backup_line: true
 datasheet:
   url: https://www.ledyilighting.com/wp-content/uploads/2022/02/WS2818A-specification.pdf # WorldSemi WS2818A V1.0 (2017-05-23, English, world-semi.com footer); LEDYi copy
+  version: V1.0
+  language: en
+  date: '2017-05-23'
   mirror:
     url: https://assets.awesomeled.xyz/datasheets/pixel-ics/ws2818a-b8295b1f.pdf
     sha256: b8295b1f6deba06f3d575fd9ed499c4fea51a80b622df1e3ac6f3c83ac7da2b1

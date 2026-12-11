@@ -23,6 +23,9 @@ data:
   backup_line: false
 datasheet:
   url: https://datasheet4u.com/pdf/939300/MBI6033.pdf # Macroblock MBI6033 Preliminary Datasheet V1.00 (May 2014), English; datasheet4u copy, Macroblock's product page links no PDF
+  version: V1.00
+  language: en
+  date: '2014-05'
   discrepancies:
     - "Gray Scale Control says 'the default PWM clock frequency is 12MHz' (giving 11.72kHz), but the switching characteristics and the configuration table give the internal oscillator as 10MHz typ (8-12MHz)"
 electrical:
