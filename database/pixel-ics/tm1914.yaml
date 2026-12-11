@@ -1,6 +1,8 @@
 name: TM1914
 status: active
 creator: Titan Micro Electronics
+aliases:
+  - TM1914A
 color:
   channel_bits: 8
   pwm_frequency: 666Hz
@@ -64,5 +66,12 @@ sources:
     url: https://www.lcsc.com/datasheet/C5174535.pdf
     retrieved: '2026-11-18'
     notes: Titan Micro TM1914 datasheet V1.2 (LCSC C5174535), 功能说明 sections 1-4.
+  aliases:
+    - url: https://web.archive.org/web/20191017052340/http://www.titanmec.com:80/index.php/product/viewlist/typeid/107.html
+      retrieved: '2026-12-10'
+      notes: "TM1914A is the SOP8 version. Titan's double-line series table (Wayback, 2019-10-17), columns protocol / model / channels / current / port voltage / package / gray levels: '归1 | TM1914 | 3 | 18mA | 24V | MSOP10/SSOP10 | 256' and '归1 | TM1914A | 3 | 18mA | 24V | SOP8 | 256'"
+    - url: https://web.archive.org/web/20200224201029id_/http://www.titanmec.com:80/index.php/project/download/id/679.html
+      retrieved: '2026-12-10'
+      notes: "Titan Micro TM1914A datasheet V1.2 (Chinese; Wayback copy of titanmec.com's old download; LCSC C5174521 carries V1.3): '封装形式：SOP8', pins OUTR, OUTG, OUTB, DO, DIN, GND, FDIN, VDD. Same text and figures as the TM1914 datasheet ('固定恒流输出18mA', '采用归一码的方式发送信号', T0l 310-410 ns, T1l 650-1000 ns, 48-bit mode-setting command, OUT PWM 666 Hz); the 10-pin TM1914 adds a second data output (DO2) and a SET test pin"
 technical_notes:
   - TM1914A is the SOP-8 version; the listed prices are for TM1914A.
