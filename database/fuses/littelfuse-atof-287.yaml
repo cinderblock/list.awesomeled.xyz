@@ -1,0 +1,101 @@
+name: Littelfuse ATOF Blade Fuse
+status: active
+creator:
+  name: Littelfuse
+  url: https://www.littelfuse.com
+  page: https://www.littelfuse.com/products/fuses-overcurrent-protection/fuses/automotive-fuses/blade-fuses-shunt/atof/287
+vendors:
+  - name: Waytek
+    url: https://www.waytekwire.com
+    page: https://www.waytekwire.com/product/littelfuse-atof-blade-fuse-10a
+notes: Regular-size (19.1 mm wide) fast-acting automotive blade fuse, colour coded by rating, in 13 ratings from 1 A to 40 A. Littelfuse's replacement for its obsolete ATO series 257.
+aliases:
+  - ATOF
+  - ATO
+  - Series 287
+  - '0287'
+current_ratings:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 7.5
+  - 10
+  - 15
+  - 20
+  - 25
+  - 30
+  - 35
+  - 40
+datasheet:
+  url: https://www.littelfuse.com/assetdocs/littelfuse-datasheet-287-atof?assetguid=43dcdce8-8ca2-426f-8998-7e566f048d40
+electrical:
+  max_voltage: 32V
+  interrupting_rating: 1000A
+  interrupting_rating_notes: At 32 V DC
+  response: fast
+fuse_type: ATO
+kind: fuse
+price:
+  - qty: 100
+    price: 0.2178
+    sku: 0287010.PXCN
+  - qty: 200
+    price: 0.2002
+    sku: 0287010.PXCN
+  - qty: 500
+    price: 0.1803
+    sku: 0287010.PXCN
+  - qty: 1000
+    price: 0.1634
+    sku: 0287010.PXCN
+  - qty: 5000
+    price: 0.1575
+    sku: 0287010.PXCN
+price_source:
+  retrieved: '2026-12-11'
+  vendor: Waytek
+  part: 0287010.PXCN
+  url: https://www.waytekwire.com/product/littelfuse-atof-blade-fuse-10a
+  notes: The 10 A fuse (Waytek stock number 47010). Sold in multiples of 100.
+sources:
+  status:
+    url: https://www.littelfuse.com/products/fuses-overcurrent-protection/fuses/automotive-fuses/blade-fuses-shunt/atof/287
+    retrieved: '2026-12-10'
+    notes: "Product status 'Active': 'Product has been released to the market and is available for purchase.'"
+  current_ratings:
+    url: https://www.littelfuse.com/assetdocs/littelfuse-datasheet-287-atof?assetguid=43dcdce8-8ca2-426f-8998-7e566f048d40
+    retrieved: '2026-12-10'
+    notes: 'ATOF datasheet (revised 11/27/2026), Ratings table: part numbers 0287001 to 0287040, 13 current ratings; 0287900 is a shunt, not a fuse'
+  electrical.max_voltage:
+    url: https://www.littelfuse.com/assetdocs/littelfuse-datasheet-287-atof?assetguid=43dcdce8-8ca2-426f-8998-7e566f048d40
+    retrieved: '2026-12-10'
+    notes: "Specifications: 'Voltage Rating: 32 V DC'"
+  electrical.interrupting_rating:
+    url: https://www.littelfuse.com/assetdocs/littelfuse-datasheet-287-atof?assetguid=43dcdce8-8ca2-426f-8998-7e566f048d40
+    retrieved: '2026-12-10'
+    notes: "Specifications: 'Interrupting Rating: 1000 A @ 32 V DC'"
+  electrical.response:
+    url: https://www.littelfuse.com/products/fuses-overcurrent-protection/fuses/automotive-fuses/blade-fuses-shunt/atof/287
+    retrieved: '2026-12-10'
+    notes: "Features: 'Fast-acting'. The datasheet's time-current table gives 0.15 to 5 s at 200 % of rating for the 3 A to 40 A fuses."
+  fuse_type:
+    url: https://www.littelfuse.com/assetdocs/littelfuse-datasheet-287-atof?assetguid=43dcdce8-8ca2-426f-8998-7e566f048d40
+    retrieved: '2026-12-10'
+    notes: "Dimensions drawing: 19.1 mm wide; 'developed to take the place of obsolete ATO Series 257 fuses'"
+  standards:
+    url: https://www.littelfuse.com/assetdocs/littelfuse-datasheet-287-atof?assetguid=43dcdce8-8ca2-426f-8998-7e566f048d40
+    retrieved: '2026-12-10'
+    notes: "Specifications: 'Comply With: SAE J1284 and ISO 8820-3'"
+  technical_notes:
+    url: https://www.littelfuse.com/assetdocs/littelfuse-datasheet-287-atof?assetguid=43dcdce8-8ca2-426f-8998-7e566f048d40
+    retrieved: '2026-12-10'
+    notes: 'Specifications (temperature, terminals) and Typical Derating Curves table'
+standards:
+  - SAE J1284
+  - ISO 8820-3
+technical_notes:
+  - 'Recommended environmental temperature: -40 to +125 °C.'
+  - 'Typical derating: the maximum allowed load falls with ambient temperature. The 10 A fuse is listed at 10 A at 20 °C, 8 A at 65 °C and 7 A at 85 °C; the 20 A fuse at 18 A at 20 °C, 15 A at 65 °C and 14 A at 85 °C.'
+  - Tin-plated or silver-plated terminals; a tin-plated shunt (0287900) shares the housing.

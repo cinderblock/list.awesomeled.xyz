@@ -1,0 +1,66 @@
+name: Eaton Bussmann HHR In-Line Fuse Holder
+creator:
+  name: Eaton
+  url: https://www.eaton.com
+  page: https://www.eaton.com/us/en-us/skuPage.HHR.html
+notes: Water-resistant in-line holder for one ATC blade fuse up to 30 A, with a gasketed cap and 12 AWG leads.
+aliases:
+  - HHR
+  - BP/HHR
+circuits: 1
+datasheet:
+  url: https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/fuses/retail-product-profiles/bus-ele-pp-10484-inline-blade-fuse-holders.pdf
+electrical:
+  max_voltage: 32V
+  max_voltage_notes: Eaton's page gives 32 V without saying AC or DC
+  max_current: 30A
+features:
+  cover: true
+  indicator: false
+fuse_type: ATO
+kind: holder
+sources:
+  electrical.max_voltage:
+    url: https://www.eaton.com/us/en-us/skuPage.HHR.html
+    retrieved: '2026-12-10'
+    notes: "HHR product page, Electrical rating: 'Voltage rating 32 V'"
+  electrical.max_current:
+    - url: https://www.eaton.com/us/en-us/skuPage.HHR.html
+      retrieved: '2026-12-10'
+      notes: "HHR product page: 'Amperage Rating 30 A'"
+    - url: https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/fuses/retail-product-profiles/bus-ele-pp-10484-inline-blade-fuse-holders.pdf
+      retrieved: '2026-12-10'
+      notes: 'Inline blade fuse holders profile no. 10484 (June 2024), Gasket-sealed holders: ''ATC | HHR | BP/HHR | 30A | #12/2X5" | Red | Water-resistant holder'''
+  fuse_type:
+    url: https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/fuses/retail-product-profiles/bus-ele-pp-10484-inline-blade-fuse-holders.pdf
+    retrieved: '2026-12-10'
+    notes: 'Profile no. 10484, Gasket-sealed holders table: HHR is listed for the ATC fuse'
+  features.cover:
+    url: https://www.eaton.com/us/en-us/skuPage.HHR.html
+    retrieved: '2026-12-10'
+    notes: "Physical details, Material: 'Water resistant, Nylon cap and housing, Silicone rubber gasket, Tin-plated brass terminal'"
+  features.indicator:
+    url: https://www.eaton.com/us/en-us/skuPage.HHR.html
+    retrieved: '2026-12-10'
+    notes: "General information: 'Fuse indicator: Non-indicating'"
+  wiring.termination:
+    url: https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/fuses/retail-product-profiles/bus-ele-pp-10484-inline-blade-fuse-holders.pdf
+    retrieved: '2026-12-10'
+    notes: 'Profile no. 10484, wire gauge/length column: #12/2X5" (two 5 in leads)'
+  wiring.lead_gauge:
+    - url: https://www.eaton.com/us/en-us/skuPage.HHR.html
+      retrieved: '2026-12-10'
+      notes: "General information: 'Connection: 12 AWG lead wire'"
+    - url: https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/fuses/retail-product-profiles/bus-ele-pp-10484-inline-blade-fuse-holders.pdf
+      retrieved: '2026-12-10'
+      notes: 'Profile no. 10484: #12/2X5"'
+  technical_notes:
+    url: https://www.eaton.com/us/en-us/skuPage.HHR.html
+    retrieved: '2026-12-10'
+    notes: Physical details, Material
+technical_notes:
+  - Nylon cap and housing with a silicone rubber gasket; tin-plated brass terminals. Eaton calls it water resistant and gives no IP rating.
+wiring:
+  termination: wire leads
+  termination_notes: Two 5 in red leads
+  lead_gauge: 12

@@ -1,0 +1,93 @@
+name: Littelfuse Sealed ATO In-Line Fuse Holder FHAS100
+status: active
+creator:
+  name: Littelfuse
+  url: https://www.littelfuse.com
+  page: https://www.littelfuse.com/products/fuses-overcurrent-protection/fuse-holders-fuse-blocks-accessories/fuse-holders/in-line-fuse-holders/ato-mini-sealed-fuse-holders
+vendors:
+  - name: Waytek
+    url: https://www.waytekwire.com
+    page: https://www.waytekwire.com/product/littelfuse-fhas100-sealed-heavy-duty-in-line-ato
+notes: Sealed in-line holder for one ATO blade fuse up to 30 A, with silicone seals and two 8 in 12 AWG leads.
+aliases:
+  - FHAS100-BP
+circuits: 1
+datasheet:
+  url: https://www.littelfuse.com/assetdocs/sealed-in-line-ato-mini-fuse-holder-datasheet?assetguid=922e9907-2e64-4a9e-96d4-5985505920e6
+electrical:
+  max_voltage: 32V
+  max_current: 30A
+features:
+  cover: true
+fuse_type: ATO
+ip_rating: IP67
+kind: holder
+price:
+  - qty: 1
+    price: 12.41
+    sku: FHAS100
+  - qty: 10
+    price: 11.92
+    sku: FHAS100
+  - qty: 50
+    price: 11.53
+    sku: FHAS100
+  - qty: 100
+    price: 10.98
+    sku: FHAS100
+  - qty: 200
+    price: 9.88
+    sku: FHAS100
+  - qty: 500
+    price: 9.49
+    sku: FHAS100
+price_source:
+  retrieved: '2026-12-11'
+  vendor: Waytek
+  part: FHAS100
+  url: https://www.waytekwire.com/product/littelfuse-fhas100-sealed-heavy-duty-in-line-ato
+  notes: Waytek stock number 46145.
+sources:
+  status:
+    url: https://www.littelfuse.com/products/fuses-overcurrent-protection/fuse-holders-fuse-blocks-accessories/fuse-holders/in-line-fuse-holders/ato-mini-sealed-fuse-holders
+    retrieved: '2026-12-10'
+    notes: "Product status 'Active': 'Product has been released to the market and is available for purchase.'"
+  electrical.max_voltage:
+    url: https://www.littelfuse.com/assetdocs/sealed-in-line-ato-mini-fuse-holder-datasheet?assetguid=922e9907-2e64-4a9e-96d4-5985505920e6
+    retrieved: '2026-12-10'
+    notes: "Sealed in-line holder datasheet (080421-A), page 1 (Sealed ATO Series), Specifications: 'Max Voltage Rating: 32 VDC'"
+  electrical.max_current:
+    url: https://www.littelfuse.com/assetdocs/sealed-in-line-ato-mini-fuse-holder-datasheet?assetguid=922e9907-2e64-4a9e-96d4-5985505920e6
+    retrieved: '2026-12-10'
+    notes: "page 1 (Sealed ATO Series), Ordering Information: FHAS100 'Heavy-Duty Waterproof In-Line Fuse Holder - 30A, 12 AWG', 30 Amps"
+  fuse_type:
+    url: https://www.littelfuse.com/assetdocs/sealed-in-line-ato-mini-fuse-holder-datasheet?assetguid=922e9907-2e64-4a9e-96d4-5985505920e6
+    retrieved: '2026-12-10'
+    notes: "page 1 (Sealed ATO Series), Specifications: 'Fuse Type: ATO'"
+  ip_rating:
+    url: https://www.littelfuse.com/assetdocs/sealed-in-line-ato-mini-fuse-holder-datasheet?assetguid=922e9907-2e64-4a9e-96d4-5985505920e6
+    retrieved: '2026-12-10'
+    notes: "Specifications: 'Ingress Rating: IP67'; 'Silicone seals create a dust-tight, waterproof fuse holder with an IP67 rating'"
+  features.cover:
+    url: https://www.littelfuse.com/assetdocs/sealed-in-line-ato-mini-fuse-holder-datasheet?assetguid=922e9907-2e64-4a9e-96d4-5985505920e6
+    retrieved: '2026-12-10'
+    notes: "'Black PC fuse holder housing and cover with a UL V-2 flammability rating'"
+  wiring.termination:
+    url: https://www.littelfuse.com/assetdocs/sealed-in-line-ato-mini-fuse-holder-datasheet?assetguid=922e9907-2e64-4a9e-96d4-5985505920e6
+    retrieved: '2026-12-10'
+    notes: '''Two 8" red GXL wire leads enable simple in-line fuse installation'''
+  wiring.lead_gauge:
+    url: https://www.littelfuse.com/assetdocs/sealed-in-line-ato-mini-fuse-holder-datasheet?assetguid=922e9907-2e64-4a9e-96d4-5985505920e6
+    retrieved: '2026-12-10'
+    notes: "page 1 (Sealed ATO Series), Ordering Information: FHAS100 is '30A, 12 AWG'; FHAS101 is '20A, 14 AWG'"
+  technical_notes:
+    url: https://www.littelfuse.com/assetdocs/sealed-in-line-ato-mini-fuse-holder-datasheet?assetguid=922e9907-2e64-4a9e-96d4-5985505920e6
+    retrieved: '2026-12-10'
+    notes: page 1 (Sealed ATO Series), Ordering Information and Features and Benefits
+technical_notes:
+  - 'FHAS101 is the standard-duty version: 14 AWG leads, ATO fuses up to 20 A. FHAS100-BP is FHAS100 in a blister pack.'
+  - Black polycarbonate housing and cover rated UL 94 V-2; tinned stranded copper leads with 125 °C GXL insulation. The fuse is sold separately.
+wiring:
+  termination: wire leads
+  termination_notes: Two 8 in red GXL leads
+  lead_gauge: 12

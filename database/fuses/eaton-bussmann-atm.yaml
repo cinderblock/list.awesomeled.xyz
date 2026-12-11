@@ -1,0 +1,102 @@
+name: Eaton Bussmann ATM Blade Fuse
+creator:
+  name: Eaton
+  url: https://www.eaton.com
+  page: https://www.eaton.com/us/en-us/catalog/fuses-and-fuse-holders/blade-fuses.html
+vendors:
+  - name: Waytek
+    url: https://www.waytekwire.com
+    page: https://www.waytekwire.com/product/eaton-s-bussmann-series-bk-atm-10
+notes: Miniature (10.92 mm wide) fast-acting automotive blade fuse, colour coded by rating, in 11 ratings from 1 A to 30 A.
+aliases:
+  - ATM
+  - Bussmann series ATM
+  - BK/ATM
+  - BP/ATM
+current_ratings:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 7.5
+  - 10
+  - 15
+  - 20
+  - 25
+  - 30
+datasheet:
+  url: https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/fuses/bussmann-series-blade-fuses/bus-ele-ds-2048-atm.pdf
+electrical:
+  max_voltage: 32V
+  max_voltage_notes: Rated 32 V AC or DC
+  interrupting_rating: 1000A
+  response: fast
+fuse_type: Mini
+kind: fuse
+price:
+  - qty: 50
+    price: 0.2809
+    sku: BK/ATM-10
+  - qty: 200
+    price: 0.258
+    sku: BK/ATM-10
+  - qty: 500
+    price: 0.228
+    sku: BK/ATM-10
+  - qty: 1000
+    price: 0.196
+    sku: BK/ATM-10
+  - qty: 5000
+    price: 0.187
+    sku: BK/ATM-10
+price_source:
+  retrieved: '2026-12-11'
+  vendor: Waytek
+  part: BK/ATM-10
+  url: https://www.waytekwire.com/product/eaton-s-bussmann-series-bk-atm-10
+  notes: The 10 A fuse in the bulk pack (Waytek stock number 47430). Sold in multiples of 50.
+sources:
+  current_ratings:
+    url: https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/fuses/bussmann-series-blade-fuses/bus-ele-ds-2048-atm.pdf
+    retrieved: '2026-12-10'
+    notes: "Technical Data 2048 (effective May 2021), Basic catalog numbers: ATM-1, 2, 3, 4, 5, 7-1/2, 10, 15, 20, 25 and 30. The Ratings line says 'Amps: 2 to 30 A'; ATM-1 is footnoted 'Available only in traditional and bulk pack'."
+  electrical.max_voltage:
+    - url: https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/fuses/bussmann-series-blade-fuses/bus-ele-ds-2048-atm.pdf
+      retrieved: '2026-12-10'
+      notes: "Ratings: 'Volts: 32 Vac/dc'"
+    - url: https://www.eaton.com/us/en-us/skuPage.ATM-10.html
+      retrieved: '2026-12-10'
+      notes: "ATM-10 product page, Electrical rating: 'Voltage rating 32 Vdc'"
+  electrical.interrupting_rating:
+    - url: https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/fuses/bussmann-series-blade-fuses/bus-ele-ds-2048-atm.pdf
+      retrieved: '2026-12-10'
+      notes: "Ratings: 'Interrupting rating: 1 kA'"
+    - url: https://www.eaton.com/us/en-us/skuPage.ATM-10.html
+      retrieved: '2026-12-10'
+      notes: "ATM-10 product page: 'Interrupt rating 1 kAIC'"
+  electrical.response:
+    url: https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/fuses/bussmann-series-blade-fuses/bus-ele-ds-2048-atm.pdf
+    retrieved: '2026-12-10'
+    notes: "Description: 'A range of UL Listed fast-acting miniature blade fuses for automotive and low-voltage circuits'"
+  fuse_type:
+    url: https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/fuses/bussmann-series-blade-fuses/bus-ele-ds-2048-atm.pdf
+    retrieved: '2026-12-10'
+    notes: 'Title "ATM blade fuses"; dimensions drawing: 0.43 in (10.92 mm) wide'
+  standards:
+    url: https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/fuses/bussmann-series-blade-fuses/bus-ele-ds-2048-atm.pdf
+    retrieved: '2026-12-10'
+    notes: "Agency information: 'UL Listed, Guide FHXT, File AU169'; 'ISO 8820-3 / JASO D612 / SAE J2077 and J1171 ignition protection'"
+  technical_notes:
+    url: https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/fuses/bussmann-series-blade-fuses/bus-ele-ds-2048-atm.pdf
+    retrieved: '2026-12-10'
+    notes: 'Environmental, Materials and the operating table footnote'
+standards:
+  - ISO 8820-3
+  - JASO D612
+  - SAE J2077
+  - SAE J1171
+technical_notes:
+  - 'Operating temperature: -40 to +80 °C.'
+  - 'Derating with ambient temperature: -0.15 % per °C from the 23 °C figures.'
+  - Silver-plated zinc terminals and element.

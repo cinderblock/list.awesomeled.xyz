@@ -1,0 +1,97 @@
+name: Littelfuse Low Profile MINI Blade Fuse
+status: active
+creator:
+  name: Littelfuse
+  url: https://www.littelfuse.com
+  page: https://www.littelfuse.com/products/fuses-overcurrent-protection/fuses/automotive-fuses/blade-fuses-shunt/mini/891-lp-mini
+vendors:
+  - name: Waytek
+    url: https://www.waytekwire.com
+    page: https://www.waytekwire.com/product/littelfuse-low-profile-mini-fuse-10a
+notes: Short-bladed version of the MINI blade fuse, rated 58 V DC, in 8 ratings from 2 A to 30 A. It is made for tuning-fork terminals and is lower overall than the standard MINI.
+aliases:
+  - Low Profile MINI
+  - LP MINI
+  - Series 891
+  - '0891'
+current_ratings:
+  - 2
+  - 5
+  - 7.5
+  - 10
+  - 15
+  - 20
+  - 25
+  - 30
+datasheet:
+  url: https://www.littelfuse.com/assetdocs/littelfuse-datasheet-891-lp-mini?assetguid=748f2a1b-6fd1-43cb-b900-7178f45585a0
+electrical:
+  max_voltage: 58V
+  interrupting_rating: 1000A
+  interrupting_rating_notes: At 58 V DC
+  response: fast
+fuse_type: Low-profile Mini
+kind: fuse
+price:
+  - qty: 10
+    price: 0.5111
+    sku: 0891010.U
+  - qty: 50
+    price: 0.4554
+    sku: 0891010.U
+  - qty: 100
+    price: 0.4137
+    sku: 0891010.U
+  - qty: 200
+    price: 0.3997
+    sku: 0891010.U
+  - qty: 500
+    price: 0.3858
+    sku: 0891010.U
+  - qty: 1000
+    price: 0.3706
+    sku: 0891010.U
+price_source:
+  retrieved: '2026-12-11'
+  vendor: Waytek
+  part: 0891010.U
+  url: https://www.waytekwire.com/product/littelfuse-low-profile-mini-fuse-10a
+  notes: The 10 A fuse (Waytek stock number 46295). Sold in multiples of 10.
+sources:
+  status:
+    url: https://www.littelfuse.com/products/fuses-overcurrent-protection/fuses/automotive-fuses/blade-fuses-shunt/mini/891-lp-mini
+    retrieved: '2026-12-11'
+    notes: "Product status 'Active': 'Product has been released to the market and is available for purchase.'"
+  current_ratings:
+    url: https://www.littelfuse.com/assetdocs/littelfuse-datasheet-891-lp-mini?assetguid=748f2a1b-6fd1-43cb-b900-7178f45585a0
+    retrieved: '2026-12-11'
+    notes: 'Low Profile MINI datasheet (revised 09/27/2024), Ratings table: part numbers 0891002, 0891005, 089107.5, 0891010, 0891015, 0891020, 0891025 and 0891030 (no 3 A or 4 A)'
+  electrical.max_voltage:
+    url: https://www.littelfuse.com/assetdocs/littelfuse-datasheet-891-lp-mini?assetguid=748f2a1b-6fd1-43cb-b900-7178f45585a0
+    retrieved: '2026-12-11'
+    notes: "Specifications: 'Voltage Rating: 58 V DC'"
+  electrical.interrupting_rating:
+    url: https://www.littelfuse.com/assetdocs/littelfuse-datasheet-891-lp-mini?assetguid=748f2a1b-6fd1-43cb-b900-7178f45585a0
+    retrieved: '2026-12-11'
+    notes: "Specifications: 'Interrupting Rating: 1000 A @ 58 V DC'"
+  electrical.response:
+    url: https://www.littelfuse.com/products/fuses-overcurrent-protection/fuses/automotive-fuses/blade-fuses-shunt/mini/891-lp-mini
+    retrieved: '2026-12-11'
+    notes: "Features: 'Fast-acting'. The datasheet's time-current table gives 0.15 to 5 s at 200 % of rating."
+  fuse_type:
+    url: https://www.littelfuse.com/assetdocs/littelfuse-datasheet-891-lp-mini?assetguid=748f2a1b-6fd1-43cb-b900-7178f45585a0
+    retrieved: '2026-12-11'
+    notes: "Title 'LOW PROFILE MINI Series Blade Fuses - Rated 58V'; 'The lower overall height allows for more space and weight savings'"
+  standards:
+    url: https://www.littelfuse.com/assetdocs/littelfuse-datasheet-891-lp-mini?assetguid=748f2a1b-6fd1-43cb-b900-7178f45585a0
+    retrieved: '2026-12-11'
+    notes: "Specifications: 'Comply With: ISO 8820-9'"
+  technical_notes:
+    url: https://www.littelfuse.com/assetdocs/littelfuse-datasheet-891-lp-mini?assetguid=748f2a1b-6fd1-43cb-b900-7178f45585a0
+    retrieved: '2026-12-11'
+    notes: 'Specifications (temperature, terminals) and Description'
+standards:
+  - ISO 8820-9
+technical_notes:
+  - 'Recommended environmental temperature: -40 to +125 °C.'
+  - Silver-plated zinc terminals. Designed to mate with tuning-fork terminals.

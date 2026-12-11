@@ -1,0 +1,78 @@
+name: Blue Sea Systems ST Blade Fuse Block 5026 (12 Circuits with Negative Bus and Cover)
+creator:
+  name: Blue Sea Systems
+  url: https://www.bluesea.com
+  page: https://www.bluesea.com/products/5026/ST_Blade_Fuse_Block_-_12_Circuits_with_Negative_Bus_and_Cover
+vendors:
+  - name: Waytek
+    url: https://www.waytekwire.com
+    page: https://www.waytekwire.com/product/blue-sea-systems-5026-st-blade-fuse-block
+notes: Screw-terminal block for twelve ATO/ATC blade fuses fed from one positive stud, with a negative bus and a cover. Rated 30 A per circuit and 100 A in total.
+aliases:
+  - '5026'
+circuits: 12
+electrical:
+  max_voltage: 32V
+  max_current: 30A
+  max_total_current: 100A
+features:
+  cover: true
+fuse_type: ATO
+images:
+  - file: blue-sea-5026.webp
+    source: https://www.bluesea.com/products/5026/ST_Blade_Fuse_Block_-_12_Circuits_with_Negative_Bus_and_Cover
+    credit: Blue Sea Systems
+kind: block
+other_links:
+  - https://d2pyqm2yd3fw2i.cloudfront.net/files/resources/instructions/Wiring-Diagram-5026_5031.pdf
+price: 62.16
+price_source:
+  retrieved: '2026-12-11'
+  vendor: Waytek
+  part: '5026'
+  url: https://www.waytekwire.com/product/blue-sea-systems-5026-st-blade-fuse-block
+  notes: Waytek stock number 78153.
+sources:
+  circuits:
+    url: https://www.bluesea.com/products/5026/ST_Blade_Fuse_Block_-_12_Circuits_with_Negative_Bus_and_Cover
+    retrieved: '2026-12-11'
+    notes: "Specifications: 'Circuits: 12'"
+  electrical.max_voltage:
+    url: https://www.bluesea.com/products/5026/ST_Blade_Fuse_Block_-_12_Circuits_with_Negative_Bus_and_Cover
+    retrieved: '2026-12-11'
+    notes: "Specifications: 'Maximum Voltage: 32V DC'"
+  electrical.max_current:
+    url: https://www.bluesea.com/products/5026/ST_Blade_Fuse_Block_-_12_Circuits_with_Negative_Bus_and_Cover
+    retrieved: '2026-12-11'
+    notes: "Specifications: 'Maximum Amperage: 100A per block, 30A per circuit'"
+  electrical.max_total_current:
+    url: https://www.bluesea.com/products/5026/ST_Blade_Fuse_Block_-_12_Circuits_with_Negative_Bus_and_Cover
+    retrieved: '2026-12-11'
+    notes: "Specifications: 'Maximum Amperage: 100A per block, 30A per circuit'"
+  fuse_type:
+    url: https://www.bluesea.com/products/5026/ST_Blade_Fuse_Block_-_12_Circuits_with_Negative_Bus_and_Cover
+    retrieved: '2026-12-11'
+    notes: "'Accepts ATO and ATC fast acting blade fuses'"
+  features.cover:
+    url: https://www.bluesea.com/products/5026/ST_Blade_Fuse_Block_-_12_Circuits_with_Negative_Bus_and_Cover
+    retrieved: '2026-12-11'
+    notes: Title '... with Negative Bus and Cover'; 'Cover satisfies ABYC/USCG requirements for insulation, incorporates an easy to open push button latch ... storage for two spare fuses'
+  wiring.termination:
+    url: https://www.bluesea.com/products/5026/ST_Blade_Fuse_Block_-_12_Circuits_with_Negative_Bus_and_Cover
+    retrieved: '2026-12-11'
+    notes: "Specifications: 'Screw Terminal Type: #8-32 Screws with captive star lock washer'; 'Accepts ring or snap fork type terminals'; 'Positive Bus: #10-32 Stud'"
+  wiring.negative_bus:
+    url: https://www.bluesea.com/products/5026/ST_Blade_Fuse_Block_-_12_Circuits_with_Negative_Bus_and_Cover
+    retrieved: '2026-12-11'
+    notes: "Specifications: 'Negative Bus: #10-32 Stud'; title 'ST Blade Fuse Block - 12 Circuits with Negative Bus and Cover'"
+  technical_notes:
+    url: https://www.bluesea.com/products/5026/ST_Blade_Fuse_Block_-_12_Circuits_with_Negative_Bus_and_Cover
+    retrieved: '2026-12-11'
+    notes: Feature list and Specifications (Mounting, torque)
+technical_notes:
+  - 'Tin-plated copper buses and fuse clips. Mounts with #8 (M4) screws. Screw terminal torque: 18 in-lb.'
+  - The cover stores two spare fuses and takes circuit labels; 20 write-on labels are included. Fuses are sold separately.
+wiring:
+  termination: screw terminals
+  termination_notes: '#8-32 screws with captive star lock washers, for ring or snap fork terminals; the positive feed and the negative bus are each on a #10-32 stud'
+  negative_bus: true

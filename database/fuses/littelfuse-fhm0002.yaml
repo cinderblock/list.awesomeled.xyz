@@ -1,0 +1,103 @@
+name: Littelfuse MINI FHM Heavy-Duty In-Line Fuse Holder (0FHM0002)
+status: active
+creator:
+  name: Littelfuse
+  url: https://www.littelfuse.com
+  page: https://www.littelfuse.com/products/fuses-overcurrent-protection/fuse-holders-fuse-blocks-accessories/fuse-holders/in-line-fuse-holders/mini-fhm
+vendors:
+  - name: Waytek
+    url: https://www.waytekwire.com
+    page: https://www.waytekwire.com/product/littelfuse-0fhm0002zxj-mini-in-line-fuse-holder
+notes: Waterproof in-line holder for one MINI blade fuse up to 30 A, with a built-in cover and 12 AWG wire leads.
+aliases:
+  - 0FHM0002
+  - 0FHM0002LXN
+  - 0FHM0002SXJ
+  - 0FHM0002XP
+  - 0FHM0002ZXJ
+  - 0FHM0002ZXJA
+  - 0FHM0002ZXJB
+  - 0FHM0002ZXJF
+  - 0FHM0002ZXJL
+  - 0FHM0002ZXJM
+  - 0FHM0002ZXJN
+circuits: 1
+datasheet:
+  url: https://www.littelfuse.com/assetdocs/mini-fhm-datasheet?assetguid=339fa35e-eabc-45c5-9093-8abceaa8a2cf
+electrical:
+  max_voltage: 58V
+  max_current: 30A
+features:
+  cover: true
+fuse_type: Mini
+ip_rating: IP67
+kind: holder
+price:
+  - qty: 1
+    price: 3.8916
+    sku: 0FHM0002ZXJ
+  - qty: 10
+    price: 3.5404
+    sku: 0FHM0002ZXJ
+  - qty: 50
+    price: 3.2119
+    sku: 0FHM0002ZXJ
+  - qty: 100
+    price: 3.0194
+    sku: 0FHM0002ZXJ
+  - qty: 200
+    price: 2.8494
+    sku: 0FHM0002ZXJ
+  - qty: 500
+    price: 2.7021
+    sku: 0FHM0002ZXJ
+price_source:
+  retrieved: '2026-12-11'
+  vendor: Waytek
+  part: 0FHM0002ZXJ
+  url: https://www.waytekwire.com/product/littelfuse-0fhm0002zxj-mini-in-line-fuse-holder
+  notes: Waytek stock number 46486. Order code 0FHM0002ZXJ is listed on Littelfuse's FHM page but not in the datasheet's ordering table (rev. 020425).
+sources:
+  status:
+    url: https://www.littelfuse.com/products/fuses-overcurrent-protection/fuse-holders-fuse-blocks-accessories/fuse-holders/in-line-fuse-holders/mini-fhm
+    retrieved: '2026-12-10'
+    notes: "Product status 'Active': 'Product has been released to the market and is available for purchase.'"
+  electrical.max_voltage:
+    url: https://www.littelfuse.com/assetdocs/mini-fhm-datasheet?assetguid=339fa35e-eabc-45c5-9093-8abceaa8a2cf
+    retrieved: '2026-12-10'
+    notes: "MINI FHM datasheet (rev. 020425), Specifications: 'Max Voltage Rating: 58V DC'; ordering table: 58V DC on the Heavy-Duty 12 AWG rows. The sheet's title still reads '32V In-Line Waterproof Blade Fuse Holder'."
+  electrical.max_current:
+    url: https://www.littelfuse.com/assetdocs/mini-fhm-datasheet?assetguid=339fa35e-eabc-45c5-9093-8abceaa8a2cf
+    retrieved: '2026-12-10'
+    notes: 'Ordering Information table, CURRENT RATING MAX column: 30A on the Heavy-Duty 12 AWG rows'
+  fuse_type:
+    url: https://www.littelfuse.com/assetdocs/mini-fhm-datasheet?assetguid=339fa35e-eabc-45c5-9093-8abceaa8a2cf
+    retrieved: '2026-12-10'
+    notes: "Specifications: 'Fuse Type: MINI'; 'Compatible with 32V/58V MINI blade fuses'"
+  ip_rating:
+    url: https://www.littelfuse.com/assetdocs/mini-fhm-datasheet?assetguid=339fa35e-eabc-45c5-9093-8abceaa8a2cf
+    retrieved: '2026-12-10'
+    notes: "Specifications: 'Ingress Rating: IP67'"
+  features.cover:
+    url: https://www.littelfuse.com/assetdocs/mini-fhm-datasheet?assetguid=339fa35e-eabc-45c5-9093-8abceaa8a2cf
+    retrieved: '2026-12-10'
+    notes: "'Built-in cover seals in the fuse to offer IP67-rated dustproof and waterproof protection'"
+  wiring.termination:
+    url: https://www.littelfuse.com/assetdocs/mini-fhm-datasheet?assetguid=339fa35e-eabc-45c5-9093-8abceaa8a2cf
+    retrieved: '2026-12-10'
+    notes: "'available in a wide variety of configurations with various lead wire sizes, insulation colors, wire types'"
+  wiring.lead_gauge:
+    url: https://www.littelfuse.com/assetdocs/mini-fhm-datasheet?assetguid=339fa35e-eabc-45c5-9093-8abceaa8a2cf
+    retrieved: '2026-12-10'
+    notes: 'Ordering Information table, DESCRIPTION column: 12 AWG GXL leads on the Heavy-Duty 12 AWG rows'
+  technical_notes:
+    url: https://www.littelfuse.com/assetdocs/mini-fhm-datasheet?assetguid=339fa35e-eabc-45c5-9093-8abceaa8a2cf
+    retrieved: '2026-12-10'
+    notes: Ordering Information table and Specifications
+technical_notes:
+  - 'Order codes differ in lead colour, length and packaging: 0FHM0002SXJ has orange leads, 0FHM0002ZXJF 2.36 in orange leads, 0FHM0002ZXJB 6.575 in orange and red leads, 0FHM0002ZXJN 3.7 in orange leads without stripped ends.'
+  - Flammability rating UL 94 V-2 / V-0. The fuse is sold separately.
+wiring:
+  termination: wire leads
+  termination_notes: GXL leads, orange or red and orange depending on the order code
+  lead_gauge: 12

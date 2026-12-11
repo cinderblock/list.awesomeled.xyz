@@ -1,0 +1,103 @@
+name: Eaton Bussmann ATC Blade Fuse
+creator:
+  name: Eaton
+  url: https://www.eaton.com
+  page: https://www.eaton.com/us/en-us/catalog/fuses-and-fuse-holders/blade-fuses.html
+vendors:
+  - name: Waytek
+    url: https://www.waytekwire.com
+    page: https://www.waytekwire.com/product/eaton-s-bussmann-series-bk-atc-10
+notes: Regular-size (19.1 mm wide) fast-acting automotive blade fuse, colour coded by rating, in 13 ratings from 1 A to 40 A.
+aliases:
+  - ATC
+  - Bussmann series ATC
+  - BK/ATC
+  - BP/ATC
+current_ratings:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 7.5
+  - 10
+  - 15
+  - 20
+  - 25
+  - 30
+  - 35
+  - 40
+datasheet:
+  url: https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/fuses/bussmann-series-blade-fuses/bus-ele-ds-2009-atc.pdf
+electrical:
+  max_voltage: 32V
+  interrupting_rating: 1000A
+  response: fast
+fuse_type: ATO
+kind: fuse
+price:
+  - qty: 100
+    price: 0.4425
+    sku: BK/ATC-10
+  - qty: 200
+    price: 0.4066
+    sku: BK/ATC-10
+  - qty: 500
+    price: 0.3663
+    sku: BK/ATC-10
+  - qty: 1000
+    price: 0.2886
+    sku: BK/ATC-10
+  - qty: 5000
+    price: 0.2825
+    sku: BK/ATC-10
+price_source:
+  retrieved: '2026-12-11'
+  vendor: Waytek
+  part: BK/ATC-10
+  url: https://www.waytekwire.com/product/eaton-s-bussmann-series-bk-atc-10
+  notes: The 10 A fuse in the bulk pack (Waytek stock number 47406). Sold in multiples of 100.
+sources:
+  current_ratings:
+    url: https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/fuses/bussmann-series-blade-fuses/bus-ele-ds-2009-atc.pdf
+    retrieved: '2026-12-10'
+    notes: "Technical Data 2009 (effective May 2021): 'Amps: 1-40 A'; basic catalog numbers ATC-1, 2, 3, 4, 5, 7-1/2, 10, 15, 20, 25, 30, 35 and 40"
+  electrical.max_voltage:
+    - url: https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/fuses/bussmann-series-blade-fuses/bus-ele-ds-2009-atc.pdf
+      retrieved: '2026-12-10'
+      notes: "Ratings: 'Volts: 32 V' (the data sheet does not say AC or DC)"
+    - url: https://www.eaton.com/us/en-us/skuPage.ATC-10.html
+      retrieved: '2026-12-10'
+      notes: "ATC-10 product page, Electrical rating: 'Voltage rating 32 Vdc'"
+  electrical.interrupting_rating:
+    - url: https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/fuses/bussmann-series-blade-fuses/bus-ele-ds-2009-atc.pdf
+      retrieved: '2026-12-10'
+      notes: "Ratings: 'Interrupting Rating: 1 kA'"
+    - url: https://www.eaton.com/us/en-us/skuPage.ATC-10.html
+      retrieved: '2026-12-10'
+      notes: "ATC-10 product page: 'Interrupt rating 1 kAIC'"
+  electrical.response:
+    url: https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/fuses/bussmann-series-blade-fuses/bus-ele-ds-2009-atc.pdf
+    retrieved: '2026-12-10'
+    notes: "Product description: 'a range of UL Recognized fast-acting blade fuses'; Electrical Characteristics: 0.15 to 5 s at 200 % of rating"
+  fuse_type:
+    url: https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/fuses/bussmann-series-blade-fuses/bus-ele-ds-2009-atc.pdf
+    retrieved: '2026-12-10'
+    notes: 'Title "ATC blade fuses"; dimensions drawing: 19.10 mm wide'
+  standards:
+    url: https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/fuses/bussmann-series-blade-fuses/bus-ele-ds-2009-atc.pdf
+    retrieved: '2026-12-10'
+    notes: "Agency information: 'UL Recognized File E56412, Guide JFHR2, UL 248-1 (1-40 A)'; 'ISO 8820-3 / SAE J1284 / JASO 612 (1-40A)'; 'SAE J1171 (Ignition Protection) see catalog number tables for specific orderable product'"
+  technical_notes:
+    url: https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/fuses/bussmann-series-blade-fuses/bus-ele-ds-2009-atc.pdf
+    retrieved: '2026-12-10'
+    notes: 'Environmental, Materials and Electrical Characteristics footnote'
+standards:
+  - UL 248-1
+  - ISO 8820-3
+  - SAE J1284
+  - JASO 612
+technical_notes:
+  - 'Operating temperature: -40 to +100 °C.'
+  - 'Derating with ambient temperature: -0.15 % per °C from the 23 °C figures.'
+  - Tin-plated zinc terminals and element.

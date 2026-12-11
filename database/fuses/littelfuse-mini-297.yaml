@@ -1,0 +1,97 @@
+name: Littelfuse MINI Blade Fuse
+status: active
+creator:
+  name: Littelfuse
+  url: https://www.littelfuse.com
+  page: https://www.littelfuse.com/products/fuses-overcurrent-protection/fuses/automotive-fuses/blade-fuses-shunt/mini/297
+vendors:
+  - name: Waytek
+    url: https://www.waytekwire.com
+    page: https://www.waytekwire.com/product/littelfuse-mini-automotive-fuse-10a
+notes: Miniature (10.9 mm wide) fast-acting automotive blade fuse, colour coded by rating, in 10 ratings from 2 A to 30 A.
+aliases:
+  - MINI
+  - Series 297
+  - '0297'
+current_ratings:
+  - 2
+  - 3
+  - 4
+  - 5
+  - 7.5
+  - 10
+  - 15
+  - 20
+  - 25
+  - 30
+datasheet:
+  url: https://www.littelfuse.com/assetdocs/littelfuse-datasheet-297-mini32v?assetguid=42c9dd21-a88e-4328-8e67-2f832444faf1
+electrical:
+  max_voltage: 32V
+  interrupting_rating: 1000A
+  interrupting_rating_notes: At 32 V DC
+  response: fast
+fuse_type: Mini
+kind: fuse
+price:
+  - qty: 50
+    price: 0.1447
+    sku: 0297010.WXNV
+  - qty: 200
+    price: 0.1329
+    sku: 0297010.WXNV
+  - qty: 500
+    price: 0.1175
+    sku: 0297010.WXNV
+  - qty: 1000
+    price: 0.101
+    sku: 0297010.WXNV
+  - qty: 5000
+    price: 0.0963
+    sku: 0297010.WXNV
+price_source:
+  retrieved: '2026-12-11'
+  vendor: Waytek
+  part: 0297010.WXNV
+  url: https://www.waytekwire.com/product/littelfuse-mini-automotive-fuse-10a
+  notes: The 10 A fuse (Waytek stock number 46255, which writes the part number as 297010.WXNV). Sold in multiples of 50.
+sources:
+  status:
+    url: https://www.littelfuse.com/products/fuses-overcurrent-protection/fuses/automotive-fuses/blade-fuses-shunt/mini/297
+    retrieved: '2026-12-10'
+    notes: "Product status 'Active': 'Product has been released to the market and is available for purchase.'"
+  current_ratings:
+    url: https://www.littelfuse.com/assetdocs/littelfuse-datasheet-297-mini32v?assetguid=42c9dd21-a88e-4328-8e67-2f832444faf1
+    retrieved: '2026-12-10'
+    notes: 'MINI 32 V datasheet (revised 09/27/2024), Ratings table: part numbers 0297002 to 0297030, 10 current ratings; 0297900 is a shunt, not a fuse'
+  electrical.max_voltage:
+    url: https://www.littelfuse.com/assetdocs/littelfuse-datasheet-297-mini32v?assetguid=42c9dd21-a88e-4328-8e67-2f832444faf1
+    retrieved: '2026-12-10'
+    notes: "Specifications: 'Voltage Rating: 32 V DC'"
+  electrical.interrupting_rating:
+    url: https://www.littelfuse.com/assetdocs/littelfuse-datasheet-297-mini32v?assetguid=42c9dd21-a88e-4328-8e67-2f832444faf1
+    retrieved: '2026-12-10'
+    notes: "Specifications: 'Interrupting Rating: 1000 A @ 32 V DC'"
+  electrical.response:
+    url: https://www.littelfuse.com/products/fuses-overcurrent-protection/fuses/automotive-fuses/blade-fuses-shunt/mini/297
+    retrieved: '2026-12-10'
+    notes: "Series description '32 V Fast-Acting Automotive Blade Fuse'; features: 'Fast-acting'. The datasheet's time-current table gives 0.15 to 5 s at 200 % of rating."
+  fuse_type:
+    url: https://www.littelfuse.com/assetdocs/littelfuse-datasheet-297-mini32v?assetguid=42c9dd21-a88e-4328-8e67-2f832444faf1
+    retrieved: '2026-12-10'
+    notes: "Title 'MINI Series Blade Fuses - Rated 32V'; dimensions drawing: 10.9 mm wide"
+  standards:
+    url: https://www.littelfuse.com/assetdocs/littelfuse-datasheet-297-mini32v?assetguid=42c9dd21-a88e-4328-8e67-2f832444faf1
+    retrieved: '2026-12-10'
+    notes: "Specifications: 'Comply With: Ag plated: SAE J2077, ISO 8820-3, UL 248 Special Purpose Fuses. Sn plated: SAE J2077, ISO 8820-3 not UL recognized'"
+  technical_notes:
+    url: https://www.littelfuse.com/assetdocs/littelfuse-datasheet-297-mini32v?assetguid=42c9dd21-a88e-4328-8e67-2f832444faf1
+    retrieved: '2026-12-10'
+    notes: 'Specifications (temperature, terminals) and Typical Derating Curves table'
+standards:
+  - SAE J2077
+  - ISO 8820-3
+technical_notes:
+  - 'Recommended environmental temperature: -40 to +125 °C.'
+  - 'Typical derating: the maximum allowed load falls with ambient temperature. The 10 A fuse is listed at 9.2 A at 20 °C, 8.6 A at 40 °C and 8 A at 60 °C; the 20 A fuse at 17 A at 20 °C, 16 A at 40 °C and 15 A at 60 °C.'
+  - Silver-plated or tin-plated zinc alloy terminals. Only the silver-plated fuses are UL recognized (UL 248 special purpose fuses). A shunt (0297900) shares the housing.

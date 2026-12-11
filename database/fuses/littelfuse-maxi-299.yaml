@@ -1,0 +1,100 @@
+name: Littelfuse MAXI Blade Fuse
+status: active
+creator:
+  name: Littelfuse
+  url: https://www.littelfuse.com
+  page: https://www.littelfuse.com/products/fuses-overcurrent-protection/fuses/automotive-fuses/blade-fuses-shunt/maxi/299
+vendors:
+  - name: Waytek
+    url: https://www.waytekwire.com
+    page: https://www.waytekwire.com/product/littelfuse-maxi-automotive-fuse-40a
+notes: Large (29.2 mm wide) time-delay automotive blade fuse for main feeds, in 9 ratings from 20 A to 80 A.
+aliases:
+  - MAXI
+  - MAXI Slo-Blo
+  - Series 299
+  - '0299'
+current_ratings:
+  - 20
+  - 25
+  - 30
+  - 35
+  - 40
+  - 50
+  - 60
+  - 70
+  - 80
+datasheet:
+  url: https://www.littelfuse.com/assetdocs/littelfuse-datasheet-299-maxi32v?assetguid=68b8bbe8-3e51-4c7b-bbda-3c71667f75f3
+electrical:
+  max_voltage: 32V
+  interrupting_rating: 1000A
+  interrupting_rating_notes: At 32 V DC
+  response: slow
+fuse_type: Maxi
+kind: fuse
+price:
+  - qty: 10
+    price: 1.4775
+    sku: 0299040.ZXNV
+  - qty: 50
+    price: 1.4055
+    sku: 0299040.ZXNV
+  - qty: 100
+    price: 1.3128
+    sku: 0299040.ZXNV
+  - qty: 200
+    price: 1.2768
+    sku: 0299040.ZXNV
+  - qty: 500
+    price: 1.2407
+    sku: 0299040.ZXNV
+  - qty: 1000
+    price: 1.0926
+    sku: 0299040.ZXNV
+price_source:
+  retrieved: '2026-12-11'
+  vendor: Waytek
+  part: 0299040.ZXNV
+  url: https://www.waytekwire.com/product/littelfuse-maxi-automotive-fuse-40a
+  notes: The 40 A fuse (Waytek stock number 46242). Sold in multiples of 10.
+sources:
+  status:
+    url: https://www.littelfuse.com/products/fuses-overcurrent-protection/fuses/automotive-fuses/blade-fuses-shunt/maxi/299
+    retrieved: '2026-12-10'
+    notes: "Product status 'Active': 'Product has been released to the market and is available for purchase.'"
+  current_ratings:
+    url: https://www.littelfuse.com/assetdocs/littelfuse-datasheet-299-maxi32v?assetguid=68b8bbe8-3e51-4c7b-bbda-3c71667f75f3
+    retrieved: '2026-12-10'
+    notes: 'MAXI 32 V datasheet (revised 01/06/2025), Ratings table: part numbers 0299020 to 0299080, 9 current ratings'
+  electrical.max_voltage:
+    url: https://www.littelfuse.com/assetdocs/littelfuse-datasheet-299-maxi32v?assetguid=68b8bbe8-3e51-4c7b-bbda-3c71667f75f3
+    retrieved: '2026-12-10'
+    notes: "Specifications: 'Voltage Rating: 32 V DC'"
+  electrical.interrupting_rating:
+    url: https://www.littelfuse.com/assetdocs/littelfuse-datasheet-299-maxi32v?assetguid=68b8bbe8-3e51-4c7b-bbda-3c71667f75f3
+    retrieved: '2026-12-10'
+    notes: "Specifications: 'Interrupting Rating: 1000 A @ 32 V DC'"
+  electrical.response:
+    url: https://www.littelfuse.com/assetdocs/littelfuse-datasheet-299-maxi32v?assetguid=68b8bbe8-3e51-4c7b-bbda-3c71667f75f3
+    retrieved: '2026-12-10'
+    notes: "Description: 'The MAXI Slo-Blo fuses employ diffusion pill technology ... to provide predictable time-delay performance'; time-current table: 2 to 50 s at 200 % of rating. The series page lists 'Time-delayed'."
+  fuse_type:
+    url: https://www.littelfuse.com/assetdocs/littelfuse-datasheet-299-maxi32v?assetguid=68b8bbe8-3e51-4c7b-bbda-3c71667f75f3
+    retrieved: '2026-12-10'
+    notes: "Title 'MAXI Series Blade Fuses - Rated 32V'; dimensions drawing: 29.2 mm wide"
+  standards:
+    url: https://www.littelfuse.com/assetdocs/littelfuse-datasheet-299-maxi32v?assetguid=68b8bbe8-3e51-4c7b-bbda-3c71667f75f3
+    retrieved: '2026-12-10'
+    notes: "Specifications: 'Comply With: ISO 8820-3:2002, SAE J 1888, SAE 2576'"
+  technical_notes:
+    url: https://www.littelfuse.com/assetdocs/littelfuse-datasheet-299-maxi32v?assetguid=68b8bbe8-3e51-4c7b-bbda-3c71667f75f3
+    retrieved: '2026-12-10'
+    notes: 'Specifications (temperature, terminals)'
+standards:
+  - ISO 8820-3:2002
+  - SAE J1888
+  - SAE 2576
+technical_notes:
+  - 'Recommended environmental temperature: -40 to +125 °C.'
+  - Silver-plated or tin-plated zinc alloy terminals.

@@ -1,0 +1,110 @@
+name: Littelfuse ATO FHAC Standard-Duty In-Line Fuse Holder (FHAC0001)
+status: active
+creator:
+  name: Littelfuse
+  url: https://www.littelfuse.com
+  page: https://www.littelfuse.com/products/fuses-overcurrent-protection/fuse-holders-fuse-blocks-accessories/fuse-holders/in-line-fuse-holders/ato-fhac
+vendors:
+  - name: Waytek
+    url: https://www.waytekwire.com
+    page: https://www.waytekwire.com/product/littelfuse-fhac0001zxj-ato-atc-in-line-fuse
+notes: Waterproof in-line holder for one ATO blade fuse up to 20 A, with a built-in cover and 16 AWG wire leads.
+aliases:
+  - FHAC0001
+  - FHAC0001LXN
+  - FHAC0001SXJ
+  - FHAC0001XP
+  - FHAC0001ZXJ
+  - FHAC0001ZXJA
+  - FHAC0001ZXJE
+  - FHAC0001ZXJG
+  - FHAC0001ZXJK
+  - FHAC0001ZXJM
+circuits: 1
+datasheet:
+  url: https://www.littelfuse.com/assetdocs/ato-fhac-datasheet?assetguid=272e0b1a-a576-4173-8740-c1eb469efd79
+electrical:
+  max_voltage: 32V
+  max_current: 20A
+  max_current_notes: Takes ATO fuses from 1 A to 20 A
+features:
+  cover: true
+fuse_type: ATO
+ip_rating: IP67
+kind: holder
+price:
+  - qty: 1
+    price: 3.3178
+    sku: FHAC0001ZXJ
+  - qty: 10
+    price: 3.0526
+    sku: FHAC0001ZXJ
+  - qty: 20
+    price: 2.8155
+    sku: FHAC0001ZXJ
+  - qty: 50
+    price: 2.6898
+    sku: FHAC0001ZXJ
+  - qty: 100
+    price: 2.5783
+    sku: FHAC0001ZXJ
+  - qty: 200
+    price: 2.4666
+    sku: FHAC0001ZXJ
+  - qty: 500
+    price: 2.3691
+    sku: FHAC0001ZXJ
+price_source:
+  retrieved: '2026-12-11'
+  vendor: Waytek
+  part: FHAC0001ZXJ
+  url: https://www.waytekwire.com/product/littelfuse-fhac0001zxj-ato-atc-in-line-fuse
+  notes: Waytek stock number 46449.
+related:
+  - type: variant
+    ref: fuses/littelfuse-fhac0002
+    notes: 'Heavy-duty version: 12 AWG leads, fuses up to 30 A'
+sources:
+  status:
+    url: https://www.littelfuse.com/products/fuses-overcurrent-protection/fuse-holders-fuse-blocks-accessories/fuse-holders/in-line-fuse-holders/ato-fhac
+    retrieved: '2026-12-10'
+    notes: "Product status 'Active': 'Product has been released to the market and is available for purchase.'"
+  electrical.max_voltage:
+    url: https://www.littelfuse.com/assetdocs/ato-fhac-datasheet?assetguid=272e0b1a-a576-4173-8740-c1eb469efd79
+    retrieved: '2026-12-10'
+    notes: "ATO FHAC datasheet (062923-B), Specifications: 'Max Voltage Rating: 32 VDC'; ordering table: 32 VDC on every row"
+  electrical.max_current:
+    url: https://www.littelfuse.com/assetdocs/ato-fhac-datasheet?assetguid=272e0b1a-a576-4173-8740-c1eb469efd79
+    retrieved: '2026-12-10'
+    notes: 'Ordering Information table, MAX CURRENT RATING column: 20 AMPS on every FHAC0001 row'
+  fuse_type:
+    url: https://www.littelfuse.com/assetdocs/ato-fhac-datasheet?assetguid=272e0b1a-a576-4173-8740-c1eb469efd79
+    retrieved: '2026-12-10'
+    notes: "Specifications: 'Fuse Type: ATO Fuse'"
+  ip_rating:
+    url: https://www.littelfuse.com/assetdocs/ato-fhac-datasheet?assetguid=272e0b1a-a576-4173-8740-c1eb469efd79
+    retrieved: '2026-12-10'
+    notes: "Specifications: 'Ingress Rating: IP-67'; 'Built-in cover protects the installed fuse from dust and water to IP67 standards'"
+  features.cover:
+    url: https://www.littelfuse.com/assetdocs/ato-fhac-datasheet?assetguid=272e0b1a-a576-4173-8740-c1eb469efd79
+    retrieved: '2026-12-10'
+    notes: "'This blade fuse holder features a built-in protective cover'"
+  wiring.termination:
+    url: https://www.littelfuse.com/assetdocs/ato-fhac-datasheet?assetguid=272e0b1a-a576-4173-8740-c1eb469efd79
+    retrieved: '2026-12-10'
+    notes: "'Wire leads come in various sizes and colors for simple in-line installation'"
+  wiring.lead_gauge:
+    url: https://www.littelfuse.com/assetdocs/ato-fhac-datasheet?assetguid=272e0b1a-a576-4173-8740-c1eb469efd79
+    retrieved: '2026-12-10'
+    notes: 'Ordering Information table, DESCRIPTION column: 16 AWG GXL leads on the FHAC0001 rows listed under aliases'
+  technical_notes:
+    url: https://www.littelfuse.com/assetdocs/ato-fhac-datasheet?assetguid=272e0b1a-a576-4173-8740-c1eb469efd79
+    retrieved: '2026-12-10'
+    notes: Ordering Information table and Features and Benefits
+technical_notes:
+  - 'Order codes differ in lead length, colour and packaging: FHAC0001SXJ has 3.524 in black leads with 0.25 in stripped ends, FHAC0001ZXJE 9.516 in, FHAC0001ZXJK 7.87 in. FHAC0001ZXJL has red 1.5 mm² FLR2X-B leads instead of 16 AWG GXL.'
+  - Thermoplastic body rated UL 94 V-0, tin-plated copper alloy contacts. The fuse is sold separately.
+wiring:
+  termination: wire leads
+  termination_notes: GXL leads, black on most order codes (FHAC0001ZXJA red); the lead length depends on the order code
+  lead_gauge: 16

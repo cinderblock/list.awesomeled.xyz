@@ -1,0 +1,104 @@
+name: Eaton Bussmann BP/FB6-ATC Fuse Block
+creator:
+  name: Eaton
+  url: https://www.eaton.com
+vendors:
+  - name: Waytek
+    url: https://www.waytekwire.com
+    page: https://www.waytekwire.com/product/eaton-s-bussmann-series-bp-fb6-atc-splash-proof-atc
+notes: Splash-proof block for six ATC blade fuses with quarter-inch quick-connect tabs and a clear cover. Rated 15 A per circuit and 45 A in total.
+aliases:
+  - BP/FB6-ATC
+  - FB6-ATC
+circuits: 6
+datasheet:
+  url: https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/fuses/retail-product-profiles/bus-ele-pp-10527-fb-fuse-blocks.pdf
+electrical:
+  max_voltage: 32V
+  max_voltage_notes: The profile gives 32 V without saying AC or DC
+  max_current: 15A
+  max_total_current: 45A
+features:
+  cover: true
+fuse_type: ATO
+ip_rating: IPX4
+kind: block
+price:
+  - qty: 1
+    price: 35.78
+    sku: BP/FB6-ATC
+  - qty: 5
+    price: 31.98
+    sku: BP/FB6-ATC
+  - qty: 10
+    price: 29.79
+    sku: BP/FB6-ATC
+  - qty: 50
+    price: 28.18
+    sku: BP/FB6-ATC
+  - qty: 100
+    price: 26.87
+    sku: BP/FB6-ATC
+  - qty: 200
+    price: 25.56
+    sku: BP/FB6-ATC
+price_source:
+  retrieved: '2026-12-11'
+  vendor: Waytek
+  part: BP/FB6-ATC
+  url: https://www.waytekwire.com/product/eaton-s-bussmann-series-bp-fb6-atc-splash-proof-atc
+  notes: Waytek stock number 47051.
+sources:
+  circuits:
+    url: https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/fuses/retail-product-profiles/bus-ele-pp-10527-fb-fuse-blocks.pdf
+    retrieved: '2026-12-10'
+    notes: 'ATC, ATM and ATR fuse blocks profile no. 10527 (March 2016), Specifications, ATC fuse table: BP/FB6-ATC, Poles 6'
+  electrical.max_voltage:
+    url: https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/fuses/retail-product-profiles/bus-ele-pp-10527-fb-fuse-blocks.pdf
+    retrieved: '2026-12-10'
+    notes: "ATC fuse table, 'Max volts/amps per circuit': 32 V/15 A"
+  electrical.max_current:
+    url: https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/fuses/retail-product-profiles/bus-ele-pp-10527-fb-fuse-blocks.pdf
+    retrieved: '2026-12-10'
+    notes: "ATC fuse table, 'Max volts/amps per circuit': 32 V/15 A"
+  electrical.max_total_current:
+    url: https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/fuses/retail-product-profiles/bus-ele-pp-10527-fb-fuse-blocks.pdf
+    retrieved: '2026-12-10'
+    notes: "ATC fuse table, 'Max amps per block': 45 for BP/FB6-ATC"
+  fuse_type:
+    url: https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/fuses/retail-product-profiles/bus-ele-pp-10527-fb-fuse-blocks.pdf
+    retrieved: '2026-12-10'
+    notes: Listed in the 'ATC fuse' table
+  ip_rating:
+    url: https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/fuses/retail-product-profiles/bus-ele-pp-10527-fb-fuse-blocks.pdf
+    retrieved: '2026-12-10'
+    notes: "'The integral o-ring seal provides an IPX4 splash-proof rating'"
+  features.cover:
+    url: https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/fuses/retail-product-profiles/bus-ele-pp-10527-fb-fuse-blocks.pdf
+    retrieved: '2026-12-10'
+    notes: "'Clear, plastic cover for fast visual confirmation of fuse amp rating'"
+  wiring.termination:
+    url: https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/fuses/retail-product-profiles/bus-ele-pp-10527-fb-fuse-blocks.pdf
+    retrieved: '2026-12-10'
+    notes: 'ATC fuse table, Terminals: ''1/4" quick connect'''
+  wiring.smallest_gauge:
+    url: https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/fuses/retail-product-profiles/bus-ele-pp-10527-fb-fuse-blocks.pdf
+    retrieved: '2026-12-10'
+    notes: "ATC fuse table, 'Wire range per circuit': #12-16"
+  wiring.largest_gauge:
+    url: https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/fuses/retail-product-profiles/bus-ele-pp-10527-fb-fuse-blocks.pdf
+    retrieved: '2026-12-10'
+    notes: "ATC fuse table, 'Wire range per circuit': #12-16"
+  technical_notes:
+    url: https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/fuses/retail-product-profiles/bus-ele-pp-10527-fb-fuse-blocks.pdf
+    retrieved: '2026-12-10'
+    notes: Specifications tables and the wire size footnote
+technical_notes:
+  - 'Wire size depends on the length of the run: 16 AWG up to 10 ft, 14 AWG up to 20 ft, 12 AWG up to 25 ft.'
+  - Also made with 4, 8 and 10 poles (BP/FB4-ATC 30 A, BP/FB8-ATC 60 A, BP/FB10-ATC 90 A per block), and for ATM and ATR fuses.
+  - A plastic back plate isolates the block from the surface it is mounted on.
+wiring:
+  termination: quick-connect tabs
+  termination_notes: 1/4 in quick-connect tabs
+  smallest_gauge: 16
+  largest_gauge: 12
