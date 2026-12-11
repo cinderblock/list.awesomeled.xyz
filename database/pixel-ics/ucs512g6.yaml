@@ -1,0 +1,83 @@
+name: UCS512G6
+status: active
+creator: Lianxinke Microelectronics
+notes: 6-channel (R, G, B, W1, W2, W3) constant-current DMX512 decoder and driver with a differential A/B input, 65536-level output with grey-scale smoothing, a port refresh up to 32kHz and automatic addressing; the six-output member of the UCS512G series
+color:
+  channel_bits: 8
+  channel_bits_notes: One 8-bit DMX512 field per channel, output at 65536 levels (16-bit upscaling) with grey-scale smoothing
+  pwm_frequency: 32kHz
+  pwm_frequency_notes: 'Port refresh selectable by parameter: 250Hz, 4kHz, 8kHz or 32kHz'
+data:
+  clocked: false
+  channels: 6
+  bitrate: 750kHz
+  bitrate_notes: Self-adapting 200-750 kbps (standard DMX512 is 250 kbps)
+electrical:
+  output_voltage: 28V
+  supply_voltage: 5V
+  supply_voltage_notes: Built-in 5V regulator
+  max_current: 200mA
+  max_current_notes: Per channel, set by one external resistor and scaled in 64 steps per channel by software
+  current_programmable: true
+  current_range: 10-200mA
+other_links:
+  - https://cn.made-in-china.com/gongying/szucs1-RKPJcUBrhWVv.html
+  - https://cn.made-in-china.com/gongying/szucs1-sSwExJbAClky.html
+related:
+  - type: variant
+    ref: pixel-ics/ucs512g4
+    notes: Same UCS512G series; the G4 has four outputs (field modes 1-4), the G6 six (field modes 1-6)
+    source:
+      url: https://cn.made-in-china.com/gongying/szucs1-RKPJcUBrhWVv.html
+      retrieved: '2026-12-10'
+      notes: "'1/2/3/4/5/6字段模式（UCS512G6/G6H），1/2/3/4字段模式（UCS512G4/G4H）'; 'USC512G系列可设置参数' (one parameter list for the series)"
+sources:
+  status:
+    url: https://cn.made-in-china.com/gongying/szucs1-sSwExJbAClky.html
+    retrieved: '2026-12-10'
+    notes: "The maker's own listing (seller 深圳联芯科微电子有限公司) 'UCS512G6/UCS512G6H 灰度平滑': '是否有现货：是' (in stock: yes)"
+  creator:
+    url: https://cn.made-in-china.com/gongying/szucs1-RKPJcUBrhWVv.html
+    retrieved: '2026-12-10'
+    notes: "Listed by 深圳联芯科微电子有限公司 (Shenzhen Lianxinke Microelectronics, 生产制造 / manufacturer, 南山智园, the address on www.szucs.cn), 品牌 Ucs; the showroom blurb names 'UCS512G6低灰无抖6通道DMX512驱动IC' among its products"
+  color.channel_bits:
+    - url: https://cn.made-in-china.com/gongying/szucs1-RKPJcUBrhWVv.html
+      retrieved: '2026-12-10'
+      notes: "'UCS512G6是DMX512差分并联协议LED驱动芯片，可选择1/2/3/4//5/6字段高精度恒流输出，灰度65536级' (at most six DMX512 fields for the six channels). The second listing calls it '16位微变频频低灰无抖'."
+    - url: https://www.digidot.eu/web/content/111291
+      retrieved: '2026-12-10'
+      notes: "DiGidot Performance Guide v3.0.1-2: 'UCS512XX (16 bit upscaling) - UCS512C1, UCS512CN, UCS512D, UCS512H4, UCS512H5, UCS512G4, UCS512G6'"
+  color.pwm_frequency:
+    url: https://cn.made-in-china.com/gongying/szucs1-RKPJcUBrhWVv.html
+    retrieved: '2026-12-10'
+    notes: "'端口刷新频率：250HZ 4K 8K 32K'; '最高达32K端口刷新频率提高拍摄效果'"
+  data.channels:
+    url: https://cn.made-in-china.com/gongying/szucs1-RKPJcUBrhWVv.html
+    retrieved: '2026-12-10'
+    notes: "'R/G/B/W1/W2/W3 6位恒流輸出通道，±5%芯片间高精度电流差异值'; '芯片提供6个200毫安的高精度恒流输出通道'"
+  data.clocked:
+    url: https://cn.made-in-china.com/gongying/szucs1-RKPJcUBrhWVv.html
+    retrieved: '2026-12-10'
+    notes: "'控制方式：差分并联，最大支持4096个通道': asynchronous DMX512 on a differential pair, no clock"
+  data.bitrate:
+    url: https://cn.made-in-china.com/gongying/szucs1-RKPJcUBrhWVv.html
+    retrieved: '2026-12-10'
+    notes: "'对信号传输速率200K ~750kbps的DMX512信号可完全自适应解码'"
+  electrical.output_voltage:
+    url: https://cn.made-in-china.com/gongying/szucs1-RKPJcUBrhWVv.html
+    retrieved: '2026-12-10'
+    notes: "'内置5V稳压管，输出端口耐压 28V'"
+  electrical.supply_voltage:
+    url: https://cn.made-in-china.com/gongying/szucs1-RKPJcUBrhWVv.html
+    retrieved: '2026-12-10'
+    notes: "'内置5V稳压管，输出端口耐压 28V'"
+  electrical.max_current:
+    url: https://cn.made-in-china.com/gongying/szucs1-RKPJcUBrhWVv.html
+    retrieved: '2026-12-10'
+    notes: "'芯片提供6个200毫安的高精度恒流输出通道，可藉由1个外接电阻来设定电流的输出大小'; '外置输出恒流可调电阻，每通道电流范围10mA~200mA'; '电流档： 1-64级'; both listings' parameter tables say 输出电流 200mA"
+technical_notes:
+  - 'Addressing: up to 4096 channels. With automatic addressing switched on, no address programming is needed and a replaced fixture picks up its address by itself'
+  - 'Field modes 1 to 6: how many DMX512 fields the chip reads for its six outputs'
+  - 'Ten stored parameters: field mode, grey-scale smoothing mode, automatic addressing, power-on anti-interference, reverse-polarity port delay, power-on colour, behaviour after 1.5 s without signal, port refresh rate, current step (1-64) and a PWM ceiling (in 128 steps, for use with external amplifiers or constant-current drivers)'
+  - "Package: the maker's two listings disagree (规格 'Sop-16' on one, 'Esop16' on the UCS512G6/UCS512G6H one), so none is recorded"
+  - "No maker datasheet PDF was found; values are from the maker's own made-in-china.com listings"
