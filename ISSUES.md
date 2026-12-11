@@ -281,7 +281,8 @@ What belongs to other streams is under "Hand-offs from the database review".
       [corrections.md](plans/pixel-protocols/corrections.md), which the
       pixel-protocols thread applies.
   - [pass3-aggregators-distributors.md](plans/assets-research/pass3-aggregators-distributors.md):
-    ld1510 has no `status` though the maker lists it in mass production.
+    - **Fixed:** ld1510 is `active`: LDT's LED Driver IC page lists it as
+      "Mass Production".
     - **Fixed:** ws2808 lists SOT-23-8 beside SOP-8 and FSOP-8 (WorldSemi's
       Chinese V1.2, 2026-07-16), and its note now tells the two "V1.2" files
       apart (the szlcsc one is titled WS2808F, dated 2025-12-02).
