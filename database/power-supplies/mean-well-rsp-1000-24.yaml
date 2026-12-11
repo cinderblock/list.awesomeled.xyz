@@ -1,0 +1,226 @@
+name: Mean Well RSP-1000-24
+status: active
+creator:
+  name: Mean Well
+  url: https://www.meanwell.com
+  page: https://www.meanwell.com/webapp/product/search.aspx?prod=RSP-1000
+vendors:
+  - name: TRC Electronics
+    url: https://www.trcelectronics.com
+    page: https://www.trcelectronics.com/products/mean-well-rsp-1000-24
+  - name: Bravo Electro
+    url: https://www.bravoelectro.com
+    page: https://www.bravoelectro.com/rsp-1000-24.html
+notes: 960 W enclosed supply giving 24 V at 40 A from a 41 mm high (1U) case, with universal AC input, active power-factor correction and a speed-controlled fan. Up to four units can share current in parallel.
+cooling: fan
+cooling_notes: Built-in DC fan with fan speed control
+datasheet:
+  url: https://www.meanwell.com/upload/pdf/RSP-1000/RSP-1000-SPEC.PDF
+efficiency: 88
+efficiency_notes: Typical, at 230 V AC input, rated load and 25 °C
+environment:
+  min_temperature: -20
+  max_temperature: 60
+  full_load_temperature: 50
+  derating_notes: Full load up to 50 °C, then linear down to 60% at 60 °C. At 90 V AC the output is limited to 864 W (36 A); full power from 100 V AC.
+form: enclosed
+images:
+  - file: mean-well-rsp-1000-24.webp
+    source: https://www.meanwell.com/upload/pdf/RSP-1000/RSP-1000-SPEC.PDF
+    credit: Mean Well
+input:
+  voltage: 90-264V
+  voltage_notes: 90-264 V AC, or 127-370 V DC
+  selector_switch: false
+  current: 12A
+  current_notes: Typical, at 115 V AC; 6 A at 230 V AC
+  inrush_current: 40A
+  inrush_current_notes: Typical, at 230 V AC; 25 A at 115 V AC
+  pfc: true
+  connection: screw terminals
+ip_rating: false
+output:
+  voltage: 24V
+  current: 40A
+  power: 960W
+  voltage_adjust: 20-26.4V
+  ripple: 150mV
+  connection: screw terminals
+  connection_notes: Two M5 screw terminals, +V and -V
+physical:
+  length: 295mm
+  width: 127mm
+  height: 41mm
+  weight_g: 1950
+price:
+  - qty: 1
+    price: 298.21
+    sku: RSP-1000-24
+  - qty: 5
+    price: 284.12
+    sku: RSP-1000-24
+  - qty: 10
+    price: 271.55
+    sku: RSP-1000-24
+  - qty: 20
+    price: 263.7
+    sku: RSP-1000-24
+price_source:
+  retrieved: '2026-12-11'
+  vendor: TRC Electronics
+  part: RSP-1000-24
+  url: https://www.trcelectronics.com/products/mean-well-rsp-1000-24
+  notes: Import tariff included in the price shown
+protections:
+  - short-circuit
+  - overload
+  - over-voltage
+  - over-temperature
+safety:
+  standards:
+    - UL 62368-1
+    - CSA C22.2 No. 62368-1
+    - EN 62368-1
+    - GB 4943.1
+    - CNS 15598-1
+    - AS/NZS 62368.1
+    - IS 13252 (Part 1)
+    - EAC TP TC 004
+series: RSP-1000
+sources:
+  status:
+    - url: https://www.meanwell.com/productSeries.aspx
+      retrieved: '2026-12-11'
+      notes: Standard Product Series, 'RSP-750~3000 Series' (750W~3000W) lists RSP-1000 among its models
+    - url: https://www.meanwell.com/webapp/product/search.aspx?prod=RSP-1000
+      retrieved: '2026-12-11'
+      notes: RSP-1000 product page lists RSP-1000-24 among its models
+    - url: https://www.meanwell.com/EndOfLife.aspx
+      retrieved: '2026-12-11'
+      notes: Neither this 'End of Life' list nor the 'Discontinued Products' list (DiscontinuedProducts.aspx) names any RSP-1000 model
+  form:
+    url: https://www.meanwell.com/upload/pdf/RSP-1000/RSP-1000-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet RSP-1000-SPEC 2024-12-23, Description: 'RSP-1000 is a 1KW single output enclosed type AC/DC power supply with 1U low profile'"
+  series:
+    url: https://www.meanwell.com/productSeries.aspx
+    retrieved: '2026-12-11'
+    notes: "'RSP-750~3000 Series', model RSP-1000"
+  input.voltage:
+    url: https://www.meanwell.com/upload/pdf/RSP-1000/RSP-1000-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet RSP-1000-SPEC 2024-12-23, SPECIFICATION, INPUT, VOLTAGE RANGE: '90 ~ 264VAC 127 ~ 370VDC'"
+  input.selector_switch:
+    url: https://www.meanwell.com/upload/pdf/RSP-1000/RSP-1000-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet RSP-1000-SPEC 2024-12-23, Features: 'Universal AC input / Full range'"
+  input.current:
+    url: https://www.meanwell.com/upload/pdf/RSP-1000/RSP-1000-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet RSP-1000-SPEC 2024-12-23, SPECIFICATION, INPUT, AC CURRENT (Typ.): '12A/115VAC 6A/230VAC'"
+  input.inrush_current:
+    url: https://www.meanwell.com/upload/pdf/RSP-1000/RSP-1000-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet RSP-1000-SPEC 2024-12-23, SPECIFICATION, INPUT, INRUSH CURRENT (Typ.): '25A/115VAC 40A/230VAC'"
+  input.pfc:
+    - url: https://www.meanwell.com/upload/pdf/RSP-1000/RSP-1000-SPEC.PDF
+      retrieved: '2026-12-10'
+      notes: "Datasheet RSP-1000-SPEC 2024-12-23, Features: 'Built-in active PFC function'; SPECIFICATION, POWER FACTOR (Typ.): '0.95/230VAC 0.98/115VAC at full load'"
+    - url: https://www.meanwell.com/productSeries.aspx
+      retrieved: '2026-12-11'
+      notes: "RSP-750~3000 Series, Features: 'Programmable high power with active PFC function'"
+  input.connection:
+    url: https://www.meanwell.com/upload/pdf/RSP-1000/RSP-1000-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: 'Datasheet RSP-1000-SPEC 2024-12-23, AC Input Terminal Pin No. Assignment: 3-pin terminal block TB1, pin 1 AC/N, pin 2 AC/L, pin 3 FG'
+  output.voltage:
+    url: https://www.meanwell.com/upload/pdf/RSP-1000/RSP-1000-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet RSP-1000-SPEC 2024-12-23, SPECIFICATION, column RSP-1000-24, DC VOLTAGE: '24V'"
+  output.current:
+    url: https://www.meanwell.com/upload/pdf/RSP-1000/RSP-1000-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet RSP-1000-SPEC 2024-12-23, SPECIFICATION, column RSP-1000-24, RATED CURRENT: '40A'"
+  output.power:
+    url: https://www.meanwell.com/upload/pdf/RSP-1000/RSP-1000-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet RSP-1000-SPEC 2024-12-23, SPECIFICATION, column RSP-1000-24, RATED POWER: '960W'"
+  output.voltage_adjust:
+    url: https://www.meanwell.com/upload/pdf/RSP-1000/RSP-1000-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet RSP-1000-SPEC 2024-12-23, SPECIFICATION, column RSP-1000-24, VOLTAGE ADJ. RANGE: '20 ~ 26.4V'"
+  output.ripple:
+    url: https://www.meanwell.com/upload/pdf/RSP-1000/RSP-1000-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet RSP-1000-SPEC 2024-12-23, SPECIFICATION, column RSP-1000-24, RIPPLE & NOISE (max.): '150mVp-p', measured at 20 MHz bandwidth"
+  output.connection:
+    url: https://www.meanwell.com/upload/pdf/RSP-1000/RSP-1000-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet RSP-1000-SPEC 2024-12-23, Mechanical Specification (Case No. 952B): output terminals +V and -V marked '2-M5'; DC Output Terminal Pin No. Assignment: '+V, -V'"
+  efficiency:
+    url: https://www.meanwell.com/upload/pdf/RSP-1000/RSP-1000-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet RSP-1000-SPEC 2024-12-23, SPECIFICATION, column RSP-1000-24, EFFICIENCY (Typ.): '88%'; Note 1: measured at 230VAC input"
+  cooling:
+    url: https://www.meanwell.com/upload/pdf/RSP-1000/RSP-1000-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet RSP-1000-SPEC 2024-12-23, Features: 'Forced air cooling by built-in DC fan'; Description: 'Each model is cooled by the built-in fan with fan speed control'"
+  protections:
+    url: https://www.meanwell.com/upload/pdf/RSP-1000/RSP-1000-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet RSP-1000-SPEC 2024-12-23, Features: 'Protections: Short circuit / Overload / Over voltage / Over temperature'"
+  ip_rating:
+    url: https://www.meanwell.com/upload/pdf/RSP-1000/RSP-1000-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: Datasheet RSP-1000-SPEC 2024-12-23, gives no IP rating
+  environment.min_temperature:
+    url: https://www.meanwell.com/upload/pdf/RSP-1000/RSP-1000-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: 'Datasheet RSP-1000-SPEC 2024-12-23, SPECIFICATION, ENVIRONMENT, WORKING TEMP.: ''-20 ~ +60℃ (Refer to "Derating Curve")'''
+  environment.max_temperature:
+    url: https://www.meanwell.com/upload/pdf/RSP-1000/RSP-1000-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: 'Datasheet RSP-1000-SPEC 2024-12-23, SPECIFICATION, ENVIRONMENT, WORKING TEMP.: ''-20 ~ +60℃ (Refer to "Derating Curve")'''
+  environment.full_load_temperature:
+    url: https://www.meanwell.com/upload/pdf/RSP-1000/RSP-1000-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet RSP-1000-SPEC 2024-12-23, Derating Curve: flat at 100% to 50 °C, then down to 60% at 60 °C. Static Characteristics table, 24V column: 100~264VAC '960W 40A', 90VAC '864W 36A'"
+  physical.length:
+    url: https://www.meanwell.com/upload/pdf/RSP-1000/RSP-1000-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet RSP-1000-SPEC 2024-12-23, SPECIFICATION, OTHERS, DIMENSION: '295*127*41mm (L*W*H)'"
+  physical.width:
+    url: https://www.meanwell.com/upload/pdf/RSP-1000/RSP-1000-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet RSP-1000-SPEC 2024-12-23, SPECIFICATION, OTHERS, DIMENSION: '295*127*41mm (L*W*H)'"
+  physical.height:
+    url: https://www.meanwell.com/upload/pdf/RSP-1000/RSP-1000-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet RSP-1000-SPEC 2024-12-23, SPECIFICATION, OTHERS, DIMENSION: '295*127*41mm (L*W*H)'"
+  physical.weight_g:
+    url: https://www.meanwell.com/upload/pdf/RSP-1000/RSP-1000-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet RSP-1000-SPEC 2024-12-23, SPECIFICATION, OTHERS, PACKING: '1.95Kg; 6pcs/12.7Kg/1.15CUFT'"
+  safety.standards:
+    url: https://www.meanwell.com/upload/pdf/RSP-1000/RSP-1000-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet RSP-1000-SPEC 2024-12-23, SPECIFICATION, SAFETY STANDARDS: 'UL62368-1, CSA C22.2 No. 62368-1, TUV BS EN/EN62368-1, CCC GB4943.1, BSMI CNS15598-1, AS/NZS62368.1, IS13252(Part1)/IEC60950-1, EAC TP TC 004 approved'; the IS 13252 mark on page 1 is labelled '(except for 48V)'"
+  warranty_years:
+    - url: https://www.meanwell.com/upload/pdf/RSP-1000/RSP-1000-SPEC.PDF
+      retrieved: '2026-12-10'
+      notes: "Datasheet RSP-1000-SPEC 2024-12-23, Features: '5 years warranty'"
+    - url: https://www.meanwell.com/productSeries.aspx
+      retrieved: '2026-12-11'
+      notes: "RSP-750~3000 Series, Features: '5 years warranty'"
+  technical_notes:
+    url: https://www.meanwell.com/upload/pdf/RSP-1000/RSP-1000-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: Datasheet RSP-1000-SPEC 2024-12-23, SPECIFICATION (PROTECTION, FUNCTION and INPUT rows and the NOTE list), the Features list and the Static Characteristics table
+technical_notes:
+  - Overload protection at 105-125% of rated output power works by constant current limiting and recovers automatically.
+  - Over-voltage protection trips at 27.6-32.4 V and shuts the output down until re-powered. Over-temperature protection shuts the output down and recovers automatically once it cools.
+  - Output voltage can be programmed over 40-110% of nominal by an external voltage on the control connector.
+  - Up to four units can share current in parallel, for up to 4000 W (3+1).
+  - 'Also on the 12-pin control connector: remote on/off, remote sense (compensates up to 0.5 V of drop in the load wiring), a 5 V 0.5 A auxiliary output and a DC OK signal.'
+  - Leakage current below 2 mA at 240 V AC.
+warranty_years: 5

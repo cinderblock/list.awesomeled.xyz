@@ -1,0 +1,236 @@
+name: Mean Well HLG-320H-24A
+status: active
+creator:
+  name: Mean Well
+  url: https://www.meanwell.com
+  page: https://www.meanwell.com/webapp/product/search.aspx?prod=HLG-320H
+vendors:
+  - name: TRC Electronics
+    url: https://www.trcelectronics.com
+    page: https://www.trcelectronics.com/products/mean-well-hlg-320h-24a
+  - name: Bravo Electro
+    url: https://www.bravoelectro.com
+    page: https://www.bravoelectro.com/hlg-320h-24a.html
+notes: 320 W sealed LED driver with a 24 V, 13.34 A output that works in constant-voltage or constant-current mode, in a metal case for outdoor runs. The A type is IP65 and has potentiometers for output voltage and current limit.
+cooling: conduction
+cooling_notes: Fanless sealed metal case, rated by case temperature (up to 90 °C) in free air
+datasheet:
+  url: https://www.meanwell.com/upload/pdf/HLG-320H/HLG-320H-SPEC.PDF
+efficiency: 94
+efficiency_notes: Typical, at 230 V AC input and rated current; 94.5% at 277 V AC
+environment:
+  min_temperature: -40
+  max_temperature: 70
+  full_load_temperature: 60
+  derating_notes: 'At 230 V AC: full load up to 60 °C ambient, then linear down to 60% at 70 °C. At 110 V AC full load only up to 50 °C. The case (Tcase) has to stay at or below 90 °C. Below 100 V AC the load derates, to 80% at 90 V AC.'
+form: sealed
+images:
+  - file: mean-well-hlg-320h-24a.webp
+    source: https://www.meanwell.com/upload/pdf/HLG-320H/HLG-320H-SPEC.PDF
+    credit: Mean Well
+input:
+  voltage: 90-305V
+  voltage_notes: 90-305 V AC, or 127-431 V DC
+  selector_switch: false
+  current: 3.5A
+  current_notes: Typical, at 115 V AC; 1.65 A at 230 V AC, 1.45 A at 277 V AC
+  inrush_current: 70A
+  inrush_current_notes: Typical cold start at 230 V AC, 1010 µs wide at half the peak
+  pfc: true
+  connection: flying leads
+ip_rating: IP65
+output:
+  voltage: 24V
+  current: 13.34A
+  current_notes: Constant-current level adjustable over 6.67-13.34 A by potentiometer
+  power: 320.16W
+  voltage_adjust: 21-26V
+  ripple: 150mV
+  connection: flying leads
+  connection_notes: 300 mm SJOW 14AWG 2-core cable, red +V and black -V
+physical:
+  length: 252mm
+  width: 90mm
+  height: 43.8mm
+  weight_g: 1880
+price:
+  - qty: 1
+    price: 106.43
+    sku: HLG-320H-24A
+  - qty: 5
+    price: 101.37
+    sku: HLG-320H-24A
+  - qty: 10
+    price: 96.86
+    sku: HLG-320H-24A
+  - qty: 20
+    price: 94.06
+    sku: HLG-320H-24A
+price_source:
+  retrieved: '2026-12-11'
+  vendor: TRC Electronics
+  part: HLG-320H-24A
+  url: https://www.trcelectronics.com/products/mean-well-hlg-320h-24a
+  notes: Import tariff included in the price shown
+protections:
+  - short-circuit
+  - overload
+  - over-voltage
+  - over-temperature
+safety:
+  standards:
+    - UL 8750
+    - CSA C22.2 No. 250.0-08
+    - EN 61347-1
+    - EN 61347-2-13
+    - AS/NZS 61347-1
+    - AS/NZS 61347-2-13
+    - GB/T 19510.1
+    - GB/T 19510.213
+    - J61347-1
+    - J61347-2-13
+    - EAC TP TC 004
+    - KC 61347-1
+    - KC 61347-2-13
+    - IS 15885 (Part 2/Sec 13)
+  class: I
+series: HLG-320H
+sources:
+  status:
+    - url: https://www.meanwell.com/productSeries.aspx
+      retrieved: '2026-12-11'
+      notes: Standard Product Series, 'HLG Series' (40W~600W) lists HLG-320H among its C.V.+C.C. models
+    - url: https://www.meanwell.com/webapp/product/search.aspx?prod=HLG-320H
+      retrieved: '2026-12-11'
+      notes: HLG-320H product page lists HLG-320H-24 among its models (the page lists voltages, not type suffixes)
+    - url: https://www.meanwell.com/EndOfLife.aspx
+      retrieved: '2026-12-11'
+      notes: This 'End of Life' list names HLG-320H-C-D2, a model of the separate constant-current HLG-C series, and no HLG-320H model; the 'Discontinued Products' list (DiscontinuedProducts.aspx) names none either
+  form:
+    url: https://www.meanwell.com/upload/pdf/HLG-320H/HLG-320H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet HLG-320H-SPEC 2026-02-04, Features: 'Metal housing with class I design', 'IP67 / IP65 rating for indoor or outdoor installations'; MECHANICAL SPECIFICATION (Case No. 202A) shows a closed case with captive input and output cables"
+  series:
+    url: https://www.meanwell.com/productSeries.aspx
+    retrieved: '2026-12-11'
+    notes: "'HLG Series', model HLG-320H"
+  input.voltage:
+    url: https://www.meanwell.com/upload/pdf/HLG-320H/HLG-320H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet HLG-320H-SPEC 2026-02-04, SPECIFICATION, INPUT, VOLTAGE RANGE: '90 ~ 305VAC 127 ~ 431VDC'"
+  input.selector_switch:
+    url: https://www.meanwell.com/upload/pdf/HLG-320H/HLG-320H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet HLG-320H-SPEC 2026-02-04, SPECIFICATION, INPUT, VOLTAGE RANGE: one continuous range, '90 ~ 305VAC'"
+  input.current:
+    url: https://www.meanwell.com/upload/pdf/HLG-320H/HLG-320H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet HLG-320H-SPEC 2026-02-04, SPECIFICATION, INPUT, AC CURRENT (Typ.): '3.5A / 115VAC 1.65A / 230VAC 1.45A / 277VAC'"
+  input.inrush_current:
+    url: https://www.meanwell.com/upload/pdf/HLG-320H/HLG-320H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet HLG-320H-SPEC 2026-02-04, SPECIFICATION, INPUT, INRUSH CURRENT (Typ.): 'COLD START 70A(twidth=1010µs measured at 50% Ipeak) at 230VAC; Per NEMA 410'"
+  input.pfc:
+    url: https://www.meanwell.com/upload/pdf/HLG-320H/HLG-320H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet HLG-320H-SPEC 2026-02-04, Features: 'Built-in active PFC function'; SPECIFICATION, POWER FACTOR (Typ.): 'PF≧0.98/115VAC, PF≧0.95/230VAC, PF≧0.94/277VAC @ full load'"
+  input.connection:
+    url: https://www.meanwell.com/upload/pdf/HLG-320H/HLG-320H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet HLG-320H-SPEC 2026-02-04, MECHANICAL SPECIFICATION, A-Type: 300±20 mm input cable 'SJOW 17AWG&H05RN-F 1.0mm²*3C' with AC/L (Brown), AC/N (Blue), FG (Green/Yellow)"
+  output.voltage:
+    url: https://www.meanwell.com/upload/pdf/HLG-320H/HLG-320H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet HLG-320H-SPEC 2026-02-04, SPECIFICATION, column HLG-320H-24□ (the box stands for the type suffix), DC VOLTAGE: '24V'"
+  output.current:
+    url: https://www.meanwell.com/upload/pdf/HLG-320H/HLG-320H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet HLG-320H-SPEC 2026-02-04, SPECIFICATION, column HLG-320H-24□ (the box stands for the type suffix), RATED CURRENT: '13.34A'"
+  output.power:
+    url: https://www.meanwell.com/upload/pdf/HLG-320H/HLG-320H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet HLG-320H-SPEC 2026-02-04, SPECIFICATION, column HLG-320H-24□ (the box stands for the type suffix), RATED POWER: '320.16W'"
+  output.voltage_adjust:
+    url: https://www.meanwell.com/upload/pdf/HLG-320H/HLG-320H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet HLG-320H-SPEC 2026-02-04, SPECIFICATION, column HLG-320H-24□ (the box stands for the type suffix), VOLTAGE ADJ. RANGE: '21 ~ 26V' under 'Adjustable for A/C-Type only (via built-in potentiometer)'"
+  output.ripple:
+    url: https://www.meanwell.com/upload/pdf/HLG-320H/HLG-320H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet HLG-320H-SPEC 2026-02-04, SPECIFICATION, column HLG-320H-24□ (the box stands for the type suffix), RIPPLE & NOISE (max.): '150mVp-p', measured at 20 MHz bandwidth"
+  output.connection:
+    url: https://www.meanwell.com/upload/pdf/HLG-320H/HLG-320H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet HLG-320H-SPEC 2026-02-04, MECHANICAL SPECIFICATION, A-Type: 300±20 mm output cable 'SJOW 17AWG&05RN-F 1.0mm²*2C (SJOW 14AWG*2C for 12V~30V)', +V (Red), -V (Black)"
+  efficiency:
+    url: https://www.meanwell.com/upload/pdf/HLG-320H/HLG-320H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet HLG-320H-SPEC 2026-02-04, SPECIFICATION, column HLG-320H-24□ (the box stands for the type suffix), EFFICIENCY (Typ.) (230Vac): '94%'; Note 1: measured at 230VAC input"
+  cooling:
+    url: https://www.meanwell.com/upload/pdf/HLG-320H/HLG-320H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet HLG-320H-SPEC 2026-02-04, Description: 'with the fanless design, the entire series is able to operate for -40℃ ~ +90℃ case temperature under free air convection'; Features: 'Metal housing'"
+  protections:
+    url: https://www.meanwell.com/upload/pdf/HLG-320H/HLG-320H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: 'Datasheet HLG-320H-SPEC 2026-02-04, SPECIFICATION, PROTECTION rows: OVER CURRENT, SHORT CIRCUIT, OVER VOLTAGE, OVER TEMPERATURE'
+  ip_rating:
+    url: https://www.meanwell.com/upload/pdf/HLG-320H/HLG-320H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet HLG-320H-SPEC 2026-02-04, Model Encoding table: type A, IP Level 'IP65' (Blank, B and D are IP67; AB is IP65; C has none)"
+  environment.min_temperature:
+    url: https://www.meanwell.com/upload/pdf/HLG-320H/HLG-320H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet HLG-320H-SPEC 2026-02-04, OUTPUT LOAD vs TEMPERATURE: the ambient chart starts at -40 °C; SPECIFICATION, WORKING TEMP.: 'Tcase= -40 ~ +90℃'"
+  environment.max_temperature:
+    url: https://www.meanwell.com/upload/pdf/HLG-320H/HLG-320H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: 'Datasheet HLG-320H-SPEC 2026-02-04, OUTPUT LOAD vs TEMPERATURE: the ambient chart ends at 70 °C, at 60% load'
+  environment.full_load_temperature:
+    url: https://www.meanwell.com/upload/pdf/HLG-320H/HLG-320H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet HLG-320H-SPEC 2026-02-04, OUTPUT LOAD vs TEMPERATURE: '230VAC' line flat at 100% to 60 °C, '110VAC' line flat to 50 °C, both down to 60% at 70 °C; Tcase chart 100% to 90 °C. STATIC CHARACTERISTICS: 80% at 90 VAC, 100% from 100 VAC"
+  physical.length:
+    url: https://www.meanwell.com/upload/pdf/HLG-320H/HLG-320H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet HLG-320H-SPEC 2026-02-04, SPECIFICATION, OTHERS, DIMENSION: '252*90*43.8mm (L*W*H)'"
+  physical.width:
+    url: https://www.meanwell.com/upload/pdf/HLG-320H/HLG-320H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet HLG-320H-SPEC 2026-02-04, SPECIFICATION, OTHERS, DIMENSION: '252*90*43.8mm (L*W*H)'"
+  physical.height:
+    url: https://www.meanwell.com/upload/pdf/HLG-320H/HLG-320H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet HLG-320H-SPEC 2026-02-04, SPECIFICATION, OTHERS, DIMENSION: '252*90*43.8mm (L*W*H)'"
+  physical.weight_g:
+    url: https://www.meanwell.com/upload/pdf/HLG-320H/HLG-320H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet HLG-320H-SPEC 2026-02-04, SPECIFICATION, OTHERS, PACKING: '1.88Kg; 8pcs/16Kg/0.92CUFT'"
+  safety.standards:
+    url: https://www.meanwell.com/upload/pdf/HLG-320H/HLG-320H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: 'Datasheet HLG-320H-SPEC 2026-02-04, SPECIFICATION, SAFETY STANDARDS: ''UL8750(type"HL"), CSA C22.2 No. 250.0-08; BS EN/EN/AS/NZS 61347-1, BS EN/EN/AS/NZS 61347-2-13 independent; GB/T19510.1,GB/T19510.213; IP65 or IP67 (except for HLG-320H C-type); J61347-1, J61347-2-13 (except for C-type), EAC TP TC 004;KC61347-1,KC61347-2-13(except for AB,C-type), BIS IS 15885(Part2/Sec13) (NOTE 13) approved''. Note 13: BIS certification is for HLG-320H-A only, and units sourced from Taiwan do not carry the BIS logo'
+  safety.class:
+    url: https://www.meanwell.com/upload/pdf/HLG-320H/HLG-320H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet HLG-320H-SPEC 2026-02-04, Features: 'Metal housing with class I design'"
+  warranty_years:
+    - url: https://www.meanwell.com/upload/pdf/HLG-320H/HLG-320H-SPEC.PDF
+      retrieved: '2026-12-10'
+      notes: "Datasheet HLG-320H-SPEC 2026-02-04, Features: '7 years warranty'"
+    - url: https://www.meanwell.com/productSeries.aspx
+      retrieved: '2026-12-11'
+      notes: "HLG Series, Features: '7 years warranty'"
+  technical_notes:
+    url: https://www.meanwell.com/upload/pdf/HLG-320H/HLG-320H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: Datasheet HLG-320H-SPEC 2026-02-04, SPECIFICATION (OUTPUT, PROTECTION, INPUT rows and the NOTE list), Model Encoding table, DRIVING METHODS OF LED MODULE, MECHANICAL SPECIFICATION
+technical_notes:
+  - 'CV + CC LED driver: it holds 24 V until the load reaches the current limit, then holds the current and lets the voltage fall (constant-current region 12-24 V). The datasheet describes constant-voltage use (usually with a further DC/DC driver at the load) or direct constant-current drive of LEDs.'
+  - 'The A type has two potentiometers: output voltage 21-26 V, constant-current level 6.67-13.34 A.'
+  - 'Suffixes: none is IP67 with fixed voltage and current; A (this entry) is IP65 with the two potentiometers; B is IP67 with 3-in-1 dimming (1-10 V DC, 10 V PWM or resistance); AB is IP65 with a current potentiometer and dimming; C has a terminal block and no IP rating, by request; D is IP67 with timer dimming, by request.'
+  - 'Protection: over-current at 95-108% of rated current (constant current limiting, recovers automatically); short circuit (hiccup mode, recovers automatically); over-voltage at 27-33 V (shuts down and latches off until re-powered); over-temperature (shuts down and latches off until re-powered).'
+  - 'Input: 300 mm SJOW 17AWG / H05RN-F 1.0 mm² 3-core cable (brown L, blue N, green/yellow earth).'
+  - Mean Well allows 1 unit on a 16 A type B breaker, or 2 on a type C breaker, at 230 V AC. Leakage current below 0.75 mA at 277 V AC.
+  - To meet the EU ErP lighting rules it has to sit behind a switch rather than be permanently connected to the mains.
+warranty_years: 7

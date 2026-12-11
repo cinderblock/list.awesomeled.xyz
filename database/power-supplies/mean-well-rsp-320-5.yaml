@@ -1,0 +1,220 @@
+name: Mean Well RSP-320-5
+status: active
+creator:
+  name: Mean Well
+  url: https://www.meanwell.com
+  page: https://www.meanwell.com/webapp/product/search.aspx?prod=RSP-320
+vendors:
+  - name: TRC Electronics
+    url: https://www.trcelectronics.com
+    page: https://www.trcelectronics.com/products/mean-well-rsp-320-5
+  - name: Bravo Electro
+    url: https://www.bravoelectro.com
+    page: https://www.bravoelectro.com/rsp-320-5.html
+notes: 300 W enclosed supply giving 5 V at 60 A, with universal AC input, active power-factor correction and a speed-controlled fan in a 30 mm high case.
+cooling: fan
+cooling_notes: Built-in DC fan with fan speed control
+datasheet:
+  url: https://www.meanwell.com/upload/pdf/RSP-320/RSP-320-SPEC.PDF
+efficiency: 83
+efficiency_notes: Typical, at 230 V AC input, rated load and 25 °C
+environment:
+  min_temperature: -30
+  max_temperature: 70
+  full_load_temperature: 50
+  derating_notes: Full load up to 50 °C, then linear down to 50% at 70 °C. Below 100 V AC the load derates, to about 75% at 88 V AC.
+form: enclosed
+images:
+  - file: mean-well-rsp-320-5.webp
+    source: https://www.meanwell.com/upload/pdf/RSP-320/RSP-320-SPEC.PDF
+    credit: Mean Well
+input:
+  voltage: 88-264V
+  voltage_notes: 88-264 V AC, or 124-370 V DC
+  selector_switch: false
+  current: 4A
+  current_notes: Typical, at 115 V AC; 2 A at 230 V AC
+  inrush_current: 40A
+  inrush_current_notes: Typical, at 230 V AC; 20 A at 115 V AC
+  pfc: true
+  connection: screw terminals
+ip_rating: false
+output:
+  voltage: 5V
+  current: 60A
+  power: 300W
+  voltage_adjust: 4.5-5.5V
+  ripple: 150mV
+  connection: screw terminals
+  connection_notes: 9-pin terminal block shared with the AC input, with three -V and three +V terminals
+physical:
+  length: 215mm
+  width: 115mm
+  height: 30mm
+  weight_g: 900
+price:
+  - qty: 1
+    price: 59.02
+    sku: RSP-320-5
+  - qty: 5
+    price: 56.22
+    sku: RSP-320-5
+  - qty: 10
+    price: 53.75
+    sku: RSP-320-5
+  - qty: 20
+    price: 52.25
+    sku: RSP-320-5
+price_source:
+  retrieved: '2026-12-11'
+  vendor: TRC Electronics
+  part: RSP-320-5
+  url: https://www.trcelectronics.com/products/mean-well-rsp-320-5
+  notes: Import tariff included in the price shown
+protections:
+  - short-circuit
+  - overload
+  - over-voltage
+  - over-temperature
+safety:
+  standards:
+    - UL 62368-1
+    - EN 62368-1
+    - EAC TP TC 004
+    - GB 4943.1
+    - CNS 15598-1
+    - AS/NZS 60950.1
+    - IS 13252 (Part 1)
+series: RSP-320
+sources:
+  status:
+    - url: https://www.meanwell.com/productSeries.aspx
+      retrieved: '2026-12-11'
+      notes: Standard Product Series, 'RSP-75~500 Series' (75W~500W) lists RSP-320 among its models
+    - url: https://www.meanwell.com/webapp/product/search.aspx?prod=RSP-320
+      retrieved: '2026-12-11'
+      notes: RSP-320 product page lists RSP-320-5 among its models
+    - url: https://www.meanwell.com/EndOfLife.aspx
+      retrieved: '2026-12-11'
+      notes: Neither this 'End of Life' list nor the 'Discontinued Products' list (DiscontinuedProducts.aspx) names any RSP-320 model
+  form:
+    url: https://www.meanwell.com/upload/pdf/RSP-320/RSP-320-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet RSP-320-SPEC 2026-09-04, Description: 'RSP-320 is a 320W single output enclosed type AC/DC power supply'"
+  series:
+    url: https://www.meanwell.com/productSeries.aspx
+    retrieved: '2026-12-11'
+    notes: "'RSP-75~500 Series', model RSP-320"
+  input.voltage:
+    url: https://www.meanwell.com/upload/pdf/RSP-320/RSP-320-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet RSP-320-SPEC 2026-09-04, SPECIFICATION, INPUT, VOLTAGE RANGE: '88 ~ 264VAC 124 ~ 370VDC'"
+  input.selector_switch:
+    url: https://www.meanwell.com/upload/pdf/RSP-320/RSP-320-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet RSP-320-SPEC 2026-09-04, Features: 'Universal AC input / Full range'"
+  input.current:
+    url: https://www.meanwell.com/upload/pdf/RSP-320/RSP-320-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet RSP-320-SPEC 2026-09-04, SPECIFICATION, INPUT, AC CURRENT (Typ.), cell spanning the 5 V and higher columns: '4A/115VAC 2A/230VAC' (the 2.5 V to 4 V models: 2.7A/115VAC 1.5A/230VAC)"
+  input.inrush_current:
+    url: https://www.meanwell.com/upload/pdf/RSP-320/RSP-320-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet RSP-320-SPEC 2026-09-04, SPECIFICATION, INPUT, INRUSH CURRENT (Typ.): '20A/115VAC 40A/230VAC'"
+  input.pfc:
+    - url: https://www.meanwell.com/upload/pdf/RSP-320/RSP-320-SPEC.PDF
+      retrieved: '2026-12-10'
+      notes: "Datasheet RSP-320-SPEC 2026-09-04, Features: 'Built-in active PFC function'; SPECIFICATION, POWER FACTOR (Typ.): 'PF>0.95/230VAC PF>0.98/115VAC at full load'"
+    - url: https://www.meanwell.com/productSeries.aspx
+      retrieved: '2026-12-11'
+      notes: "RSP-75~500 Series, Features: 'Built-in active PFC function'"
+  input.connection:
+    url: https://www.meanwell.com/upload/pdf/RSP-320/RSP-320-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: 'Datasheet RSP-320-SPEC 2026-09-04, Mechanical Specification (Case No. 207A), Terminal Pin No. Assignment: pin 1 AC/L, pin 2 AC/N, pin 3 FG, on a 9-pin terminal block'
+  output.voltage:
+    url: https://www.meanwell.com/upload/pdf/RSP-320/RSP-320-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet RSP-320-SPEC 2026-09-04, SPECIFICATION, column RSP-320-5, DC VOLTAGE: '5V'"
+  output.current:
+    url: https://www.meanwell.com/upload/pdf/RSP-320/RSP-320-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet RSP-320-SPEC 2026-09-04, SPECIFICATION, column RSP-320-5, RATED CURRENT: '60A'"
+  output.power:
+    url: https://www.meanwell.com/upload/pdf/RSP-320/RSP-320-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet RSP-320-SPEC 2026-09-04, SPECIFICATION, column RSP-320-5, RATED POWER: '300W'"
+  output.voltage_adjust:
+    url: https://www.meanwell.com/upload/pdf/RSP-320/RSP-320-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet RSP-320-SPEC 2026-09-04, SPECIFICATION, column RSP-320-5, VOLTAGE ADJ. RANGE: '4.5 ~ 5.5V'"
+  output.ripple:
+    url: https://www.meanwell.com/upload/pdf/RSP-320/RSP-320-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet RSP-320-SPEC 2026-09-04, SPECIFICATION, column RSP-320-5, RIPPLE & NOISE (max.): '150mVp-p', measured at 20 MHz bandwidth"
+  output.connection:
+    url: https://www.meanwell.com/upload/pdf/RSP-320/RSP-320-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: 'Datasheet RSP-320-SPEC 2026-09-04, Mechanical Specification, Terminal Pin No. Assignment: pins 4~6 DC OUTPUT -V, pins 7~9 DC OUTPUT +V'
+  efficiency:
+    url: https://www.meanwell.com/upload/pdf/RSP-320/RSP-320-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet RSP-320-SPEC 2026-09-04, SPECIFICATION, column RSP-320-5, EFFICIENCY (Typ.): '83%'; Note 1: measured at 230VAC input"
+  cooling:
+    url: https://www.meanwell.com/upload/pdf/RSP-320/RSP-320-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet RSP-320-SPEC 2026-09-04, Features: 'Forced air cooling by built-in DC Fan with fan speed control function'"
+  protections:
+    url: https://www.meanwell.com/upload/pdf/RSP-320/RSP-320-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet RSP-320-SPEC 2026-09-04, Features: 'Protections: Short circuit / Overload / Over voltage / Over temperature'"
+  ip_rating:
+    url: https://www.meanwell.com/upload/pdf/RSP-320/RSP-320-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: Datasheet RSP-320-SPEC 2026-09-04, gives no IP rating
+  environment.min_temperature:
+    url: https://www.meanwell.com/upload/pdf/RSP-320/RSP-320-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: 'Datasheet RSP-320-SPEC 2026-09-04, SPECIFICATION, ENVIRONMENT, WORKING TEMP.: ''-30 ~ +70℃ (Refer to "Derating Curve")'''
+  environment.max_temperature:
+    url: https://www.meanwell.com/upload/pdf/RSP-320/RSP-320-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: 'Datasheet RSP-320-SPEC 2026-09-04, SPECIFICATION, ENVIRONMENT, WORKING TEMP.: ''-30 ~ +70℃ (Refer to "Derating Curve")'''
+  environment.full_load_temperature:
+    url: https://www.meanwell.com/upload/pdf/RSP-320/RSP-320-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: 'Datasheet RSP-320-SPEC 2026-09-04, Derating Curve: flat at 100% to 50 °C, then down to 50% at 70 °C. Static Characteristics: about 75% at 88 VAC, 100% from 100 VAC (read off the chart)'
+  physical.length:
+    url: https://www.meanwell.com/upload/pdf/RSP-320/RSP-320-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet RSP-320-SPEC 2026-09-04, SPECIFICATION, OTHERS, DIMENSION: '215*115*30mm (L*W*H)'"
+  physical.width:
+    url: https://www.meanwell.com/upload/pdf/RSP-320/RSP-320-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet RSP-320-SPEC 2026-09-04, SPECIFICATION, OTHERS, DIMENSION: '215*115*30mm (L*W*H)'"
+  physical.height:
+    url: https://www.meanwell.com/upload/pdf/RSP-320/RSP-320-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet RSP-320-SPEC 2026-09-04, SPECIFICATION, OTHERS, DIMENSION: '215*115*30mm (L*W*H)'"
+  physical.weight_g:
+    url: https://www.meanwell.com/upload/pdf/RSP-320/RSP-320-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet RSP-320-SPEC 2026-09-04, SPECIFICATION, OTHERS, PACKING: '0.9Kg; 15pcs/14.5Kg/0.67CUFT'"
+  safety.standards:
+    url: https://www.meanwell.com/upload/pdf/RSP-320/RSP-320-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet RSP-320-SPEC 2026-09-04, SPECIFICATION, SAFETY STANDARDS: 'UL62368-1,TUV BS EN/EN62368-1,EAC TP TC 004, CCC GB4943.1,BSMI CNS15598-1, AS/NZS 60950.1, IS13252(Part1)/IEC60950-1(except for 2.5V,48V),Dekra EN 61558-1/2-16,IEC 61558-1/2-16(for 12V or higher models) approved' (the EN/IEC 61558 approvals are left out: 12 V and higher models only)"
+  warranty_years:
+    url: https://www.meanwell.com/upload/pdf/RSP-320/RSP-320-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet RSP-320-SPEC 2026-09-04, Features: '3 years warranty'"
+  technical_notes:
+    url: https://www.meanwell.com/upload/pdf/RSP-320/RSP-320-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: Datasheet RSP-320-SPEC 2026-09-04, SPECIFICATION (PROTECTION, INPUT and ENVIRONMENT rows and the NOTE list) and the Features list
+technical_notes:
+  - Overload protection trips at 105-135% of rated output power, in hiccup mode, and recovers automatically.
+  - Over-voltage protection trips at 5.75-6.75 V and shuts the output down until re-powered. Over-temperature protection shuts the output down and recovers automatically once it cools.
+  - Mean Well strongly recommends keeping external output capacitance at or below 5000 µF on this model.
+  - Leakage current below 1 mA at 240 V AC. Rated for operation up to 5000 m altitude.
+warranty_years: 3

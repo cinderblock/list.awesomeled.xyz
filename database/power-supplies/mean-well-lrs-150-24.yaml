@@ -1,0 +1,216 @@
+name: Mean Well LRS-150-24
+status: active
+creator:
+  name: Mean Well
+  url: https://www.meanwell.com
+  page: https://www.meanwell.com/webapp/product/search.aspx?prod=LRS-150
+vendors:
+  - name: TRC Electronics
+    url: https://www.trcelectronics.com
+    page: https://www.trcelectronics.com/products/mean-well-lrs-150-24
+  - name: Bravo Electro
+    url: https://www.bravoelectro.com
+    page: https://www.bravoelectro.com/lrs-150-24.html
+notes: "156 W enclosed supply giving 24 V at 6.5 A, with a 115/230 V input selector switch and no fan. Part of Mean Well's LRS series, which has no power-factor correction, in a 30 mm high case."
+cooling: convection
+datasheet:
+  url: https://www.meanwell.com/upload/pdf/LRS-150/LRS-150-SPEC.PDF
+efficiency: 89
+efficiency_notes: Typical, at 230 V AC input, rated load and 25 °C
+environment:
+  min_temperature: -30
+  max_temperature: 70
+  full_load_temperature: 50
+  derating_notes: Full load up to 50 °C, then linear down to 50% at 70 °C. With 115 V AC input, 80% at -30 °C rising to full load at -25 °C. On the 115 V range the load derates below 100 V AC, to 80% at 85 V AC.
+form: enclosed
+images:
+  - file: mean-well-lrs-150-24.webp
+    source: https://www.meanwell.com/upload/pdf/LRS-150/LRS-150-SPEC.PDF
+    credit: Mean Well
+input:
+  voltage: 85-264V
+  voltage_notes: '85-132 V AC or 170-264 V AC, selected by switch; 240-370 V DC with the switch at 230 V'
+  selector_switch: true
+  current: 3A
+  current_notes: 'Typical, at 115 V AC; 1.7 A at 230 V AC'
+  inrush_current: 60A
+  inrush_current_notes: Typical, cold start at 230 V AC
+  pfc: false
+  connection: screw terminals
+ip_rating: false
+output:
+  voltage: 24V
+  current: 6.5A
+  power: 156W
+  voltage_adjust: 21.6-28.8V
+  ripple: 200mV
+  connection: screw terminals
+  connection_notes: 7-pin terminal block shared with the AC input, with two -V and two +V terminals
+physical:
+  length: 159mm
+  width: 97mm
+  height: 30mm
+  weight_g: 420
+price:
+  - qty: 1
+    price: 20.39
+    sku: LRS-150-24
+  - qty: 5
+    price: 19.41
+    sku: LRS-150-24
+  - qty: 10
+    price: 18.54
+    sku: LRS-150-24
+  - qty: 20
+    price: 18
+    sku: LRS-150-24
+price_source:
+  retrieved: '2026-12-11'
+  vendor: TRC Electronics
+  part: LRS-150-24
+  url: https://www.trcelectronics.com/products/mean-well-lrs-150-24
+  notes: Import tariff included in the price shown
+protections:
+  - short-circuit
+  - overload
+  - over-voltage
+  - over-temperature
+safety:
+  standards:
+    - UL 62368-1
+    - EN 62368-1
+    - EN 60335-1
+    - EN 61558-1
+    - EN 61558-2-16
+    - GB 4943.1
+    - CNS 15598-1
+    - EAC TP TC 004
+    - IS 13252 (Part 1)
+    - AS/NZS 62368.1
+series: LRS-150
+sources:
+  status:
+    - url: https://www.meanwell.com/productSeries.aspx
+      retrieved: '2026-12-11'
+      notes: "Standard Product Series, 'AC/DC > Enclosed Type', 'LRS Series' lists LRS-150 among its models"
+    - url: https://www.meanwell.com/webapp/product/search.aspx?prod=LRS-150
+      retrieved: '2026-12-11'
+      notes: LRS-150 product page lists LRS-150-24 among its models
+  form:
+    url: https://www.meanwell.com/productSeries.aspx
+    retrieved: '2026-12-11'
+    notes: "LRS Series is listed under 'AC/DC > Enclosed Type'"
+  series:
+    url: https://www.meanwell.com/productSeries.aspx
+    retrieved: '2026-12-11'
+    notes: "'LRS Series', model LRS-150"
+  input.voltage:
+    url: https://www.meanwell.com/upload/pdf/LRS-150/LRS-150-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet LRS-150-SPEC 2025-04-07, SPECIFICATION, INPUT, VOLTAGE RANGE: '85 ~ 132VAC / 170 ~ 264VAC by switch 240 ~ 370VDC(switch on 230VAC)'"
+  input.selector_switch:
+    url: https://www.meanwell.com/upload/pdf/LRS-150/LRS-150-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet LRS-150-SPEC 2025-04-07, Features: 'AC input range selectable by switch'"
+  input.current:
+    url: https://www.meanwell.com/upload/pdf/LRS-150/LRS-150-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet LRS-150-SPEC 2025-04-07, SPECIFICATION, INPUT, AC CURRENT (Typ.): '3A/115VAC 1.7A/230VAC'"
+  input.inrush_current:
+    url: https://www.meanwell.com/upload/pdf/LRS-150/LRS-150-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet LRS-150-SPEC 2025-04-07, SPECIFICATION, INPUT, INRUSH CURRENT (Typ.): 'COLD STAR 60A/230VAC'"
+  input.pfc:
+    - url: https://www.meanwell.com/productSeries.aspx
+      retrieved: '2026-12-11'
+      notes: "LRS Series, Features: 'Non-PFC, most economical models'"
+  input.connection:
+    url: https://www.meanwell.com/upload/pdf/LRS-150/LRS-150-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: 'Datasheet LRS-150-SPEC 2025-04-07, Mechanical Specification (Case No. 241A), Terminal Pin No. Assignment: pin 1 AC/L, pin 2 AC/N, pin 3 FG, on a 7-pin terminal block'
+  output.voltage:
+    url: https://www.meanwell.com/upload/pdf/LRS-150/LRS-150-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet LRS-150-SPEC 2025-04-07, SPECIFICATION, column LRS-150-24, DC VOLTAGE: '24V'"
+  output.current:
+    url: https://www.meanwell.com/upload/pdf/LRS-150/LRS-150-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet LRS-150-SPEC 2025-04-07, SPECIFICATION, column LRS-150-24, RATED CURRENT: '6.5A'"
+  output.power:
+    url: https://www.meanwell.com/upload/pdf/LRS-150/LRS-150-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet LRS-150-SPEC 2025-04-07, SPECIFICATION, column LRS-150-24, RATED POWER: '156W'"
+  output.voltage_adjust:
+    url: https://www.meanwell.com/upload/pdf/LRS-150/LRS-150-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet LRS-150-SPEC 2025-04-07, SPECIFICATION, column LRS-150-24, VOLTAGE ADJ. RANGE: '21.6 ~ 28.8V'"
+  output.ripple:
+    url: https://www.meanwell.com/upload/pdf/LRS-150/LRS-150-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet LRS-150-SPEC 2025-04-07, SPECIFICATION, column LRS-150-24, RIPPLE & NOISE (max.): '200mVp-p', measured at 20 MHz bandwidth (Note 2)"
+  output.connection:
+    url: https://www.meanwell.com/upload/pdf/LRS-150/LRS-150-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: 'Datasheet LRS-150-SPEC 2025-04-07, Mechanical Specification, Terminal Pin No. Assignment: pins 4,5 DC OUTPUT -V, pins 6,7 DC OUTPUT +V'
+  efficiency:
+    url: https://www.meanwell.com/upload/pdf/LRS-150/LRS-150-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet LRS-150-SPEC 2025-04-07, SPECIFICATION, column LRS-150-24, EFFICIENCY (Typ.): '89%'; Note 1: measured at 230VAC input, rated load and 25°C"
+  cooling:
+    url: https://www.meanwell.com/upload/pdf/LRS-150/LRS-150-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet LRS-150-SPEC 2025-04-07, Features: 'Cooling by free air convection'"
+  protections:
+    url: https://www.meanwell.com/upload/pdf/LRS-150/LRS-150-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet LRS-150-SPEC 2025-04-07, Features: 'Protections: Short circuit / Overload / Over voltage / Over temperature'"
+  ip_rating:
+    url: https://www.meanwell.com/upload/pdf/LRS-150/LRS-150-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: Datasheet LRS-150-SPEC 2025-04-07 gives no IP rating
+  environment.min_temperature:
+    url: https://www.meanwell.com/upload/pdf/LRS-150/LRS-150-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: 'Datasheet LRS-150-SPEC 2025-04-07, SPECIFICATION, ENVIRONMENT, WORKING TEMP.: ''-30 ~ +70°C (Refer to "Derating Curve")'''
+  environment.max_temperature:
+    url: https://www.meanwell.com/upload/pdf/LRS-150/LRS-150-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: 'Datasheet LRS-150-SPEC 2025-04-07, SPECIFICATION, ENVIRONMENT, WORKING TEMP.: ''-30 ~ +70°C (Refer to "Derating Curve")'''
+  environment.full_load_temperature:
+    url: https://www.meanwell.com/upload/pdf/LRS-150/LRS-150-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet LRS-150-SPEC 2025-04-07, Derating Curve: flat at 100% to 50 °C then down to 50% at 70 °C; '115VAC Input only' 80% at -30 °C to 100% at -25 °C. Static Characteristics: '85 ~ 132VAC' line 80% at 85 VAC, 100% from 100 VAC; '170 ~ 264VAC' line flat at 100%"
+  physical.length:
+    url: https://www.meanwell.com/upload/pdf/LRS-150/LRS-150-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet LRS-150-SPEC 2025-04-07, SPECIFICATION, OTHERS, DIMENSION: '159*97*30mm (L*W*H)'"
+  physical.width:
+    url: https://www.meanwell.com/upload/pdf/LRS-150/LRS-150-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet LRS-150-SPEC 2025-04-07, SPECIFICATION, OTHERS, DIMENSION: '159*97*30mm (L*W*H)'"
+  physical.height:
+    url: https://www.meanwell.com/upload/pdf/LRS-150/LRS-150-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet LRS-150-SPEC 2025-04-07, SPECIFICATION, OTHERS, DIMENSION: '159*97*30mm (L*W*H)'"
+  physical.weight_g:
+    url: https://www.meanwell.com/upload/pdf/LRS-150/LRS-150-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet LRS-150-SPEC 2025-04-07, SPECIFICATION, OTHERS, PACKING: '0.42Kg ; 30pcs/13.8Kg/0.80CUFT'"
+  safety.standards:
+    url: https://www.meanwell.com/upload/pdf/LRS-150/LRS-150-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet LRS-150-SPEC 2025-04-07, SPECIFICATION, SAFETY STANDARDS: 'UL62368-1, TUV BS EN/EN62368-1, BS EN/EN60335-1, BS EN/EN61558-1/-2-16, GB 4943.1, BSMI CNS15598-1, EAC TP TC 004, KC K60950-1(for LRS-150-12 only), BIS IS13252(Part1): 2010/IEC 60950-1: 2005(NOTE 9), AS/NZS 62368.1(by CB) approved'"
+  warranty_years:
+    url: https://www.meanwell.com/upload/pdf/LRS-150/LRS-150-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet LRS-150-SPEC 2025-04-07, Features: '3 years warranty'"
+  technical_notes:
+    url: https://www.meanwell.com/upload/pdf/LRS-150/LRS-150-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: 'Datasheet LRS-150-SPEC 2025-04-07, SPECIFICATION: PROTECTION and LEAKAGE CURRENT rows, the NOTE list, and the Features list'
+technical_notes:
+  - 'Overload protection trips at 110-140% of rated output power: hiccup mode, recovers automatically once the fault is removed.'
+  - 'Over-voltage protection trips at 28.8-33.6 V and shuts the output down; cycle the power to recover.'
+  - 'Over-temperature protection shuts the output down; cycle the power to recover.'
+  - Leakage current below 0.75 mA at 240 V AC. No-load power consumption below 0.5 W.
+warranty_years: 3

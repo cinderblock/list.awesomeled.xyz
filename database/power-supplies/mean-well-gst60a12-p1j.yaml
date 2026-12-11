@@ -1,0 +1,232 @@
+name: Mean Well GST60A12-P1J
+status: active
+creator:
+  name: Mean Well
+  url: https://www.meanwell.com
+  page: https://www.meanwell.com/webapp/product/search.aspx?prod=GST60A
+vendors:
+  - name: TRC Electronics
+    url: https://www.trcelectronics.com
+    page: https://www.trcelectronics.com/products/mean-well-gst60a12-p1j
+  - name: Bravo Electro
+    url: https://www.bravoelectro.com
+    page: https://www.bravoelectro.com/gst60a12-p1j.html
+notes: 60 W desktop adapter giving 12 V at 5 A through a 2.1 × 5.5 mm barrel plug, with a three-pole IEC C14 mains inlet. Efficiency Level VI, with an output that passes as a limited power source (LPS).
+aliases:
+  - GST60A12
+cooling: convection
+cooling_notes: Fanless, in a fully enclosed plastic case
+datasheet:
+  url: https://www.meanwell.com/upload/pdf/GST60A/GST60A-SPEC.PDF
+efficiency: 89.5
+efficiency_notes: Typical, at 230 V AC input, rated load and 25 °C
+environment:
+  min_temperature: -30
+  max_temperature: 70
+  full_load_temperature: 50
+  derating_notes: Full load up to 50 °C, then linear down to 50% at 70 °C. Below 100 V AC the load derates, to 90% at 90 V AC.
+form: desktop
+images:
+  - file: mean-well-gst60a12-p1j.webp
+    source: https://www.meanwell.com/upload/pdf/GST60A/GST60A-SPEC.PDF
+    credit: Mean Well
+input:
+  voltage: 90-264V
+  voltage_notes: 90-264 V AC
+  selector_switch: false
+  current: 1.4A
+  current_notes: Typical, at 115 V AC; 1 A at 230 V AC
+  inrush_current: 65A
+  inrush_current_notes: Maximum, cold start at 230 V AC; 35 A at 115 V AC
+  connection: IEC C14 inlet
+ip_rating: false
+output:
+  voltage: 12V
+  current: 5A
+  power: 60W
+  ripple: 120mV
+  connection: barrel plug
+  connection_notes: 'P1J plug: 2.1 × 5.5 × 11 mm, centre positive, tuning-fork contact, on a 1 m UL1185 16AWG cable'
+physical:
+  length: 125mm
+  width: 50mm
+  height: 31.5mm
+  weight_g: 305
+price:
+  - qty: 1
+    price: 24.86
+    sku: GST60A12-P1J
+  - qty: 5
+    price: 23.7
+    sku: GST60A12-P1J
+  - qty: 10
+    price: 22.55
+    sku: GST60A12-P1J
+  - qty: 20
+    price: 21.91
+    sku: GST60A12-P1J
+price_source:
+  retrieved: '2026-12-11'
+  vendor: TRC Electronics
+  part: GST60A12-P1J
+  url: https://www.trcelectronics.com/products/mean-well-gst60a12-p1j
+  notes: Import tariff included in the price shown
+protections:
+  - short-circuit
+  - overload
+  - over-voltage
+  - over-temperature
+safety:
+  standards:
+    - UL 62368-1
+    - CSA C22.2 No. 62368-1
+    - EN 62368-1
+    - CNS 15598-1
+    - GB 4943.1
+    - J62368-1
+    - AS/NZS 62368.1
+    - IS 13252
+    - K60950-1
+    - EAC TP TC 004
+  class: I
+  output_class_2: true
+series: GST60A
+sources:
+  status:
+    - url: https://www.meanwell.com/productSeries.aspx
+      retrieved: '2026-12-11'
+      notes: Standard Product Series, 'GST Series' adaptors list GST60A among the Class I models
+    - url: https://www.meanwell.com/webapp/product/search.aspx?prod=GST60A
+      retrieved: '2026-12-11'
+      notes: GST60A product page lists GST60A12-P1J among its models
+    - url: https://www.meanwell.com/EndOfLife.aspx
+      retrieved: '2026-12-11'
+      notes: Neither this 'End of Life' list nor the 'Discontinued Products' list (DiscontinuedProducts.aspx) names any GST60A model
+  form:
+    url: https://www.meanwell.com/upload/pdf/GST60A/GST60A-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet GST60A-SPEC 2026-04-03, Description: 'GST60A is a highly reliable, 60W desktop style single-output green adaptor series'"
+  series:
+    url: https://www.meanwell.com/productSeries.aspx
+    retrieved: '2026-12-11'
+    notes: "'GST Series', Class I model GST60A"
+  aliases:
+    url: https://www.meanwell.com/upload/pdf/GST60A/GST60A-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet GST60A-SPEC 2026-04-03, SPECIFICATION, column GST60A12-P1J, SAFETY MODEL NO.: 'GST60A12'"
+  input.voltage:
+    url: https://www.meanwell.com/upload/pdf/GST60A/GST60A-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet GST60A-SPEC 2026-04-03, SPECIFICATION, INPUT, VOLTAGE RANGE: '90 ~ 264VAC'"
+  input.selector_switch:
+    url: https://www.meanwell.com/upload/pdf/GST60A/GST60A-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet GST60A-SPEC 2026-04-03, Features: 'Universal AC input / Full range'"
+  input.current:
+    url: https://www.meanwell.com/upload/pdf/GST60A/GST60A-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet GST60A-SPEC 2026-04-03, SPECIFICATION, INPUT, AC CURRENT (Typ.): '1.4A / 115VAC 1A / 230VAC'"
+  input.inrush_current:
+    url: https://www.meanwell.com/upload/pdf/GST60A/GST60A-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet GST60A-SPEC 2026-04-03, SPECIFICATION, INPUT, INRUSH CURRENT (max.): 'Cold start 35A / 115AC 65A / 230VAC'"
+  input.connection:
+    url: https://www.meanwell.com/upload/pdf/GST60A/GST60A-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet GST60A-SPEC 2026-04-03, Features: '3 pole AC inlet IEC320-C14, Class I power unit'; Mechanical Specification (Case No. GS60A): 'AC Inlet IEC320-C14'"
+  output.voltage:
+    url: https://www.meanwell.com/upload/pdf/GST60A/GST60A-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet GST60A-SPEC 2026-04-03, SPECIFICATION, column GST60A12-P1J, DC VOLTAGE: '12V'"
+  output.current:
+    url: https://www.meanwell.com/upload/pdf/GST60A/GST60A-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet GST60A-SPEC 2026-04-03, SPECIFICATION, column GST60A12-P1J, RATED CURRENT: '5A'"
+  output.power:
+    url: https://www.meanwell.com/upload/pdf/GST60A/GST60A-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet GST60A-SPEC 2026-04-03, SPECIFICATION, column GST60A12-P1J, RATED POWER (max.): '60W'"
+  output.ripple:
+    url: https://www.meanwell.com/upload/pdf/GST60A/GST60A-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet GST60A-SPEC 2026-04-03, SPECIFICATION, column GST60A12-P1J, RIPPLE & NOISE (max.): '120mVp-p', measured at 20 MHz bandwidth"
+  output.connection:
+    url: https://www.meanwell.com/upload/pdf/GST60A/GST60A-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet GST60A-SPEC 2026-04-03, Model Encoding: 'P1J: Standard model, 2.1φx5.5φx11mm, C+, tuning fork type'; DC output plug, Pin Assignment: outside -, inside +; Mechanical Specification: output cable 'UL1185 16AWG 1000±50mm for 12 ~ 15V'"
+  efficiency:
+    url: https://www.meanwell.com/upload/pdf/GST60A/GST60A-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet GST60A-SPEC 2026-04-03, SPECIFICATION, column GST60A12-P1J, EFFICIENCY (Typ.): '89.5%'; Note 1: measured at 230VAC input"
+  cooling:
+    - url: https://www.meanwell.com/productSeries.aspx
+      retrieved: '2026-12-11'
+      notes: "GST Series, Features: 'Fanless design with -30~+70℃ working temperature'"
+    - url: https://www.meanwell.com/upload/pdf/GST60A/GST60A-SPEC.PDF
+      retrieved: '2026-12-10'
+      notes: "Datasheet GST60A-SPEC 2026-04-03, Features: 'Fully enclosed plastic case'"
+  protections:
+    url: https://www.meanwell.com/upload/pdf/GST60A/GST60A-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet GST60A-SPEC 2026-04-03, Features: 'Protections: Short circuit / Overload / Over voltage / Over temperature'"
+  ip_rating:
+    url: https://www.meanwell.com/upload/pdf/GST60A/GST60A-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: Datasheet GST60A-SPEC 2026-04-03, gives no IP rating
+  environment.min_temperature:
+    url: https://www.meanwell.com/upload/pdf/GST60A/GST60A-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: 'Datasheet GST60A-SPEC 2026-04-03, SPECIFICATION, ENVIRONMENT, WORKING TEMP.: ''-30 ~ +70℃ (Refer to "Derating Curve")'''
+  environment.max_temperature:
+    url: https://www.meanwell.com/upload/pdf/GST60A/GST60A-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: 'Datasheet GST60A-SPEC 2026-04-03, SPECIFICATION, ENVIRONMENT, WORKING TEMP.: ''-30 ~ +70℃ (Refer to "Derating Curve")'''
+  environment.full_load_temperature:
+    url: https://www.meanwell.com/upload/pdf/GST60A/GST60A-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: 'Datasheet GST60A-SPEC 2026-04-03, Derating Curve: flat at 100% to 50 °C, then down to 50% at 70 °C. Static Characteristics: 90% at 90 VAC, 100% from 100 VAC'
+  physical.length:
+    url: https://www.meanwell.com/upload/pdf/GST60A/GST60A-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet GST60A-SPEC 2026-04-03, SPECIFICATION, OTHERS, DIMENSION: '125*50*31.5mm (L*W*H)'"
+  physical.width:
+    url: https://www.meanwell.com/upload/pdf/GST60A/GST60A-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet GST60A-SPEC 2026-04-03, SPECIFICATION, OTHERS, DIMENSION: '125*50*31.5mm (L*W*H)'"
+  physical.height:
+    url: https://www.meanwell.com/upload/pdf/GST60A/GST60A-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet GST60A-SPEC 2026-04-03, SPECIFICATION, OTHERS, DIMENSION: '125*50*31.5mm (L*W*H)'"
+  physical.weight_g:
+    url: https://www.meanwell.com/upload/pdf/GST60A/GST60A-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet GST60A-SPEC 2026-04-03, SPECIFICATION, OTHERS, PACKING: '0.305Kg; 40pcs/13.02Kg/1.04CUFT'"
+  safety.standards:
+    url: https://www.meanwell.com/upload/pdf/GST60A/GST60A-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet GST60A-SPEC 2026-04-03, SPECIFICATION, SAFETY STANDARDS (Note. 8): 'UL62368-1, CSA C22.2 No.62368-1, TUV BS EN/EN62368-1, BSMI CNS 15598-1 , CCC GB4943.1, PSE J62368-1, AS/NZS 62368.1, BIS IS13252, KC K60950-1, EAC TP TC 004 approved'"
+  safety.class:
+    url: https://www.meanwell.com/upload/pdf/GST60A/GST60A-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet GST60A-SPEC 2026-04-03, Features: '3 pole AC inlet IEC320-C14, Class I power unit'; Description: 'This product is a class I power unit (with FG)'"
+  safety.output_class_2:
+    url: https://www.meanwell.com/upload/pdf/GST60A/GST60A-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet GST60A-SPEC 2026-04-03, Features: 'Pass LPS'"
+  warranty_years:
+    - url: https://www.meanwell.com/upload/pdf/GST60A/GST60A-SPEC.PDF
+      retrieved: '2026-12-10'
+      notes: "Datasheet GST60A-SPEC 2026-04-03, Features: '3 years warranty'"
+    - url: https://www.meanwell.com/productSeries.aspx
+      retrieved: '2026-12-11'
+      notes: "GST Series, Features: '3 years warranty'"
+  technical_notes:
+    url: https://www.meanwell.com/upload/pdf/GST60A/GST60A-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: Datasheet GST60A-SPEC 2026-04-03, SPECIFICATION (PROTECTION and INPUT rows), the Features list, Model Encoding and the DC output plug section
+technical_notes:
+  - Overload protection trips at 105-150% of rated output power, in hiccup mode, and recovers automatically. Over-voltage protection trips at 12.6-16.2 V and over-temperature protection on overheating; both shut the output down until re-powered.
+  - No-load power consumption below 0.075 W. Leakage current up to 0.75 mA at 240 V AC.
+  - The DC output negative is not connected to the mains earth pin.
+  - P1J is the standard plug; other DC plugs are available on request, and Mean Well sells a DC plug adapter kit separately.
+warranty_years: 3

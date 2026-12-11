@@ -1,0 +1,239 @@
+name: Mean Well HLG-600H-24A
+status: active
+creator:
+  name: Mean Well
+  url: https://www.meanwell.com
+  page: https://www.meanwell.com/webapp/product/search.aspx?prod=HLG-600H
+vendors:
+  - name: TRC Electronics
+    url: https://www.trcelectronics.com
+    page: https://www.trcelectronics.com/products/mean-well-hlg-600h-24a
+  - name: Bravo Electro
+    url: https://www.bravoelectro.com
+    page: https://www.bravoelectro.com/hlg-600h-24a.html
+notes: 600 W sealed LED driver with a 24 V, 25 A output that works in constant-voltage or constant-current mode, in a metal case for outdoor runs. The A type is IP65 and has potentiometers for output voltage and current limit, plus a remote on/off input and a 5 V standby output.
+cooling: conduction
+cooling_notes: Fanless sealed metal case, rated by case temperature (up to 90 °C) in free air
+datasheet:
+  url: https://www.meanwell.com/upload/pdf/HLG-600H/HLG-600H-SPEC.PDF
+efficiency: 95
+efficiency_notes: Typical, at 230 V AC input and rated current; 95% at 277 V AC
+environment:
+  min_temperature: -40
+  max_temperature: 70
+  full_load_temperature: 55
+  derating_notes: Full load up to 55 °C ambient, then linear down to 60% at 70 °C; the case (Tcase) has to stay at or below 90 °C. Below 115 V AC the load derates, to 80% at 90 V AC.
+form: sealed
+images:
+  - file: mean-well-hlg-600h-24a.webp
+    source: https://www.meanwell.com/upload/pdf/HLG-600H/HLG-600H-SPEC.PDF
+    credit: Mean Well
+input:
+  voltage: 90-305V
+  voltage_notes: 90-305 V AC, or 127-431 V DC
+  selector_switch: false
+  current: 7A
+  current_notes: Typical, at 115 V AC; 3.3 A at 230 V AC, 2.9 A at 277 V AC
+  inrush_current: 70A
+  inrush_current_notes: Typical cold start at 230 V AC, 1000 µs wide at half the peak
+  pfc: true
+  connection: flying leads
+ip_rating: IP65
+output:
+  voltage: 24V
+  current: 25A
+  current_notes: Constant-current level adjustable over 12.5-25 A by potentiometer
+  power: 600W
+  voltage_adjust: 20.4-25.2V
+  ripple: 150mV
+  connection: flying leads
+  connection_notes: Two 300 mm SJTW 14AWG 2-core output cables, each with red +V and black -V; a third, 22AWG 3-core cable carries remote on/off and the 5 V standby output
+physical:
+  length: 280mm
+  width: 144mm
+  height: 48.5mm
+  weight_g: 3900
+price:
+  - qty: 1
+    price: 226.72
+    sku: HLG-600H-24A
+  - qty: 5
+    price: 215.97
+    sku: HLG-600H-24A
+  - qty: 10
+    price: 206.4
+    sku: HLG-600H-24A
+  - qty: 20
+    price: 200.49
+    sku: HLG-600H-24A
+price_source:
+  retrieved: '2026-12-11'
+  vendor: TRC Electronics
+  part: HLG-600H-24A
+  url: https://www.trcelectronics.com/products/mean-well-hlg-600h-24a
+  notes: Import tariff included in the price shown
+protections:
+  - short-circuit
+  - overload
+  - over-voltage
+  - over-temperature
+safety:
+  standards:
+    - UL 60950-1
+    - UL 8750
+    - CSA C22.2 No. 250.13-12
+    - EN 61347-1
+    - EN 61347-2-13
+    - EN 62384
+    - J61347-1
+    - J61347-2-13
+    - GB/T 19510.1
+    - GB/T 19510.213
+    - EAC TP TC 004
+    - AS/NZS 60950.1
+    - KC 61347-1
+    - KC 61347-2-13
+  class: I
+series: HLG-600H
+sources:
+  status:
+    - url: https://www.meanwell.com/productSeries.aspx
+      retrieved: '2026-12-11'
+      notes: Standard Product Series, 'HLG Series' (40W~600W) lists HLG-600H among its C.V.+C.C. models
+    - url: https://www.meanwell.com/webapp/product/search.aspx?prod=HLG-600H
+      retrieved: '2026-12-11'
+      notes: HLG-600H product page lists HLG-600H-24 among its models (the page lists voltages, not type suffixes)
+    - url: https://www.meanwell.com/EndOfLife.aspx
+      retrieved: '2026-12-11'
+      notes: Neither this 'End of Life' list nor the 'Discontinued Products' list (DiscontinuedProducts.aspx) names any HLG-600H model
+  form:
+    url: https://www.meanwell.com/upload/pdf/HLG-600H/HLG-600H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet HLG-600H-SPEC 2026-07-24, Features: 'Metal housing with class I design', 'IP67 / IP65 rating for indoor or outdoor installations'; MECHANICAL SPECIFICATION (Case No. 228) shows a closed case with captive input and output cables"
+  series:
+    url: https://www.meanwell.com/productSeries.aspx
+    retrieved: '2026-12-11'
+    notes: "'HLG Series', model HLG-600H"
+  input.voltage:
+    url: https://www.meanwell.com/upload/pdf/HLG-600H/HLG-600H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet HLG-600H-SPEC 2026-07-24, SPECIFICATION, INPUT, VOLTAGE RANGE: '90 ~ 305VAC 127 ~ 431VDC'"
+  input.selector_switch:
+    url: https://www.meanwell.com/upload/pdf/HLG-600H/HLG-600H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet HLG-600H-SPEC 2026-07-24, SPECIFICATION, INPUT, VOLTAGE RANGE: one continuous range, '90 ~ 305VAC'"
+  input.current:
+    url: https://www.meanwell.com/upload/pdf/HLG-600H/HLG-600H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet HLG-600H-SPEC 2026-07-24, SPECIFICATION, INPUT, AC CURRENT (Typ.): '7A / 115VAC 3.3A / 230VAC 2.9A / 277VAC'"
+  input.inrush_current:
+    url: https://www.meanwell.com/upload/pdf/HLG-600H/HLG-600H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet HLG-600H-SPEC 2026-07-24, SPECIFICATION, INPUT, INRUSH CURRENT (Typ.): 'COLD START 70A(twidth=1000µs measured at 50% Ipeak) at 230VAC; Per NEMA 410'"
+  input.pfc:
+    - url: https://www.meanwell.com/upload/pdf/HLG-600H/HLG-600H-SPEC.PDF
+      retrieved: '2026-12-10'
+      notes: "Datasheet HLG-600H-SPEC 2026-07-24, BLOCK DIAGRAM shows a 'PFC CIRCUIT' stage; SPECIFICATION, POWER FACTOR (Typ.): 'PF≧0.98/115VAC, PF≧0.95/230VAC, PF≧0.93/277VAC @ full load'"
+    - url: https://www.meanwell.com/productSeries.aspx
+      retrieved: '2026-12-11'
+      notes: "HLG Series, Features: '90~305VAC input, built-in active PFC function'"
+  input.connection:
+    url: https://www.meanwell.com/upload/pdf/HLG-600H/HLG-600H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet HLG-600H-SPEC 2026-07-24, MECHANICAL SPECIFICATION, A-Type: 300±20 mm input cable 'SJOW 17AWG×3C & H05RN-F 3×1.0mm²' with AC/L (Brown), AC/N (Blue), FG (Green/Yellow)"
+  output.voltage:
+    url: https://www.meanwell.com/upload/pdf/HLG-600H/HLG-600H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet HLG-600H-SPEC 2026-07-24, SPECIFICATION, column HLG-600H-24□ (the box stands for the type suffix), DC VOLTAGE: '24V'"
+  output.current:
+    url: https://www.meanwell.com/upload/pdf/HLG-600H/HLG-600H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet HLG-600H-SPEC 2026-07-24, SPECIFICATION, column HLG-600H-24□ (the box stands for the type suffix), RATED CURRENT: '25A'"
+  output.power:
+    url: https://www.meanwell.com/upload/pdf/HLG-600H/HLG-600H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet HLG-600H-SPEC 2026-07-24, SPECIFICATION, column HLG-600H-24□ (the box stands for the type suffix), RATED POWER: '600W'"
+  output.voltage_adjust:
+    url: https://www.meanwell.com/upload/pdf/HLG-600H/HLG-600H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet HLG-600H-SPEC 2026-07-24, SPECIFICATION, column HLG-600H-24□ (the box stands for the type suffix), VOLTAGE ADJ. RANGE: '20.4 ~ 25.2V' under 'Adjustable for A/AB-Type only (via built-in potentiometer)'"
+  output.ripple:
+    url: https://www.meanwell.com/upload/pdf/HLG-600H/HLG-600H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet HLG-600H-SPEC 2026-07-24, SPECIFICATION, column HLG-600H-24□ (the box stands for the type suffix), RIPPLE & NOISE (max.): '150mVp-p', measured at 20 MHz bandwidth"
+  output.connection:
+    url: https://www.meanwell.com/upload/pdf/HLG-600H/HLG-600H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet HLG-600H-SPEC 2026-07-24, MECHANICAL SPECIFICATION, A-Type: 300±20 mm cables, two 'SJTW 14AWG×2C' each marked -V(Black) and +V(Red), and one 'UL2517 22AWG×3C' with RC+(Brown), RC- & GND(Black), +5Vsb(Yellow)"
+  efficiency:
+    url: https://www.meanwell.com/upload/pdf/HLG-600H/HLG-600H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet HLG-600H-SPEC 2026-07-24, SPECIFICATION, column HLG-600H-24□ (the box stands for the type suffix), EFFICIENCY (Typ.) 230VAC: '95%'; Note 1: measured at 230VAC input"
+  cooling:
+    url: https://www.meanwell.com/upload/pdf/HLG-600H/HLG-600H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet HLG-600H-SPEC 2026-07-24, Description: 'with the fanless design, the entire series is able to operate for -40℃ ~ +90℃ case temperature under free air convection'; Features: 'Metal housing'"
+  protections:
+    url: https://www.meanwell.com/upload/pdf/HLG-600H/HLG-600H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: 'Datasheet HLG-600H-SPEC 2026-07-24, SPECIFICATION, PROTECTION rows: OVER CURRENT, SHORT CIRCUIT, OVER VOLTAGE, OVER TEMPERATURE'
+  ip_rating:
+    url: https://www.meanwell.com/upload/pdf/HLG-600H/HLG-600H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet HLG-600H-SPEC 2026-07-24, Model Encoding table: type A, IP Level 'IP65' (B and Blank are IP67; AB is IP65)"
+  environment.min_temperature:
+    url: https://www.meanwell.com/upload/pdf/HLG-600H/HLG-600H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet HLG-600H-SPEC 2026-07-24, OUTPUT LOAD vs TEMPERATURE: the ambient chart starts at -40 °C; SPECIFICATION, WORKING TEMP.: 'Tcase= -40 ~ +90℃'"
+  environment.max_temperature:
+    url: https://www.meanwell.com/upload/pdf/HLG-600H/HLG-600H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: 'Datasheet HLG-600H-SPEC 2026-07-24, OUTPUT LOAD vs TEMPERATURE: the ambient chart ends at 70 °C, at 60% load'
+  environment.full_load_temperature:
+    url: https://www.meanwell.com/upload/pdf/HLG-600H/HLG-600H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet HLG-600H-SPEC 2026-07-24, OUTPUT LOAD vs TEMPERATURE: ambient chart flat at 100% to 55 °C, then down to 60% at 70 °C, with the note 'If HLG-600H operates in constant current mode with the rated current, the maximum workable Ta is 55℃'; Tcase chart 100% to 90 °C. STATIC CHARACTERISTICS: 80% at 90 VAC, 100% from 115 VAC"
+  physical.length:
+    url: https://www.meanwell.com/upload/pdf/HLG-600H/HLG-600H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet HLG-600H-SPEC 2026-07-24, SPECIFICATION, OTHERS, DIMENSION: '280*144*48.5mm (L*W*H)'"
+  physical.width:
+    url: https://www.meanwell.com/upload/pdf/HLG-600H/HLG-600H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet HLG-600H-SPEC 2026-07-24, SPECIFICATION, OTHERS, DIMENSION: '280*144*48.5mm (L*W*H)'"
+  physical.height:
+    url: https://www.meanwell.com/upload/pdf/HLG-600H/HLG-600H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet HLG-600H-SPEC 2026-07-24, SPECIFICATION, OTHERS, DIMENSION: '280*144*48.5mm (L*W*H)'"
+  physical.weight_g:
+    url: https://www.meanwell.com/upload/pdf/HLG-600H/HLG-600H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet HLG-600H-SPEC 2026-07-24, SPECIFICATION, OTHERS, PACKING: '3.9Kg; 4pcs/16.6Kg/0.9CUFT'"
+  safety.standards:
+    url: https://www.meanwell.com/upload/pdf/HLG-600H/HLG-600H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: 'Datasheet HLG-600H-SPEC 2026-07-24, SPECIFICATION, SAFETY STANDARDS (Note.7): ''UL60950-1, UL8750(type"HL"), CSA C22.2 No. 250.13-12, ENEC BS EN/EN61347-1, BS EN/EN61347-2-13 independent, BS EN/EN62384, IP65 or IP67, J61347-1, J61347-2-13, GB/T19510.1,GB/T19510.213, EAC TP TC 004, AS/NZS 60950.1(by CB),KC61347-1, KC61347-2-13(except for AB type) approved''. Note 7: the model certified for CCC (the GB/T standards) is an optional model'
+  safety.class:
+    url: https://www.meanwell.com/upload/pdf/HLG-600H/HLG-600H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet HLG-600H-SPEC 2026-07-24, Features: 'Metal housing with class I design'"
+  warranty_years:
+    - url: https://www.meanwell.com/upload/pdf/HLG-600H/HLG-600H-SPEC.PDF
+      retrieved: '2026-12-10'
+      notes: "Datasheet HLG-600H-SPEC 2026-07-24, Features: '7 years warranty'"
+    - url: https://www.meanwell.com/productSeries.aspx
+      retrieved: '2026-12-11'
+      notes: "HLG Series, Features: '7 years warranty'"
+  technical_notes:
+    url: https://www.meanwell.com/upload/pdf/HLG-600H/HLG-600H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: Datasheet HLG-600H-SPEC 2026-07-24, SPECIFICATION (OUTPUT, PROTECTION, FUNCTION, INPUT rows and the NOTE list), Model Encoding table, DRIVING METHODS OF LED MODULE, MECHANICAL SPECIFICATION
+technical_notes:
+  - 'CV + CC LED driver: it holds 24 V until the load reaches the current limit, then holds the current and lets the voltage fall (constant-current region 12-24 V). The datasheet describes constant-voltage use (usually with a further DC/DC driver at the load) or direct constant-current drive of LEDs.'
+  - 'The A type has two potentiometers: output voltage 20.4-25.2 V, constant-current level 12.5-25 A.'
+  - 'Suffixes: none is IP67 with fixed voltage and current; A (this entry) is IP65 with the two potentiometers; B is IP67 with 3-in-1 dimming (0-10 V DC, 10 V PWM or resistance, dims to off); AB is IP65 with potentiometers and dimming.'
+  - 'Protection: over-current at 95-108% of rated current (constant current limiting, recovers automatically); short circuit (constant current limiting, recovers automatically); over-voltage at 26-30 V (shuts the output down until re-powered); over-temperature (shuts the output down until re-powered).'
+  - 'Input: 300 mm SJOW 17AWG / H05RN-F 1.0 mm² 3-core cable (brown L, blue N, green/yellow earth).'
+  - Mean Well allows 1 unit on a 16 A type B breaker, or 2 on a type C breaker, at 230 V AC. Leakage current below 0.75 mA at 277 V AC.
+  - 'Remote on/off: the output is on with the RC input open or at 2-5 V, off when it is shorted or below 0.5 V; standby draw is then under 0.5 W. The 5 V standby output gives 0.5 A.'
+warranty_years: 7

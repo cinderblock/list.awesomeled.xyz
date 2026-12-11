@@ -1,0 +1,232 @@
+name: Mean Well GST25A05-P1J
+status: active
+creator:
+  name: Mean Well
+  url: https://www.meanwell.com
+  page: https://www.meanwell.com/webapp/product/search.aspx?prod=GST25A
+vendors:
+  - name: TRC Electronics
+    url: https://www.trcelectronics.com
+    page: https://www.trcelectronics.com/products/mean-well-gst25a05-p1j
+  - name: Bravo Electro
+    url: https://www.bravoelectro.com
+    page: https://www.bravoelectro.com/gst25a05-p1j.html
+notes: 20 W desktop adapter giving 5 V at 4 A through a 2.1 × 5.5 mm barrel plug, with a three-pole IEC C14 mains inlet. Efficiency Level VI, with an output that passes as a limited power source (LPS).
+aliases:
+  - GST25A05
+cooling: convection
+cooling_notes: Fanless, in a fully enclosed plastic case
+datasheet:
+  url: https://www.meanwell.com/upload/pdf/GST25A/GST25A-SPEC.PDF
+efficiency: 81.5
+efficiency_notes: Typical, at 230 V AC input, rated load and 25 °C
+environment:
+  min_temperature: -30
+  max_temperature: 70
+  full_load_temperature: 50
+  derating_notes: Full load up to 50 °C, then linear down to 50% at 70 °C. Below 100 V AC the load derates, to 85% at 85 V AC.
+form: desktop
+images:
+  - file: mean-well-gst25a05-p1j.webp
+    source: https://www.meanwell.com/upload/pdf/GST25A/GST25A-SPEC.PDF
+    credit: Mean Well
+input:
+  voltage: 85-264V
+  voltage_notes: 85-264 V AC
+  selector_switch: false
+  current: 0.6A
+  current_notes: At 115 V AC; 0.35 A at 230 V AC
+  inrush_current: 65A
+  inrush_current_notes: Maximum, cold start at 230 V AC; 35 A at 115 V AC
+  connection: IEC C14 inlet
+ip_rating: false
+output:
+  voltage: 5V
+  current: 4A
+  power: 20W
+  power_notes: The 5 V model of the 25 W series is rated 20 W
+  ripple: 80mV
+  connection: barrel plug
+  connection_notes: 'P1J plug: 2.1 × 5.5 × 11 mm, centre positive, tuning-fork contact, on a 1 m UL2468 16AWG cable'
+physical:
+  length: 93mm
+  width: 54mm
+  height: 36mm
+  weight_g: 209
+price:
+  - qty: 1
+    price: 18.32
+    sku: GST25A05-P1J
+  - qty: 5
+    price: 17.43
+    sku: GST25A05-P1J
+  - qty: 10
+    price: 16.66
+    sku: GST25A05-P1J
+  - qty: 20
+    price: 16.14
+    sku: GST25A05-P1J
+price_source:
+  retrieved: '2026-12-11'
+  vendor: TRC Electronics
+  part: GST25A05-P1J
+  url: https://www.trcelectronics.com/products/mean-well-gst25a05-p1j
+  notes: Import tariff included in the price shown
+protections:
+  - short-circuit
+  - overload
+  - over-voltage
+safety:
+  standards:
+    - UL 62368-1
+    - CSA C22.2 No. 62368-1
+    - EN 62368-1
+    - CNS 15598-1
+    - GB 4943.1
+    - J62368-1
+    - AS/NZS 62368.1
+    - IS 13252
+    - K60950-1
+    - EAC TP TC 004
+  class: I
+  output_class_2: true
+series: GST25A
+sources:
+  status:
+    - url: https://www.meanwell.com/productSeries.aspx
+      retrieved: '2026-12-11'
+      notes: Standard Product Series, 'GST Series' adaptors list GST25A among the Class I models
+    - url: https://www.meanwell.com/webapp/product/search.aspx?prod=GST25A
+      retrieved: '2026-12-11'
+      notes: GST25A product page lists GST25A05-P1J among its models
+    - url: https://www.meanwell.com/EndOfLife.aspx
+      retrieved: '2026-12-11'
+      notes: Neither this 'End of Life' list nor the 'Discontinued Products' list (DiscontinuedProducts.aspx) names any GST25A model
+  form:
+    url: https://www.meanwell.com/upload/pdf/GST25A/GST25A-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet GST25A-SPEC 2026-04-03, Description: 'GST25A is a highly reliable, 25W desktop style single-output green adaptor series'"
+  series:
+    url: https://www.meanwell.com/productSeries.aspx
+    retrieved: '2026-12-11'
+    notes: "'GST Series', Class I model GST25A"
+  aliases:
+    url: https://www.meanwell.com/upload/pdf/GST25A/GST25A-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet GST25A-SPEC 2026-04-03, SPECIFICATION, column GST25A05-P1J, SAFETY MODEL NO.: 'GST25A05'"
+  input.voltage:
+    url: https://www.meanwell.com/upload/pdf/GST25A/GST25A-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet GST25A-SPEC 2026-04-03, SPECIFICATION, INPUT, VOLTAGE RANGE: '85 ~ 264VAC'"
+  input.selector_switch:
+    url: https://www.meanwell.com/upload/pdf/GST25A/GST25A-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet GST25A-SPEC 2026-04-03, Features: 'Universal AC input / Full range'"
+  input.current:
+    url: https://www.meanwell.com/upload/pdf/GST25A/GST25A-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet GST25A-SPEC 2026-04-03, SPECIFICATION, INPUT, AC CURRENT: '0.6A / 115VAC 0.35A / 230VAC'"
+  input.inrush_current:
+    url: https://www.meanwell.com/upload/pdf/GST25A/GST25A-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet GST25A-SPEC 2026-04-03, SPECIFICATION, INPUT, INRUSH CURRENT (max.): 'Cold start 35A / 115VAC 65A / 230VAC'"
+  input.connection:
+    url: https://www.meanwell.com/upload/pdf/GST25A/GST25A-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet GST25A-SPEC 2026-04-03, Features: '3 pole AC inlet IEC320-C14, Class I power unit'; Mechanical Specification: 'AC Inlet IEC320-C14'"
+  output.voltage:
+    url: https://www.meanwell.com/upload/pdf/GST25A/GST25A-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet GST25A-SPEC 2026-04-03, SPECIFICATION, column GST25A05-P1J, DC VOLTAGE: '5V'"
+  output.current:
+    url: https://www.meanwell.com/upload/pdf/GST25A/GST25A-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet GST25A-SPEC 2026-04-03, SPECIFICATION, column GST25A05-P1J, RATED CURRENT: '4.0A'"
+  output.power:
+    url: https://www.meanwell.com/upload/pdf/GST25A/GST25A-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet GST25A-SPEC 2026-04-03, SPECIFICATION, column GST25A05-P1J, RATED POWER (max.): '20W'"
+  output.ripple:
+    url: https://www.meanwell.com/upload/pdf/GST25A/GST25A-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet GST25A-SPEC 2026-04-03, SPECIFICATION, column GST25A05-P1J, RIPPLE & NOISE (max.): '80mVp-p', measured at 20 MHz bandwidth"
+  output.connection:
+    url: https://www.meanwell.com/upload/pdf/GST25A/GST25A-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet GST25A-SPEC 2026-04-03, Model Encoding: 'P1J: Standard model, 2.1φx5.5φx11mm, C+, tuning fork type'; DC output plug, Pin Assignment: outside -, inside +; Mechanical Specification: output cable 'UL2468 16AWG 1000±50mm for 5~12V'"
+  efficiency:
+    url: https://www.meanwell.com/upload/pdf/GST25A/GST25A-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet GST25A-SPEC 2026-04-03, SPECIFICATION, column GST25A05-P1J, EFFICIENCY (Typ.): '81.5%'; Note 1: measured at 230VAC input"
+  cooling:
+    - url: https://www.meanwell.com/productSeries.aspx
+      retrieved: '2026-12-11'
+      notes: "GST Series, Features: 'Fanless design with -30~+70℃ working temperature'"
+    - url: https://www.meanwell.com/upload/pdf/GST25A/GST25A-SPEC.PDF
+      retrieved: '2026-12-10'
+      notes: "Datasheet GST25A-SPEC 2026-04-03, Features: 'Fully enclosed plastic case'"
+  protections:
+    url: https://www.meanwell.com/upload/pdf/GST25A/GST25A-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet GST25A-SPEC 2026-04-03, Features: 'Protections: Short circuit / Overload / Over voltage'; SPECIFICATION, PROTECTION has OVERLOAD and OVER VOLTAGE rows only"
+  ip_rating:
+    url: https://www.meanwell.com/upload/pdf/GST25A/GST25A-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: Datasheet GST25A-SPEC 2026-04-03, gives no IP rating
+  environment.min_temperature:
+    url: https://www.meanwell.com/upload/pdf/GST25A/GST25A-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: 'Datasheet GST25A-SPEC 2026-04-03, SPECIFICATION, ENVIRONMENT, WORKING TEMP.: ''-30 ~ +70℃ (Refer to "Derating Curve")'''
+  environment.max_temperature:
+    url: https://www.meanwell.com/upload/pdf/GST25A/GST25A-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: 'Datasheet GST25A-SPEC 2026-04-03, SPECIFICATION, ENVIRONMENT, WORKING TEMP.: ''-30 ~ +70℃ (Refer to "Derating Curve")'''
+  environment.full_load_temperature:
+    url: https://www.meanwell.com/upload/pdf/GST25A/GST25A-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: 'Datasheet GST25A-SPEC 2026-04-03, Derating Curve: flat at 100% to 50 °C, then down to 50% at 70 °C. Static Characteristics: 85% at 85 VAC, 100% from 100 VAC'
+  physical.length:
+    url: https://www.meanwell.com/upload/pdf/GST25A/GST25A-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet GST25A-SPEC 2026-04-03, SPECIFICATION, OTHERS, DIMENSION: '93*54*36mm (L*W*H)'"
+  physical.width:
+    url: https://www.meanwell.com/upload/pdf/GST25A/GST25A-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet GST25A-SPEC 2026-04-03, SPECIFICATION, OTHERS, DIMENSION: '93*54*36mm (L*W*H)'"
+  physical.height:
+    url: https://www.meanwell.com/upload/pdf/GST25A/GST25A-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet GST25A-SPEC 2026-04-03, SPECIFICATION, OTHERS, DIMENSION: '93*54*36mm (L*W*H)'"
+  physical.weight_g:
+    url: https://www.meanwell.com/upload/pdf/GST25A/GST25A-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet GST25A-SPEC 2026-04-03, SPECIFICATION, OTHERS, PACKING: '209g; 60pcs/13.5Kg/1.02CUFT'"
+  safety.standards:
+    url: https://www.meanwell.com/upload/pdf/GST25A/GST25A-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet GST25A-SPEC 2026-04-03, SPECIFICATION, SAFETY STANDARDS (Note. 8): 'UL62368-1, CSA C22.2 No.62368-1, TUV BS EN/EN62368-1, BSMI CNS15598-1 , CCC GB4943.1, PSE J62368-1, AS/NZS 62368.1, BIS IS13252, KC K60950-1, EAC TP TC 004 approved'"
+  safety.class:
+    url: https://www.meanwell.com/upload/pdf/GST25A/GST25A-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet GST25A-SPEC 2026-04-03, Features: '3 pole AC inlet IEC320-C14, Class I power unit'; Description: 'This product is a class I power unit (with FG)'"
+  safety.output_class_2:
+    url: https://www.meanwell.com/upload/pdf/GST25A/GST25A-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet GST25A-SPEC 2026-04-03, Features: 'Pass LPS'"
+  warranty_years:
+    - url: https://www.meanwell.com/upload/pdf/GST25A/GST25A-SPEC.PDF
+      retrieved: '2026-12-10'
+      notes: "Datasheet GST25A-SPEC 2026-04-03, Features: '3 years warranty'"
+    - url: https://www.meanwell.com/productSeries.aspx
+      retrieved: '2026-12-11'
+      notes: "GST Series, Features: '3 years warranty'"
+  technical_notes:
+    url: https://www.meanwell.com/upload/pdf/GST25A/GST25A-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: Datasheet GST25A-SPEC 2026-04-03, SPECIFICATION (PROTECTION and INPUT rows), the Features list, Model Encoding and the DC output plug section
+technical_notes:
+  - Overload protection trips at 110-150% of rated output power, in hiccup mode, and recovers automatically. Over-voltage protection clamps the output with a zener diode at 110-140% of rated voltage.
+  - No-load power consumption below 0.075 W. Leakage current up to 0.75 mA at 240 V AC.
+  - On the standard model the DC output negative is not connected to the mains earth pin.
+  - P1J is the standard plug; other DC plugs are available on request, and Mean Well sells a DC plug adapter kit separately.
+warranty_years: 3

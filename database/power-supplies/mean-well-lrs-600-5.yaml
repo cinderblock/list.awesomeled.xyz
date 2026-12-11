@@ -1,0 +1,221 @@
+name: Mean Well LRS-600-5
+status: active
+creator:
+  name: Mean Well
+  url: https://www.meanwell.com
+  page: https://www.meanwell.com/webapp/product/search.aspx?prod=LRS-600
+vendors:
+  - name: TRC Electronics
+    url: https://www.trcelectronics.com
+    page: https://www.trcelectronics.com/products/mean-well-lrs-600-5
+  - name: Bravo Electro
+    url: https://www.bravoelectro.com
+    page: https://www.bravoelectro.com/lrs-600-5.html
+notes: "500 W enclosed supply giving 5 V at 100 A, with a 115/230 V input selector switch and a temperature-controlled fan. Part of Mean Well's LRS series, which has no power-factor correction, in a 41 mm high case."
+cooling: fan
+cooling_notes: 'Built-in fan with on/off control: on when the internal sensor reaches 50 °C, off at 40 °C (typical)'
+datasheet:
+  url: https://www.meanwell.com/upload/pdf/LRS-600/LRS-600-SPEC.PDF
+efficiency: 86
+efficiency_notes: Typical, at 230 V AC input, rated load and 25 °C
+environment:
+  min_temperature: -20
+  max_temperature: 65
+  full_load_temperature: 40
+  derating_notes: Full load up to 40 °C, then linear down to 60% at 65 °C. The load derates below 100 V AC (200 V AC on the 230 V range), to 80% at 90 V AC (180 V AC).
+form: enclosed
+images:
+  - file: mean-well-lrs-600-5.webp
+    source: https://www.meanwell.com/upload/pdf/LRS-600/LRS-600-SPEC.PDF
+    credit: Mean Well
+input:
+  voltage: 90-264V
+  voltage_notes: '90-132 V AC or 180-264 V AC, selected by switch; 255-370 V DC with the switch at 230 V'
+  selector_switch: true
+  current: 12A
+  current_notes: 'Typical, at 115 V AC; 7.5 A at 230 V AC'
+  inrush_current: 60A
+  inrush_current_notes: 'Typical, at 230 V AC; 35 A at 115 V AC'
+  pfc: false
+  connection: screw terminals
+ip_rating: false
+output:
+  voltage: 5V
+  current: 100A
+  current_notes: The label states 100 A with more than 110 V AC input and 90 A below 110 V AC
+  power: 500W
+  voltage_adjust: 4.75-5.5V
+  ripple: 200mV
+  connection: screw terminals
+  connection_notes: 9-pin terminal block shared with the AC input, with three -V and three +V terminals
+physical:
+  length: 225mm
+  width: 124mm
+  height: 41mm
+  weight_g: 950
+price:
+  - qty: 1
+    price: 87.64
+    sku: LRS-600-5
+  - qty: 5
+    price: 83.54
+    sku: LRS-600-5
+  - qty: 10
+    price: 79.82
+    sku: LRS-600-5
+  - qty: 20
+    price: 77.52
+    sku: LRS-600-5
+price_source:
+  retrieved: '2026-12-11'
+  vendor: TRC Electronics
+  part: LRS-600-5
+  url: https://www.trcelectronics.com/products/mean-well-lrs-600-5
+  notes: Import tariff included in the price shown
+protections:
+  - short-circuit
+  - overload
+  - over-voltage
+  - over-temperature
+safety:
+  standards:
+    - IEC 62368-1
+    - UL 62368-1
+    - EAC TP TC 004
+    - IS 13252 (Part 1)
+    - CNS 15598-1
+    - GB 4943.1
+    - EN 61558-1
+    - EN 61558-2-16
+series: LRS-600
+sources:
+  status:
+    - url: https://www.meanwell.com/productSeries.aspx
+      retrieved: '2026-12-11'
+      notes: "Standard Product Series, 'AC/DC > Enclosed Type', 'LRS Series' lists LRS-600 among its models"
+    - url: https://www.meanwell.com/webapp/product/search.aspx?prod=LRS-600
+      retrieved: '2026-12-11'
+      notes: LRS-600 product page lists LRS-600-5 among its models
+  form:
+    url: https://www.meanwell.com/productSeries.aspx
+    retrieved: '2026-12-11'
+    notes: "LRS Series is listed under 'AC/DC > Enclosed Type'"
+  series:
+    url: https://www.meanwell.com/productSeries.aspx
+    retrieved: '2026-12-11'
+    notes: "'LRS Series', model LRS-600"
+  input.voltage:
+    url: https://www.meanwell.com/upload/pdf/LRS-600/LRS-600-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet LRS-600-SPEC 2025-09-12, SPECIFICATION, INPUT, VOLTAGE RANGE Note.8: '90 ~ 132VAC / 180 ~ 264VAC by switch 255 ~ 370VDC (swith on 230VAC)'"
+  input.selector_switch:
+    url: https://www.meanwell.com/upload/pdf/LRS-600/LRS-600-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet LRS-600-SPEC 2025-09-12, Features: 'AC input range selectable by switch'"
+  input.current:
+    url: https://www.meanwell.com/upload/pdf/LRS-600/LRS-600-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet LRS-600-SPEC 2025-09-12, SPECIFICATION, INPUT, AC CURRENT (Typ.): '12A/115VAC 7.5A/230VAC'"
+  input.inrush_current:
+    url: https://www.meanwell.com/upload/pdf/LRS-600/LRS-600-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet LRS-600-SPEC 2025-09-12, SPECIFICATION, INPUT, INRUSH CURRENT (Typ.): '35A/115VAC 60A/230VAC'"
+  input.pfc:
+    - url: https://www.meanwell.com/productSeries.aspx
+      retrieved: '2026-12-11'
+      notes: "LRS Series, Features: 'Non-PFC, most economical models'"
+    - url: https://www.meanwell.com/upload/pdf/LRS-600/LRS-600-SPEC.PDF
+      retrieved: '2026-12-10'
+      notes: "Datasheet LRS-600-SPEC 2025-09-12, Note.12: 'This power supply does not meet the harmonic current requirements outlined by EN61000-3-2'"
+  input.connection:
+    url: https://www.meanwell.com/upload/pdf/LRS-600/LRS-600-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: 'Datasheet LRS-600-SPEC 2025-09-12, Mechanical Specification (Case No. 292), Terminal Pin No. Assignment: pin 1 AC/L, pin 2 AC/N, pin 3 FG, on a 9-pin terminal block'
+  output.voltage:
+    url: https://www.meanwell.com/upload/pdf/LRS-600/LRS-600-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet LRS-600-SPEC 2025-09-12, SPECIFICATION, column LRS-600-5, DC VOLTAGE: '5V'"
+  output.current:
+    url: https://www.meanwell.com/upload/pdf/LRS-600/LRS-600-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet LRS-600-SPEC 2025-09-12, SPECIFICATION, column LRS-600-5, RATED CURRENT: '100A'; note under Static Characteristics: 'For 5V model, the output current states 100A on label when input voltage > 110Vac, and states 90A when input voltage < 110Vac'"
+  output.power:
+    url: https://www.meanwell.com/upload/pdf/LRS-600/LRS-600-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet LRS-600-SPEC 2025-09-12, SPECIFICATION, column LRS-600-5, RATED POWER: '500W'"
+  output.voltage_adjust:
+    url: https://www.meanwell.com/upload/pdf/LRS-600/LRS-600-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet LRS-600-SPEC 2025-09-12, SPECIFICATION, column LRS-600-5, VOLTAGE ADJ. RANGE: '4.75 ~ 5.5V'"
+  output.ripple:
+    url: https://www.meanwell.com/upload/pdf/LRS-600/LRS-600-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet LRS-600-SPEC 2025-09-12, SPECIFICATION, column LRS-600-5, RIPPLE & NOISE (max.): '200mVp-p', measured at 20 MHz bandwidth (Note 2)"
+  output.connection:
+    url: https://www.meanwell.com/upload/pdf/LRS-600/LRS-600-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: 'Datasheet LRS-600-SPEC 2025-09-12, Mechanical Specification, Terminal Pin No. Assignment: pins 4~6 DC OUTPUT -V, pins 7~9 DC OUTPUT +V'
+  efficiency:
+    url: https://www.meanwell.com/upload/pdf/LRS-600/LRS-600-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet LRS-600-SPEC 2025-09-12, SPECIFICATION, column LRS-600-5, EFFICIENCY (Typ.): '86%'; Note 1: measured at 230VAC input, rated load and 25°C"
+  cooling:
+    url: https://www.meanwell.com/upload/pdf/LRS-600/LRS-600-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet LRS-600-SPEC 2025-09-12, Features: 'Forced air cooling', 'Built-in cooling Fan ON-OFF control'; FUNCTION, FAN ON/OFF CONTROL (Typ.): 'RTH3≧50°C FAN ON, ≦40°C FAN OFF'"
+  protections:
+    url: https://www.meanwell.com/upload/pdf/LRS-600/LRS-600-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet LRS-600-SPEC 2025-09-12, Features: 'Protections: Short circuit / Overload / Over voltage / Over temperature'"
+  ip_rating:
+    url: https://www.meanwell.com/upload/pdf/LRS-600/LRS-600-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: Datasheet LRS-600-SPEC 2025-09-12 gives no IP rating
+  environment.min_temperature:
+    url: https://www.meanwell.com/upload/pdf/LRS-600/LRS-600-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: 'Datasheet LRS-600-SPEC 2025-09-12, SPECIFICATION, ENVIRONMENT, WORKING TEMP.: ''-20 ~ +65°C (Refer to "Derating Curve")'''
+  environment.max_temperature:
+    url: https://www.meanwell.com/upload/pdf/LRS-600/LRS-600-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: 'Datasheet LRS-600-SPEC 2025-09-12, SPECIFICATION, ENVIRONMENT, WORKING TEMP.: ''-20 ~ +65°C (Refer to "Derating Curve")'''
+  environment.full_load_temperature:
+    url: https://www.meanwell.com/upload/pdf/LRS-600/LRS-600-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet LRS-600-SPEC 2025-09-12, Derating Curve: '5V' line flat at 100% to 40 °C then down to 60% at 65 °C. Static Characteristics: 80% at 90/180 VAC, 100% from 100/200 VAC"
+  physical.length:
+    url: https://www.meanwell.com/upload/pdf/LRS-600/LRS-600-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet LRS-600-SPEC 2025-09-12, SPECIFICATION, OTHERS, DIMENSION: '225*124*41mm (L*W*H)'"
+  physical.width:
+    url: https://www.meanwell.com/upload/pdf/LRS-600/LRS-600-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet LRS-600-SPEC 2025-09-12, SPECIFICATION, OTHERS, DIMENSION: '225*124*41mm (L*W*H)'"
+  physical.height:
+    url: https://www.meanwell.com/upload/pdf/LRS-600/LRS-600-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet LRS-600-SPEC 2025-09-12, SPECIFICATION, OTHERS, DIMENSION: '225*124*41mm (L*W*H)'"
+  physical.weight_g:
+    url: https://www.meanwell.com/upload/pdf/LRS-600/LRS-600-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet LRS-600-SPEC 2025-09-12, SPECIFICATION, OTHERS, PACKING: '0.95Kg/12pcs/12.4Kg/0.77CUFT'"
+  safety.standards:
+    url: https://www.meanwell.com/upload/pdf/LRS-600/LRS-600-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet LRS-600-SPEC 2025-09-12, SPECIFICATION, SAFETY STANDARDS: 'BS IEC/UL 62368-1, EAC TP TC 004, KC62368-1(except for 5V), BIS IS13252(Part1):2010/IEC60950-1: 2005(NOTE 14), BSMI CNS15598-1, GB 4943.1, BS EN/EN61558-1, BS EN/EN61558-2-16 approved, Designed by AS/NZS 61558.1/2.16, AS/NZS 62368.1' (the 'designed by' standards are left out)"
+  warranty_years:
+    url: https://www.meanwell.com/upload/pdf/LRS-600/LRS-600-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet LRS-600-SPEC 2025-09-12, Features: '3 years warranty'"
+  technical_notes:
+    url: https://www.meanwell.com/upload/pdf/LRS-600/LRS-600-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: 'Datasheet LRS-600-SPEC 2025-09-12, SPECIFICATION: PROTECTION and LEAKAGE CURRENT rows, the NOTE list, and the Features list'
+technical_notes:
+  - 'Overload protection at 105-150% of rated output power: constant current limiting, then the unit shuts down after 3 seconds; cycle the power to recover.'
+  - 'Over-voltage protection trips at 5.75-6.75 V and shuts the output down; cycle the power to recover.'
+  - 'Over-temperature protection shuts the output down; cycle the power to recover. Once a protection has tripped, the unit needs about 4 minutes to cool down before it restarts (Note 9).'
+  - 'The output voltage may only be adjusted with the input at 100-120 V AC or 200-240 V AC; adjusting it outside that range may cause abnormal output (Note 3).'
+  - 'Does not meet the EN 61000-3-2 harmonic current limits: Mean Well says not to use it in the EU on 220 V or higher public mains in a lighting system or in an end device drawing more than 75 W.'
+  - Leakage current below 2 mA at 240 V AC.
+warranty_years: 3

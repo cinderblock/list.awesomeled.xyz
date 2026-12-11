@@ -1,0 +1,218 @@
+name: Mean Well LRS-350-5
+status: active
+creator:
+  name: Mean Well
+  url: https://www.meanwell.com
+  page: https://www.meanwell.com/webapp/product/search.aspx?prod=LRS-350
+vendors:
+  - name: TRC Electronics
+    url: https://www.trcelectronics.com
+    page: https://www.trcelectronics.com/products/mean-well-lrs-350-5
+  - name: Bravo Electro
+    url: https://www.bravoelectro.com
+    page: https://www.bravoelectro.com/lrs-350-5.html
+notes: "300 W enclosed supply giving 5 V at 60 A, with a 115/230 V input selector switch and a temperature-controlled fan. Part of Mean Well's LRS series, which has no power-factor correction, in a 30 mm high case."
+cooling: fan
+cooling_notes: 'Built-in DC fan with on/off control: on when the internal sensor reaches 50 °C, off at 40 °C (typical)'
+datasheet:
+  url: https://www.meanwell.com/upload/pdf/LRS-350/LRS-350-SPEC.PDF
+efficiency: 83.5
+efficiency_notes: Typical, at 230 V AC input, rated load and 25 °C
+environment:
+  min_temperature: -25
+  max_temperature: 70
+  full_load_temperature: 50
+  derating_notes: Full load up to 50 °C, then linear down to 60% at 70 °C. On the 115 V range the load derates below 100 V AC, to 80% at 90 V AC.
+form: enclosed
+images:
+  - file: mean-well-lrs-350-5.webp
+    source: https://www.meanwell.com/upload/pdf/LRS-350/LRS-350-SPEC.PDF
+    credit: Mean Well
+input:
+  voltage: 90-264V
+  voltage_notes: '90-132 V AC or 180-264 V AC, selected by switch; 240-370 V DC with the switch at 230 V'
+  selector_switch: true
+  current: 6.8A
+  current_notes: 'Typical, at 115 V AC; 3.4 A at 230 V AC'
+  inrush_current: 60A
+  inrush_current_notes: 'Typical; the same at 115 V AC and 230 V AC'
+  pfc: false
+  connection: screw terminals
+ip_rating: false
+output:
+  voltage: 5V
+  current: 60A
+  power: 300W
+  voltage_adjust: 4.5-5.5V
+  ripple: 150mV
+  connection: screw terminals
+  connection_notes: 9-pin terminal block shared with the AC input, with three -V and three +V terminals
+physical:
+  length: 215mm
+  width: 115mm
+  height: 30mm
+  weight_g: 760
+price:
+  - qty: 1
+    price: 38.28
+    sku: LRS-350-5
+  - qty: 5
+    price: 36.54
+    sku: LRS-350-5
+  - qty: 10
+    price: 34.92
+    sku: LRS-350-5
+  - qty: 20
+    price: 33.83
+    sku: LRS-350-5
+price_source:
+  retrieved: '2026-12-11'
+  vendor: TRC Electronics
+  part: LRS-350-5
+  url: https://www.trcelectronics.com/products/mean-well-lrs-350-5
+  notes: Import tariff included in the price shown
+protections:
+  - short-circuit
+  - overload
+  - over-voltage
+  - over-temperature
+safety:
+  standards:
+    - IEC 62368-1
+    - UL 62368-1
+    - CNS 15598-1
+    - EAC TP TC 004
+    - GB 4943.1
+    - IS 13252 (Part 1)
+    - EN 61558-1
+    - EN 61558-2-16
+series: LRS-350
+sources:
+  status:
+    - url: https://www.meanwell.com/productSeries.aspx
+      retrieved: '2026-12-11'
+      notes: "Standard Product Series, 'AC/DC > Enclosed Type', 'LRS Series' lists LRS-350 among its models"
+    - url: https://www.meanwell.com/webapp/product/search.aspx?prod=LRS-350
+      retrieved: '2026-12-11'
+      notes: LRS-350 product page lists LRS-350-5 among its models
+  form:
+    url: https://www.meanwell.com/productSeries.aspx
+    retrieved: '2026-12-11'
+    notes: "LRS Series is listed under 'AC/DC > Enclosed Type'"
+  series:
+    url: https://www.meanwell.com/productSeries.aspx
+    retrieved: '2026-12-11'
+    notes: "'LRS Series', model LRS-350"
+  input.voltage:
+    url: https://www.meanwell.com/upload/pdf/LRS-350/LRS-350-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet LRS-350-SPEC 2025-09-12, SPECIFICATION, INPUT, VOLTAGE RANGE: '90 ~ 132VAC / 180 ~ 264VAC by switch 240 ~ 370VDC (switch on 230VAC)'"
+  input.selector_switch:
+    url: https://www.meanwell.com/upload/pdf/LRS-350/LRS-350-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet LRS-350-SPEC 2025-09-12, Features: 'AC input range selectable by switch'"
+  input.current:
+    url: https://www.meanwell.com/upload/pdf/LRS-350/LRS-350-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet LRS-350-SPEC 2025-09-12, SPECIFICATION, INPUT, AC CURRENT (Typ.): '6.8A/115VAC 3.4A/230VAC'"
+  input.inrush_current:
+    url: https://www.meanwell.com/upload/pdf/LRS-350/LRS-350-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet LRS-350-SPEC 2025-09-12, SPECIFICATION, INPUT, INRUSH CURRENT (Typ.): '60A/115VAC 60A/230VAC'"
+  input.pfc:
+    - url: https://www.meanwell.com/productSeries.aspx
+      retrieved: '2026-12-11'
+      notes: "LRS Series, Features: 'Non-PFC, most economical models'"
+    - url: https://www.meanwell.com/upload/pdf/LRS-350/LRS-350-SPEC.PDF
+      retrieved: '2026-12-10'
+      notes: "Datasheet LRS-350-SPEC 2025-09-12, Note.10: 'This power supply does not meet the harmonic current requirements outlined by BS EN/EN61000-3-2'"
+  input.connection:
+    url: https://www.meanwell.com/upload/pdf/LRS-350/LRS-350-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: 'Datasheet LRS-350-SPEC 2025-09-12, Mechanical Specification (Case No. 207A), Terminal Pin No. Assignment: pin 1 AC/L, pin 2 AC/N, pin 3 FG, on a 9-pin terminal block'
+  output.voltage:
+    url: https://www.meanwell.com/upload/pdf/LRS-350/LRS-350-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet LRS-350-SPEC 2025-09-12, SPECIFICATION, column LRS-350-5, DC VOLTAGE: '5V'"
+  output.current:
+    url: https://www.meanwell.com/upload/pdf/LRS-350/LRS-350-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet LRS-350-SPEC 2025-09-12, SPECIFICATION, column LRS-350-5, RATED CURRENT: '60A'"
+  output.power:
+    url: https://www.meanwell.com/upload/pdf/LRS-350/LRS-350-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet LRS-350-SPEC 2025-09-12, SPECIFICATION, column LRS-350-5, RATED POWER: '300W'"
+  output.voltage_adjust:
+    url: https://www.meanwell.com/upload/pdf/LRS-350/LRS-350-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet LRS-350-SPEC 2025-09-12, SPECIFICATION, column LRS-350-5, VOLTAGE ADJ. RANGE: '4.5 ~ 5.5V'"
+  output.ripple:
+    url: https://www.meanwell.com/upload/pdf/LRS-350/LRS-350-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet LRS-350-SPEC 2025-09-12, SPECIFICATION, column LRS-350-5, RIPPLE & NOISE (max.): '150mVp-p', measured at 20 MHz bandwidth (Note 2)"
+  output.connection:
+    url: https://www.meanwell.com/upload/pdf/LRS-350/LRS-350-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: 'Datasheet LRS-350-SPEC 2025-09-12, Mechanical Specification, Terminal Pin No. Assignment: pins 4~6 DC OUTPUT -V, pins 7~9 DC OUTPUT +V'
+  efficiency:
+    url: https://www.meanwell.com/upload/pdf/LRS-350/LRS-350-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet LRS-350-SPEC 2025-09-12, SPECIFICATION, column LRS-350-5, EFFICIENCY (Typ.): '83.5%'; Note 1: measured at 230VAC input, rated load and 25°C"
+  cooling:
+    url: https://www.meanwell.com/upload/pdf/LRS-350/LRS-350-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet LRS-350-SPEC 2025-09-12, Features: 'Forced air cooling by built-in DC fan', 'Built-in cooling Fan ON-OFF control'; FUNCTION, FAN ON/OFF CONTROL (Typ.): 'RTH3≧50°C FAN ON, ≦40°C FAN OFF'"
+  protections:
+    url: https://www.meanwell.com/upload/pdf/LRS-350/LRS-350-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet LRS-350-SPEC 2025-09-12, Features: 'Protections: Short circuit / Overload / Over voltage / Over temperature'"
+  ip_rating:
+    url: https://www.meanwell.com/upload/pdf/LRS-350/LRS-350-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: Datasheet LRS-350-SPEC 2025-09-12 gives no IP rating
+  environment.min_temperature:
+    url: https://www.meanwell.com/upload/pdf/LRS-350/LRS-350-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: 'Datasheet LRS-350-SPEC 2025-09-12, SPECIFICATION, ENVIRONMENT, WORKING TEMP.: ''-25 ~ +70°C (Refer to "Derating Curve")'''
+  environment.max_temperature:
+    url: https://www.meanwell.com/upload/pdf/LRS-350/LRS-350-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: 'Datasheet LRS-350-SPEC 2025-09-12, SPECIFICATION, ENVIRONMENT, WORKING TEMP.: ''-25 ~ +70°C (Refer to "Derating Curve")'''
+  environment.full_load_temperature:
+    url: https://www.meanwell.com/upload/pdf/LRS-350/LRS-350-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet LRS-350-SPEC 2025-09-12, Derating Curve (one line for all models): flat at 100% to 50 °C then down to 60% at 70 °C. Static Characteristics: '90 ~ 132VAC' line 80% at 90 VAC, 100% from 100 VAC; '180 ~ 264VAC' line flat at 100%"
+  physical.length:
+    url: https://www.meanwell.com/upload/pdf/LRS-350/LRS-350-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet LRS-350-SPEC 2025-09-12, SPECIFICATION, OTHERS, DIMENSION: '215*115*30mm (L*W*H)'"
+  physical.width:
+    url: https://www.meanwell.com/upload/pdf/LRS-350/LRS-350-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet LRS-350-SPEC 2025-09-12, SPECIFICATION, OTHERS, DIMENSION: '215*115*30mm (L*W*H)'"
+  physical.height:
+    url: https://www.meanwell.com/upload/pdf/LRS-350/LRS-350-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet LRS-350-SPEC 2025-09-12, SPECIFICATION, OTHERS, DIMENSION: '215*115*30mm (L*W*H)'"
+  physical.weight_g:
+    url: https://www.meanwell.com/upload/pdf/LRS-350/LRS-350-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet LRS-350-SPEC 2025-09-12, SPECIFICATION, OTHERS, PACKING: '0.76Kg; 15pcs/12.4Kg/0.67CUFT'"
+  safety.standards:
+    url: https://www.meanwell.com/upload/pdf/LRS-350/LRS-350-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet LRS-350-SPEC 2025-09-12, SPECIFICATION, SAFETY STANDARDS: 'IEC/UL 62368-1, BSMI CNS15598-1, EAC TP TC 004, KC62368-1(for LRS-350-12/24 only), GB 4943.1, BIS IS13252(Part1): 2010/IEC 60950-1: 2005(NOTE 12), BS EN/EN61558-1, BS EN61558-2-16; Designed by AS/NZS 61558.1/2.16, AS/NZS 62368.1, BS EN/EN62368-1' (the 'designed by' standards are left out)"
+  warranty_years:
+    url: https://www.meanwell.com/upload/pdf/LRS-350/LRS-350-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet LRS-350-SPEC 2025-09-12, Features: '3 years warranty'"
+  technical_notes:
+    url: https://www.meanwell.com/upload/pdf/LRS-350/LRS-350-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: 'Datasheet LRS-350-SPEC 2025-09-12, SPECIFICATION: PROTECTION and LEAKAGE CURRENT rows, the NOTE list, and the Features list'
+technical_notes:
+  - Overload protection trips at 110-140% of rated output power. On this model, overload, over-voltage and over-temperature protection all work in hiccup mode and recover automatically once the fault is removed.
+  - Over-voltage protection trips at 5.75-6.75 V.
+  - 'Does not meet the EN 61000-3-2 harmonic current limits: Mean Well says not to use it in the EU on 220 V or higher public mains in a lighting system or in an end device drawing more than 75 W.'
+  - Leakage current below 2 mA at 240 V AC. No-load power consumption below 0.75 W.
+warranty_years: 3

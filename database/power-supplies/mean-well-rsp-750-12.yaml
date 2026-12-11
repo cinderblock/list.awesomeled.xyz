@@ -1,0 +1,225 @@
+name: Mean Well RSP-750-12
+status: active
+creator:
+  name: Mean Well
+  url: https://www.meanwell.com
+  page: https://www.meanwell.com/webapp/product/search.aspx?prod=RSP-750
+vendors:
+  - name: TRC Electronics
+    url: https://www.trcelectronics.com
+    page: https://www.trcelectronics.com/products/mean-well-rsp-750-12
+  - name: Bravo Electro
+    url: https://www.bravoelectro.com
+    page: https://www.bravoelectro.com/rsp-750-12.html
+notes: 750 W enclosed supply giving 12 V at 62.5 A from a 41 mm high (1U) case, with universal AC input, active power-factor correction and a speed-controlled fan. Output voltage and current limit can be programmed by an external voltage.
+cooling: fan
+cooling_notes: Built-in DC fan with fan speed control
+datasheet:
+  url: https://www.meanwell.com/upload/pdf/RSP-750/RSP-750-SPEC.PDF
+efficiency: 87
+efficiency_notes: Typical, at 230 V AC input, rated load and 25 °C
+environment:
+  min_temperature: -30
+  max_temperature: 70
+  full_load_temperature: 50
+  derating_notes: Full load up to 50 °C, then linear down to 50% at 70 °C. At 90 V AC the output is limited to 675 W (56.25 A); full power from 100 V AC.
+form: enclosed
+images:
+  - file: mean-well-rsp-750-12.webp
+    source: https://www.meanwell.com/upload/pdf/RSP-750/RSP-750-SPEC.PDF
+    credit: Mean Well
+input:
+  voltage: 90-264V
+  voltage_notes: 90-264 V AC, or 127-370 V DC
+  selector_switch: false
+  current: 8.2A
+  current_notes: Typical, at 115 V AC; 3.9 A at 230 V AC
+  inrush_current: 40A
+  inrush_current_notes: Typical, at 230 V AC; 25 A at 115 V AC
+  pfc: true
+  connection: screw terminals
+ip_rating: false
+output:
+  voltage: 12V
+  current: 62.5A
+  power: 750W
+  voltage_adjust: 10-13.5V
+  ripple: 150mV
+  connection: screw terminals
+  connection_notes: Two M5 screw terminals, +V and -V
+physical:
+  length: 250mm
+  width: 127mm
+  height: 41mm
+  weight_g: 1640
+price:
+  - qty: 1
+    price: 206.29
+    sku: RSP-750-12
+  - qty: 5
+    price: 196.51
+    sku: RSP-750-12
+  - qty: 10
+    price: 187.8
+    sku: RSP-750-12
+  - qty: 20
+    price: 182.43
+    sku: RSP-750-12
+price_source:
+  retrieved: '2026-12-11'
+  vendor: TRC Electronics
+  part: RSP-750-12
+  url: https://www.trcelectronics.com/products/mean-well-rsp-750-12
+  notes: Import tariff included in the price shown
+protections:
+  - short-circuit
+  - overload
+  - over-voltage
+  - over-temperature
+safety:
+  standards:
+    - UL 62368-1
+    - CSA C22.2 No. 62368-1
+    - EN 62368-1
+    - GB 4943.1
+    - CNS 15598-1
+    - AS/NZS 62368.1
+    - EAC TP TC 004
+    - IS 13252 (Part 1)
+series: RSP-750
+sources:
+  status:
+    - url: https://www.meanwell.com/productSeries.aspx
+      retrieved: '2026-12-11'
+      notes: Standard Product Series, 'RSP-750~3000 Series' (750W~3000W) lists RSP-750 among its models
+    - url: https://www.meanwell.com/webapp/product/search.aspx?prod=RSP-750
+      retrieved: '2026-12-11'
+      notes: RSP-750 product page lists RSP-750-12 among its models
+    - url: https://www.meanwell.com/EndOfLife.aspx
+      retrieved: '2026-12-11'
+      notes: Neither this 'End of Life' list nor the 'Discontinued Products' list (DiscontinuedProducts.aspx) names any RSP-750 model
+  form:
+    url: https://www.meanwell.com/upload/pdf/RSP-750/RSP-750-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet RSP-750-SPEC 2026-07-28, Description: 'RSP-750 is a 750W single output enclosed type AC/DC power supply'"
+  series:
+    url: https://www.meanwell.com/productSeries.aspx
+    retrieved: '2026-12-11'
+    notes: "'RSP-750~3000 Series', model RSP-750"
+  input.voltage:
+    url: https://www.meanwell.com/upload/pdf/RSP-750/RSP-750-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet RSP-750-SPEC 2026-07-28, SPECIFICATION, INPUT, VOLTAGE RANGE: '90 ~ 264VAC 127 ~ 370VDC'"
+  input.selector_switch:
+    url: https://www.meanwell.com/upload/pdf/RSP-750/RSP-750-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet RSP-750-SPEC 2026-07-28, Features: 'Universal AC input / Full range'"
+  input.current:
+    url: https://www.meanwell.com/upload/pdf/RSP-750/RSP-750-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet RSP-750-SPEC 2026-07-28, SPECIFICATION, INPUT, AC CURRENT (Typ.): '5V : 5.6A/115VAC 2.8A/230VAC 12V~48V : 8.2A/115VAC 3.9A/230VAC'"
+  input.inrush_current:
+    url: https://www.meanwell.com/upload/pdf/RSP-750/RSP-750-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet RSP-750-SPEC 2026-07-28, SPECIFICATION, INPUT, INRUSH CURRENT (Typ.): '25A/115VAC 40A/230VAC'"
+  input.pfc:
+    - url: https://www.meanwell.com/upload/pdf/RSP-750/RSP-750-SPEC.PDF
+      retrieved: '2026-12-10'
+      notes: "Datasheet RSP-750-SPEC 2026-07-28, Features: 'Built-in active PFC function'; SPECIFICATION, POWER FACTOR (Typ.): '0.97/230VAC 0.98/115VAC at full load'"
+    - url: https://www.meanwell.com/productSeries.aspx
+      retrieved: '2026-12-11'
+      notes: "RSP-750~3000 Series, Features: 'Programmable high power with active PFC function'"
+  input.connection:
+    url: https://www.meanwell.com/upload/pdf/RSP-750/RSP-750-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: 'Datasheet RSP-750-SPEC 2026-07-28, AC Input Terminal Pin No. Assignment: 3-pin terminal block TB1, pin 1 AC/N, pin 2 AC/L, pin 3 FG'
+  output.voltage:
+    url: https://www.meanwell.com/upload/pdf/RSP-750/RSP-750-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet RSP-750-SPEC 2026-07-28, SPECIFICATION, column RSP-750-12, DC VOLTAGE: '12V'"
+  output.current:
+    url: https://www.meanwell.com/upload/pdf/RSP-750/RSP-750-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet RSP-750-SPEC 2026-07-28, SPECIFICATION, column RSP-750-12, RATED CURRENT: '62.5A'"
+  output.power:
+    url: https://www.meanwell.com/upload/pdf/RSP-750/RSP-750-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet RSP-750-SPEC 2026-07-28, SPECIFICATION, column RSP-750-12, RATED POWER: '750W'"
+  output.voltage_adjust:
+    url: https://www.meanwell.com/upload/pdf/RSP-750/RSP-750-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet RSP-750-SPEC 2026-07-28, SPECIFICATION, column RSP-750-12, VOLTAGE ADJ. RANGE: '10 ~ 13.5V'"
+  output.ripple:
+    url: https://www.meanwell.com/upload/pdf/RSP-750/RSP-750-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet RSP-750-SPEC 2026-07-28, SPECIFICATION, column RSP-750-12, RIPPLE & NOISE (max.): '150mVp-p', measured at 20 MHz bandwidth"
+  output.connection:
+    url: https://www.meanwell.com/upload/pdf/RSP-750/RSP-750-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet RSP-750-SPEC 2026-07-28, Mechanical Specification (Case No. 212A): output terminals +V and -V marked '2-M5'; DC Output Terminal Pin No. Assignment: '+V, -V'"
+  efficiency:
+    url: https://www.meanwell.com/upload/pdf/RSP-750/RSP-750-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet RSP-750-SPEC 2026-07-28, SPECIFICATION, column RSP-750-12, EFFICIENCY (Typ.): '87%'; Note 1: measured at 230VAC input"
+  cooling:
+    url: https://www.meanwell.com/upload/pdf/RSP-750/RSP-750-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet RSP-750-SPEC 2026-07-28, Features: 'Forced air cooling by built-in DC fan'; Description: 'Each model is cooled by the built-in fan with fan speed control'"
+  protections:
+    url: https://www.meanwell.com/upload/pdf/RSP-750/RSP-750-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet RSP-750-SPEC 2026-07-28, Features: 'Protections: Short circuit / Overload / Over voltage / Over temperature'"
+  ip_rating:
+    url: https://www.meanwell.com/upload/pdf/RSP-750/RSP-750-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: Datasheet RSP-750-SPEC 2026-07-28, gives no IP rating
+  environment.min_temperature:
+    url: https://www.meanwell.com/upload/pdf/RSP-750/RSP-750-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: 'Datasheet RSP-750-SPEC 2026-07-28, SPECIFICATION, ENVIRONMENT, WORKING TEMP.: ''-30 ~ +70℃ (Refer to "Derating Curve")'''
+  environment.max_temperature:
+    url: https://www.meanwell.com/upload/pdf/RSP-750/RSP-750-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: 'Datasheet RSP-750-SPEC 2026-07-28, SPECIFICATION, ENVIRONMENT, WORKING TEMP.: ''-30 ~ +70℃ (Refer to "Derating Curve")'''
+  environment.full_load_temperature:
+    url: https://www.meanwell.com/upload/pdf/RSP-750/RSP-750-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet RSP-750-SPEC 2026-07-28, Derating Curve: flat at 100% to 50 °C, then down to 50% at 70 °C. Static Characteristics table, 12V column: 100~264VAC '750W 62.5A', 90VAC '675W 56.25A'"
+  physical.length:
+    url: https://www.meanwell.com/upload/pdf/RSP-750/RSP-750-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet RSP-750-SPEC 2026-07-28, SPECIFICATION, OTHERS, DIMENSION: '250*127*41mm (L*W*H)'"
+  physical.width:
+    url: https://www.meanwell.com/upload/pdf/RSP-750/RSP-750-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet RSP-750-SPEC 2026-07-28, SPECIFICATION, OTHERS, DIMENSION: '250*127*41mm (L*W*H)'"
+  physical.height:
+    url: https://www.meanwell.com/upload/pdf/RSP-750/RSP-750-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet RSP-750-SPEC 2026-07-28, SPECIFICATION, OTHERS, DIMENSION: '250*127*41mm (L*W*H)'"
+  physical.weight_g:
+    url: https://www.meanwell.com/upload/pdf/RSP-750/RSP-750-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet RSP-750-SPEC 2026-07-28, SPECIFICATION, OTHERS, PACKING: '1.64Kg; 6pcs/10.8Kg/1.1CUFT'"
+  safety.standards:
+    url: https://www.meanwell.com/upload/pdf/RSP-750/RSP-750-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet RSP-750-SPEC 2026-07-28, SPECIFICATION, SAFETY STANDARDS: 'UL62368-1, CSA C22.2 No. 62368-1, TUV BS EN/EN62368-1, CCC GB4943.1, BSMI CNS15598-1, AS/NZS62368.1, EAC TP TC 004, BIS IS13252(Part1): 2010/IEC 60950-1:2005(except for 48V) approved'. Note 9: units sourced from Taiwan and Guangzhou do not carry the BIS logo"
+  warranty_years:
+    - url: https://www.meanwell.com/upload/pdf/RSP-750/RSP-750-SPEC.PDF
+      retrieved: '2026-12-10'
+      notes: "Datasheet RSP-750-SPEC 2026-07-28, Features: '5 years warranty'"
+    - url: https://www.meanwell.com/productSeries.aspx
+      retrieved: '2026-12-11'
+      notes: "RSP-750~3000 Series, Features: '5 years warranty'"
+  technical_notes:
+    url: https://www.meanwell.com/upload/pdf/RSP-750/RSP-750-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: Datasheet RSP-750-SPEC 2026-07-28, SPECIFICATION (PROTECTION, FUNCTION and INPUT rows and the NOTE list), the Features list and the Static Characteristics table
+technical_notes:
+  - Overload protection at 105-125% of rated output power works by constant current limiting and recovers automatically.
+  - Over-voltage protection trips at 13.8-16.8 V and shuts the output down until re-powered. Over-temperature protection shuts the output down and recovers automatically once it cools.
+  - Output voltage can be programmed over 40-110% of nominal, and the constant-current level over 40-110% of rated current, by an external voltage on the control connector.
+  - 'Also on the 14-pin control connector: remote on/off, remote sense, a 12 V 0.1 A auxiliary output and a DC OK signal.'
+  - Leakage current below 2 mA at 240 V AC.
+warranty_years: 5

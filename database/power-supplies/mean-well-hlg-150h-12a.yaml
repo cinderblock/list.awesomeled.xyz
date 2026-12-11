@@ -1,0 +1,239 @@
+name: Mean Well HLG-150H-12A
+status: active
+creator:
+  name: Mean Well
+  url: https://www.meanwell.com
+  page: https://www.meanwell.com/webapp/product/search.aspx?prod=HLG-150H
+vendors:
+  - name: TRC Electronics
+    url: https://www.trcelectronics.com
+    page: https://www.trcelectronics.com/products/mean-well-hlg-150h-12a
+  - name: Bravo Electro
+    url: https://www.bravoelectro.com
+    page: https://www.bravoelectro.com/hlg-150h-12a.html
+notes: 150 W sealed LED driver with a 12 V, 12.5 A output that works in constant-voltage or constant-current mode, in a metal case for outdoor runs. The A type is IP65 and has potentiometers for output voltage and current limit.
+cooling: conduction
+cooling_notes: Fanless sealed metal case, rated by case temperature (up to 90 °C) in free air
+datasheet:
+  url: https://www.meanwell.com/upload/pdf/HLG-150H/HLG-150H-SPEC.PDF
+efficiency: 91.5
+efficiency_notes: Typical, at 230 V AC input, rated load and 25 °C
+environment:
+  min_temperature: -40
+  max_temperature: 70
+  full_load_temperature: 60
+  derating_notes: Full load up to 60 °C ambient, then linear down to 60% at 70 °C; the case (Tcase) has to stay at or below 90 °C. Below 100 V AC the load derates, to 80% at 90 V AC.
+form: sealed
+images:
+  - file: mean-well-hlg-150h-12a.webp
+    source: https://www.meanwell.com/upload/pdf/HLG-150H/HLG-150H-SPEC.PDF
+    credit: Mean Well
+input:
+  voltage: 90-305V
+  voltage_notes: 90-305 V AC, or 127-431 V DC
+  selector_switch: false
+  current: 1.7A
+  current_notes: Typical, at 115 V AC; 0.75 A at 230 V AC, 0.7 A at 277 V AC
+  inrush_current: 65A
+  inrush_current_notes: Typical cold start at 230 V AC, 425 µs wide at half the peak
+  pfc: true
+  connection: flying leads
+ip_rating: IP65
+output:
+  voltage: 12V
+  current: 12.5A
+  current_notes: Constant-current level adjustable over 7.5-12.5 A by potentiometer
+  power: 150W
+  voltage_adjust: 10.8-13.5V
+  ripple: 150mV
+  connection: flying leads
+  connection_notes: 300 mm SJOW 14AWG 2-core cable, red +V and black -V
+physical:
+  length: 228mm
+  width: 68mm
+  height: 38.8mm
+  weight_g: 1150
+price:
+  - qty: 1
+    price: 59.97
+    sku: HLG-150H-12A
+  - qty: 5
+    price: 57.15
+    sku: HLG-150H-12A
+  - qty: 10
+    price: 54.54
+    sku: HLG-150H-12A
+  - qty: 20
+    price: 53.03
+    sku: HLG-150H-12A
+price_source:
+  retrieved: '2026-12-11'
+  vendor: TRC Electronics
+  part: HLG-150H-12A
+  url: https://www.trcelectronics.com/products/mean-well-hlg-150h-12a
+  notes: Import tariff included in the price shown
+protections:
+  - short-circuit
+  - overload
+  - over-voltage
+  - over-temperature
+safety:
+  standards:
+    - UL 8750
+    - CSA C22.2 No. 250.0-08
+    - EN 61347-1
+    - EN 61347-2-13
+    - AS/NZS 61347-1
+    - AS/NZS 61347-2-13
+    - GB/T 19510.1
+    - GB/T 19510.213
+    - J61347-1
+    - J61347-2-13
+    - IS 15885
+    - EAC TP TC 004
+    - KC 61347-1
+    - KC 61347-2-13
+  class: I
+series: HLG-150H
+sources:
+  status:
+    - url: https://www.meanwell.com/productSeries.aspx
+      retrieved: '2026-12-11'
+      notes: Standard Product Series, 'HLG Series' (40W~600W) lists HLG-150H among its C.V.+C.C. models
+    - url: https://www.meanwell.com/webapp/product/search.aspx?prod=HLG-150H
+      retrieved: '2026-12-11'
+      notes: HLG-150H product page lists HLG-150H-12 among its models (the page lists voltages, not type suffixes)
+    - url: https://www.meanwell.com/EndOfLife.aspx
+      retrieved: '2026-12-11'
+      notes: Neither this 'End of Life' list nor the 'Discontinued Products' list (DiscontinuedProducts.aspx) names any HLG-150H model
+  form:
+    url: https://www.meanwell.com/upload/pdf/HLG-150H/HLG-150H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet HLG-150H-SPEC 2026-07-24, Features: 'Metal housing with class I design', 'IP67 / IP65 rating for indoor or outdoor installations'; MECHANICAL SPECIFICATION (Case No. 954D) shows a closed case with captive input and output cables"
+  series:
+    url: https://www.meanwell.com/productSeries.aspx
+    retrieved: '2026-12-11'
+    notes: "'HLG Series', model HLG-150H"
+  input.voltage:
+    url: https://www.meanwell.com/upload/pdf/HLG-150H/HLG-150H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet HLG-150H-SPEC 2026-07-24, SPECIFICATION, INPUT, VOLTAGE RANGE: '90 ~ 305VAC 127 ~ 431VDC'"
+  input.selector_switch:
+    url: https://www.meanwell.com/upload/pdf/HLG-150H/HLG-150H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet HLG-150H-SPEC 2026-07-24, SPECIFICATION, INPUT, VOLTAGE RANGE: one continuous range, '90 ~ 305VAC'"
+  input.current:
+    url: https://www.meanwell.com/upload/pdf/HLG-150H/HLG-150H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet HLG-150H-SPEC 2026-07-24, SPECIFICATION, INPUT, AC CURRENT (Typ.): '1.7A / 115VAC 0.75A / 230VAC 0.7A / 277VAC'"
+  input.inrush_current:
+    url: https://www.meanwell.com/upload/pdf/HLG-150H/HLG-150H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet HLG-150H-SPEC 2026-07-24, SPECIFICATION, INPUT, INRUSH CURRENT (Typ.): 'COLD START 65A(twidth=425µs measured at 50% Ipeak) at 230VAC; Per NEMA 410'"
+  input.pfc:
+    - url: https://www.meanwell.com/upload/pdf/HLG-150H/HLG-150H-SPEC.PDF
+      retrieved: '2026-12-10'
+      notes: "Datasheet HLG-150H-SPEC 2026-07-24, BLOCK DIAGRAM shows a 'PFC CIRCUIT' and 'PFC CONTROL' stage; SPECIFICATION, POWER FACTOR (Typ.): 'PF≧0.98/115VAC, PF≧0.95/230VAC, PF≧0.92/277VAC @ full load'"
+    - url: https://www.meanwell.com/productSeries.aspx
+      retrieved: '2026-12-11'
+      notes: "HLG Series, Features: '90~305VAC input, built-in active PFC function'"
+  input.connection:
+    url: https://www.meanwell.com/upload/pdf/HLG-150H/HLG-150H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet HLG-150H-SPEC 2026-07-24, MECHANICAL SPECIFICATION, A-Type: 300±20 mm input cable 'SJOW 17AWG&H05RN-F 1.0mm²*3C' with AC/L (Brown), AC/N (Blue), FG (Green/Yellow)"
+  output.voltage:
+    url: https://www.meanwell.com/upload/pdf/HLG-150H/HLG-150H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet HLG-150H-SPEC 2026-07-24, SPECIFICATION, column HLG-150H-12□ (the box stands for the type suffix), DC VOLTAGE: '12V'"
+  output.current:
+    url: https://www.meanwell.com/upload/pdf/HLG-150H/HLG-150H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet HLG-150H-SPEC 2026-07-24, SPECIFICATION, column HLG-150H-12□ (the box stands for the type suffix), RATED CURRENT: '12.5A'"
+  output.power:
+    url: https://www.meanwell.com/upload/pdf/HLG-150H/HLG-150H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet HLG-150H-SPEC 2026-07-24, SPECIFICATION, column HLG-150H-12□ (the box stands for the type suffix), RATED POWER: '150W'"
+  output.voltage_adjust:
+    url: https://www.meanwell.com/upload/pdf/HLG-150H/HLG-150H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet HLG-150H-SPEC 2026-07-24, SPECIFICATION, column HLG-150H-12□ (the box stands for the type suffix), VOLTAGE ADJ. RANGE: '10.8 ~ 13.5V' under 'Adjustable for A/AB-Type only (via built-in potentiometer)'"
+  output.ripple:
+    url: https://www.meanwell.com/upload/pdf/HLG-150H/HLG-150H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet HLG-150H-SPEC 2026-07-24, SPECIFICATION, column HLG-150H-12□ (the box stands for the type suffix), RIPPLE & NOISE (max.): '150mVp-p', measured at 20 MHz bandwidth"
+  output.connection:
+    url: https://www.meanwell.com/upload/pdf/HLG-150H/HLG-150H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet HLG-150H-SPEC 2026-07-24, MECHANICAL SPECIFICATION, A-Type: 300±20 mm output cable 'SJOW 17AWG&05RN-F 1.0mm²*2C (SJOW 14AWG*2C for 12V)', +V (Red), -V (Black)"
+  efficiency:
+    url: https://www.meanwell.com/upload/pdf/HLG-150H/HLG-150H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet HLG-150H-SPEC 2026-07-24, SPECIFICATION, column HLG-150H-12□ (the box stands for the type suffix), EFFICIENCY (Typ.): '91.5%'; Note 1: measured at 230VAC input"
+  cooling:
+    url: https://www.meanwell.com/upload/pdf/HLG-150H/HLG-150H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet HLG-150H-SPEC 2026-07-24, Description: 'with the fanless design, the entire series is able to operate for -40℃ ~ +90℃ case temperature under free air convection'; Features: 'Metal housing'"
+  protections:
+    url: https://www.meanwell.com/upload/pdf/HLG-150H/HLG-150H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: 'Datasheet HLG-150H-SPEC 2026-07-24, SPECIFICATION, PROTECTION rows: OVER CURRENT, SHORT CIRCUIT, OVER VOLTAGE, OVER TEMPERATURE'
+  ip_rating:
+    url: https://www.meanwell.com/upload/pdf/HLG-150H/HLG-150H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet HLG-150H-SPEC 2026-07-24, Model Encoding table: type A, IP Level 'IP65' (Blank, B and D are IP67; AB is IP65)"
+  environment.min_temperature:
+    url: https://www.meanwell.com/upload/pdf/HLG-150H/HLG-150H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet HLG-150H-SPEC 2026-07-24, OUTPUT LOAD vs TEMPERATURE: the ambient chart starts at -40 °C; SPECIFICATION, WORKING TEMP.: 'Tcase= -40 ~ +90℃'"
+  environment.max_temperature:
+    url: https://www.meanwell.com/upload/pdf/HLG-150H/HLG-150H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: 'Datasheet HLG-150H-SPEC 2026-07-24, OUTPUT LOAD vs TEMPERATURE: the ambient chart ends at 70 °C, at 60% load'
+  environment.full_load_temperature:
+    url: https://www.meanwell.com/upload/pdf/HLG-150H/HLG-150H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet HLG-150H-SPEC 2026-07-24, OUTPUT LOAD vs TEMPERATURE: ambient chart flat at 100% to 60 °C, then down to 60% at 70 °C; Tcase chart 100% to 90 °C. STATIC CHARACTERISTICS: 80% at 90 VAC, 100% from 100 VAC, 'De-rating is needed under low input voltage'"
+  physical.length:
+    url: https://www.meanwell.com/upload/pdf/HLG-150H/HLG-150H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet HLG-150H-SPEC 2026-07-24, SPECIFICATION, OTHERS, DIMENSION: '228*68*38.8mm'"
+  physical.width:
+    url: https://www.meanwell.com/upload/pdf/HLG-150H/HLG-150H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet HLG-150H-SPEC 2026-07-24, SPECIFICATION, OTHERS, DIMENSION: '228*68*38.8mm'"
+  physical.height:
+    url: https://www.meanwell.com/upload/pdf/HLG-150H/HLG-150H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet HLG-150H-SPEC 2026-07-24, SPECIFICATION, OTHERS, DIMENSION: '228*68*38.8mm'"
+  physical.weight_g:
+    url: https://www.meanwell.com/upload/pdf/HLG-150H/HLG-150H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet HLG-150H-SPEC 2026-07-24, SPECIFICATION, OTHERS, PACKING: '1.15Kg; 12pcs/14.8Kg/0.8CUFT'"
+  safety.standards:
+    url: https://www.meanwell.com/upload/pdf/HLG-150H/HLG-150H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: 'Datasheet HLG-150H-SPEC 2026-07-24, SPECIFICATION, SAFETY STANDARDS: ''UL8750(type"HL"), CSA C22.2 No. 250.0-08; BS EN/EN 61347-1, BS EN/EN 61347-2-13, AS/NZS 61347-1, AS/NZS 61347-2-13 independent; GB/T19510.1, GB/T19510.213 (except for D-type); IP65 or IP67; J61347-1, J61347-2-13 (except for D-type), BIS IS15885 (for A,B type only), EAC TP TC 004; KC61347-1, KC61347-2-13 (except for D-type) approved''. Note 15: products sourced from the Americas may carry only the UL, CE and UKCA logos'
+  safety.class:
+    url: https://www.meanwell.com/upload/pdf/HLG-150H/HLG-150H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: "Datasheet HLG-150H-SPEC 2026-07-24, Features: 'Metal housing with class I design'"
+  warranty_years:
+    - url: https://www.meanwell.com/upload/pdf/HLG-150H/HLG-150H-SPEC.PDF
+      retrieved: '2026-12-10'
+      notes: "Datasheet HLG-150H-SPEC 2026-07-24, Features: '7 years warranty'"
+    - url: https://www.meanwell.com/productSeries.aspx
+      retrieved: '2026-12-11'
+      notes: "HLG Series, Features: '7 years warranty'"
+  technical_notes:
+    url: https://www.meanwell.com/upload/pdf/HLG-150H/HLG-150H-SPEC.PDF
+    retrieved: '2026-12-10'
+    notes: Datasheet HLG-150H-SPEC 2026-07-24, SPECIFICATION (OUTPUT, PROTECTION, INPUT rows and the NOTE list), Model Encoding table, DRIVING METHODS OF LED MODULE, MECHANICAL SPECIFICATION
+technical_notes:
+  - 'CV + CC LED driver: it holds 12 V until the load reaches the current limit, then holds the current and lets the voltage fall (constant-current region 6-12 V). The datasheet describes constant-voltage use (usually with a further DC/DC driver at the load) or direct constant-current drive of LEDs.'
+  - 'The A type has two potentiometers: output voltage 10.8-13.5 V, constant-current level 7.5-12.5 A.'
+  - 'Suffixes: none is IP67 with fixed voltage and current; A (this entry) is IP65 with the two potentiometers; B is IP67 with 3-in-1 dimming (1-10 V DC, 10 V PWM or resistance); AB is IP65 with potentiometers and dimming; D is IP67 with timer dimming, by request.'
+  - 'Protection: over-current at 95-108% of rated current (constant current limiting, recovers automatically); short circuit (constant current limiting, recovers automatically); over-voltage at 14-17 V (shuts the output down; auto-recovery or re-power on); over-temperature (shuts down, recovers automatically once it cools).'
+  - 'Input: 300 mm SJOW 17AWG / H05RN-F 1.0 mm² 3-core cable (brown L, blue N, green/yellow earth).'
+  - Mean Well allows 4 units on a 16 A type B breaker, or 7 on a type C breaker, at 230 V AC. Leakage current below 0.75 mA at 277 V AC.
+  - To meet the EU ErP lighting rules it has to sit behind a switch rather than be permanently connected to the mains.
+warranty_years: 7
