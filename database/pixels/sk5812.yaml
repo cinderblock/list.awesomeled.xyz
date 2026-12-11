@@ -1,0 +1,139 @@
+name: SK5812
+status: active
+release_year: 2020
+creator:
+  name: Opsco Optoelectronics
+  url: https://www.opscoled.com
+notes: >-
+  5050 RGB LED with a built-in single-wire driver from Opsco's 58 series: the same 24-bit GRB
+  frames at 800kbps as the SK6812, with a 4.5kHz PWM and 12mA per channel.
+color:
+  order: GRB
+  channel_bits: 8
+  pwm_frequency: 4.5kHz
+data:
+  type: WS2811/12
+  clocked: false
+  bitrate: 800kHz
+  pixel_size_bits: 24
+  backup_line: false
+datasheet:
+  url: https://datasheet.lcsc.com/datasheet/pdf/1a7e96c6c09d080608df597fa022cf3b.pdf # Dongguan OPSCO specification SK5812-T5050-A-000, on LCSC (C5378719)
+  version: Rev A/1
+  language:
+    - zh-CN
+    - en
+  date: '2025-08-01'
+  editions:
+    - url: https://atta.szlcsc.com/upload/public/pdf/source/20230330/BF1731CFC02D2E95344B0A4A1200DAF3.pdf
+      version: Rev A/0
+      language: zh-CN
+      date: '2021-05-18'
+      host: distributor
+      notes: Earlier OPSCO sheet SK5812-007 (5.4x5.0x1.6mm outline, other pin numbering), in Chinese only, on LCSC's Chinese site
+    - url: https://datasheet.lcsc.com/datasheet/pdf/6fa33ddb056b06cb26d474319a08d2ec.pdf
+      version: Rev B/0
+      language:
+        - zh-CN
+        - en
+      date: '2024-03-07'
+      host: distributor
+      notes: SK5812D-001, the version with a diffused (fog) lens, on LCSC (C7423116)
+electrical:
+  led_voltage: 5V
+  supply_voltage: 3.7-5.5V
+  gpio:
+    min: 3.5V
+    min_notes: VIH is 0.7 x VDD, so 3.5V at VDD 5V
+  channel_current: 12mA
+  channel_current_notes: 9.5mA minimum, 14.5mA maximum. The datasheet asks for no more than 70% grey level when all three colours are lit
+  quiescent_current: 0.45mA
+physical:
+  packages:
+    - '5050'
+  pin_count: 4
+price:
+  - qty: 10
+    price: 0.0418
+    sku: SK5812D
+  - qty: 1000
+    price: 0.0254
+    sku: SK5812D
+  - qty: 10000
+    price: 0.0215
+    sku: SK5812D
+price_source:
+  notes: SK5812D (diffused lens); the clear SK5812 (C5378719) was out of stock
+  part: C7423116
+  retrieved: '2026-12-11'
+  url: https://www.lcsc.com/product-detail/C7423116.html
+  vendor: LCSC
+sources:
+  status:
+    url: https://www.lcsc.com/product-detail/C7423116.html
+    retrieved: '2026-12-11'
+    notes: 'OPSCO SK5812D listed, 1,360 in stock; the clear-lens SK5812 (https://www.lcsc.com/product-detail/C5378719.html) is listed but out of stock'
+  release_year:
+    url: https://atta.szlcsc.com/upload/public/pdf/source/20230330/BF1731CFC02D2E95344B0A4A1200DAF3.pdf
+    retrieved: '2026-12-11'
+    notes: 'SPC / SK5812-007 change history (p2): rev 01 dated 2020-02-27, rev A/0 2020-05-18'
+  creator:
+    url: https://datasheet.lcsc.com/datasheet/pdf/1a7e96c6c09d080608df597fa022cf3b.pdf
+    retrieved: '2026-12-11'
+    notes: "Page header 'DONGGUAN OPSCO OPTOELECTRONICS CO.,ltd'; p1: 'The copyright and final interpretation rights of the product belong to Dongguan OPSCO Optoelectronic Technology Co., Ltd.'; footer www.opscoled.com"
+  color.order:
+    url: https://datasheet.lcsc.com/datasheet/pdf/1a7e96c6c09d080608df597fa022cf3b.pdf
+    retrieved: '2026-12-11'
+    notes: "p8, 24 bit data structure: G7...G0 R7...R0 B7...B0, 'High bit first send, send data in GRB order (G7 G6 .... B0)'"
+  color.channel_bits:
+    url: https://datasheet.lcsc.com/datasheet/pdf/1a7e96c6c09d080608df597fa022cf3b.pdf
+    retrieved: '2026-12-11'
+    notes: "p3: 'Grayscale adjustment: 256 levels'"
+  color.pwm_frequency:
+    url: https://datasheet.lcsc.com/datasheet/pdf/1a7e96c6c09d080608df597fa022cf3b.pdf
+    retrieved: '2026-12-11'
+    notes: "p6, IC electrical parameters: 'PWM frequency FPWM' 4.5 KHz typical"
+  data.type:
+    url: https://datasheet.lcsc.com/datasheet/pdf/1a7e96c6c09d080608df597fa022cf3b.pdf
+    retrieved: '2026-12-11'
+    notes: "p3: 'Single-line zero code transmission protocol, can be infinite cascade', 'The data transmission frequency can reach 800Kbps'; p7, suggested data transmission time: symbol period 1.20us minimum, T0H 0.20 / 0.32 / 0.40 us, T1H 0.62 / 0.75 / 1.00 us, reset low over 200us; each LED takes the first group of 24 bits and forwards the rest"
+  data.backup_line:
+    url: https://datasheet.lcsc.com/datasheet/pdf/1a7e96c6c09d080608df597fa022cf3b.pdf
+    retrieved: '2026-12-11'
+    notes: 'p4, pin function description: four pins, GND, DIN, VDD and DOUT (one data input)'
+  electrical.led_voltage:
+    url: https://datasheet.lcsc.com/datasheet/pdf/1a7e96c6c09d080608df597fa022cf3b.pdf
+    retrieved: '2026-12-11'
+    notes: "p3: 'Forward voltage: 5V@12mA (OUT RGB)'"
+  electrical.supply_voltage:
+    url: https://datasheet.lcsc.com/datasheet/pdf/1a7e96c6c09d080608df597fa022cf3b.pdf
+    retrieved: '2026-12-11'
+    notes: "p6, IC electrical parameters: 'Chip input voltage VDD' 3.7 / 5.0 / 5.5 V"
+  electrical.gpio:
+    url: https://datasheet.lcsc.com/datasheet/pdf/1a7e96c6c09d080608df597fa022cf3b.pdf
+    retrieved: '2026-12-11'
+    notes: "p6: 'Signal input flip threshold' VIH 0.7*VDD minimum, VIL 0.3*VDD maximum (printed '03*VDD'), at VDD=5.0V"
+  electrical.channel_current:
+    url: https://datasheet.lcsc.com/datasheet/pdf/1a7e96c6c09d080608df597fa022cf3b.pdf
+    retrieved: '2026-12-11'
+    notes: "p6: 'B/G/R output drive current IDOUT' 9.5 / 12 / 14.5 mA; p3: 'Precautions for the application of the 12mA current version: 1. When monochromatic light is lit, it can be used in 100% grayscale; 2. When illuminating the tricolor light, use 70% grayscale'"
+  electrical.quiescent_current:
+    url: https://datasheet.lcsc.com/datasheet/pdf/1a7e96c6c09d080608df597fa022cf3b.pdf
+    retrieved: '2026-12-11'
+    notes: "p6: 'Static power consumption IDD' 0.45 mA typical (VDD = 5V, IOUT OFF)"
+  physical.packages:
+    url: https://datasheet.lcsc.com/datasheet/pdf/1a7e96c6c09d080608df597fa022cf3b.pdf
+    retrieved: '2026-12-11'
+    notes: "p3-4, product naming 'SK 5812-T5050-A-000': 'Refers to the 58 series IC; 12mA current version', 'T: Top-face luminescent SMD product', '5050: 5.0*5.0*1.5mm'"
+  variants:
+    url: https://datasheet.lcsc.com/datasheet/pdf/6fa33ddb056b06cb26d474319a08d2ec.pdf
+    retrieved: '2026-12-11'
+    notes: "SK5812D: Dongguan OPSCO specification SK5812D-001 Rev B/0 (2024-03-07), via LCSC C7423116: product naming 'SK 5812 D-001', 'D: Lens color: fog', '001: internal code'; 'Lens color: fog'; 'Forward voltage: 5V@12mA (OUT RGB)'"
+technical_notes:
+  - 'Pins (SK5812-T5050-A-000): 1 GND, 2 DIN, 3 VDD, 4 DOUT. The 2021 SK5812-007 sheet numbers them 1 VDD, 2 DOUT, 3 VSS, 4 DIN'
+  - Reset is a low level of over 200us, longer than the 80us of the early SK6812 sheets
+  - The application circuit puts a decoupling capacitor at every LED and about 500 ohms in series with the data input and output of a strip
+variants:
+  - name: SK5812D
+    suffix: D
+    differences: Diffused (fog) lens instead of the translucent one
