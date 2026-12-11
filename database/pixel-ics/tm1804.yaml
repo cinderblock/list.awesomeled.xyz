@@ -31,6 +31,7 @@ datasheet:
       notes: Older English translation (24 V outputs, 5-24 V supply); LEDYi copy
 electrical:
   output_voltage: 24V
+  output_voltage_notes: Recommended maximum on the OUT ports; the feature list and the absolute maximum say 30V
   supply_voltage: 5V
   gpio:
     min: 3.8V
@@ -42,6 +43,8 @@ other_links:
 physical:
   packages:
     - SOP-8
+    - DIP-8
+    - SOT-23-8
 price:
   - qty: 5
     price: 0.1318
@@ -67,3 +70,14 @@ sources:
     url: https://www.lcsc.com/datasheet/C20622206.pdf
     retrieved: '2026-11-18'
     notes: 'Titan Micro TM1804 datasheet V1.9 (LCSC C20622206), 功能特点 + 高速模式时间 table: one-wire RZ, 24-bit RGB MSB first'
+  electrical.output_voltage:
+    url: https://www.lumikit.com.br/firmware/hslc-tm/datasheets/TM1804_V1.9.pdf
+    retrieved: '2026-12-10'
+    notes: "V1.9 p3, 推荐工作条件 (recommended operating conditions): '驱动端口耐压 Vout' maximum 24.0V. p1 features '输出端口耐压30V' and p2 极限参数 (absolute maximum) VOUT -0.5～+30.0V. Titan's current V2.3 prints the same three figures."
+  physical.packages:
+    - url: https://www.lumikit.com.br/firmware/hslc-tm/datasheets/TM1804_V1.9.pdf
+      retrieved: '2026-12-10'
+      notes: "V1.9 p1: '封装形式：SOP8、DIP8'"
+    - url: https://www.titanmec.com/upload/twdz_cn/20250602/20250602112122574.pdf
+      retrieved: '2026-12-10'
+      notes: "Titan's current V2.3 p1: '封装形式：SOP8、DIP8、SOT23-8' (the file is served only with a titanmec.com Referer)"

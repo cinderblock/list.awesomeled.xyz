@@ -233,8 +233,11 @@ What belongs to other streams is under "Hand-offs from the database review".
 **Not yet processed:** stream 5's second pass, after the review above.
 
 - **Pixel ICs** ([pass2-pixels-ics.md](plans/assets-research/pass2-pixels-ics.md)):
-  tm1804 says 24 V outputs, but the V1.9 sheet it cites and Titan's current
-  V2.3 both say 30 V; ge1603's Greeled may be its vendor, not its designer.
+  ge1603's Greeled may be its vendor, not its designer.
+  - **Fixed:** tm1804. Titan prints both figures: 24 V is the recommended
+    maximum, 30 V the feature line and the absolute maximum (V1.9 and V2.3
+    alike). The field keeps 24 V with the 30 V in its note, as tm1812 does;
+    DIP-8 and SOT-23-8 added to its packages.
 - **Pattern drivers** ([pass2-pattern-drivers.md](plans/assets-research/pass2-pattern-drivers.md)):
   grandma's link redirects to `/special/grandma3-software/`; hls's notes may
   understate its last version (an `HLS_Install_26A.zip` was published);
