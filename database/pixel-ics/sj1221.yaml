@@ -24,10 +24,6 @@ data:
   backup_line: true
 datasheet:
   url: https://github.com/FastLED/FastLED/files/1865670/SJ1221.IC.CHIP.DATASHEET.pdf # Shenzhen Shiji Lighting '3 CH 4096 gray Dual signal LED driver IC SJ1221' (English, 13 pages, 2017); attached to FastLED issue 589, not on shiji-led.com today
-  sources:
-    - url: https://github.com/FastLED/FastLED/files/1865669/SJ1221.control.protocol.pdf
-      host: community
-      notes: "'SJ1221 Control protocol' (English, 5 pages, 2017): work code, 36-bit frame, timing and channel-test code; attached to the same FastLED issue"
 electrical:
   output_voltage: 30V
   supply_voltage: 3-6V
@@ -40,6 +36,7 @@ electrical:
   current_range: 1.5-24mA (SJ1221A) or 3-48mA (SJ1221B), 16 steps per channel
 other_links:
   - https://github.com/FastLED/FastLED/issues/589
+  - https://github.com/FastLED/FastLED/files/1865669/SJ1221.control.protocol.pdf # 'SJ1221 Control protocol' (English, 5 pages, 2017): work code, 36-bit frame, timing and channel-test code; attached to the same FastLED issue
 physical:
   packages:
     - SOP-8

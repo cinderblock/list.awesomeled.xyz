@@ -253,11 +253,21 @@ export const MOVES: Record<string, string[]> = {
     'https://www.world-semi.com/web/userfiles/productfile/WS2816B_2020_EN_V1.0.pdf',
     'https://datasheet.lcsc.com/datasheet/pdf/d13b7b1c4e768be6f2e6240e4c475b91.pdf',
   ],
+
+  // Entries added while the audit ran
+  // English V1.0 translations; the primary is the Chinese V1.1
+  'pixel-ics/fw1935': [
+    'https://www.superlightingled.com/PDF/SPEC/FW1935-Datasheet.pdf',
+    'https://suntechlite.com/wp-content/uploads/2023/11/FW1935-specification-sheet-download.pdf',
+  ],
+  // A text-only edition under another company's name
+  'pixel-ics/lpd1882': ['https://datasheet4u.com/pdf/905215/LPD1882.pdf'],
 };
 
 /**
  * `<category>/<id>` → the links in `sources` that are not datasheets at all
- * (a manual beside the spec sheet). They move to `other_links`.
+ * (a manual or protocol note beside the spec sheet). They move to
+ * `other_links`.
  */
 export const MANUALS: Record<string, string[]> = {
   // The hardware manual
@@ -265,6 +275,10 @@ export const MANUALS: Record<string, string[]> = {
     'https://www.ledstripstudio.com/download/LEC3HardwareManual.pdf',
   ],
   // The user manual
+  // The control protocol write-up posted beside the datasheet
+  'pixel-ics/sj1221': [
+    'https://github.com/FastLED/FastLED/files/1865669/SJ1221.control.protocol.pdf',
+  ],
   'controllers/pixelator': [
     'https://cdn.enttec.com/pdf/assets/70060/70060_PIXELATOR_REV_C_USER_MANUAL.pdf',
   ],
@@ -277,6 +291,14 @@ export const MANUALS: Record<string, string[]> = {
  * the word of their note.
  */
 const SAME_FILE = [
+  'pixel-ics/lpd1101',
+  'pixel-ics/tm1815a',
+  'pixel-ics/tm1815b',
+  'pixel-ics/tm1909',
+  'pixel-ics/tm1912',
+  'pixel-ics/tm1925',
+  'pixel-ics/tm1926',
+  'pixels/gs8208b',
   'connectors/bulgin-disco-8-pole',
   'connectors/en3',
   'connectors/molex-kk-aka-kf2510',

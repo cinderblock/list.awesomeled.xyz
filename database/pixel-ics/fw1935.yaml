@@ -18,16 +18,16 @@ data:
   backup_line: true
 datasheet:
   url: http://www.fuweidianzi.cn/upload/202305291529412.pdf # Fuwei (深圳市富微电子有限公司) 'FW1935 用户手册' V1.1, Chinese, 7 pages; maker-hosted
-  discrepancies:
-    - 'The limit-parameter table gives the OUT port the same -0.4 to +9.0 V as VDD, while the features and the recommended conditions give the OUT port 24 V'
-    - 'The English V1.0 that strip vendors host says 15mA fixed current where this V1.1 says 14mA (13.3 / 14 / 14.7mA), and its ESD paragraph still names Titan Micro Electronics'
-  sources:
+  editions:
     - url: https://www.superlightingled.com/PDF/SPEC/FW1935-Datasheet.pdf
       host: community
       notes: English V1.0, Superlighting LED copy (maker not named)
     - url: https://suntechlite.com/wp-content/uploads/2023/11/FW1935-specification-sheet-download.pdf
       host: community
       notes: English V1.0, SuntechLite copy
+  discrepancies:
+    - 'The limit-parameter table gives the OUT port the same -0.4 to +9.0 V as VDD, while the features and the recommended conditions give the OUT port 24 V'
+    - 'The English V1.0 that strip vendors host says 15mA fixed current where this V1.1 says 14mA (13.3 / 14 / 14.7mA), and its ESD paragraph still names Titan Micro Electronics'
 electrical:
   output_voltage: 24V
   supply_voltage: 4.5-8.5V

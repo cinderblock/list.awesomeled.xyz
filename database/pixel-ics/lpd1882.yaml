@@ -20,6 +20,7 @@ datasheet:
     - url: https://web.archive.org/web/20131001115927id_/http://led2000.com/UploadFiles/201222514112972.rar
       host: manufacturer
       notes: "Wayback capture (2013-10-01) of the maker's own download, a .rar holding LPD1882.pdf (11 pages, created 2012-02-16); the datasheet4u copy has the same text page for page"
+  editions:
     - url: https://datasheet4u.com/pdf/905215/LPD1882.pdf
       host: community
       notes: Text-only edition (4 pages) headed 深圳市英盛美半导体技术有限公司, the company named beside ColorWay in the led2000.com footer; same wording and values, no figures
