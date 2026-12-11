@@ -1,0 +1,129 @@
+name: TM1815A
+status: active
+creator: Titan Micro Electronics
+notes: 4-channel (W, R, G, B) driver with a 64-step programmable current per channel; uses the TM1814's idle-high frame with current-setting words at a quarter of the speed, 200kHz
+color:
+  channel_bits: 8
+  brightness_control:
+    bits: 6
+    method: current
+    scope: per_channel
+    notes: 64 current levels per channel, 6.5-38 mA, sent in the C1/C2 words at the start of every frame
+  pwm_frequency: 1kHz
+  pwm_frequency_notes: 900-1100 Hz
+data:
+  clocked: false
+  channels: 4
+  bitrate: 200kHz
+  bitrate_notes: Works with 0/1-code periods from 5 us (200 kHz) to 10 us (100 kHz)
+  pixel_size_bits: 32
+  backup_line: false
+datasheet:
+  url: https://www.lumikit.com.br/firmware/hslc-tm/datasheets/TM1815A_V1.2.pdf # Titan Micro TM1815A V1.2 (Chinese); Lumikit copy, identical to Titan's current download apart from a leading BOM. Titan's own file is served only with a titanmec.com Referer
+  sources:
+    - url: https://datasheet.lcsc.com/datasheet/pdf/eaab146da367a16414bc18b40c7574cf.pdf
+      host: distributor
+      notes: LCSC's file for C22767322 (TM1815A-SOP8), byte-identical to Titan's current download
+electrical:
+  output_voltage: 24V
+  output_voltage_notes: Recommended maximum on the OUT ports with the output off; the feature list and the absolute maximum say 32 V
+  supply_voltage: 5V
+  supply_voltage_notes: VDD 4.5-6.5 V; built-in 5 V regulator, so 6-24 V supplies feed VDD through a series resistor
+  gpio:
+    min: 3.5V
+    notes: VIH 3.5 V to VDD, VIL 0-1.5 V at VDD 5 V
+  max_current: 38mA
+  max_current_notes: Per channel, set in 64 steps from 6.5 mA; +/-3% between channels, +/-5% between chips
+  current_programmable: true
+  current_range: 6.5-38mA
+  quiescent_current: 2.8mA
+physical:
+  packages:
+    - SOP-8
+related:
+  - type: variant
+    ref: pixel-ics/tm1815b
+    notes: The TM1815B is the 400 kHz version; the two datasheets differ only in the bit timing
+    source:
+      url: https://datasheet.lcsc.com/datasheet/pdf/94f025f5c4364a6d4bc3bf55239b6ade.pdf
+      retrieved: '2026-12-10'
+      notes: "Titan Micro TM1815B V1.2: '数据传输速率400KHz', T0l 620 / 720 / 820 ns, T1l 1300 / 1440 / 2000 ns, period 2.5 us; same pinout, currents and frame as the TM1815A"
+  - type: related
+    ref: pixel-ics/tm1814
+    notes: Same frame as the TM1814 (C1 and C2 current words, then 32-bit W R G B packets, idle-high code) at a quarter of the bit rate
+    source:
+      url: https://www.lumikit.com.br/firmware/hslc-tm/datasheets/TM1815A_V1.2.pdf
+      retrieved: '2026-12-10'
+      notes: "TM1815A V1.2 功能说明: frame 'C1 C2 D1 D2 D3 D4 ... Dn Reset' with '采用归一码的方式发送信号', as in the TM1814 datasheet, whose rate is '外控模式数据传输速率800KHz'"
+sources:
+  status:
+    - url: https://www.titanmec.com/product/led-decorative-driver-chip/single-line-series/20220825176.html
+      retrieved: '2026-12-10'
+      notes: "TM1815A has a product page in Titan's current single-line series (with datasheet TM1815A, V1.2)"
+    - url: https://www.lcsc.com/product-detail/C22767322.html
+      retrieved: '2026-12-10'
+      notes: 'LCSC C22767322 TM1815A-SOP8: normal lifecycle, 395 pcs in stock'
+  creator:
+    url: https://www.lumikit.com.br/firmware/hslc-tm/datasheets/TM1815A_V1.2.pdf
+    retrieved: '2026-12-10'
+    notes: "'©Titan Micro Electronics', www.titanmec.com on every page"
+  data.channels:
+    url: https://www.lumikit.com.br/firmware/hslc-tm/datasheets/TM1815A_V1.2.pdf
+    retrieved: '2026-12-10'
+    notes: "'4通道LED恒流驱动专用电路 TM1815A'; pins OUTR, OUTG, OUTB, OUTW"
+  data.bitrate:
+    url: https://www.lumikit.com.br/firmware/hslc-tm/datasheets/TM1815A_V1.2.pdf
+    retrieved: '2026-12-10'
+    notes: "'数据传输速率200KHz'; 开关特性 Fin 200 KHz; 时序特性: T0l 1240 / 1440 / 1640 ns, T1l 2600 / 2880 / 4000 ns, period 5 us, Reset high at least 200 us; '0 码或 1 码周期在 5μs（频率 200KHz）至 10μs（频率 100KHz）范围内，芯片均可正常工作'"
+  data.pixel_size_bits:
+    url: https://www.lumikit.com.br/firmware/hslc-tm/datasheets/TM1815A_V1.2.pdf
+    retrieved: '2026-12-10'
+    notes: "Dn format W7-W0 R7-R0 G7-G0 B7-B0: '每组PWM设置命令包含8×4bit数据位，高位先发'"
+  data.backup_line:
+    url: https://www.lumikit.com.br/firmware/hslc-tm/datasheets/TM1815A_V1.2.pdf
+    retrieved: '2026-12-10'
+    notes: '管脚功能: one data input (DIN, pin 6) and one data output (DO, pin 5)'
+  color.channel_bits:
+    url: https://www.lumikit.com.br/firmware/hslc-tm/datasheets/TM1815A_V1.2.pdf
+    retrieved: '2026-12-10'
+    notes: "'PWM辉度控制电路，256级辉度可调'"
+  color.brightness_control:
+    url: https://www.lumikit.com.br/firmware/hslc-tm/datasheets/TM1815A_V1.2.pdf
+    retrieved: '2026-12-10'
+    notes: "'恒流电流能够实现64级调节（6.5mA—38mA）'; C1 format: 'W[5:0]:用于设置OUTW输出恒流值。全0码为6.5mA，全1码为38mA，64级可调' and the same for R, G, B; 'C2命令是C1命令的对应bit按位取反'"
+  color.pwm_frequency:
+    url: https://www.lumikit.com.br/firmware/hslc-tm/datasheets/TM1815A_V1.2.pdf
+    retrieved: '2026-12-10'
+    notes: 开关特性 table, Fout 'OUT PWM 输出频率' 900 / 1000 / 1100 Hz
+  electrical.output_voltage:
+    url: https://www.lumikit.com.br/firmware/hslc-tm/datasheets/TM1815A_V1.2.pdf
+    retrieved: '2026-12-10'
+    notes: "推荐工作条件: 'OUT 端口电压 Vout' (OUT=OFF) maximum 24.0 V; features 'OUT输出端口耐压32V'; 极限参数 Vout -0.4～+32.0 V"
+  electrical.supply_voltage:
+    url: https://www.lumikit.com.br/firmware/hslc-tm/datasheets/TM1815A_V1.2.pdf
+    retrieved: '2026-12-10'
+    notes: "推荐工作条件 VDD 4.5 / 5.0 / 6.5 V; 'VDD内置5V稳压管，串接电阻后电压支持6～24V'"
+  electrical.gpio.min:
+    url: https://www.lumikit.com.br/firmware/hslc-tm/datasheets/TM1815A_V1.2.pdf
+    retrieved: '2026-12-10'
+    notes: '电气特性: Vih 3.5 V minimum to VDD, Vil 0 to 1.5 V, at VDD = 5.0 V'
+  electrical.max_current:
+    url: https://www.lumikit.com.br/firmware/hslc-tm/datasheets/TM1815A_V1.2.pdf
+    retrieved: '2026-12-10'
+    notes: "电气特性 Iout 'OUT 输出恒定电流' 6.5 to 38 mA at Vout = 3.0 V; channel-to-channel error ±3%, chip-to-chip ±5%"
+  electrical.quiescent_current:
+    url: https://www.lumikit.com.br/firmware/hslc-tm/datasheets/TM1815A_V1.2.pdf
+    retrieved: '2026-12-10'
+    notes: 电气特性 IDD 静态电流 0.5 / 2.8 / 3.5 mA at VDD 4.0 V with the other pins floating
+  physical.packages:
+    url: https://www.lumikit.com.br/firmware/hslc-tm/datasheets/TM1815A_V1.2.pdf
+    retrieved: '2026-12-10'
+    notes: "'封装形式：SOP8'"
+  technical_notes:
+    url: https://www.lumikit.com.br/firmware/hslc-tm/datasheets/TM1815A_V1.2.pdf
+    retrieved: '2026-12-10'
+    notes: "功能说明: '采用归一码的方式发送信号 ... 在转发数据之前，DO口一直为高电平'; frame 'C1 C2 D1 D2 D3 D4 ... Dn Reset', 'C1、C2为恒流值设置命令，每个芯片都会接收并转发C1、C2', 'Reset表示复位信号，高电平有效'; 时序特性 note 2: '字节之间的高电平时间不要超过 126μs，否则芯片可能复位'"
+technical_notes:
+  - 'Idle-high single-wire code: the line rests high, the 0 and 1 codes differ in their low time (1440 ns and 2880 ns in a 5 us bit) and Reset is a high level of at least 200 us'
+  - 'Every frame starts with two 32-bit words, C1 (a 6-bit current setting for each of W, R, G, B) and C2 (its bitwise complement), which every chip takes and forwards; the 32-bit W R G B PWM packets follow, one per chip'
+  - Between bytes of one frame the line must not stay high for more than 126 us, or the chip may reset
