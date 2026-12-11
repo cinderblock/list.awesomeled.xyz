@@ -1,0 +1,100 @@
+name: LPD1101
+creator: Qiancai Electronics
+notes: 3-channel constant-current RGB driver with 5-bit gray per channel on the LPD6803 clock + data frame, with a built-in 5V regulator and mode pins for linear or gamma-corrected gray
+color:
+  channel_bits: 5
+data:
+  type: LPD6803
+  clocked: true
+  channels: 3
+  bitrate: 15MHz
+  bitrate_notes: 'Recommended data clock 0-15MHz; absolute maximum 25MHz (10MHz when the data clock also serves as the gray-scale clock)'
+  pixel_size_bits: 16
+  backup_line: false
+datasheet:
+  url: https://www.dzsc.com/uploadfile/company/123460/2010118175536963.pdf # 千彩科技 (QIANCAI ELECTRONICS) 'LPD1101 3路恒流LED全彩驱动器 数据手册', product specification 200908, Chinese, 9 pages; a member upload on the dzsc.com parts marketplace, no maker-hosted copy was found
+  sources:
+    - url: https://web.archive.org/web/20190713042104id_/http://www.dzsc.com:80/uploadfile/company/123460/2010118175536963.pdf
+      host: distributor
+      notes: Wayback capture (2019-07-13) of the same dzsc.com file
+electrical:
+  output_voltage: 15V
+  supply_voltage: 5-7.5V
+  supply_voltage_notes: 'Recommended VDD 5-7.5V (absolute 3-8V); the built-in LDO gives 5V on the VOUT pin for the logic'
+  max_current: 60mA
+  max_current_notes: 'Per channel: 60mA in constant-voltage mode, 45mA in constant-current mode (absolute maximum)'
+  current_programmable: true
+physical:
+  packages:
+    - SOP-16
+    - DIP-16
+    - SOP-10
+related:
+  - type: compatible
+    ref: pixel-ics/lpd6803
+    notes: Same clock + data frame as the LPD6803; SanDevices and Falcon drive it with their LPD6803 pixel type
+    source:
+      url: http://sandevices.com/wp-content/uploads/2017/11/E682_Operating_Manual.pdf
+      retrieved: '2026-12-10'
+      notes: "E682 Operating Manual, 'Full Pixel Type List', row LPD6803, column 'also equivalent to': 'D705, LPD1101, UCS6909, UCS6912'. Falcon's pixel-type table (https://pixelcontroller.com/store/PixelTypes.html) lists 'D705', 'LPD1101', 'LPD6803', 'UCS6909', 'UCS6912S' under its LPD6803 type."
+sources:
+  creator:
+    url: https://www.dzsc.com/uploadfile/company/123460/2010118175536963.pdf
+    retrieved: '2026-12-10'
+    notes: "Cover page: '数据手册 LPD1101 3路恒流LED全彩驱动器 千彩科技'; header on every page 'QIANCAI ELECTRONICS LPD1101', footer 'PRODUCT SPECIFICATION 200908'"
+  color.channel_bits:
+    url: https://www.dzsc.com/uploadfile/company/123460/2010118175536963.pdf
+    retrieved: '2026-12-10'
+    notes: "基本时序描述: '其格式包括1比特起始位‘1’+ 三组5比特的灰度值' (1 start bit plus three 5-bit gray values). GMODE pin: 'GMODE=1，采用线性调制，GMODE=0，采用反伽码256级非线性调制'"
+  data.type:
+    url: https://www.dzsc.com/uploadfile/company/123460/2010118175536963.pdf
+    retrieved: '2026-12-10'
+    notes: "基本时序描述: '先移入32BIT的‘0’作为起始帧，再移入各数据帧，起始帧和数据帧均是高位先移入，每个数据位在DCLK上升沿被打入；第1个数据帧是对应距移入端最近LED灯，其格式包括1比特起始位‘1’+ 三组5比特的灰度值；依次移入各点数据后，加对应点数的附加脉冲，新数据即开始生效'. That is the LPD6803 frame: 32 zero bits, then 16 bits per chip MSB first on the rising clock edge, then one extra clock per chip."
+  data.clocked:
+    url: https://www.dzsc.com/uploadfile/company/123460/2010118175536963.pdf
+    retrieved: '2026-12-10'
+    notes: "'需要外部控制的输入信号是DIN和DCLK'; pins DIN, DCLK in and DOUT, DCLKO out"
+  data.channels:
+    url: https://www.dzsc.com/uploadfile/company/123460/2010118175536963.pdf
+    retrieved: '2026-12-10'
+    notes: "'提供三路恒流驱动和灰度调制输出'; outputs OUT1, OUT2, OUT3"
+  data.bitrate:
+    url: https://www.dzsc.com/uploadfile/company/123460/2010118175536963.pdf
+    retrieved: '2026-12-10'
+    notes: "建议工作参数: 数据时钟频率 FCLK 0~15 MHz. 极限参数: FCLK '25（兼灰度时钟时为10）' MHz; 'DCLK最快可以达到25MHz'"
+  data.pixel_size_bits:
+    url: https://www.dzsc.com/uploadfile/company/123460/2010118175536963.pdf
+    retrieved: '2026-12-10'
+    notes: '1 start bit + 3 x 5-bit gray = 16 bits per data frame (基本时序描述)'
+  data.backup_line:
+    url: https://www.dzsc.com/uploadfile/company/123460/2010118175536963.pdf
+    retrieved: '2026-12-10'
+    notes: '引脚功能: one data input (DIN) and one clock input (DCLK); the other pins are GMODE, OMODE, CMODE, OUT1-3, FB1-3, DCLKO, DOUT, VOUT, VCC, GND'
+  electrical.output_voltage:
+    url: https://www.dzsc.com/uploadfile/company/123460/2010118175536963.pdf
+    retrieved: '2026-12-10'
+    notes: "特性: 'LED灯电压可达15V'; 极限参数: LED灯电压 VLED 3~15 V"
+  electrical.supply_voltage:
+    url: https://www.dzsc.com/uploadfile/company/123460/2010118175536963.pdf
+    retrieved: '2026-12-10'
+    notes: "建议工作参数: 供电电压 VDD 5-7.5 V, 稳压输出电压 VOUT 5±5% V; 极限参数: VDD 3~8 V. VOUT pin: 'VCC>5V时，5V稳压输出'"
+  electrical.max_current:
+    url: https://www.dzsc.com/uploadfile/company/123460/2010118175536963.pdf
+    retrieved: '2026-12-10'
+    notes: "特性: '三路恒流驱动输出，每路最大电流可达60mA'; 极限参数: 最大驱动电流 IOMAX '恒压60 恒流45' mA"
+  electrical.current_programmable:
+    url: https://www.dzsc.com/uploadfile/company/123460/2010118175536963.pdf
+    retrieved: '2026-12-10'
+    notes: "内恒流驱动模式: '在FBX端多了一个调节电流的RX,这时流过LED的电流完全由RX决定:ILED≈0.7V/RX'"
+  physical.packages:
+    url: https://www.dzsc.com/uploadfile/company/123460/2010118175536963.pdf
+    retrieved: '2026-12-10'
+    notes: "特性: '采用SOP16 DIP16 SOP10无铅封装'"
+technical_notes:
+  - 'GMODE pin: high for linear gray, low for an inverse-gamma mapping of the 5-bit value onto 256 levels'
+  - 'OMODE pin: high or floating for the built-in constant-current / constant-voltage outputs, low to drive external transistors'
+  - 'CMODE pin: low takes the gray-scale clock from DCLK, high from the built-in oscillator, which keeps the outputs modulating without a running clock (free-run)'
+  - 'Constant current is set by a resistor on each FB pin, ILED about 0.7V / RX; the output must sit at 1.1-6V to stay in regulation'
+  - After the last pixel, one extra clock pulse per pixel makes the new data take effect
+  - DOUT and DCLKO are regenerated push-pull outputs; the datasheet reports 25m of cable at a 2MHz clock and recommends about 50 ohm in series on each
+  - 'Pins (16-pin packages): DIN, GMODE, OMODE, DCLK, OUT1, FB1, OUT2, FB2, GND, FB3, OUT3, DCLKO, CMODE, VOUT, DOUT, VCC; all inputs have built-in pull-ups'
