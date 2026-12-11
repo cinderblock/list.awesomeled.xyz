@@ -13,6 +13,9 @@ data:
   backup_line: true
 datasheet:
   url: https://media.ledyi.com/gs8208b-datasheet_c9aa2893bc3abfd81ef23b3d55d739fa1476aba49355183a544b468344f28d2e.pdf # 'Product specification' GS8208B, 5050 SMD 0.15W intelligent external control LED, SPC-TOP-A/20701 version A/20 (2020-9-1), English, 14 pages; LEDYi copy with the maker's letterhead removed
+  version: A/20
+  language: en
+  date: '2020-09-01'
   sources:
     - url: https://www.ledyilighting.com/wp-content/uploads/2025/02/GS8208B-datasheet.pdf
       host: community

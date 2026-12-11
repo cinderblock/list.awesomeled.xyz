@@ -15,6 +15,8 @@ data:
   backup_line: false
 datasheet:
   url: https://web.archive.org/web/20200224200934id_/http://www.titanmec.com:80/index.php/project/download/id/668.html # Titan Micro TM1925 V1.1 (Chinese); Wayback copy of titanmec.com's old download. Titan's current site lists only the TM1925D
+  version: V1.1
+  language: zh-CN
   sources:
     - url: https://www.lumikit.com.br/firmware/hslc-tm/datasheets/TM1925_V1.1.pdf
       host: community

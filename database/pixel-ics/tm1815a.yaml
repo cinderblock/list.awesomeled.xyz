@@ -20,6 +20,8 @@ data:
   backup_line: false
 datasheet:
   url: https://www.lumikit.com.br/firmware/hslc-tm/datasheets/TM1815A_V1.2.pdf # Titan Micro TM1815A V1.2 (Chinese); Lumikit copy, identical to Titan's current download apart from a leading BOM. Titan's own file is served only with a titanmec.com Referer
+  version: V1.2
+  language: zh-CN
   sources:
     - url: https://datasheet.lcsc.com/datasheet/pdf/eaab146da367a16414bc18b40c7574cf.pdf
       host: distributor
