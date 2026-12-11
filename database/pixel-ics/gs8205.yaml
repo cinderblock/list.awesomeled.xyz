@@ -1,0 +1,76 @@
+name: GS8205
+creator: Genesis Systech
+notes: Single-wire three-channel driver for 5-24V strings, 18mA per output, with built-in gamma correction and built-in patterns that play when no signal arrives; the GS8206 without the backup data input
+aliases:
+  - '8205'
+color:
+  pwm_frequency: 8kHz
+data:
+  clocked: false
+  channels: 3
+  backup_line: false
+electrical:
+  supply_voltage: 5-24V
+  max_current: 18mA
+other_links:
+  - https://web.archive.org/web/20190723103125/http://genesis-systech.com/page132?product_id=4
+physical:
+  packages:
+    - SOP-8
+related:
+  - type: variant
+    ref: pixel-ics/gs8206
+    notes: The GS8206 is the same kind of 5-24V, 18mA, SOP8 driver with the breakpoint-resume backup input added
+    source:
+      url: https://web.archive.org/web/20190723102944/http://genesis-systech.com/page132?product_id=11
+      retrieved: '2026-12-11'
+      notes: "Maker's series summary (2018-08-28): 'GS8205/GS8206 内置内控花样 ... GS8206/GS8208 带断点续传功能' (GS8205/GS8206 have built-in patterns; GS8206/GS8208 have breakpoint resume). The GS8206 page (product_id=5) reads '信号传输方式：归零码/断点续传', the GS8205 page '信号传输方式：归零码'; both 5V-24V, 12bits, 18mA, SOP8"
+  - type: related
+    ref: pixel-ics/gs8202
+    notes: Listed next to the GS8202 in the maker's 2022 table with the same package, voltage, current and grayscale; the GS8202 row gives a 4kHz PWM refresh and soft strips as its use
+    source:
+      url: https://web.archive.org/web/20220129043646/http://genesis-systech.com/page259
+      retrieved: '2026-12-11'
+      notes: "GS8202 row: 'sop8, 3通道, 5-24V, 归零码, 12bits, 18mA, 内置GAMMA校正功能，PWM刷新频率4KHz，在无信号输入状态下自动显示多种内置花样, 软灯带、点光源'; GS8205 row identical except 'PWM刷新频率8KHz' and '穿孔字、点光源'"
+sources:
+  creator:
+    url: https://web.archive.org/web/20190723103125/http://genesis-systech.com/page132?product_id=4
+    retrieved: '2026-12-11'
+    notes: "GS8205 product page on the maker's own site, 深圳君略科技有限公司 (genesis-systech.com), published 2018-08-21; Wayback capture of 2019-07-23"
+  aliases:
+    url: https://image.chukouplus.com/themes/simplebootx/Upload/W_1027/download/20210327/605f262e8bc7e.pdf
+    retrieved: '2026-12-11'
+    notes: "Bare '8205': AUTUNEER's K-16000S listing (https://www.amazon.com/dp/B09PKDLHQG) reads 'Support Single wire IC: UCS1912, TM1803, TM1804, TM1809, TM1812, UCS2903, UCS2909, UCS2912, 8205,8206,16703, WS2811 etc', and the K-16000S manual gives the same chips with their prefixes: 'Supported chip models: UCS19**, UCS29**, TM18**, WS281*, SM1670*, GS8205, GS8206, ...'"
+  color.pwm_frequency:
+    url: https://web.archive.org/web/20220129043646/http://genesis-systech.com/page259
+    retrieved: '2026-12-11'
+    notes: "Maker's product summary table (Wayback capture of 2022-01-29), GS8205 row: 'sop8, 3通道, 5-24V, 归零码, 12bits, 18mA, 内置GAMMA校正功能，PWM刷新频率8KHz，在无信号输入状态下自动显示多种内置花样'"
+  data.clocked:
+    url: https://web.archive.org/web/20190723103125/http://genesis-systech.com/page132?product_id=4
+    retrieved: '2026-12-11'
+    notes: "'信号传输方式：归零码' (signal transmission: return-to-zero code); '归零码协议，可无限级联'"
+  data.channels:
+    url: https://web.archive.org/web/20190723103125/http://genesis-systech.com/page132?product_id=4
+    retrieved: '2026-12-11'
+    notes: "'输出通道：3 通道 / 并联' (3 output channels, LEDs in parallel)"
+  data.backup_line:
+    url: https://web.archive.org/web/20190723102944/http://genesis-systech.com/page132?product_id=11
+    retrieved: '2026-12-11'
+    notes: "Series summary: 'GS8206/GS8208 带断点续传功能' (only the GS8206 and GS8208 have breakpoint resume); the GS8205 page lists plain '归零码' where the GS8206 page lists '归零码/断点续传'"
+  electrical.supply_voltage:
+    url: https://web.archive.org/web/20190723103125/http://genesis-systech.com/page132?product_id=4
+    retrieved: '2026-12-11'
+    notes: "'工作电源电压：5V-24V'"
+  electrical.max_current:
+    url: https://web.archive.org/web/20190723103125/http://genesis-systech.com/page132?product_id=4
+    retrieved: '2026-12-11'
+    notes: "'通道输出电流：18mA'"
+  physical.packages:
+    url: https://web.archive.org/web/20190723103125/http://genesis-systech.com/page132?product_id=4
+    retrieved: '2026-12-11'
+    notes: "'封装规格：SOP8'"
+technical_notes:
+  - "No maker datasheet PDF was found; values are from the GS8205 page of Genesis Systech's 2018-2019 site and its 2022 product summary table (Wayback captures)"
+  - "The page gives the display grayscale as 12 bits ('显示灰阶：12bits') with built-in gamma correction"
+  - 'With no input signal it plays built-in patterns, so strings can run without a controller'
+  - "Listed for channel letters and point lights ('穿孔字、点光源'); the maker's current product table no longer includes it"
