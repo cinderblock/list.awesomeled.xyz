@@ -21,7 +21,7 @@ images:
     credit: MA Lighting
 kind: live
 links:
-  url: https://www.malighting.com/grandMA3-software
+  url: https://www.malighting.com/special/grandma3-software/
 platforms:
   os:
     - Windows
@@ -56,10 +56,10 @@ sources:
     retrieved: '2026-11-18'
     notes: "'The amount of DMX outputs varies with each grandMA3 onPC product'; products: command wing, command wing XT, xPort Nodes, DMX-key, DMX-key starter, fader wing"
   platforms.os:
-    url: https://www.malighting.com/grandMA3-software
+    url: https://www.malighting.com/special/grandma3-software/
     retrieved: '2026-11-18'
     notes: "'available as onPC software for Windows and Mac'; page title 'The free-of-cost grandMA3 software'"
   kind:
-    url: https://www.malighting.com/grandMA3-software
+    url: https://www.malighting.com/special/grandma3-software/
     retrieved: '2026-11-22'
     notes: Lighting-console software, "the soul of the MA system"; "playback options ... allow for maximum usability of all sequences"

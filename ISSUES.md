@@ -282,11 +282,20 @@ What belongs to other streams is under "Hand-offs from the database review".
     maximum, 30 V the feature line and the absolute maximum (V1.9 and V2.3
     alike). The field keeps 24 V with the 30 V in its note, as tm1812 does;
     DIP-8 and SOT-23-8 added to its packages.
-- **Pattern drivers** ([pass2-pattern-drivers.md](plans/assets-research/pass2-pattern-drivers.md)):
-  grandma's link redirects to `/special/grandma3-software/`; hls's notes may
-  understate its last version (an `HLS_Install_26A.zip` was published);
-  lightfactory's site refuses non-browser downloads, so a link checker may
-  call it dead; Pharos now announces Designer 3 (the entry describes 2).
+- **Pattern drivers** ([pass2-pattern-drivers.md](plans/assets-research/pass2-pattern-drivers.md)),
+  all four checked 2026-12-11:
+  - **Fixed:** grandma's link and two source URLs now point at
+    `/special/grandma3-software/`, where the old address redirects; the
+    quotes are still on that page.
+  - hls's notes may understate its last version (an `HLS_Install_26A.zip`
+    was published).
+  - Nothing to fix: lightfactory's six URLs all answer 200. The site drops
+    connections from curl sending a Chrome User-Agent (so does
+    pharoscontrols.com) but answers Firefox's and curl's own, so a link
+    checker faking Chrome will call both dead.
+  - Nothing to fix: Pharos Designer 3 is only announced ("Designer 3
+    launches in 2027"; "Designer 2 remains supported"). The current
+    download is Designer 2, as the entry says.
 - **Maker-first datasheet pass, 2026-11-27** (pass 3: values from the makers'
   own sheets that differ from the entries; spec fields not edited):
   - [pass3-vendor-cdn.md](plans/assets-research/pass3-vendor-cdn.md):
