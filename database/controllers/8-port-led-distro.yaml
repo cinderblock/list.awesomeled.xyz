@@ -33,6 +33,10 @@ outputs:
     - WS2815
     - SK6812 RGBW
     - SM16825
+  driver:
+    IC: 74AHCT245
+    buffered: true
+    impedance: 33
 power:
   voltage:
     min: 12 # V4 (current production); V3 (no longer made) was 5-24V
@@ -104,6 +108,10 @@ sources:
     url: https://github.com/bobko69/8PortLEDDistro/blob/main/README.md
     retrieved: '2026-11-18'
     notes: Readme intro
+  outputs.driver:
+    url: https://github.com/bobko69/8PortLEDDistro/blob/main/README.md
+    retrieved: '2026-12-11'
+    notes: "Specifications (Version 4): 'Data outputs | 5 V, from 74AHCT245 level shifters, with a 33 Ω resistor on each output'. The IC is named for Version 4 only."
 technical_notes:
   - Open hardware; design files and WLED/ESP32 firmware at https://github.com/bobko69/8PortLEDDistro
   - 'Versions: V4 (current) accepts 12-48V and drops 5V pixels; V3 (no longer made, remaining stock sold) accepted 5-24V'
