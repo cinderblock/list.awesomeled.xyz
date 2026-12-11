@@ -1,0 +1,84 @@
+name: UCS512G4
+status: active
+creator: Lianxinke Microelectronics
+notes: 4-channel (RGBW) constant-current DMX512 decoder and driver with a differential A/B input, 65536-level output with grey-scale smoothing, a port refresh up to 32kHz, and automatic addressing so fixtures need no address programming
+color:
+  channel_bits: 8
+  channel_bits_notes: One 8-bit DMX512 field per channel, output at 65536 levels (16-bit upscaling) with grey-scale smoothing
+  pwm_frequency: 32kHz
+  pwm_frequency_notes: 'Port refresh selectable by parameter: 250Hz, 4kHz, 8kHz or 32kHz'
+data:
+  clocked: false
+  channels: 4
+  bitrate: 750kHz
+  bitrate_notes: Self-adapting 200-750 kbps (standard DMX512 is 250 kbps)
+electrical:
+  output_voltage: 28V
+  supply_voltage: 5V
+  supply_voltage_notes: Built-in 5V regulator
+  max_current_notes: "The maker's series text gives 10-200mA per channel; the parameter table on its UCS512G4 (SOP16) listing says 120mA and the one on its UCS512G4/UCS512G4H listing says 200mA"
+  current_programmable: true
+  current_range: 10-200mA
+other_links:
+  - https://cn.made-in-china.com/gongying/szucs1-YSwJQxbAYlWN.html
+  - https://cn.made-in-china.com/gongying/szucs1-GvPmkfBdnhcX.html
+physical:
+  packages:
+    - SOP-16
+sources:
+  status:
+    url: https://cn.made-in-china.com/gongying/szucs1-YSwJQxbAYlWN.html
+    retrieved: '2026-12-10'
+    notes: "The maker's own listing (seller 深圳联芯科微电子有限公司) 'UCS512G4/UCS512G4H自动写码': '是否有现货：是' (in stock: yes); 采购须知 '已批量出货' (shipping in volume)"
+  creator:
+    url: https://cn.made-in-china.com/gongying/szucs1-YSwJQxbAYlWN.html
+    retrieved: '2026-12-10'
+    notes: "Listed by 深圳联芯科微电子有限公司 (Shenzhen Lianxinke Microelectronics, 生产制造 / manufacturer, 南山智园, the address on www.szucs.cn), 商标 UCS; the showroom blurb names 'UCS512G4低灰无抖自动写码DMX512' among its products"
+  color.channel_bits:
+    - url: https://cn.made-in-china.com/gongying/szucs1-YSwJQxbAYlWN.html
+      retrieved: '2026-12-10'
+      notes: "'UCS512G4/UCS512G4H 16位低灰无抖,自动写码的DMX512差分并联DMX512驱动IC，可选择1/2/3/4字段高精度恒流输出，灰度65536级'; '灰度平滑功能：使灰度变化 平滑，支持1s/步的慢变化' (the listing drops a word before 平滑; at most four DMX512 fields for the four channels)"
+    - url: https://www.digidot.eu/web/content/111291
+      retrieved: '2026-12-10'
+      notes: "DiGidot Performance Guide v3.0.1-2: 'UCS512XX (16 bit upscaling) - UCS512C1, UCS512CN, UCS512D, UCS512H4, UCS512H5, UCS512G4, UCS512G6'"
+  color.pwm_frequency:
+    url: https://cn.made-in-china.com/gongying/szucs1-YSwJQxbAYlWN.html
+    retrieved: '2026-12-10'
+    notes: "'端口刷新频率：250HZ 4K 8K 32K'; '最高达32K端口刷新频率提高拍摄效果'"
+  data.channels:
+    url: https://cn.made-in-china.com/gongying/szucs1-YSwJQxbAYlWN.html
+    retrieved: '2026-12-10'
+    notes: "'1/2/3/4字段模式 （UCS512G4/G4H）'; 'R/G/B/W恒流輸出通道，±5%芯片间高精度电流差异值'"
+  data.clocked:
+    url: https://cn.made-in-china.com/gongying/szucs1-YSwJQxbAYlWN.html
+    retrieved: '2026-12-10'
+    notes: "'控制方式：差分并联，最大支持4096个通道': asynchronous DMX512 on a differential pair, no clock"
+  data.bitrate:
+    url: https://cn.made-in-china.com/gongying/szucs1-YSwJQxbAYlWN.html
+    retrieved: '2026-12-10'
+    notes: "'对信号传输速率200K ~750kbps的DMX512信号可完全自适应解码'"
+  electrical.output_voltage:
+    url: https://cn.made-in-china.com/gongying/szucs1-YSwJQxbAYlWN.html
+    retrieved: '2026-12-10'
+    notes: "'内置5V稳压管，输出端口耐压 28V'"
+  electrical.supply_voltage:
+    url: https://cn.made-in-china.com/gongying/szucs1-YSwJQxbAYlWN.html
+    retrieved: '2026-12-10'
+    notes: "'内置5V稳压管，输出端口耐压 28V'"
+  electrical.current_range:
+    - url: https://cn.made-in-china.com/gongying/szucs1-YSwJQxbAYlWN.html
+      retrieved: '2026-12-10'
+      notes: "'外置输出恒流可调电阻，每通道电流范围10mA~200mA'; '可藉由1个外接电阻来设定电流的输出大小，并可通过软件对每通道电流独立进行64级调节'; parameter table 输出电流 200mA, 规格 Sop16"
+    - url: https://cn.made-in-china.com/gongying/szucs1-GvPmkfBdnhcX.html
+      retrieved: '2026-12-10'
+      notes: "The maker's other UCS512G4 listing ('UCS512G4低灰无抖自动写码DMX512'): parameter table 输出电流 120mA, 电流 1-200mA; the text is the G-series description ('芯片提供6个200毫安的高精度恒流输出通道', '每通道电流范围10mA~200mA')"
+  physical.packages:
+    url: https://cn.made-in-china.com/gongying/szucs1-YSwJQxbAYlWN.html
+    retrieved: '2026-12-10'
+    notes: 'Listing parameter table: 型号 Ucs512g4, 规格 Sop16. No package is given for the UCS512G4H.'
+technical_notes:
+  - 'Addressing: up to 4096 channels. With automatic addressing switched on, no address programming is needed and a replaced fixture picks up its address by itself'
+  - 'Field modes 1, 2, 3 or 4; the UCS512G6 of the same series has six outputs and field modes 1 to 6'
+  - 'Ten stored parameters: field mode, grey-scale smoothing mode, automatic addressing, power-on anti-interference, reverse-polarity port delay, power-on colour, behaviour after 1.5 s without signal, port refresh rate, current step (1-64) and a PWM ceiling (20% and up in 128 steps, for use with external amplifiers or constant-current drivers)'
+  - 'Power-on options include an address-line detection mode that shows which fixture has a broken address line, and built-in self-running programs for samples or simple installations'
+  - "No maker datasheet PDF was found; values are from the maker's own made-in-china.com listings. Its UCS512H datasheet says that series' automatic addressing is compatible with the UCS512G series"
