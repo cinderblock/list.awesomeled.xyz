@@ -18,6 +18,9 @@ data:
   backup_line: false
 datasheet:
   url: https://www.world-semi.com/downloads/datasheets/en/ws2811-2.5.pdf # Worldsemi's current English sheet (pages labelled V1.52, 2026-07-28)
+  version: V1.52
+  language: en
+  date: '2026-07-28'
   mirror:
     url: https://assets.awesomeled.xyz/datasheets/pixel-ics/ws2811-e3b474f2.pdf
     sha256: e3b474f23d0ac7bd66ce58cc5e569e2e32f5d684bcbf5d997a9a7fabc09b2bfc
@@ -25,6 +28,7 @@ datasheet:
     source: https://www.world-semi.com/downloads/datasheets/en/ws2811-2.5.pdf
   editions:
     - url: https://cdn-shop.adafruit.com/datasheets/WS2811.pdf
+      language: en
       host: distributor
       notes: Original pre-2017 WorldSemi WS2811 English sheet (400Hz PWM, 12V outputs, SOP8/DIP8), Adafruit copy
 electrical:

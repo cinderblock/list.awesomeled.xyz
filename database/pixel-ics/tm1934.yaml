@@ -14,6 +14,8 @@ data:
   backup_line: true
 datasheet:
   url: https://web.archive.org/web/20200224201035id_/http://www.titanmec.com:80/index.php/project/download/id/680.html # Titan Micro TM1934 V1.0 (Chinese); Wayback copy of titanmec.com's old download. Titan's current V1.4 is served only with a titanmec.com Referer and isn't archived
+  version: V1.0
+  language: zh-CN
   mirror:
     url: https://assets.awesomeled.xyz/datasheets/pixel-ics/tm1934-4bf203f4.pdf
     sha256: 4bf203f45cc566cff8089673aee46cefda66efd33ad5e8b289bbcf545a0645a4
@@ -21,9 +23,13 @@ datasheet:
     source: https://web.archive.org/web/20200224201035id_/http://www.titanmec.com:80/index.php/project/download/id/680.html
   editions:
     - url: https://media.ledyi.com/tm1934-datasheet_d2e29278d772af174e8a9b25dba5c712669a8c86abf6f7c94af1c2e27edf8ff5.pdf
+      version: V1.0
+      language: en
       host: community
-      notes: LEDYi copy of the English V1.0
+      notes: English translation, LEDYi copy
     - url: https://www.ledyilighting.com/wp-content/uploads/2025/02/TM1934-datasheet.pdf
+      version: V1.0
+      language: en
       host: community
       notes: Same LEDYi copy, older upload path
   discrepancies:

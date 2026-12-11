@@ -13,6 +13,8 @@ data:
   pixel_size_bits: 24
 datasheet:
   url: https://web.archive.org/web/20221004071646id_/http://titanmec.com/index.php/en/project/download/id/672.html # Titan Micro TM1812 V1.6 (Chinese); Wayback copy of titanmec.com's old download. Titan's current V1.8 is served only with a titanmec.com Referer and isn't archived
+  version: V1.6
+  language: zh-CN
   mirror:
     url: https://assets.awesomeled.xyz/datasheets/pixel-ics/tm1812-71b64803.pdf
     sha256: 71b6480390f4f96c0cf4ccdd313949f96f95c80d1b953dd1cf23040233e7150d
@@ -24,12 +26,18 @@ datasheet:
       notes: LCSC C20622179, TM1812(TA1515), Chinese V1.6
   editions:
     - url: https://media.ledyi.com/tm1812-datasheet_6ef0c9a77a3a4c46a743ccc71fea5742267b75eb1a8bb3ddd20854bc6f5df778.pdf
+      version: V1.4
+      language: en
       host: community
-      notes: LEDYi copy of the English V1.4
+      notes: English translation, LEDYi copy
     - url: https://web.archive.org/web/20150805133644id_/http://www.titanmec.com:80/index.php/en/product/download/id/231.html
+      version: V1.4
+      language: zh-CN
       host: manufacturer
-      notes: Wayback copy of Titan's Chinese V1.4 (the revision the English LEDYi copy translates)
+      notes: Wayback copy of Titan's earlier revision, the one the English copy translates
     - url: https://www.ledyilighting.com/wp-content/uploads/2025/02/TM1812-datasheet.pdf
+      version: V1.4
+      language: en
       host: community
       notes: Same LEDYi copy, older upload path
 electrical:

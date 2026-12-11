@@ -10,6 +10,8 @@ data:
   type: TM1814
 datasheet:
   url: https://web.archive.org/web/20221004065449id_/http://titanmec.com/index.php/en/project/download/id/665.html # Titan Micro TM1814 V1.1 (Chinese); Wayback copy of titanmec.com's old download, byte-identical (apart from a leading BOM) to the file Titan's current product page serves only with a titanmec.com Referer
+  version: V1.1
+  language: zh-CN
   mirror:
     url: https://assets.awesomeled.xyz/datasheets/pixel-ics/tm1814-df5d30b1.pdf
     sha256: df5d30b13bfe09edb20d006b6e85579c0f8556039b22210736787f91c339e5d3
@@ -21,14 +23,20 @@ datasheet:
       notes: alldatasheet.com mirror
   editions:
     - url: https://www.superlightingled.com/PDF/TM1814-TitanMicro.pdf
+      version: V1.0
+      language: en
       host: community
-      notes: Superlighting LED copy of the English V1.0
+      notes: English translation, Superlighting LED copy
     - url: https://media.ledyi.com/tm1814-datasheet_a8ad5099affe04e7811eee2d501bcf080e4ec31da314d2e45d6239c601585b72.pdf
+      version: V1.0
+      language: en
       host: community
-      notes: LEDYi copy, same V1.0 English
+      notes: English translation, LEDYi copy
     - url: https://www.ledyilighting.com/wp-content/uploads/2025/02/TM1814-datasheet.pdf
+      version: V1.0
+      language: en
       host: community
-      notes: LEDYi copy, older upload path
+      notes: Same LEDYi copy, older upload path
 other_links:
   - https://www.advateklighting.com/pixel-protocols/tm1814
 physical:
