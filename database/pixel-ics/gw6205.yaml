@@ -1,0 +1,76 @@
+name: GW6205
+creator:
+  name: GW Semi (深圳市绿源半导体技术有限公司)
+  url: http://www.gwsemi.com
+  page: http://www.gwsemi.com/product.asp?id=2
+notes: Single-wire three-channel driver with a fixed 18mA per output and 4096-level (12-bit) grayscale, selectable 400 or 800kbps data rate, on the maker's own return-to-zero protocol
+color:
+  channel_bits: 12
+  pwm_frequency: 1kHz
+data:
+  clocked: false
+  channels: 3
+  bitrate: 800kHz
+  bitrate_notes: Two receive modes, low speed (400kbps) and high speed (800kbps)
+datasheet:
+  url: https://raw.githubusercontent.com/Patrick-Ohlson/GW6205/main/GW6205(%E4%B8%AD%E6%96%87%E7%89%88)-2.0%E7%AE%80%E5%8C%96%E7%89%88%E6%9C%AC.pdf # GW Semi 'GW6205 规格书' version 2.0 (2013-03-11), Chinese, simplified edition: cover, contents and page 3 only; copy in a GitHub project, the maker's own download links return empty files
+electrical:
+  output_voltage: 24V
+  supply_voltage: 4.5-5.5V
+  supply_voltage_notes: VDD has a built-in regulator and needs a series resistor from the supply; the contents page lists application schematics for 5, 9, 12, 15, 18 and 24 V
+  max_current: 18mA
+  max_current_notes: "Fixed; the maker's product table gives 17-19mA. Accuracy ±1.5% between channels, ±3% between chips"
+  current_programmable: false
+physical:
+  packages:
+    - SOP-8
+    - QFN-8
+sources:
+  creator:
+    url: https://raw.githubusercontent.com/Patrick-Ohlson/GW6205/main/GW6205(%E4%B8%AD%E6%96%87%E7%89%88)-2.0%E7%AE%80%E5%8C%96%E7%89%88%E6%9C%AC.pdf
+    retrieved: '2026-12-10'
+    notes: "Page header '深圳市绿源半导体技术有限公司 Mail: Cloudfu@gwsemi.com http://www.gwsemi.com'. The maker's site (绿源半导体技术, gwsemi.com) lists the GW6205 in its LED lighting driver table."
+  data.clocked:
+    url: https://raw.githubusercontent.com/Patrick-Ohlson/GW6205/main/GW6205(%E4%B8%AD%E6%96%87%E7%89%88)-2.0%E7%AE%80%E5%8C%96%E7%89%88%E6%9C%AC.pdf
+    retrieved: '2026-12-10'
+    notes: "'单线数据传输模式' (single-wire data transmission), '芯片内置信号整形电路' (built-in signal reshaping)"
+  data.channels:
+    url: https://raw.githubusercontent.com/Patrick-Ohlson/GW6205/main/GW6205(%E4%B8%AD%E6%96%87%E7%89%88)-2.0%E7%AE%80%E5%8C%96%E7%89%88%E6%9C%AC.pdf
+    retrieved: '2026-12-10'
+    notes: "'GW6205是一款专用于LED亮化产品的三通道LED恒流驱动芯片' (three-channel constant-current driver); '提供3路恒流输出，固定输出电流为18mA'"
+  data.bitrate:
+    - url: https://raw.githubusercontent.com/Patrick-Ohlson/GW6205/main/GW6205(%E4%B8%AD%E6%96%87%E7%89%88)-2.0%E7%AE%80%E5%8C%96%E7%89%88%E6%9C%AC.pdf
+      retrieved: '2026-12-10'
+      notes: "'数据接收模式有低速(400Kbps) 与高速(800Kbps)两种模式'; contents: '9.1 低速模式时间(400K)', '9.2 高速模式时间(800K)'"
+    - url: http://www.gwsemi.com/product.asp?id=2
+      retrieved: '2026-12-11'
+      notes: "Maker's product table, GW6205 row: '3通道，4096级灰度，电流固定18mA（17~19mA），频率400/800Khz，绿源自有RZ协议' (3 channels, 4096 gray levels, fixed 18 mA, 400/800 kHz, the maker's own RZ protocol), packages 'SOP8-1.27，QFN8(2*3)-0.5'"
+  color.channel_bits:
+    url: https://raw.githubusercontent.com/Patrick-Ohlson/GW6205/main/GW6205(%E4%B8%AD%E6%96%87%E7%89%88)-2.0%E7%AE%80%E5%8C%96%E7%89%88%E6%9C%AC.pdf
+    retrieved: '2026-12-10'
+    notes: "Title '4096 级灰度'; 'PWM控制端可实现4096级灰度调节' (4096 gray levels)"
+  color.pwm_frequency:
+    url: https://raw.githubusercontent.com/Patrick-Ohlson/GW6205/main/GW6205(%E4%B8%AD%E6%96%87%E7%89%88)-2.0%E7%AE%80%E5%8C%96%E7%89%88%E6%9C%AC.pdf
+    retrieved: '2026-12-10'
+    notes: "'PWM刷新率高达1KHz' (PWM refresh rate up to 1 kHz)"
+  electrical.output_voltage:
+    url: https://raw.githubusercontent.com/Patrick-Ohlson/GW6205/main/GW6205(%E4%B8%AD%E6%96%87%E7%89%88)-2.0%E7%AE%80%E5%8C%96%E7%89%88%E6%9C%AC.pdf
+    retrieved: '2026-12-10'
+    notes: "'单输出端口耐压24V'; 'GW6205的设计保证其输出端口耐压值高达24伏特'"
+  electrical.supply_voltage:
+    url: https://raw.githubusercontent.com/Patrick-Ohlson/GW6205/main/GW6205(%E4%B8%AD%E6%96%87%E7%89%88)-2.0%E7%AE%80%E5%8C%96%E7%89%88%E6%9C%AC.pdf
+    retrieved: '2026-12-10'
+    notes: "Contents: '6.2 电气特性（TA=-40～+85℃，VDD=4.5～5.5 V，VSS=0V）', '10.1 原理图(5V)' to '10.6 原理图(24V)'; features: '芯片内置稳压管，应用过程中电源和芯片VDD脚之间需要加一个电阻'"
+  electrical.max_current:
+    url: https://raw.githubusercontent.com/Patrick-Ohlson/GW6205/main/GW6205(%E4%B8%AD%E6%96%87%E7%89%88)-2.0%E7%AE%80%E5%8C%96%E7%89%88%E6%9C%AC.pdf
+    retrieved: '2026-12-10'
+    notes: "'芯片每通道固定驱动电流18mA'; '精确的输出电流精度: 通道之间 ±1.5%，芯片之间 ±3％'"
+  physical.packages:
+    url: https://raw.githubusercontent.com/Patrick-Ohlson/GW6205/main/GW6205(%E4%B8%AD%E6%96%87%E7%89%88)-2.0%E7%AE%80%E5%8C%96%E7%89%88%E6%9C%AC.pdf
+    retrieved: '2026-12-10'
+    notes: 'Ordering information: GW6205 in SOP8-1.27 (marked GW6205, 2500 per reel) and QFN8(2*3)-0.5 (marked G205, 3000 per reel), -40 to 85 °C'
+technical_notes:
+  - 'The public copy of the datasheet is a three-page simplified edition: the protocol, timing and electrical tables its contents page lists (sections 5 to 11) are not included'
+  - "The maker describes the protocol as its own return-to-zero protocol ('绿源自有RZ协议'), where its 256-level GW6201B and GW6204EM are listed as 'RZ兼容协议' (RZ-compatible)"
+  - 'Outputs regulate with as little as 0.7 V across them (VDS); ESD rating above 8 kV'
+  - 'The datasheet claims more than 10 m between any two chips without extra circuitry'
