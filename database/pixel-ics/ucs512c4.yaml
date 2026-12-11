@@ -1,0 +1,101 @@
+name: UCS512C4
+status: active
+creator: Lianxinke Microelectronics
+notes: 4-channel (RGBW) constant-current DMX512 decoder and driver with a differential A/B input; chips hang in parallel on the bus and keep an address in built-in EEPROM, written over the A/B lines
+color:
+  channel_bits: 8
+  pwm_frequency: 3.6kHz
+  pwm_frequency_notes: Drops to 500Hz when the PWM pin is tied to VDD (reversed output polarity, for external transistors or drivers)
+data:
+  clocked: false
+  channels: 4
+  bitrate: 750kHz
+  bitrate_notes: Self-adapting 200-750 kbps (standard DMX512 is 250 kbps); the datasheet recommends not sending above 500 kbps
+  backup_line: false
+  max_per_string: 1024
+  max_per_string_notes: Up to 1024 chips in parallel on one A/B bus (300 m at 250 kbps without a repeater)
+datasheet:
+  url: https://www.artleds.com/images/Specs/ucs512c4.pdf # 'DMX512 解码及驱动IC UCS512C4', ver 1.5 (Chinese), maker imprint 联芯科（深圳）微电子 www.szucs.cn; Art LED copy, maker (szucs.cn) hosts no PDFs
+electrical:
+  output_voltage: 30V
+  supply_voltage: 5V
+  supply_voltage_notes: Built-in 5V regulator on VDD; recommended VDD 2.5-6V
+  max_current: 60mA
+  max_current_notes: Per channel, set by one resistor on REXT (I = 48 / (400 + Rext)); channels can be paralleled in 1- and 2-field modes for up to 240mA
+  current_programmable: true
+  current_range: 3-60mA
+  quiescent_current: 3mA
+other_links:
+  - https://cn.made-in-china.com/gongying/szucs1-yBNJUnIHCgWX.html
+  - http://szucs.cn/page148
+  - https://www.advateklighting.com/pixel-protocols/dmx512-d
+physical:
+  packages:
+    - SOP-16
+    - SSOP-16
+sources:
+  status:
+    url: https://cn.made-in-china.com/gongying/szucs1-yBNJUnIHCgWX.html
+    retrieved: '2026-12-10'
+    notes: "The maker's own listing (seller 深圳联芯科微电子有限公司) 'UCS512C4 DMX驱动IC UCS512C3': '是否有现货：是' (in stock: yes). Also in the product table on the maker's site (http://szucs.cn/page148)."
+  creator:
+    url: https://www.artleds.com/images/Specs/ucs512c4.pdf
+    retrieved: '2026-12-10'
+    notes: "Page 1 imprint: '联芯科（深圳）微电子 地址：深圳市福田区车公庙安华工业区6 栋301 电话：0755-25866271 ... www.szucs.cn' (Lianxinke Microelectronics); every page is headed '联芯科微电子 ver 1.5 www.szucs.cn'"
+  color.channel_bits:
+    - url: https://www.artleds.com/images/Specs/ucs512c4.pdf
+      retrieved: '2026-12-10'
+      notes: "通信数据协议 Note1: '字段共11 位，包括0 起始位，8 位数据位和2 位停止位' (one 11-bit DMX512 field, 8 data bits, per channel); '4 字段模式 截取4 字段，分别对应R，G，B，W'"
+    - url: http://szucs.cn/page148
+      retrieved: '2026-12-10'
+      notes: "Maker product table 'DMX512 差分并联 IC -256 级': UCS512C4, 灰度 256"
+  color.pwm_frequency:
+    url: https://www.artleds.com/images/Specs/ucs512c4.pdf
+    retrieved: '2026-12-10'
+    notes: "'R/G/B/W 四位恒流輸出通道，端口刷新率3.6KHz'; 'PWM 选择端可选择反极性降频功能，降频后端口刷新率为500HZ'"
+  data.channels:
+    url: https://www.artleds.com/images/Specs/ucs512c4.pdf
+    retrieved: '2026-12-10'
+    notes: "'UCS512C4是DMX512差分并联协议LED驱动芯片，4通道高精度恒流输出'; pins 2-5 R, G, B, W"
+  data.clocked:
+    url: https://www.artleds.com/images/Specs/ucs512c4.pdf
+    retrieved: '2026-12-10'
+    notes: "'控制方式：差分并联'; the only data pins are A (差分信号，正) and B (差分信号，负): asynchronous DMX512 on an RS-485 pair, no clock"
+  data.bitrate:
+    url: https://www.artleds.com/images/Specs/ucs512c4.pdf
+    retrieved: '2026-12-10'
+    notes: "'对信号传输速率200K ~750kbps的DMX512信号可精准自适应解码'; IC 接收说明: '建议发送频率最高不要超过500K'. The protocol table gives bit rate 200 / 250 / 500 kbps (min / typ / max)."
+  data.backup_line:
+    url: https://www.artleds.com/images/Specs/ucs512c4.pdf
+    retrieved: '2026-12-10'
+    notes: "Pin table: one A/B pair in, no data output or second input; chips are in parallel, so '某一个芯片的异常完全不影响其他芯片的正常工作'"
+  data.max_per_string:
+    url: https://www.artleds.com/images/Specs/ucs512c4.pdf
+    retrieved: '2026-12-10'
+    notes: "工程连接示意图: '当控制器发送速率为250K 时，可在不加中继器和终端匹配电阻的情况下连接300 米的AB 总线，线上最多可挂1024 个负载（N=1024）'"
+  electrical.output_voltage:
+    url: https://www.artleds.com/images/Specs/ucs512c4.pdf
+    retrieved: '2026-12-10'
+    notes: "'内置5V稳压管，RGBW输出端口耐压30V'; 推荐工作范围: 输出端口耐压 Vout 30 V. The maker's listing text says 28V."
+  electrical.supply_voltage:
+    url: https://www.artleds.com/images/Specs/ucs512c4.pdf
+    retrieved: '2026-12-10'
+    notes: "Pin 16 'VDD 电源端，内置5V 稳压管'; 推荐工作范围: 逻辑电源电压 Vdd 2.5 / 5.5 / 6 V (min / typ / max); '低压增强功能，可在2.5V电压下稳定工作'"
+  electrical.max_current:
+    url: https://www.artleds.com/images/Specs/ucs512c4.pdf
+    retrieved: '2026-12-10'
+    notes: "'外置输出恒流可调电阻，每通道电流范围3~60mA'; 输出恒流设置: 'I=48/(400+Rext)'; '4 通道并联后最大输出电流240mA'"
+  electrical.quiescent_current:
+    url: https://www.artleds.com/images/Specs/ucs512c4.pdf
+    retrieved: '2026-12-10'
+    notes: '电气参数: 动态电流损耗 IDDdyn 3 mA (无负载，VDD=5V)'
+  physical.packages:
+    url: http://szucs.cn/page148
+    retrieved: '2026-12-10'
+    notes: "Maker product table: UCS512C4, 封装 'SOP16/SSOP16'. The ver 1.5 datasheet's pin table is the 16-pin part."
+technical_notes:
+  - 'Addressing: up to 4096 channels; address and parameters are written over the A/B lines (the programmer needs only A, B and GND), with a PI/PO line chained between chips'
+  - 'Field modes 4, 2 or 1: four DMX512 fields map to R, G, B, W; two map to RG and BW; one drives all four outputs (for paralleling outputs)'
+  - "The power-on colour (any grey combination of the four outputs) is stored in EEPROM; factory default is blue, 4-field mode. The maker's listing describes the UCS512C3 with the same text, and its product table lists the C3 as SOP16 at 3.2kHz"
+  - 'DMX512 framing per the datasheet - break 88 us min, mark after break 8 us min, 11-bit fields (1 start, 8 data, 2 stop); the first field is the 0 start code'
+  - Advatek lists the UCS512C4 among the chips of its DMX512-D (differential DMX512) pixel protocol
