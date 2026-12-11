@@ -336,12 +336,17 @@ below). Records:
 
 ## HD108's quiescent current is unsourced (parity research)
 
-`pixels/hd108` has `quiescent_current: 0.1mA` from the import, with no
-source, and the sheet's two rows for the part disagree (HD108 0.1 mA, NS108
-1.0 mA). The datasheets back neither: static IDD typical 0 (Newstar NS108
-spec Rev. 04, <https://voron.ua/files/pdf/led/NS108_5050.pdf>), maximum 1 µA
-(Rose Lighting HD108 V1.1.0, the entry's datasheet). The designer's idle
-power uses this field. Needs a measurement or a better source. (The parity
+**Resolved by removal (2026-12-10).** `pixels/hd108` had
+`quiescent_current: 0.1mA` from the import, with no source, and the sheet's
+two rows for the part disagree (HD108 0.1 mA, NS108 1.0 mA). The datasheets
+back neither: static IDD typical 0 (Newstar NS108 spec Rev. 04 p6,
+<https://voron.ua/files/pdf/led/NS108_5050.pdf>), typical 0 / maximum 1 µA
+(Rose Lighting HD108 V1.1.0 p5, the entry's datasheet). `pixels/hd107s` and
+`pixel-ics/ns107s` carried the same unsourced 0.1 mA, and their sheets
+print 0 mA too. A printed zero isn't an idle current, so the field is now
+absent on all three (the designer reports their idle power as unknown) and
+each entry's `technical_notes` quotes what its sheet prints. **Still
+wanted:** a bench measurement, which goes under `measurements`. (The parity
 report acknowledges the sheet's 1 mA by pointing here.)
 
 ## Link fields for cross-links, from parity research (stream 4)

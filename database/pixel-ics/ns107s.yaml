@@ -38,7 +38,6 @@ electrical:
     max: 5V
   max_current: 20mA
   max_current_notes: '"Build-20ma constant current output"'
-  quiescent_current: 0.1mA
 other_links:
   - http://newstar-ledstrip.com/productshow818.html
   - https://www.advateklighting.com/pixel-protocols/hd107s
@@ -68,3 +67,9 @@ sources:
     url: https://web.archive.org/web/20220216171258/http://www.newstar-ledstrip.com/product/20190710114547839.pdf
     retrieved: '2026-11-18'
     notes: Same frame as the APA102 (per LED 111, a 5-bit global brightness, then blue, green, red). Rose Lighting's HD107S spec is a reworded copy of this one.
+  technical_notes:
+    url: https://web.archive.org/web/20220216171258/http://www.newstar-ledstrip.com/product/20190710114547839.pdf
+    retrieved: '2026-12-10'
+    notes: "p5: 'Static power consumption IDD --- 0 --- mA'"
+technical_notes:
+  - "No idle current is recorded: Newstar's sheet prints a static current of 0 mA, which no driver IC with a running oscillator draws. It needs a measurement."

@@ -50,7 +50,6 @@ electrical:
     min: 3.4V
     max: 5V
   channel_current: 17mA
-  quiescent_current: 0.1mA
   wattage: 300mW
 other_links:
   - https://www.advateklighting.com/pixel-protocols/hd108
@@ -114,3 +113,12 @@ sources:
     url: https://voron.ua/files/pdf/led/NS108_5050.pdf
     retrieved: '2026-11-18'
     notes: 5.5x5.0x1.6mm Top SMD Type 0.3Watt Power
+  technical_notes:
+    - url: https://www.rose-lighting.com/wp-content/uploads/sites/53/2021/03/HD108-5050-LED-Specificaion-V1.1.0-Rose-Lighting.pdf
+      retrieved: '2026-12-10'
+      notes: "Rose Lighting HD108 V1.1.0 p5, Electrical Parameters: 'Static power consumption IDD' typical 0, maximum 1 uA"
+    - url: https://voron.ua/files/pdf/led/NS108_5050.pdf
+      retrieved: '2026-12-10'
+      notes: "Newstar SPC/NS108 Rev. 04 p6, '10. The IC electrical parameters': 'Static power consumption IDD' typical 0 mA"
+technical_notes:
+  - "No idle current is recorded: the makers' sheets print a static current of 0 (Rose Lighting: typical 0, maximum 1 uA; Newstar's NS108: typical 0 mA), which no driver IC with a running oscillator draws. It needs a measurement."

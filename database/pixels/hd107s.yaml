@@ -46,7 +46,6 @@ electrical:
     min: 3.4V
     max: 5V
   channel_current: 20mA
-  quiescent_current: 0.1mA
 other_links:
   - https://www.advateklighting.com/pixel-protocols/hd107s
   - http://newstar-ledstrip.com/productshow818.html
@@ -112,8 +111,15 @@ sources:
     url: https://web.archive.org/web/20220216171018/https://www.rose-lighting.com/wp-content/uploads/sites/53/2019/10/0000155-1.pdf
     retrieved: '2026-11-18'
     notes: "'00000000 00000000 11111111' is the output of full red"
+  technical_notes:
+    - url: https://www.rose-lighting.com/wp-content/uploads/sites/53/2019/10/0000155-1.pdf
+      retrieved: '2026-12-10'
+      notes: "Rose Lighting HD107S V1.0.1 p5, electrical parameters: 'Static power consumption IDD' typical 0 mA"
+    - url: https://web.archive.org/web/20220216171258/http://www.newstar-ledstrip.com/product/20190710114547839.pdf
+      retrieved: '2026-12-10'
+      notes: "Newstar NS107S spec p5: 'Static power consumption IDD --- 0 --- mA'"
 technical_notes:
   - High-speed 40MHz data rate - faster than APA102's 30MHz
   - 27kHz PWM frequency for flicker-free video
-  - Very low 0.1mA quiescent current
+  - "No idle current is recorded: Rose Lighting's HD107S sheet and Newstar's NS107S sheet both print a static current of 0 mA, which no driver IC with a running oscillator draws. It needs a measurement."
   - APA102 protocol compatible
