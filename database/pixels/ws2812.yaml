@@ -100,6 +100,37 @@ sources:
     url: https://www.lcsc.com/product-detail/C114586.html
     retrieved: '2026-11-18'
     notes: Worldsemi WS2812B-B/W listed, 195250 in stock
+  variants:
+    - url: https://www.world-semi.com/products-rgbic-led.html
+      retrieved: '2026-12-11'
+      notes: "WS2812D: WorldSemi's current catalog (page data in /assets/modules/lib/catalog/groupProducts.js) lists WS2812D in the series 'WS2812 5V 8-Bit Single-Wire RZ Protocol RGBIC LED', after WS2812B and WS2812C: 'Available in standard F5 and F8 through-hole RGBIC LED packages, with custom through-hole designs available for customer-specific appearance requirements', packages WS2812D-255-V6, WS2812D-F5-V6, WS2812D-F8-V6"
+    - url: https://www.world-semi.com/downloads/datasheets/en/ws2812d-f5-v6-2.1.pdf
+      retrieved: '2026-12-11'
+      notes: "WS2812D: WS2812D-F5-V6 datasheet (pages labelled V1.1; scanned, read from page renders) p1: 'Control circuit and RGB chips are integrated in a 5*5mm diameter round-headed 4pin DIP LED', 'Send data at speeds of 800Kbps', 'The data transfer protocol use Single-wire RZ protocol ... the first pixel collect initial 24bit data'; p3: 'Low voltage output current Idout' 11 / 12 / 14 mA. The WS2812D-F8-V6 sheet (ws2812d-f8-v6-2.1.pdf) says '8mm diameter round-headed 4pin DIP LED', the WS2812D-255-V6 sheet (ws2812d-255-v6-2.1.pdf) '2.45*4.8*4.5mm Square-headed 4pin DIP LED'"
+    - url: https://web.archive.org/web/20180325050029/http://www.world-semi.com:80/Certifications/details-135-4.html
+      retrieved: '2026-12-11'
+      notes: "WS2812D: WorldSemi product page (2018): 'P/N.: WS2812D-F5', 'Input voltage: DC5V', 'IC Type:WS2811 Chip', 'Package Type: DIP-F5'"
+    - url: https://web.archive.org/web/20240709215234/https://www.mouser.com/pdfDocs/WS2812BEN1-2.pdf
+      retrieved: '2026-12-11'
+      notes: "WS2812B-V4: WorldSemi datasheet headed 'WS2812B-V4' (V1.0, 'New' 20180820; world-semi.com footer; Mouser's copy, archived): 'WS2812B-V4 is a intelligent control LED light source that the control circuit and RGB chip are integrated in a package of 5050 components', 'scan frequency is of 2KHz', 'RESET time>280μs'; LED characteristics at working current 12mA; data transfer time T0H 220ns~380ns, T1H 580ns~1μs, T0L 580ns~1μs, T1L 220ns~420ns, RES >280μs; 'C1 is the filter capacitor for VDD, its value of 100NF'"
+    - url: https://www.nledshop.com/pixelchipsets/
+      retrieved: '2026-12-11'
+      notes: "WS2812-V4: NLED's chipset chart row 'WS2812-V4 | 8-Bit (256 levels) | 2KHz | 800Kbps | RGB | 5050 | Uses new looser bit timing.' Its linked timing sheet (nled-asynch-chipset-timing.xls) has the row 'WS2812-V4: T0H 220nS - 380nS, T0L 580nS - 1uS, T1H 580nS - 1uS, T1L 220nS - 420nS, Reset > 280uS, 5V, 2Khz, GRB', the figures of WorldSemi's WS2812B-V4 datasheet. The next row, 'WS2812-2020', carries the same figures, which are those of WorldSemi's WS2812-2020 datasheet"
+    - url: https://www.world-semi.com/web/userfiles/productfile/WS2812B_V5WDatasheet_V6.1_EN.pdf
+      retrieved: '2026-12-11'
+      notes: "WS2812B-V5: WorldSemi datasheet headed 'WS2812B-V5/W' (V6.1): 'WS2812B-V5 is a intelligent control LED light source that the control circuit and RGB chip are integrated in a package of 5050 components', 'Reverse power supply will not damage', 'The periphery does not need any electronic components including capacitors'; LED characteristics at working current 12mA; modify record 'V5.0 IC upgrade, reverse power supply will not be damaged; no need for any electronic components including capacitors' (20190323), 'V6.0 The colloid is changed to mist, part number is changed to WS2812B-V5/W'"
+    - url: https://learn.watterott.com/kb/ws281x/WS2812B-Mini-v3.pdf
+      retrieved: '2026-12-11'
+      notes: "WS2812B-Mini-V3: WorldSemi datasheet headed 'WS2812B-Mini-V3/W' (world-semi.com footer; Watterott's copy): 'Control circuit and RGB chip are integrated in a package of 3535 components', 'Reverse power supply will not damage', 'The periphery does not need any electronic components including capacitors'; LED characteristics at working current 12mA; modify record 'V3.0 IC upgrade, reverse power supply will not be damaged; no need for any electronic components including capacitors' (20190123), 'V4.0 The colloid is changed to mist, part number is changed to WS2812B-MINI-V3/W'. The Chinese sheet at https://dl.espressif.com/dl/schematics/WS2812B-Mini-V3.pdf is headed 'WS2812B-Mini-V3' and ends at V3.0 (20190123)"
+    - url: https://www.world-semi.com/web/userfiles/productfile/WS2812B_Mini_V3J_V1.2_EN.pdf
+      retrieved: '2026-12-11'
+      notes: "WS2812B-Mini-V3: WorldSemi datasheet headed 'WS2812B-Mini-V3J' (V1.2, 20211123): 'Control circuit and RGB chip are integrated in a package of 3535 component', 'No need for external electric components and even the capacitor', 'It won't be damaged even if the power supply reversed connected'; working current 12mA"
+    - url: https://cdn.shopify.com/s/files/1/2386/9605/files/WS2812-2020_V1.0_EN.pdf
+      retrieved: '2026-12-11'
+      notes: "WS2812-2020: WorldSemi datasheet headed 'WS2812-2020' (V1.0, 'New' 20180511; world-semi.com footer; a copy on a shop's Shopify CDN): 'WS2812-2020 is an intelligent control LED light source, its exterior adopts the latest MOLDING packaging technology, the control circuit and RGB chips are integrated in a package of 2020 component', 'scan frequency is of 2KHz'; LED characteristics at working current 5mA; T0H 220ns~380ns, T1L 220ns~420ns, RES >280μs"
+    - url: https://cdn-shop.adafruit.com/product-files/4684/4684_WS2812B-2020_V1.3_EN.pdf
+      retrieved: '2026-12-11'
+      notes: "WS2812-2020: WorldSemi datasheet headed 'WS2812B-2020' (V1.3; 'New-Official release' 20180808; Adafruit's copy): '12mA operating current per channel', 'Control circuit and RGB chip are integrated in a package of 2020 components', 'All external electronic components including capacitors are not required'"
 spec_update_year: 2018
 technical_notes:
   - PWM frequency updated from 400Hz to 2.0kHz in 2018 silicon revision
@@ -115,3 +146,21 @@ variants:
   - name: WS2812E
     suffix: E
     differences: Extended temperature range
+  - name: WS2812D
+    suffix: D
+    differences: 'Through-hole (DIP) version with 4 leads: round 5mm (WS2812D-F5) and 8mm (WS2812D-F8) and square 2.45 x 4.8 x 4.5mm (WS2812D-255) bodies; 12mA per channel in the V6 datasheets'
+  - name: WS2812B-V4
+    suffix: B-V4
+    differences: '2018 revision of the 5050 WS2812B with its own datasheet: 2kHz PWM, 12mA per channel, reset time over 280µs and bit timing given as ranges (T0H 220-380ns); still wants a 100nF capacitor per LED'
+  - name: WS2812-V4
+    suffix: -V4
+    differences: "NLED's name for the WS2812B-V4: its timing table gives this name the bit timing of the WS2812B-V4 datasheet"
+  - name: WS2812B-V5
+    suffix: B-V5
+    differences: '5050 WS2812B after the 2019 IC upgrade: survives reversed power and needs no external capacitor; 12mA per channel; later sold as WS2812B-V5/W'
+  - name: WS2812B-Mini-V3
+    suffix: B-Mini-V3
+    differences: '3535 package (WS2812B-Mini) after the 2019 IC upgrade: survives reversed power and needs no external capacitor; 12mA per channel; later sold as WS2812B-Mini-V3/W and WS2812B-Mini-V3J'
+  - name: WS2812-2020
+    suffix: '-2020'
+    differences: '2020 package (molded); 5mA per channel in its 2018 V1.0 datasheet. The later WS2812B-2020 datasheet gives 12mA'
