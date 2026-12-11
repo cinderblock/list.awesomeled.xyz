@@ -1,0 +1,127 @@
+name: UCS512H4
+status: active
+creator: Lianxinke Microelectronics
+notes: 4-channel (RGBW) constant-current DMX512 decoder and driver with a differential A/B input, 65536-level output with gamma 2.2 and grey-scale smoothing, a port refresh up to 32kHz, up to 120mA per channel, and automatic addressing so fixtures need no address programming
+color:
+  channel_bits: 8
+  channel_bits_notes: One 8-bit DMX512 field per channel, output at 65536 levels with gamma 2.2 correction and optional grey-scale smoothing
+  pwm_frequency: 32kHz
+  pwm_frequency_notes: 'Port refresh selectable by parameter: 250Hz, 4kHz, 8kHz or 32kHz; reversing the output polarity does not change it'
+data:
+  clocked: false
+  channels: 4
+  bitrate: 750kHz
+  bitrate_notes: Self-adapting 200-750 kbps (standard DMX512 is 250 kbps)
+  backup_line: false
+datasheet:
+  url: https://suntechlite.com/wp-content/uploads/2023/07/UCS512H4L-UCS512-H-series-IC-Datasheet-SuntechLite.pdf # 'DMX512 Intelligent Automatic Coding Series ... UCS512H Series', maker imprint Shenzhen Lianxinke Micro-electronics Co., Ltd., www.szucs.cn; SuntechLite copy, maker (szucs.cn) hosts no PDFs
+  version: V1.5
+  language: en
+  date: '2022-06-13'
+  editions:
+    - url: https://media.ledyi.com/ucs512h-datasheet_a512905841b00a8bcd820354724fecaf6ec33297ceade9a501d3ef15e591b5fe.pdf
+      version: V1.5
+      language: en
+      date: '2022-06-13'
+      host: community
+      notes: Same Ver 1.5 text and revision table with the maker's name and address removed from the pages; LEDYi copy
+    - url: https://www.superlightingled.com/PDF/SPEC/DMX-512-IC-UCS512H-Series-Datasheet.pdf
+      language: en
+      host: community
+      notes: Same text re-branded with Superlighting's page footer, without the version marks and the revision table
+electrical:
+  output_voltage: 28V
+  output_voltage_notes: Absolute maximum 30V
+  supply_voltage: 5V
+  supply_voltage_notes: Built-in 5V regulator on VDD; recommended VDD 3-5.5V
+  max_current: 120mA
+  max_current_notes: Per channel, set by one resistor on REXT (I in mA = 256 / Rext in kOhm) and scaled per channel in 64 software steps; grounding the SET pin triples the W channel's current
+  current_programmable: true
+  current_range: 10-120mA
+  quiescent_current: 3mA
+other_links:
+  - https://cn.made-in-china.com/gongying/szucs1-ABjERtlhHPkN.html
+  - https://www.advateklighting.com/pixel-protocols/dmx512-d
+physical:
+  packages:
+    - SOP-16
+related:
+  - type: variant
+    ref: pixel-ics/ucs512h5l
+    notes: Same UCS512H series and datasheet; the H5L is the 10-pin part with a fixed 26mA output current
+    source:
+      url: https://suntechlite.com/wp-content/uploads/2023/07/UCS512H4L-UCS512-H-series-IC-Datasheet-SuntechLite.pdf
+      retrieved: '2026-12-11'
+      notes: "'UCS512H4/UCS512H4L/UCS512H5L/UCS512H0L features differential transmission, 65536 grayscale levels, and gamma 2.2 correction'; 'UCS512H4/UCS512HL set the current to 10mA-120mA through the external resistor', 'UCS512H4L/UCS512H0L default current is 18mA, UCS512H5L default current is 26mA'"
+  - type: compatible
+    ref: pixel-ics/ucs512g4
+    notes: The automatic addressing of the two series works together, so their fixtures can be mixed on one address line
+    source:
+      url: https://suntechlite.com/wp-content/uploads/2023/07/UCS512H4L-UCS512-H-series-IC-Datasheet-SuntechLite.pdf
+      retrieved: '2026-12-11'
+      notes: "Intelligent automatic coding: 'Compatible with UCS512G series and UCS512K series'. The maker's UCS512H4 listing (https://cn.made-in-china.com/gongying/szucs1-ABjERtlhHPkN.html): '自动写码功能兼容于512G系列，可混装实现自动写码'"
+sources:
+  status:
+    url: https://cn.made-in-china.com/gongying/szucs1-ABjERtlhHPkN.html
+    retrieved: '2026-12-11'
+    notes: "The maker's own listing (seller 深圳联芯科微电子有限公司, 生产制造 / manufacturer, 商标 UCS) 'UCS512H4全自动智能写码DMX512驱动IC': '是否有现货：是' (in stock: yes)"
+  creator:
+    url: https://suntechlite.com/wp-content/uploads/2023/07/UCS512H4L-UCS512-H-series-IC-Datasheet-SuntechLite.pdf
+    retrieved: '2026-12-11'
+    notes: "Page 1 imprint: 'Shenzhen Lianxinke Micro-electronics Co., Ltd. Address: Room 301, Building 6, Anhua Industry Park, Chegongmiao, Futian District, Shenzhen Tel.: 0755-25866271'; pages are headed 'UCS512H Series ... Ver 1.5' with 'Lianxinke Micro-electronics' and 'www.szucs.cn'"
+  color.channel_bits:
+    url: https://suntechlite.com/wp-content/uploads/2023/07/UCS512H4L-UCS512-H-series-IC-Datasheet-SuntechLite.pdf
+    retrieved: '2026-12-11'
+    notes: "Communication data protocol, Note1: 'The field has a total of 11 bits, including 0 start bit, 8 data bits and 2 stop bits'; '4-field mode: Receive data of 4 channels (fields), corresponding to R, G, B, W'; 'UCS512H4/UCS512H4L/UCS512H5L/UCS512H0L features differential transmission, 65536 grayscale levels, and gamma 2.2 correction'"
+  color.pwm_frequency:
+    url: https://suntechlite.com/wp-content/uploads/2023/07/UCS512H4L-UCS512-H-series-IC-Datasheet-SuntechLite.pdf
+    retrieved: '2026-12-11'
+    notes: "'Port refresh rate: 250HZ 4K 8K 32K'; 'The refresh rate of up to 32K ports improves the shooting effect'; 'PWM selection terminal allows choosing reverse polarity function, which does not change the port refresh rate when this function is implemented (UCS512H4 only)'"
+  data.channels:
+    url: https://suntechlite.com/wp-content/uploads/2023/07/UCS512H4L-UCS512-H-series-IC-Datasheet-SuntechLite.pdf
+    retrieved: '2026-12-11'
+    notes: "'The chip provides 4 high-precision constant current output channels of 120mA'; 'R/G/B/W 4-bit constant current output channel'; UCS512H4 pins 2~5 'RGBW PWM output port'"
+  data.clocked:
+    url: https://suntechlite.com/wp-content/uploads/2023/07/UCS512H4L-UCS512-H-series-IC-Datasheet-SuntechLite.pdf
+    retrieved: '2026-12-11'
+    notes: "'Control mode: differential parallel connection, supports up to 4096 channels'; UCS512H4 pins 11 'A: Differential signal, positive' and 12 'B: Differential signal, negative': asynchronous DMX512 on an RS-485 pair, no clock"
+  data.bitrate:
+    url: https://suntechlite.com/wp-content/uploads/2023/07/UCS512H4L-UCS512-H-series-IC-Datasheet-SuntechLite.pdf
+    retrieved: '2026-12-11'
+    notes: "'fully adaptive decoding of DMX512 signals with a signal transmission rate of 200K ~ 750kbps'; Switching characteristics: Data transfer rate 200 / 750 Kbps (min / max). The protocol table gives bit rate 200 / 250 / 500 Kbps (min / typ / max)."
+  data.backup_line:
+    url: https://suntechlite.com/wp-content/uploads/2023/07/UCS512H4L-UCS512-H-series-IC-Datasheet-SuntechLite.pdf
+    retrieved: '2026-12-11'
+    notes: 'UCS512H4 pin table: one A/B pair in, no data output or second input; chips hang in parallel on the bus'
+  electrical.output_voltage:
+    url: https://suntechlite.com/wp-content/uploads/2023/07/UCS512H4L-UCS512-H-series-IC-Datasheet-SuntechLite.pdf
+    retrieved: '2026-12-11'
+    notes: "'Built-in 5V voltage regulator, 28V output dielectric strength'; Maximum limit value: Output port dielectric strength Vout 30 V. The maker's listing text says 30V."
+  electrical.supply_voltage:
+    url: https://suntechlite.com/wp-content/uploads/2023/07/UCS512H4L-UCS512-H-series-IC-Datasheet-SuntechLite.pdf
+    retrieved: '2026-12-11'
+    notes: "Pin 16 'VDD: Power terminal, built-in 5V voltage regulator'; Recommended working range: Logic supply voltage Vdd 3 / 5 / 5.5 V (min / typ / max)"
+  electrical.max_current:
+    url: https://suntechlite.com/wp-content/uploads/2023/07/UCS512H4L-UCS512-H-series-IC-Datasheet-SuntechLite.pdf
+    retrieved: '2026-12-11'
+    notes: "'UCS512H4/UCS512HL set the current to 10mA-120mA through the external resistor'; Maximum limit value: RGBW output maximum current Iout 120 mA; Output constant current setting: 'I=256/Rext ... to get a current of 30mA ... Rext=8.5K'; 'the current of each channel can be independently adjusted by 64 levels through software'; 'SET pin connected to GND: W pin output current = REXT resistance setting current * 3 * software setting ratio'"
+  electrical.quiescent_current:
+    url: https://suntechlite.com/wp-content/uploads/2023/07/UCS512H4L-UCS512-H-series-IC-Datasheet-SuntechLite.pdf
+    retrieved: '2026-12-11'
+    notes: 'Electrical parameters: Dynamic current consumption IDDdyn 3 mA (typical, PO close)'
+  physical.packages:
+    - url: https://suntechlite.com/wp-content/uploads/2023/07/UCS512H4L-UCS512-H-series-IC-Datasheet-SuntechLite.pdf
+      retrieved: '2026-12-11'
+      notes: 'The UCS512H4 pin table has 16 pins (pin diagram SOP16); the 10-pin table is headed UCS512H4L/UCS512H5L/UCS512H0L'
+    - url: https://cn.made-in-china.com/gongying/szucs1-ABjERtlhHPkN.html
+      retrieved: '2026-12-11'
+      notes: "The maker's listing parameter table: 型号 Ucs512h4, 规格 Sop16"
+technical_notes:
+  - 'Addressing: up to 4096 channels. With automatic addressing on, each chip passes the next address down the PI/PO line at power-up, so a replaced fixture picks up its address by itself; addresses assigned this way stop at 1501'
+  - 'The first fixture gets its address from a UCS512H0L "prototype" placed ahead of it (the 0-field part of the series, which stores the start address), or is written by hand'
+  - 'Field modes 4, 3, 2 or 1: four DMX512 fields map to R, G, B, W; three to R, G, B with W off; two to RG and BW; one drives all four outputs'
+  - 'Stored parameters: field mode, automatic addressing, grey-scale smoothing, power-on anti-interference, reverse-polarity port delay (0-1860 ns in 32 steps), power-on display (address-line detection mode or a custom grey level), behaviour after 1.5 s without signal, port refresh rate and current step (1-64)'
+  - 'The PWM pin tied to VDD reverses the output polarity, for external transistors or constant-current drivers. The address-line detection mode shows by colour which fixture has a broken address line'
+  - 'DMX512 framing per the datasheet - break 88 us min, mark after break 8 us min, 11-bit fields (1 start, 8 data, 2 stop)'
+  - 'The same datasheet covers the 10-pin UCS512H4L (fixed 18mA), UCS512H5L (fixed 26mA) and UCS512H0L (0-field prototype part), and the UCS512HL (10-pin, single-wire DMX512 input, REXT-set current)'
+  - Advatek lists the UCS512H among the chips of its DMX512-D (differential DMX512) pixel protocol
