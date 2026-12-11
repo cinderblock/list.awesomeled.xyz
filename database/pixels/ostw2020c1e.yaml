@@ -1,0 +1,99 @@
+name: OSTW2020C1E
+creator:
+  name: OptoSupply
+  url: https://www.optosupply.com
+notes: 2020-size (2.2 x 2.0 x 0.85mm) RGB LED with a built-in single-wire driver that runs each color at 5mA and survives a reversed supply.
+color:
+  order: GRB
+  channel_bits: 8
+  pwm_frequency: 400Hz
+  pwm_frequency_notes: Given as a floor, 'scan frequency not less than 400Hz/s'
+data:
+  type: WS2811/12
+  clocked: false
+  bitrate: 800kHz
+  pixel_size_bits: 24
+  backup_line: false
+datasheet:
+  url: https://www.optosupply.com/uppic/202381987843.pdf # OptoSupply 'OSTW2020C1E, 2.2x2.0x0.85mm Intelligent Control RGB LED', English, maker host
+  version: A.1.0
+  language: en
+electrical:
+  led_voltage: 5V
+  supply_voltage: 5V
+  supply_voltage_notes: Characterised at VDD 4.5-5.5V; absolute maximum rating +3.5 to +5.3V
+  gpio:
+    min: 3.5V
+    min_notes: VIH 0.7×VDD (3.5V at VDD 5V)
+  channel_current: 5mA
+  channel_current_notes: Listed as 'Input Current (LED)' in the ratings table; the LED characteristics are given at 5mA
+physical:
+  packages:
+    - '2020'
+  pin_count: 4
+sources:
+  creator:
+    url: https://www.optosupply.com/uppic/202381987843.pdf
+    retrieved: '2026-12-11'
+    notes: "OptoSupply logo and 'http://www.optosupply.com' on every page; header '2.2x2.0x0.85mm Intelligent Control RGB LED', 'OSTW2020C1E'"
+  data.type:
+    url: https://www.optosupply.com/uppic/202381987843.pdf
+    retrieved: '2026-12-11'
+    notes: "'Cascading port transmission signal by single line', 'Send data at speeds of 800Kbps'; 'Data transfer time' table: T0H 220ns~380ns, T1H 580ns~1us, T0L 580ns~1us, T1L 580ns~1us, RES 'Frame unit, low voltage time' >280us; 'Composition of 24bit data': G7..G0 R7..R0 B7..B0"
+  data.bitrate:
+    url: https://www.optosupply.com/uppic/202381987843.pdf
+    retrieved: '2026-12-11'
+    notes: "'Send data at speeds of 800Kbps'"
+  data.pixel_size_bits:
+    url: https://www.optosupply.com/uppic/202381987843.pdf
+    retrieved: '2026-12-11'
+    notes: "'Composition of 24bit data': G7-G0, R7-R0, B7-B0; the data transmission diagram passes 'first 24bit', 'second 24bit', 'third 24bit' down the chain"
+  data.backup_line:
+    url: https://www.optosupply.com/uppic/202381987843.pdf
+    retrieved: '2026-12-11'
+    notes: 'Pin table: 1 DOUT, 2 VSS, 3 DIN, 4 VDD (one data input)'
+  color.order:
+    url: https://www.optosupply.com/uppic/202381987843.pdf
+    retrieved: '2026-12-11'
+    notes: "'Note: Follow the order of GRB to send data and the high bit sent at first'"
+  color.channel_bits:
+    url: https://www.optosupply.com/uppic/202381987843.pdf
+    retrieved: '2026-12-11'
+    notes: "'Each pixel of the three primary color can achieve 256 brightness display, completed 16777216 color full color display'"
+  color.pwm_frequency:
+    url: https://www.optosupply.com/uppic/202381987843.pdf
+    retrieved: '2026-12-11'
+    notes: "'scan frequency not less than 400Hz/s'"
+  electrical.led_voltage:
+    url: https://www.optosupply.com/uppic/202381987843.pdf
+    retrieved: '2026-12-11'
+    notes: "'The control circuit and the LED share the only power source'; pin table '4 VDD Power supply LED'; typical application circuit rail 'VDD-5V'"
+  electrical.supply_voltage:
+    url: https://www.optosupply.com/uppic/202381987843.pdf
+    retrieved: '2026-12-11'
+    notes: "Electrical characteristics at 'VDD=4.5~5.5V', switching characteristics at 'VDD=5.0'; absolute maximum rating 'Power supply voltage VDD +3.5~+5.3 V'; application circuit rail 'VDD-5V'"
+  electrical.gpio.min:
+    url: https://www.optosupply.com/uppic/202381987843.pdf
+    retrieved: '2026-12-11'
+    notes: "Electrical characteristics: 'Input voltage level VIH' min 0.7VDD, 'VIL' max 0.3VDD"
+  electrical.channel_current:
+    url: https://www.optosupply.com/uppic/202381987843.pdf
+    retrieved: '2026-12-11'
+    notes: "Absolute maximum rating: 'Input Current (LED) If' Red 5, Green 5, Blue 5 mA; the LED characteristic table gives wavelength, intensity and voltage at IF=5mA"
+  physical.packages:
+    url: https://www.optosupply.com/uppic/202381987843.pdf
+    retrieved: '2026-12-11'
+    notes: "'Control circuit and RGB chip are integrated in a package of 2020 components'; outline drawing 2.2 x 2.0 x 0.85mm"
+  physical.pin_count:
+    url: https://www.optosupply.com/uppic/202381987843.pdf
+    retrieved: '2026-12-11'
+    notes: 'Pin table: 1 DOUT, 2 VSS, 3 DIN, 4 VDD'
+  technical_notes:
+    url: https://www.optosupply.com/uppic/202381987843.pdf
+    retrieved: '2026-12-11'
+    notes: "'Data transfer time' table; 'Intelligent reverse connect protection, the power supply reverse connection does not damage the IC'; application circuit: 'C1 is the filter capacitor for VDD, its value of 100nF'; switching characteristics: 'Transmission delay time tPLZ' max 300 ns"
+technical_notes:
+  - 'Bit timing: T0H 220-380 ns, T0L 580 ns-1 µs, T1H 580 ns-1 µs, T1L 580 ns-1 µs; reset low time over 280 µs'
+  - 'Pins: 1 DOUT, 2 VSS, 3 DIN, 4 VDD'
+  - A reversed supply does not damage the driver
+  - The application circuit puts a 100 nF capacitor across the supply at each LED
