@@ -188,7 +188,7 @@ version parses to the same design and serializes back byte for byte (held by uni
 - [x] 2026-12-11: host-board picker (step 14): library, slot and picker, 17 new unit tests, 7 new Playwright flows (two of them axe checks, one per theme, each on desktop and phone widths). The Gemini copy review could not run (Antigravity quota exhausted until about 2026-12-12 2 PM PST); the picker's copy is still owed one.
 
 - [x] 2026-12-11: power supplies, fuses and wire as categories (step 15, first push `a95b6912..b7887a79`): schemas, registration across the site, 35 + 17 + 20 sourced entries, category e2e and axe coverage.
-- [x] 2026-12-11: the designer picks and prices them (step 15, second push): `power.ts`, four pickers, link keys `s` / `fu` / `fh` / `wr`, parts-list lines, diagram label, entry-page links. Unit and Playwright counts are in "What shipped".
+- [x] 2026-12-11: the designer picks and prices them (step 15, second push): `power.ts`, four pickers, link keys `s` / `fu` / `fh` / `wr`, parts-list lines, diagram label, entry-page links. Unit and Playwright counts are in "What shipped". Pushed as `5fb6e6be..a9ca4393` (4 commits, one of them a one-line fix for another stream's failing accessibility test: the "Our copy" link in a datasheet edition line had no underline). CI run 48788104920 passed every job, deploy included; the pickers and the entry-page links were live nine tries (about three minutes) after the push.
 
 ## Open questions for the user
 
