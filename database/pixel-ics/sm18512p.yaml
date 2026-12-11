@@ -1,0 +1,104 @@
+name: SM18512P
+creator: Shenzhen Sunmoon Microelectronics
+notes: 4-channel (RGBW) constant-current DMX512 decoder and driver with a differential A/B input, a built-in regulator for 5-36V supplies, a 5-bit current gain per channel and automatic addressing; chips hang in parallel on the bus
+aliases:
+  - SM18512
+color:
+  channel_bits: 8
+  pwm_frequency: 4kHz
+  pwm_frequency_notes: Unchanged when the SPWM pin reverses the output polarity
+data:
+  clocked: false
+  channels: 4
+  bitrate: 750kHz
+  bitrate_notes: 200-750 kbps (standard DMX512 is 250 kbps)
+  backup_line: false
+  max_per_string: 1024
+  max_per_string_notes: Up to 1024 chips in parallel on one A/B bus
+datasheet:
+  url: https://www.rose-lighting.com/wp-content/uploads/sites/53/2023/02/SM18512P_IBTOZIV1.01.pdf # Sunmoon 'SM18512P 装饰照明驱动IC', IBTOZIV1.0 (Chinese, 14 pages, www.chinaasic.com imprint); Rose Lighting copy, Sunmoon's site now carries only the SM18512PS brief
+  version: V1.0
+  language: zh-CN
+electrical:
+  output_voltage: 42V
+  output_voltage_notes: Absolute maximum 45V
+  supply_voltage: 5-36V
+  supply_voltage_notes: Built-in 5V regulator on VDD, fed through a series resistor sized for the supply (33 ohm at 5V up to 5k at 36V)
+  max_current: 60mA
+  max_current_notes: 18mA per channel with REXT open; a resistor from REXT to ground raises the full-scale current to as much as 60mA, and a 5-bit gain per channel (32 steps) scales it down
+  current_programmable: true
+  current_range: 1.13-60mA
+  quiescent_current: 3.8mA
+other_links:
+  - https://www.chinaasic.com/chipDetails/detail_609.html
+physical:
+  packages:
+    - SOP-16
+sources:
+  creator:
+    url: https://www.rose-lighting.com/wp-content/uploads/sites/53/2023/02/SM18512P_IBTOZIV1.01.pdf
+    retrieved: '2026-12-11'
+    notes: "Header on every page: 'SM18512P 装饰照明驱动IC IBTOZIV1.0 ... market@chinaasic.com ... 网址: www.chinaasic.com 地址: 深圳市南山区高新技术产业园南区高新南一道015 号国微研发大楼三层' (Shenzhen Sunmoon Microelectronics, 明微电子)"
+  aliases:
+    - url: https://deskontroller.com/download/deskontroller-lite-V3-user-manual.pdf
+      retrieved: '2026-12-11'
+      notes: "deskontrol writes the bare number: 'Appendix A - Supported IC / chipset families' lists 'SM18512'"
+    - url: https://www.chinaasic.com/chipDetails/detail_609.html
+      retrieved: '2026-12-11'
+      notes: "Sunmoon has no part called just SM18512. Its two parts with that number are this SM18512P (SOP16) and the SM18512PS (SSOP10), the one in its current catalogue ('SM18512PS是并联方式、差分信号传输的四通道LED驱动控制专用芯片，兼容并扩展DMX512（1990）信号协议'); both decode differential DMX512 at 200-750 kbps."
+  color.channel_bits:
+    url: https://www.rose-lighting.com/wp-content/uploads/sites/53/2023/02/SM18512P_IBTOZIV1.01.pdf
+    retrieved: '2026-12-11'
+    notes: "特点: 'SPWM 灰度等级：256 级'; the block diagram reads 'Gray Scale: 256 levels'; the protocol is DMX512(1990), one 8-bit slot per channel"
+  color.pwm_frequency:
+    url: https://www.rose-lighting.com/wp-content/uploads/sites/53/2023/02/SM18512P_IBTOZIV1.01.pdf
+    retrieved: '2026-12-11'
+    notes: "'内置默认高电平，OUT PWM 频率为4KHz', '接低电平，输出反相，OUT PWM 频率为4KHz'; 开关特性: fPWM 4K Hz (typical) with SPWM open and with SPWM to GND"
+  data.channels:
+    url: https://www.rose-lighting.com/wp-content/uploads/sites/53/2023/02/SM18512P_IBTOZIV1.01.pdf
+    retrieved: '2026-12-11'
+    notes: "'SM18512P是并联方式、差分信号传输的四通道LED驱动输出控制专用芯片'; pins 9, 13~15 'OUT W/R/G/B 恒流驱动端口'; '内置1/2/3/4 通道选择功能'"
+  data.clocked:
+    url: https://www.rose-lighting.com/wp-content/uploads/sites/53/2023/02/SM18512P_IBTOZIV1.01.pdf
+    retrieved: '2026-12-11'
+    notes: "Pin 1 'B 差分信号输入-', pin 2 'A 差分信号输入+'; '差分并联信号传输': asynchronous DMX512 on an RS-485 pair, no clock"
+  data.bitrate:
+    url: https://www.rose-lighting.com/wp-content/uploads/sites/53/2023/02/SM18512P_IBTOZIV1.01.pdf
+    retrieved: '2026-12-11'
+    notes: "'差分信号传输速率：200kbps~750kbps'. The 数据通信协议 table shows the standard DMX512(1990) timing (bit rate 245 / 250 / 255 kbit/s)."
+  data.backup_line:
+    url: https://www.rose-lighting.com/wp-content/uploads/sites/53/2023/02/SM18512P_IBTOZIV1.01.pdf
+    retrieved: '2026-12-11'
+    notes: '管脚说明: one differential input pair (A, B) and one cascade output (DAO); no second data input'
+  data.max_per_string:
+    url: https://www.rose-lighting.com/wp-content/uploads/sites/53/2023/02/SM18512P_IBTOZIV1.01.pdf
+    retrieved: '2026-12-11'
+    notes: "典型应用电路: 'SM18512P 采用差分信号并联传输，及国际DMX512（1990）协议，最大并联芯片数为1024 颗'"
+  electrical.output_voltage:
+    url: https://www.rose-lighting.com/wp-content/uploads/sites/53/2023/02/SM18512P_IBTOZIV1.01.pdf
+    retrieved: '2026-12-11'
+    notes: "'OUT R/G/B/W 端口耐压42V'; 极限参数: BVOUT 45 V; leakage is specified at VDS = 42V"
+  electrical.supply_voltage:
+    url: https://www.rose-lighting.com/wp-content/uploads/sites/53/2023/02/SM18512P_IBTOZIV1.01.pdf
+    retrieved: '2026-12-11'
+    notes: "'内置电源稳压功能，输入电源电压：5V~36V'; pin 7 'VDD 电源端，内置5V 稳压模块'; internal clamp voltage 4.8 / 5.2 / 5.4 V; RD table: VCC 5V 33 ohm ... 36V 5.0K"
+  electrical.max_current:
+    url: https://www.rose-lighting.com/wp-content/uploads/sites/53/2023/02/SM18512P_IBTOZIV1.01.pdf
+    retrieved: '2026-12-11'
+    notes: "'REXT 悬空，OUTR/G/B/W 默认电流18mA、外接REXT 电阻可调最大电流至60mA'; 'OUT R/G/B/W 各5bit 电流增益调节'; 输出电流设置: 'IOUT=（18+80/REXT(KΩ)）*（0.07+0.03*G） (mA)', 'REXT=1.9KΩ，G=31 电流增益时，OUT RGBW 最大输出电流值为60mA'; gain table (REXT open): gain 0 = 1.13 mA ... gain 31 = 18 mA"
+  electrical.quiescent_current:
+    url: https://www.rose-lighting.com/wp-content/uploads/sites/53/2023/02/SM18512P_IBTOZIV1.01.pdf
+    retrieved: '2026-12-11'
+    notes: "电气工作参数: IDD 静态电流(节能模式), REXT 悬空, IOUT 'OFF' 3.8 mA (typical); 静态电流(工作模式), IOUT 'ON' 5.1 mA"
+  physical.packages:
+    url: https://www.rose-lighting.com/wp-content/uploads/sites/53/2023/02/SM18512P_IBTOZIV1.01.pdf
+    retrieved: '2026-12-11'
+    notes: "'封装形式：SOP16'; 订购信息: SM18512P, SOP16"
+technical_notes:
+  - 'Addressing: up to 4096 channels. The address is written over the A/B bus with an ADRI/ADRO enable line chained between chips, so the controller needs only A, B and ground to the first fixture'
+  - 'Three automatic modes, one at a time: automatic addressing (every power-up renumbers the run from the first chip in a set step), automatic address finding and self-adaptation (a replaced fixture picks up its address, or address, parameters and current gain, by itself)'
+  - 'Channel select 1, 2, 3 or 4; a stored power-on display; after 2 s without signal it shows the power-on display or holds the last frame'
+  - 'Address-line self-test lights red on a chip whose address line is open (or that is first in the run); the output turn-on width can be lengthened in levels 0 to 6, about 260 ns per level'
+  - 'SPWM pin to ground reverses the output polarity, for external MOSFETs or high-power drivers'
+  - 'DMX512(1990) framing per the datasheet - break 88 us min, mark after break 8 us min; the outputs update after the next frame has been recognised, so at least two frames are needed'
+  - "Sunmoon's current catalogue lists the SM18512PS instead: an SSOP10 part with 18mA outputs (no REXT or SPWM pin), 40V outputs and the same 5-36V supply, 200-750 kbps differential input, 4kHz PWM and 5-bit current gain"
