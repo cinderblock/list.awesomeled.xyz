@@ -107,6 +107,8 @@ outputs:
     - SJ1221
     - UCS5603
     - SM16825
+  driver:
+    buffered: true
 power:
   voltage:
     min: 5
@@ -151,6 +153,10 @@ sources:
     url: https://pixelcontroller.com/store/PixelTypes.html
     retrieved: '2026-11-18'
     notes: "Same 'Supported Pixel Types' page, linked by that name from the F16V5 product page (https://pixelcontroller.com/store/featured/88-f16v5.html: 'String Types: More than 70+ pixel types supported.')."
+  outputs.driver.buffered:
+    url: https://pixelcontroller.com/store/main/69-latch-driver.html
+    retrieved: '2026-12-11'
+    notes: "Falcon's spare part: 'Latch/Data Driver for F16V5, F16V4, F16V3, F4V3 and Expansion Boards outputs. 20-pins'. The F16V5 manual's spare-parts list names the same chip. No part number or logic level given."
 technical_notes:
   - 192 universes of E1.31 / Art-Net plus DDP
   - 1024 pixels per output; supports 70+ pixel IC types
