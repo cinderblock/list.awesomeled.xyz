@@ -5,6 +5,8 @@ creator:
   name: Lilygo
   page: https://lilygo.cc/products/t-eth-lite
 notes: https://github.com/Xinyuan-LilyGO/LilyGO-T-ETH-Series
+power:
+  gpio_voltage: 3.3V
 compute:
   soc: ESP32-S3
   cpu: Xtensa LX7
@@ -69,3 +71,10 @@ sources:
     url: https://lilygo.cc/products/t-eth-lite
     retrieved: '2026-11-18'
     notes: Onboard Ethernet + TF Card
+  power.gpio_voltage:
+    - url: https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf
+      retrieved: '2026-12-11'
+      notes: "Espressif's datasheet for the fitted module, Table 6-2 Recommended Operating Conditions: 'VDD33 Power supply voltage' 3.0 / 3.3 / 3.6 V; Table 6-3: 'VIH High-level input voltage' 0.75 × VDD to VDD + 0.3 V. LilyGO's own pages state no logic level"
+    - url: https://github.com/Xinyuan-LilyGO/LilyGO-T-ETH-Series/blob/master/README.md
+      retrieved: '2026-12-11'
+      notes: "LilyGO's product table names the module: 'T-ETH-Lite-ESP32S3 | ESP32-S3-WROOM-1 | 16MB | 8MB(OPI) | W5500'"
