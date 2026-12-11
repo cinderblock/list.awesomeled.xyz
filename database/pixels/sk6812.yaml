@@ -3,6 +3,9 @@ status: active
 release_year: 2013
 creator: Opsco/Newstar
 notes: WS2812 copy. The 4-channel RGBW version is a separate part (SK6812RGBW).
+aliases:
+  - SK6812-RGB
+  - SK6812GRB
 color:
   order: GRB
   channel_bits: 8
@@ -103,3 +106,40 @@ sources:
     url: https://www.pololu.com/file/0J1233/sk6812_datasheet.pdf
     retrieved: '2026-11-18'
     notes: 5.5x5.0x1.6mm Top SMD Type 0.2Watt Power
+  aliases:
+    - url: https://www.holidaycoro.com/kb_results.php?ID=181
+      retrieved: '2026-12-11'
+      notes: "SK6812-RGB: HolidayCoro's controller comparison (controllers/hinkspix-pro-v3 and controllers/alphapix-flex-with-expansion take their lists from it) puts it under '3 Channels per Pixel: INK1002 / INK1003 / LX1203 / SK6812-RGB / SK6813 ...' and the plain 'SK6812' under '4 Channels per Pixel (RGBW): APA109 / SK6812 / SK6818 ...', so SK6812-RGB is the 3-channel SK6812"
+    - url: https://smartshow.lighting/wp-content/uploads/2025/10/Pro-ONE-User-Guide-FW-V2.0.pdf
+      retrieved: '2026-12-11'
+      notes: "SK6812GRB: SmartShow Pro ONE User Guide FW V2.0, 'Default Pixel Type': 'Note that some of the pixels have a different colour order, number of colour emitters ... One-Wire Pixel options: GS8208, SK6812GRB, SK6812GRBW, SK6812GRB+W*, UCS2903 ...'; the suffix is the colour order, GRB being the 3-emitter SK6812"
+  variants:
+    - url: https://www.normandled.com/upload/202204/SKC6812RV%20LED%20Datasheet.pdf
+      retrieved: '2026-12-11'
+      notes: "SKC6812RV, SKC6812: NMD-SPC-SKC6812RV Rev A/1 (2021-03-17; change history starts 2020-01-16 in the 2021-06 copy), Normand's edition: '5.0x4.8x1.6 mm 0.2W Intelligent external control surface mount SMD LED'; product naming 'SKC 6812-RV': 'Refers to the 68 series IC 12:12mA current version', 'RV:Represents an internal code'; 'The frequency of PWM FPWM' 4.0 KHZ, 'Static power consumption IDD' 0.25 mA; T0H 0.20 / 0.30 / 0.40 us, T1H 0.65 / 0.75 / 1.00 us, reset 200us; 24 bits G7...B0. Opsco's own catalogue lists SKC6812RV in its 5050 series (https://www.opscoled.com/en/product/details.html?id=46)"
+    - url: https://datasheet.lcsc.com/datasheet/pdf/bc75aa8a6108f36a3810babdb430e357.pdf
+      retrieved: '2026-12-11'
+      notes: "SKC6812RV: Opsco's own current sheet, SKC6812RV-000 Rev B/1 (2025-08-25), via LCSC C2890040: product naming 'SKC 6812 RV-000', 'RV-000: internal code'; 'Forward voltage: 5V@12mA (OUT GRB)', 'Single-line zero code transmission protocol', PWM frequency 4.0 KHz, static current 0.25 mA, reset over 200us"
+    - url: https://dmxking.tv/downloads/LeDMX2%20MAX%20User%20Manual%20(EN).pdf
+      retrieved: '2026-12-11'
+      notes: "SKC6812: the name as DMXking writes it (controllers/ledmx2-max, controllers/ledmx4-max): firmware history 'V4.9 ... SKC6812 pixel type'; 'Directly drives ... SM16703, SM16714, SK6812, SKC6812, WS2801 ...'"
+    - url: https://datasheet.lcsc.com/datasheet/pdf/52027afa371dbb851275af82077cd145.pdf
+      retrieved: '2026-12-11'
+      notes: "SK6812HV-4P: Dongguan OPSCO specification SK6812HV-4P-002 Rev B/0 (2024-10-10), via LCSC C5378729: product naming 'SK 6812 HV-4P-002': 'Refers to the 68 series IC; 9mA current version', 'HV:12V 12V working voltage', '4P:4PIN'; 'Forward voltage: 12V@9mA (OUT RGB)', 'Single-line zero code transmission protocol', 'Chip input voltage VDD' 9 / 12 / 14 V, PWM frequency 4.0 KHz, reset over 200us"
+    - url: https://www.normandled.com/upload/201906/SK6812HV-4P(12V%20SK6812)%20LED%20Datasheet.pdf
+      retrieved: '2026-12-11'
+      notes: "SK6812HV-4P: Normand's edition of the 2019 sheet (rev 01, 2019-04-12), titled 'SK6812HV-4P/ 12V SK6812': 'SK6812HV-4P(12V SK6812) is a smart LED control circuit and light emitting circuit in one controlled LED source, which has the shape of a 5050 LED chip'; pins HVDD, DOUT, VSS, DIN; 'The chip supply voltage HVDD' 12 V; 'The 24-bit data is transmitted from the controller to DIN'"
+    - url: https://www.normandled.com/upload/202005/SK6812RGBP8%20LED%20Datasheet.pdf
+      retrieved: '2026-12-11'
+      notes: "SK6812RGBP8: SPC / SK6812RGBP8 Rev. No. 04 (2019-01-18), Normand's edition: 'SK6812RGBP8 is a smart LED control circuit and light emitting circuit in one controlled LED source, which has the shape of a 5050 LED chip'; product naming 'SK 6812RGB P8': 'Refers to the 68 series IC 12MA current version', 'P8: 8 BIN pins'; pins VSS, DOUT, DIN, VDD, OUTG, OUTR, OUTB, NC; 24 bits G7...B0. LCSC C7423115 carries Opsco's own SK6812RGBP8-003 sheet (https://datasheet.lcsc.com/datasheet/pdf/7bedb3da9656aebc58131bacc96dc544.pdf)"
+variants:
+  - name: SKC6812RV
+    differences: "Opsco's 2020 revision of the 5050 RGB SK6812 (5.0x4.8x1.6mm): 4kHz PWM, 0.25mA quiescent current, reset 200µs"
+  - name: SKC6812
+    differences: The SKC6812RV without its internal code (RV), as DMXking lists it
+  - name: SK6812HV-4P
+    suffix: HV-4P
+    differences: '12V version in the 4-pin 5050 package, also called "12V SK6812": the supply pin (HVDD) takes 12V; 9mA per channel and a 4kHz PWM in the 2024 sheet'
+  - name: SK6812RGBP8
+    suffix: RGBP8
+    differences: '8-pin 5050 package: besides VSS, DOUT, DIN and VDD it brings out the three driver outputs (OUTG, OUTR, OUTB); one pin is unconnected'
