@@ -72,7 +72,21 @@ sources:
     url: https://cdn-shop.adafruit.com/product-files/3484/3484_Datasheet.pdf
     retrieved: '2026-11-18'
     notes: Opsco SK6805-2427 specification Rev. No. 01 (2016-08-08), product overview; 800 Kbps, TH+TL=1.25us+-600ns.
+  variants:
+    - url: https://datasheet.lcsc.com/datasheet/pdf/0f4b58ac8908ccf8037b2d7ca0ec1e91.pdf
+      retrieved: '2026-12-11'
+      notes: "SK6805-EC15: Dongguan OPSCO specification SK6805-EC15-001 Rev A/1 (2025-08-07), via LCSC C2890035: product naming 'SK 6805-EC15-001': 'Refers to the 68 series IC 5mA current version', '1.5x1.5x0.65mm PCB bracket packaging', '001 Internal code'; 'Forward voltage: 5V@5mA (OUT GRB)', 'Single-line zero code transmission protocol, can be infinite cascade', 800Kbps"
+    - url: https://www.normandled.com/upload/202003/SK6805-EC15%20LED%20Datasheet.pdf
+      retrieved: '2026-12-11'
+      notes: "SK6805-EC15: Normand's edition of the earlier sheet (SPC / SK6805-EC15 Rev. No. 05, 2019-05-05), titled 'SK6805-EC 15 1.5x1.5x0.65mm Type 0.1Watt Power Embedded': 'SK6805-EC15(SK6805-1515) is an embedded control type LED light source integrating control circuit and light-emitting circuit'; 'The 24-bit data is transmitted from the controller to DIN of the first element'"
+    - url: https://www.opscoled.com/en/product/details.html?id=26
+      retrieved: '2026-12-11'
+      notes: "SK6805-EC15: Opsco product page (CHIP Series): 'Within built SK6812 IC 1515RGB SMD LED, achieve single pixel control'"
 technical_notes:
   - 24-bit color (8 bits per channel) over a single-wire unipolar RZ protocol
   - NeoPixel-compatible; sold by Adafruit as nano (2427) and other micro packages
   - Integrated constant-current driver; no external resistors required
+variants:
+  - name: SK6805-EC15
+    suffix: -EC15
+    differences: 1.5x1.5x0.65mm (1515) package on a PCB substrate, also written SK6805-1515; 5mA per channel
