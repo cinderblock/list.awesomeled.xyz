@@ -16,6 +16,8 @@ cooling: fan
 cooling_notes: Built-in DC fan with fan speed control
 datasheet:
   url: https://www.meanwell.com/upload/pdf/RSP-320/RSP-320-SPEC.PDF
+  language: en
+  date: '2026-09-04'
 efficiency: 83
 efficiency_notes: Typical, at 230 V AC input, rated load and 25 °C
 environment:

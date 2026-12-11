@@ -18,6 +18,9 @@ conductor:
 conductors: 2
 datasheet:
   url: https://catalog.belden.com/techdata/EN/5T00UP_techdata.pdf
+  version: Rev 0.629
+  language: en
+  date: '2026-01-15'
 electrical:
   resistance: 3.38mΩ
   resistance_notes: 'Listed as 1.03 Ω/1000ft (3.38 Ω/km), nominal; the datasheet gives no temperature'

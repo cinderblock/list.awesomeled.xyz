@@ -16,6 +16,8 @@ cooling: conduction
 cooling_notes: Fanless sealed metal case, rated by case temperature (up to 90 °C) in free air
 datasheet:
   url: https://www.meanwell.com/upload/pdf/HLG-320H/HLG-320H-SPEC.PDF
+  language: en
+  date: '2026-02-04'
 efficiency: 94
 efficiency_notes: Typical, at 230 V AC input and rated current; 94.5% at 277 V AC
 environment:

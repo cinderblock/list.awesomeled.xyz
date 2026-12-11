@@ -18,6 +18,9 @@ conductor:
 conductors: 2
 datasheet:
   url: https://catalog.belden.com/techdata/EN/5200UE_techdata.pdf
+  version: Rev 0.513
+  language: en
+  date: '2026-02-20'
 electrical:
   resistance: 13.78mΩ
   resistance_notes: 'Listed as 4.2 Ω per 1000 ft, nominal; the datasheet gives no temperature'

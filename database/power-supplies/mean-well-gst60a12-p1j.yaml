@@ -18,6 +18,8 @@ cooling: convection
 cooling_notes: Fanless, in a fully enclosed plastic case
 datasheet:
   url: https://www.meanwell.com/upload/pdf/GST60A/GST60A-SPEC.PDF
+  language: en
+  date: '2026-04-03'
 efficiency: 89.5
 efficiency_notes: Typical, at 230 V AC input, rated load and 25 °C
 environment:

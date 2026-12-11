@@ -16,6 +16,8 @@ cooling: fan
 cooling_notes: 'Built-in DC fan with on/off control: on when the internal sensor reaches 50 °C, off at 40 °C (typical)'
 datasheet:
   url: https://www.meanwell.com/upload/pdf/LRS-350/LRS-350-SPEC.PDF
+  language: en
+  date: '2025-09-12'
 efficiency: 89
 efficiency_notes: Typical, at 230 V AC input, rated load and 25 °C
 environment:

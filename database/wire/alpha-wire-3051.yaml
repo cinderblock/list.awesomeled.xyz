@@ -12,6 +12,7 @@ conductor:
 conductors: 1
 datasheet:
   url: https://www.alphawire.com/disteAPI/SpecPDF/DownloadProductSpecPdf?productPartNumber=3051
+  language: en
 electrical:
   resistance: 53.15mΩ
   resistance_notes: 'Listed as 16.2 Ω per 1000 ft at 20 °C, nominal'

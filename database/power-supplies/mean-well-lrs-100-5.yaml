@@ -15,6 +15,8 @@ notes: "90 W enclosed supply giving 5 V at 18 A, with a universal 85-264 V AC in
 cooling: convection
 datasheet:
   url: https://www.meanwell.com/upload/pdf/LRS-100/LRS-100-SPEC.PDF
+  language: en
+  date: '2025-04-07'
 efficiency: 86
 efficiency_notes: Typical, at 230 V AC input, rated load and 25 °C
 environment:

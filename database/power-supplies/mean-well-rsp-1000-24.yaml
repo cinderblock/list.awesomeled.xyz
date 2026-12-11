@@ -16,6 +16,8 @@ cooling: fan
 cooling_notes: Built-in DC fan with fan speed control
 datasheet:
   url: https://www.meanwell.com/upload/pdf/RSP-1000/RSP-1000-SPEC.PDF
+  language: en
+  date: '2024-12-23'
 efficiency: 88
 efficiency_notes: Typical, at 230 V AC input, rated load and 25 °C
 environment:
