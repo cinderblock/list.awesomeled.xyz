@@ -1,0 +1,123 @@
+name: GS8303D
+status: active
+creator: Genesis Systech
+notes: Three-channel constant-current driver with a redundant data input, a 4-bit software current setting per channel, gamma-corrected 16-bit output and up to 48kHz PWM
+aliases:
+  - GS8303
+  - GS8303DA
+  - GS8303DB
+color:
+  channel_bits:
+    - 8
+    - 16
+  channel_bits_notes: 8-bit data by default, gamma-corrected (2.2) inside the chip to 65,536 levels; a 16-bit display mode takes 16-bit data and a custom gamma curve
+  brightness_control:
+    bits: 4
+    method: current
+    scope: per_channel
+    notes: 16 current levels per channel, 1.5-24.6mA, set in software (factory default 16.9mA, level 11)
+  pwm_frequency: 48kHz
+  pwm_frequency_notes: Maximum; the dynamic characteristics table gives 0.38-48kHz
+data:
+  type: WS2811/12
+  clocked: false
+  channels: 3
+  bitrate: 3MHz
+  bitrate_notes: Decodes return-to-zero data from 200kHz to 3MHz; 800kHz is the standard rate
+  pixel_size_bits: 24
+  backup_line: true
+datasheet:
+  url: https://suntechlite.com/wp-content/uploads/2025/06/GS8303D-Specification-Datasheet-Free-Download.pdf # Genesis Systech GS8303D, Version 0.4 (English, 23 pages); SuntechLite copy, the maker's site hosts no PDFs
+  discrepancies:
+    - "The maker's site product table lists 7.5-30 V operating voltage and 3.8-22.7 mA channel current; this datasheet gives 3.8-30 V and 1.5-24.6 mA"
+    - 'The data-format page (page 13) is still footed Version 0.3; the rest of the document is Version 0.4'
+electrical:
+  output_voltage: 28V
+  supply_voltage: 3.8-30V
+  supply_voltage_notes: VDH pin; DC characteristics are tabulated at 24, 5, 4.3 and 3.8 V, and the top channel current falls with the supply (24.6mA at 24 V, 21.4mA at 5 V, 11.9mA at 3.8 V)
+  gpio:
+    notes: 'VIH 0.7 x VDD, VIL 0.3 x VDD; VDD is the internal supply, 5.0 V when VDH is 5.5 V or more'
+  max_current: 24.6mA
+  current_programmable: true
+  current_range: 1.5-24.6mA in 16 steps
+  quiescent_current: 2.4mA
+other_links:
+  - https://www.advateklighting.com/pixel-protocols/gs8303
+  - https://www.enttec.com/pixel-protocols/GS8303
+physical:
+  packages:
+    - SOT-23-8
+    - SOP-8
+sources:
+  status:
+    url: https://www.genesis-systech.com/?page=products&category=serial
+    retrieved: '2026-12-10'
+    notes: "GS8303D is listed in the maker's current product table, '3 Channel Cascaded Drivers (Return-to-Zero Code)'"
+  creator:
+    url: https://suntechlite.com/wp-content/uploads/2025/06/GS8303D-Specification-Datasheet-Free-Download.pdf
+    retrieved: '2026-12-10'
+    notes: "Page header '深圳君略科技有限公司 Shenzhen Genesis Technology Co., Ltd'; page 1 footer 'Version 0.4 Genesis Systech', 'please send an email to shirley@genesis-systech.com'"
+  aliases:
+    - url: https://suntechlite.com/wp-content/uploads/2025/06/GS8303D-Specification-Datasheet-Free-Download.pdf
+      retrieved: '2026-12-10'
+      notes: 'Packaging Information table: device models GS8303D (SOT23-8, 2.9mm x 1.6mm), GS8303DA (SOP8) and GS8303DB (SOP8); the pin diagram shows the two SOP8 pinouts'
+    - url: https://www.enttec.com/pixel-protocols/GS8303
+      retrieved: '2026-12-10'
+      notes: "Bare 'GS8303': ENTTEC's 'GS8303 Pixel Protocol' page describes this part ('The GS8303D is a Genesis-Systech single-wire NRZ pixel driver that runs RGB LEDs at 16-bit grayscale and a 48kHz refresh rate over a dual-wire redundant data path'), and Advatek's GS8303 page describes the same features ('SOP8 package, with RGB output pins, and redundant data connection', '4-bit current control per color'). The maker's product table has one GS8303 part, the GS8303D."
+  data.type:
+    url: https://suntechlite.com/wp-content/uploads/2025/06/GS8303D-Specification-Datasheet-Free-Download.pdf
+    retrieved: '2026-12-10'
+    notes: "'Extended protocol of return-to-zero (RZ) code', page 13: after a reset, 8 bits per channel (Ch00b7 ... Ch00b0), three channels per chip, each chip shaping and forwarding the rest; 'A single code uses a duty cycle of 1:3, with a standard transmission speed of 800 kHz' (code 0 high for 1/4 T, code 1 high for 3/4 T, T = 1/800kHz), reset >300us. 'The extended return-to-zero code is compatible with the ordinary return-to-zero code, so it is suitable for most return-to-zero code controls on the market.'"
+  data.channels:
+    url: https://suntechlite.com/wp-content/uploads/2025/06/GS8303D-Specification-Datasheet-Free-Download.pdf
+    retrieved: '2026-12-10'
+    notes: "'GS8303D is a 3-channel LED constant-current driving chip with redundant transmission'; outputs OUTR, OUTG, OUTB"
+  data.bitrate:
+    url: https://suntechlite.com/wp-content/uploads/2025/06/GS8303D-Specification-Datasheet-Free-Download.pdf
+    retrieved: '2026-12-10'
+    notes: "Dynamic characteristics, 'Return-to-zero code data frequency' FDATA 200 / 800 / 3000 kHz (min / typ / max); 'a transmission rate of 200kHz - 3MHz'"
+  data.pixel_size_bits:
+    url: https://suntechlite.com/wp-content/uploads/2025/06/GS8303D-Specification-Datasheet-Free-Download.pdf
+    retrieved: '2026-12-10'
+    notes: "In the default 8-bit mode: 'SDI uses the received 1st - 24th bits of data as display data, while SDI2 discards the 1st - 24th bits of data and uses the 25th - 48th bits of data as display data'. The 16-bit display mode carries 16 bits per channel; its frame is not drawn."
+  data.backup_line:
+    url: https://suntechlite.com/wp-content/uploads/2025/06/GS8303D-Specification-Datasheet-Free-Download.pdf
+    retrieved: '2026-12-10'
+    notes: "'Dual-channel redundant control': SDI and SDI2 inputs, 'it defaults to using the SDI signal as the display and transmission path, and switches between SDI and SDI2 according to the channel priority'"
+  color.channel_bits:
+    url: https://suntechlite.com/wp-content/uploads/2025/06/GS8303D-Specification-Datasheet-Free-Download.pdf
+    retrieved: '2026-12-10'
+    notes: "'Default data transmission is 8 - bit, and the chip has an internal 16 - bit GAMMA correction. GAMMA is 2.2, and there are 65,536 grayscale levels'; 'Supports the 16 - bit display mode and allows customizing the GAMMA curve'"
+  color.brightness_control:
+    url: https://suntechlite.com/wp-content/uploads/2025/06/GS8303D-Specification-Datasheet-Free-Download.pdf
+    retrieved: '2026-12-10'
+    notes: "'Supports independent adjustment of current gain in 4 - bit software'; 'the channel current can be adjusted in 16 levels through software. The adjustment range is from 1.5 mA to 24.6 mA, and the factory default setting is 16.9 mA (NO.11). This chip supports independent configuration of the current for each channel'"
+  color.pwm_frequency:
+    url: https://suntechlite.com/wp-content/uploads/2025/06/GS8303D-Specification-Datasheet-Free-Download.pdf
+    retrieved: '2026-12-10'
+    notes: "'Built - in PWM adjustment technology, with a maximum refresh rate of 48kHz'; dynamic characteristics, PWM refresh rate FREQ1 0.38 min, 48 kHz max"
+  electrical.output_voltage:
+    url: https://suntechlite.com/wp-content/uploads/2025/06/GS8303D-Specification-Datasheet-Free-Download.pdf
+    retrieved: '2026-12-10'
+    notes: "'the withstand voltage of the OUT terminal reaches 28V'; maximum operating range, VDS_OUT 28 V"
+  electrical.supply_voltage:
+    url: https://suntechlite.com/wp-content/uploads/2025/06/GS8303D-Specification-Datasheet-Free-Download.pdf
+    retrieved: '2026-12-10'
+    notes: "Chip Features: 'Operating voltage: 3.8V to 30V'; DC characteristics at VDH = 24 V list 5.5 / 24 / 30 V (min / typ / max)"
+  electrical.max_current:
+    url: https://suntechlite.com/wp-content/uploads/2025/06/GS8303D-Specification-Datasheet-Free-Download.pdf
+    retrieved: '2026-12-10'
+    notes: "'Channel current: 1.5mA - 24.6mA, with a default current output of 16.9mA'; maximum output terminal current IOUT 24.6 mA"
+  electrical.quiescent_current:
+    url: https://suntechlite.com/wp-content/uploads/2025/06/GS8303D-Specification-Datasheet-Free-Download.pdf
+    retrieved: '2026-12-10'
+    notes: 'DC characteristics at VDH = 24 V, page 6: quiescent current Ichip 1.8 min, 2.4 mA typ (1.6 mA typ at 5 V, 0.7 mA at 3.8 V)'
+  physical.packages:
+    url: https://suntechlite.com/wp-content/uploads/2025/06/GS8303D-Specification-Datasheet-Free-Download.pdf
+    retrieved: '2026-12-10'
+    notes: "'GS8303D is available in SOT23 - 8 and SOP8 package types'"
+technical_notes:
+  - Outputs stay off at power-on until valid data arrives, and hold the last frame when data stops
+  - "A channel anomaly detection mode, switched on in software, lights the pixel's own LEDs to flag a faulty input: red for a main channel (SDI) fault, red + blue for an auxiliary channel (SDI2) fault, and for faults on both, red + green + blue (cold joint or open circuit) or green (reversed or shorted)"
+  - The three outputs switch on 40 ns apart, and groups of 16 pixels are staggered, to cut supply noise and EMI
+  - "Paired with Genesis Systech's GS8811 (RDM) or GS8521 (DMX512) forwarding chips, the power-on grayscale of each channel can be set in software"
