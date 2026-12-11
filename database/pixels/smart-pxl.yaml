@@ -1,0 +1,159 @@
+name: SMART PXL
+status: active
+creator:
+  name: ENTTEC
+  url: https://www.enttec.com
+  page: https://www.enttec.com/products/led-pixel-dot-lights/
+notes: ENTTEC's IP67 pixel dots, sold as made-to-order strings in RGB or RGBW at 24V or 48V. Each dot is one 16-bit pixel on ENTTEC's single-wire SPXL protocol, which ENTTEC lists as UCS8903B (RGB) / UCS8904B (RGBW) compatible.
+aliases:
+  - SPXL
+  - ENTTEC SPXL
+  - SPXL-16
+color:
+  order: RGB
+  channel_bits: 16
+  pwm_frequency: 4kHz
+  pwm_frequency_notes: ENTTEC's protocol table gives the range as 1k - 4kHz
+data:
+  type: UCS8903
+  clocked: false
+  bitrate: 800kHz
+  pixel_size_bits: 48
+  pixel_size_notes: RGB dots; RGBW dots take 64 bits (four 16-bit channels)
+  backup_line: false
+datasheet:
+  url: https://cdn.enttec.com/pdf/assets/73040/73040_SMART_PXL40_DATASHEET.pdf # ENTTEC SMART PXL40 DOT (73040) datasheet, document updated March 2026, English, ENTTEC's CDN
+  sources:
+    - url: https://cdn.enttec.com/pdf/assets/73050/73050_SMART_PXL_60_DOT_24V_DATASHEET.pdf
+      host: manufacturer
+      notes: SMART PXL60 DOT (24V) datasheet, March 2026
+    - url: https://cdn.enttec.com/pdf/assets/73050/73050_SMART_PXL_60_DOT_48V_DATASHEET.pdf
+      host: manufacturer
+      notes: SMART PXL60 DOT (48V) datasheet, March 2026
+    - url: https://cdn.enttec.com/pdf/assets/73030/73030_SMART_PXL_100x25_DATASHEET.pdf
+      host: manufacturer
+      notes: SMART PXL100x25 DOT datasheet (24V and 48V), March 2026
+    - url: https://cdn.enttec.com/pdf/assets/73010/73010_SMART_PXL_40_DOT_DATASHEET.pdf
+      host: manufacturer
+      notes: Metal SMART PXL40 DOT (73010/73011/73012) datasheet, July 2025
+electrical:
+  led_voltage: 24-48V
+  led_voltage_notes: Input voltage of the dot. PXL40 dots are 24V only; PXL60 and PXL100x25 dots are made in 24V and 48V versions
+images:
+  - file: smart-pxl.webp
+    source: https://www.enttec.com/product/led-pixel-dot-lights/hi-res-smart-pxl40p-rgb-led-pixel-dot-strings/
+    credit: ENTTEC
+other_links:
+  - https://web.archive.org/web/20260315044413/https://www.enttec.com/pixel-protocols/SPXL
+  - https://www.advateklighting.com/pixel-protocols/enttec-spxl
+related:
+  - type: compatible
+    ref: pixel-ics/ucs8903
+    notes: ENTTEC gives UCS8903B (16-bit only) as the compatible protocol of the RGB dots
+    source:
+      url: https://cdn.enttec.com/pdf/assets/73040/73040_SMART_PXL40_DATASHEET.pdf
+      retrieved: '2026-12-10'
+      notes: "Specification table: 'Control protocol: ENTTEC SPXL-16', 'Compatible protocol: RGB UCS8903B (16-bit only), RGBW UCS8904B (16-bit only)'"
+  - type: compatible
+    ref: pixel-ics/ucs8904
+    notes: ENTTEC gives UCS8904B (16-bit only) as the compatible protocol of the RGBW dots
+    source:
+      url: https://cdn.enttec.com/pdf/assets/73040/73040_SMART_PXL40_DATASHEET.pdf
+      retrieved: '2026-12-10'
+      notes: "Specification table: 'Compatible protocol: RGB UCS8903B (16-bit only), RGBW UCS8904B (16-bit only)'"
+  - type: related
+    ref: commercial-systems/smartpxl
+    notes: The same dots described as a commercial system (strings, ENTTEC controllers, how they are quoted)
+sources:
+  status:
+    url: https://www.enttec.com/product/led-pixel-dot-lights/hi-res-smart-pxl40p-rgb-led-pixel-dot-strings/
+    retrieved: '2026-12-10'
+    notes: "SMART PXL40 dot product page (SKU 73040) is live and quotes through ENTTEC's Pixel Designer; the PXL40, PXL60 and PXL100x25 datasheets are dated 'Document Updated: March 2026'"
+  creator:
+    url: https://www.enttec.com/products/led-pixel-dot-lights/
+    retrieved: '2026-12-10'
+    notes: "'ENTTEC designs and manufactures its SMART PXL waterproof LED pixel dot lights in Australia'"
+  name:
+    url: https://cdn.enttec.com/pdf/assets/73040/73040_SMART_PXL40_DATASHEET.pdf
+    retrieved: '2026-12-10'
+    notes: "'the SMART PXL range has been created by lighting professionals for lighting professionals'; the products are the SMART PXL40, SMART PXL60 and SMART PXL100x25 dots"
+  aliases:
+    - url: https://cdn.enttec.com/pdf/assets/73040/73040_SMART_PXL40_DATASHEET.pdf
+      retrieved: '2026-12-10'
+      notes: "'Control protocol SPXL 16-bit'; specification table 'Control protocol: ENTTEC SPXL-16'"
+    - url: https://web.archive.org/web/20260315044413/https://www.enttec.com/pixel-protocols/SPXL
+      retrieved: '2026-12-10'
+      notes: "Wayback capture (2026-03-15) of ENTTEC's pixel-protocol page, since removed from the live site: 'SPXL Pixel Protocol - ENTTEC's Smart PXL protocol for high-voltage LED fixtures'"
+    - url: https://www.advateklighting.com/pixel-protocols/enttec-spxl
+      retrieved: '2026-12-10'
+      notes: "Third party (Advatek, 'in no way affiliated with ENTTEC'), page 'ENTTEC SPXL': 'This range of pixel fixtures from ENTTEC use the SMART PXL (SPXL) protocol'"
+  color.order:
+    url: https://cdn.enttec.com/pdf/assets/73010/73010_SMART_PXL_40_DOT_DATASHEET.pdf
+    retrieved: '2026-12-10'
+    notes: "Metal SMART PXL40 DOT datasheet: 'Pixel ordering: SPXL-16: R-R-G-G-B-B' (coarse then fine byte per colour); RGBW dots add a fourth coarse/fine pair"
+  color.channel_bits:
+    url: https://cdn.enttec.com/pdf/assets/73040/73040_SMART_PXL40_DATASHEET.pdf
+    retrieved: '2026-12-10'
+    notes: "'16-bit control for ultra-smooth dimming'; 'SPXL-16 channel footprint (16-bit - RGB): 6 DMX slots/dot, Coarse | Fine | Coarse | Fine | Coarse | Fine'"
+  color.pwm_frequency:
+    - url: https://web.archive.org/web/20260315044413/https://www.enttec.com/pixel-protocols/SPXL
+      retrieved: '2026-12-10'
+      notes: "ENTTEC's archived SPXL protocol page: 'It features a 4kHz PWM rate suitable for filming up to 133fps'; specifications 'PWM Rate: 1k - 4kHz'"
+    - url: https://www.advateklighting.com/pixel-protocols/enttec-spxl
+      retrieved: '2026-12-10'
+      notes: "Third party (Advatek): 'PWM Rate 4000Hz'"
+  data.type:
+    url: https://cdn.enttec.com/pdf/assets/73040/73040_SMART_PXL40_DATASHEET.pdf
+    retrieved: '2026-12-10'
+    notes: "ENTTEC's own statement: 'Compatible protocol: RGB UCS8903B (16-bit only), RGBW UCS8904B (16-bit only)'. The family here is that of the RGB dots; RGBW dots follow the 4-channel UCS8904 frame (4chUCS8903)."
+  data.clocked:
+    url: https://web.archive.org/web/20260315044413/https://www.enttec.com/pixel-protocols/SPXL
+    retrieved: '2026-12-10'
+    notes: "ENTTEC's archived SPXL protocol page: 'Clock Type: Data-Only'; the dots' 4-pin connector carries 0V, Data, N/C and +24V"
+  data.bitrate:
+    url: https://www.advateklighting.com/pixel-protocols/enttec-spxl
+    retrieved: '2026-12-10'
+    notes: "Third party (Advatek): 'Data Transfer Rate 800kbps'. ENTTEC publishes no bit rate; 800kHz is also the rate of the UCS8903 it names as compatible."
+  data.pixel_size_bits:
+    url: https://cdn.enttec.com/pdf/assets/73040/73040_SMART_PXL40_DATASHEET.pdf
+    retrieved: '2026-12-10'
+    notes: "'SPXL-16 channel footprint (16-bit - RGB): 6 DMX slots/dot', '(16-bit - RGBW): 8 DMX slots/dot'; 'Dots controllable per DMX universe: SPXL-16 RGB: 85 dots, SPXL-16 RGBW: 64 dots'"
+  data.backup_line:
+    url: https://web.archive.org/web/20260315044413/https://www.enttec.com/pixel-protocols/SPXL
+    retrieved: '2026-12-10'
+    notes: "ENTTEC's archived SPXL protocol page: 'Redundant Data Line: No'"
+  electrical.led_voltage:
+    - url: https://cdn.enttec.com/pdf/assets/73040/73040_SMART_PXL40_DATASHEET.pdf
+      retrieved: '2026-12-10'
+      notes: "SMART PXL40: 'Available in 24V RGB and RGBW', 'Input Voltage: 24V'"
+    - url: https://cdn.enttec.com/pdf/assets/73030/73030_SMART_PXL_100x25_DATASHEET.pdf
+      retrieved: '2026-12-10'
+      notes: "SMART PXL100x25: 'Available in 24V and 48V for RGB and RGBW'; the SMART PXL60 has separate 24V and 48V datasheets"
+  variants:
+    - url: https://cdn.enttec.com/pdf/assets/73040/73040_SMART_PXL40_DATASHEET.pdf
+      retrieved: '2026-12-10'
+      notes: "SMART PXL40 DOT (73040): '42mm diameter RGB & RGBW pixel dot in 24V'; LED source 'RGB 6 pcs RGB SMD3535, RGBW 6 pcs RGBW 3000K SMD5050'; 'Maximum Power per Dot RGB: 1.6Watts RGBW: 1.8Watts'; 'Maximum Current Draw per Dot RGB: 60mA RGBW: 73mA'"
+    - url: https://cdn.enttec.com/pdf/assets/73050/73050_SMART_PXL_60_DOT_24V_DATASHEET.pdf
+      retrieved: '2026-12-10'
+      notes: "SMART PXL60 DOT (24V): '55.5mm diameter RGB/RGBW LED pixel dot in 24V'; '12 pcs RGB SMD3535', '12 pcs RGBW 3000K SMD5050'; 'Maximum Power per Dot RGB: 1.6W RGBW: 2.1W'. The 48V datasheet (73050_SMART_PXL_60_DOT_48V_DATASHEET.pdf) gives 'RGB: 2.2W RGBW: 2.7W'"
+    - url: https://cdn.enttec.com/pdf/assets/73030/73030_SMART_PXL_100x25_DATASHEET.pdf
+      retrieved: '2026-12-10'
+      notes: "SMART PXL100x25 DOT: '100x25mm RGB/RGBW LED pixel dot in 24V & 48V'; '12 pcs RGB SMD3535', '12 pcs RGBW 3000K SMD5050'; 'Maximum Power per Dot' RGB 2.23W at both voltages"
+    - url: https://cdn.enttec.com/pdf/assets/73010/73010_SMART_PXL_40_DOT_DATASHEET.pdf
+      retrieved: '2026-12-10'
+      notes: "Metal SMART PXL40 DOT (73010/73011/73012): '41.5 diameter 24V RGB dot', 'Marine grade aluminium housing', '6 pcs RGB SMD3535', '1.6 W/dot (1.4W nominal)', 'Compatible protocol: UCS8903 (16-bit ONLY)'"
+technical_notes:
+  - 'SPXL-16 sends a coarse and a fine byte per colour: 6 DMX slots per RGB dot and 8 per RGBW dot, so one DMX universe holds 85 RGB or 64 RGBW dots'
+  - A dot is a sealed node (IP67, IK10) holding 6 or 12 LEDs that light as one pixel, not a single LED package, so no LED package is listed
+  - "ENTTEC's SPXL protocol table (archived) gives the driver IC package as SOP8 and the output pixel voltage as 5 - 24V; ENTTEC does not name the IC"
+  - Data travels one way through a dot (marked by an arrow on the PCB); strings use 4-pin automotive-style connectors carrying 0V, data and supply
+  - Strings are built to order from an order code (lens, dots per string, pitch 125-2000mm, lead lengths, RGB or RGBW, connectors, voltage, colour)
+variants:
+  - name: SMART PXL40 Dot
+    differences: 42mm round dot (SKU 73040), 24V, 6 LEDs; RGB 1.6W or RGBW 1.8W per dot
+  - name: SMART PXL60 Dot
+    differences: 55.5mm round dot (SKU 73050), 24V or 48V, 12 LEDs; RGB 1.6W (24V) or 2.2W (48V), RGBW 2.1W (24V) or 2.7W (48V) per dot
+  - name: SMART PXL100x25 Dot
+    differences: 100 x 25mm rectangular dot (SKU 73030), 24V or 48V, 12 LEDs, RGB or RGBW
+  - name: Metal SMART PXL40 Dot
+    differences: 41.5mm dot in an anodised aluminium housing (SKU 73010), 24V, RGB only, 1.6W per dot
