@@ -16,7 +16,7 @@ burn!" This thread coordinates the streams he picked; each keeps its own plan.
 Each runs in its own worktree, rebases onto `origin/master` and pushes
 fast-forward.
 
-- [ ] Data doubts: `plans/data-doubts.md`
+- [x] Data doubts: [data-doubts.md](data-doubts.md) (44 sourced fixes, `b1fa6307..49b46e2f`); nine owner questions there, relayed 2026-12-11
 - [ ] Missing parts: `plans/missing-parts.md`
 - [ ] Designer upgrades: [designer.md](designer.md)
 - [ ] Datasheet editions: [assets.md](assets.md) (open question 3)
