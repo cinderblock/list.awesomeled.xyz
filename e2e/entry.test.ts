@@ -38,6 +38,36 @@ test.describe('Entry page', () => {
 // Datasheet editions (app/lib/datasheet.ts): the primary document and the
 // other revisions and translations kept beside it. Which parts have which
 // editions is the database's business; these two are long-standing cases.
+test.describe('Previous / next entry', () => {
+  test('the last entry of a category has no next link', async ({ page, request }) => {
+    // The export lists a category in name order, the order entry pages step through
+    const { entries } = (await (await request.get('/pixels.json')).json()) as {
+      entries: { id: string }[];
+    };
+    expect(entries.length).toBeGreaterThan(2);
+    const [first, last] = [entries[0].id, entries[entries.length - 1].id];
+
+    await gotoReady(page, `/pixels/${last}`);
+    const nav = page.locator('.entry-nav-hint');
+    await expect(nav.locator('a')).toHaveCount(1);
+    await expect(nav.locator('a')).toHaveAttribute(
+      'href',
+      `/pixels/${entries[entries.length - 2].id}`
+    );
+    // It used to link to, and `j` used to open, /pixels/undefined
+    await expect(page.locator('a[href*="undefined"]')).toHaveCount(0);
+    await page.keyboard.press('j');
+    await expect(page).toHaveURL(new RegExp(`/pixels/${last}/?$`));
+
+    // The other end, for symmetry: no previous link on the first entry
+    await gotoReady(page, `/pixels/${first}`);
+    await expect(nav.locator('a')).toHaveCount(1);
+    await expect(nav.locator('a')).toHaveAttribute('href', `/pixels/${entries[1].id}`);
+    await page.keyboard.press('k');
+    await expect(page).toHaveURL(new RegExp(`/pixels/${first}/?$`));
+  });
+});
+
 test.describe('Datasheet editions', () => {
   test('the Datasheet section lists the editions, primary first', async ({ page }) => {
     // WS2811: WorldSemi's current sheet, plus the original one on Adafruit

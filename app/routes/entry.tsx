@@ -441,7 +441,8 @@ export default function EntryPage({ loaderData }: Route.ComponentProps) {
   const orderIndex = order.indexOf(String(entry.id));
   const nameOf = (id: string | undefined) => siblings.find((s) => s.id === id)?.name;
   const prevEntry = orderIndex > 0 ? { id: order[orderIndex - 1] } : null;
-  const nextEntry = orderIndex >= 0 ? { id: order[orderIndex + 1] } : null;
+  const nextEntry =
+    orderIndex >= 0 && orderIndex < order.length - 1 ? { id: order[orderIndex + 1] } : null;
 
   // The category's saved filters (what the table restores when you go back)
   const savedFiltersRaw = useSyncExternalStore(
