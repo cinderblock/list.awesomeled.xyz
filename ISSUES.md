@@ -189,9 +189,14 @@ Filling any of these makes its checks sharper with no code change:
   (remote ports are differential; nothing on its 16 local ports) and
   uli-led-control (the maker's V3 schematic has ADuM1400 isolators on a 5 V
   rail; the V4 board sold now is undocumented). baldrick-dmx has no pixel
-  outputs, so the field doesn't apply. Dev boards without
-  `power.gpio_voltage` (Teensy 4.x, ESP32-S3 boards, Arduino Mega) are in the
-  same position.
+  outputs, so the field doesn't apply.
+- `power.gpio_voltage` was unrecorded on nine dev boards. **Fixed
+  2026-12-11:** all nine filled, each with its quote under `sources`
+  (Arduino Mega 5 V; Teensy 4.1, E73-2G4M08S1C, ESP32-S3 ETH, T-ETH-Lite,
+  Feather nRF52840 and the three Orange Pi boards 3.3 V). Two rest on the
+  maker's schematic alone (orange-pi-zero, orange-pi-lts) and one on the
+  fitted module's datasheet (t-eth-lite), since those makers state no logic
+  level in words.
 - `inputs.protocols` is missing on about half of the controllers, which makes
   every pattern source "verify" for them.
 - Connectors: 34 of 45 families now carry a representative-SKU price
