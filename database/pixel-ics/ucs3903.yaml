@@ -1,0 +1,104 @@
+name: UCS3903
+release_year: 2011
+creator: Lianxinke Microelectronics
+notes: 3-channel constant-current driver with 10-bit (1024-level) PWM per channel, on a 1.6 Mbps single-wire link with 30-bit frames
+color:
+  channel_bits: 10
+  pwm_frequency: 400Hz
+  pwm_frequency_notes: Port scan frequency; the function description gives the output period as about 2.4 ms
+data:
+  clocked: false
+  channels: 3
+  bitrate: 1.6MHz
+  pixel_size_bits: 30
+  backup_line: false
+datasheet:
+  url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS3903.pdf # '3 通道LED 恒流驱动电路 UCS3903' (13 pages, maker not named); copy on the distributor icdemi.com (深圳市通络科技), which stamps its logo on page 1; maker (szucs.cn) hosts no PDFs
+  version: V2.0
+  language: zh-CN
+  date: '2012-09-15'
+electrical:
+  output_voltage: 24V
+  output_voltage_notes: Rated port withstand voltage; 30V absolute maximum
+  supply_voltage: 5V
+  supply_voltage_notes: Built-in 5V regulator on VDD, so 12V and 24V supplies feed it through a series resistor (750 ohm at 12V, 2.2k at 24V); parameters are specified at VDD 4.5-5.5V, 6.5V absolute maximum
+  gpio:
+    min: 3.5V
+    max: 5.5V
+    notes: VIH 0.7×VDD (3.5V at VDD 5V); logic input up to VDD+0.5V
+  max_current: 35mA
+  max_current_notes: Preset to 17mA per channel with the SET pin floating; a resistor from SET to ground raises it, up to 35mA at 4k
+  current_programmable: true
+  current_range: 17-35mA
+  quiescent_current: 1mA
+physical:
+  packages:
+    - SOP-8
+    - DIP-8
+sources:
+  release_year:
+    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS3903.pdf
+    retrieved: '2026-12-11'
+    notes: "版本号 table, last page: 'VER1.0 2011-9-10 初版' (first edition), 'VER2.0 2012-9-15 内容增加'. The maker's site had a UCS3903 product page by 2011-10-01 (https://web.archive.org/web/20111001221405/http://www.szucs.cn:80/_d272097445.htm)."
+  creator:
+    url: https://web.archive.org/web/20111001221405/http://www.szucs.cn:80/_d272097445.htm
+    retrieved: '2026-12-11'
+    notes: "Product page on the maker's site, titled 'UCS3903 - 苏州联芯科微电子有限公司' (Lianxinke Microelectronics), under 产品信息 > LED驱动IC > 级联驱动IC; the same site lists the application note 'UCS3903在点光源上的应用'. The datasheet itself names no maker; the distributor icdemi.com lists it with 厂商 'UCS' (https://www.icdemi.com/manual.aspx?id=498181)."
+  color.channel_bits:
+    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS3903.pdf
+    retrieved: '2026-12-11'
+    notes: "'输出端口PWM 控制能够实现1024 级灰度调节，端口扫描频率400Hz/s'; '30bit 数据结构' figure: R9-R0, G9-G0, B9-B0"
+  color.pwm_frequency:
+    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS3903.pdf
+    retrieved: '2026-12-11'
+    notes: "'端口扫描频率400Hz/s'; 功能说明: '发出相应的不同占空比的信号，该信号周期在2.4ms 左右'"
+  data.clocked:
+    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS3903.pdf
+    retrieved: '2026-12-11'
+    notes: "'单线数据传输，可无限级联'; 功能说明: '芯片采用单线通讯方式，采用归零码的方式发送信号'"
+  data.channels:
+    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS3903.pdf
+    retrieved: '2026-12-11'
+    notes: "'UCS3903 是三通道LED 驱动控制专用电路'; pins 1-3 OUTR, OUTG, OUTB"
+  data.bitrate:
+    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS3903.pdf
+    retrieved: '2026-12-11'
+    notes: "'数据传输频率1.6M/S'; pin table 'DIN 显示数据输入（1600K）'; 开关特性: 数据传输率 Fd 1600 Kbps"
+  data.pixel_size_bits:
+    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS3903.pdf
+    retrieved: '2026-12-11'
+    notes: "功能说明: '接受够30bit 后，DO 端口开始转发数据'; '30bit 数据结构' figure R9...R0 G9...G0 B9...B0, '高位先发，按照RGB 的顺序发送数据'"
+  data.backup_line:
+    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS3903.pdf
+    retrieved: '2026-12-11'
+    notes: 'Pin table: one data input (DIN, pin 6) and one cascade output (DOUT, pin 5)'
+  electrical.output_voltage:
+    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS3903.pdf
+    retrieved: '2026-12-11'
+    notes: "'输出端口耐压大于24V'; 推荐工作范围: 输出端口耐压 Vout 24 V; 最大额定值: 输出端口耐压 Vout 30 V"
+  electrical.supply_voltage:
+    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS3903.pdf
+    retrieved: '2026-12-11'
+    notes: "'芯片VDD 内置5V 稳压管'; 最大额定值: 逻辑电源电压 Vdd 6.5 V; 电气参数 at 'Vdd＝4.5～5.5V'; 稳压特性 table: 5V 10 欧, 12V 750, 24V 2.2K"
+  electrical.gpio:
+    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS3903.pdf
+    retrieved: '2026-12-11'
+    notes: '推荐工作范围: 高电平输入电压 Vih 0.7Vdd min, Vdd max; 最大额定值: 逻辑输入电压 Vi −0.5～Vdd＋0.5 V'
+  electrical.max_current:
+    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS3903.pdf
+    retrieved: '2026-12-11'
+    notes: "'采用预置17mA/通道恒流模式'; '可通过外接电阻改变恒流值大小'; 输出电流调整 table: 17mA 悬空, 20mA 45k, 22mA 24k, 25mA 10k, 30mA 6.8k, 35mA 4k; 电气参数: 输出管脚电流 Isink 35 typ, 40 max mA"
+  electrical.quiescent_current:
+    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS3903.pdf
+    retrieved: '2026-12-11'
+    notes: '电气参数: 动态电流损耗 IDDdyn 1 mA (无负载)'
+  physical.packages:
+    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS3903.pdf
+    retrieved: '2026-12-11'
+    notes: "'脚位图（DIP8,SOP8）'; 封装外形图和尺寸 has DIP8 and SOP8 drawings"
+technical_notes:
+  - 'Frame: 30 bits per chip, MSB first, R9-R0 then G9-G0 then B9-B0, as return-to-zero codes; a chip keeps the first 30 bits and passes the rest on through DOUT'
+  - 'Timing regenerated by the chip (1.6 Mbps): 0 code 0.2 us high + 0.45 us low, 1 code 0.4 us high + 0.25 us low; controllers are asked to send 0.25 us / 0.45 us highs with a bit period over 0.65 us'
+  - A low level over 24 us latches the data (reset code); a gap as short as 8 us inside a frame may already be taken as a reset
+  - The blue output lights at power-on as a self-test
+  - The datasheet asks for a 33 ohm (12V) or 51 ohm (24V) resistor in series with DIN and DOUT, and keeps the long-term dissipation under 250mW (400mW maximum)
