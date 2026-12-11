@@ -5,6 +5,8 @@ creator:
   name: Waveshare
   page: https://www.waveshare.com/esp32-s3-eth.htm
 notes: PoE shield available
+power:
+  gpio_voltage: 3.3V
 aliases:
   - ESP32-S3-ETH-M
   - ESP32-S3-POE-ETH
@@ -51,3 +53,7 @@ sources:
     url: https://www.waveshare.com/esp32-s3-eth.htm
     retrieved: '2026-11-18'
     notes: "'Optional For PoE Module And Camera Module'"
+  power.gpio_voltage:
+    url: https://www.waveshare.com/wiki/ESP32-S3-ETH
+    retrieved: '2026-12-11'
+    notes: "GPIO demo: 'The low level of the output is 0V, and the high level is the operating voltage of the current board. Since the operating voltage of ESP32-S3 is 3.3V, the high level is 3.3V.'"
