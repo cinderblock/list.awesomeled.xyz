@@ -3,6 +3,8 @@ status: active
 creator:
   name: PJRC
   page: https://www.pjrc.com/store/teensy41.html
+power:
+  gpio_voltage: 3.3V
 compute:
   soc: i.MX RT1062
   cpu: ARM Cortex-M7
@@ -47,3 +49,7 @@ sources:
     url: https://www.sparkfun.com/teensy-4-1.html
     retrieved: '2026-11-18'
     notes: 'in stock, $31.50 (PJRC: SparkFun now manufactures Teensy)'
+  power.gpio_voltage:
+    url: https://www.pjrc.com/store/teensy41.html
+    retrieved: '2026-12-11'
+    notes: "'Teensy 4.1 pins accept 0 to 3.3V signals. The pins are not 5V tolerant. Do not drive any digital pin higher than 3.3V.'"
