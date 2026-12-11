@@ -1,0 +1,105 @@
+name: UCS8603
+creator: Lianxinke Microelectronics
+notes: 16-bit RGB driver with a backup data input (dual-input bad-point resume), 800 kbps or 1.6 Mbps data and per-channel current set in software; SOP8, or DFN8 as the UCS8603AD
+aliases:
+  - UCS8603AD
+color:
+  channel_bits:
+    - 8
+    - 12
+    - 16
+  channel_bits_notes: 65536, 4096 or 256 gray levels, selectable
+  pwm_frequency: 8kHz
+data:
+  clocked: false
+  channels: 3
+  bitrate: 1.6MHz
+  bitrate_notes: 800 kbps or 1.6 Mbps ('optional' in the datasheet)
+  backup_line: true
+datasheet:
+  url: https://suntechlite.com/wp-content/uploads/2025/12/16bit-UCS8603-Specification-Datasheet-Free-Download.pdf # 'Intelligent defective pixel resumable data transfer series - 3-channel 65536-level grayscale LED Driver IC UCS8603' (English, 12 pages, maker logo and imprint, no version or date); copy on the LED-strip vendor suntechlite.com, maker (szucs.cn) hosts no PDFs
+  language: en
+electrical:
+  output_voltage: 28V
+  output_voltage_notes: Output port withstand voltage; 30V in the limit table
+  supply_voltage: 3-5.7V
+  supply_voltage_notes: Recommended VDD range, typ. 5V; built-in 5V regulator, so 12V and 24V supplies feed VDD through a series resistor (750 ohm, 2.2k). The 800 kbps part works down to 2.5V, the 1.6 Mbps part down to 3.5V
+  gpio:
+    min: 3.5V
+    max: 5.5V
+    notes: VIH 0.7×VDD (3.5V at VDD 5V); logic input up to VDD+0.5V
+  max_current: 24mA
+  max_current_notes: Per channel; 18mA typical
+  current_programmable: true
+  current_range: 1.5-24mA, 16 steps of 1.5mA per channel, set in software
+  quiescent_current: 2mA
+other_links:
+  - https://www.advateklighting.com/pixel-protocols/ucs8603
+physical:
+  packages:
+    - SOP-8
+    - DFN-8
+sources:
+  creator:
+    url: https://suntechlite.com/wp-content/uploads/2025/12/16bit-UCS8603-Specification-Datasheet-Free-Download.pdf
+    retrieved: '2026-12-11'
+    notes: "Imprint on every page, under the 'UCS 联芯科' logo: 'UCS (Shenzhen) Microelectronics Co., Ltd. Address: 301A, Building 6, Anhua Industrial Zone, Chegongmiao, Futian District, Shenzhen, China ... www.szucs.cn' (Lianxinke Microelectronics). Advatek: 'This protocol was designed by Lianxinke in China' (https://www.advateklighting.com/pixel-protocols/ucs8603)."
+  aliases:
+    url: https://suntechlite.com/wp-content/uploads/2025/12/16bit-UCS8603-Specification-Datasheet-Free-Download.pdf
+    retrieved: '2026-12-11'
+    notes: "Pin map, page 2: 'UCS8603 SOP8（6*5）' and 'UCS8603AD DFN8（2*2）'; the pin table is headed 'UCS8603/UCS8603AD'"
+  color.channel_bits:
+    url: https://suntechlite.com/wp-content/uploads/2025/12/16bit-UCS8603-Specification-Datasheet-Free-Download.pdf
+    retrieved: '2026-12-11'
+    notes: "Functional Features: '65536/4096/256-levels grayscales are optional; port refresh frequency: 8K'"
+  color.pwm_frequency:
+    url: https://suntechlite.com/wp-content/uploads/2025/12/16bit-UCS8603-Specification-Datasheet-Free-Download.pdf
+    retrieved: '2026-12-11'
+    notes: "'port refresh frequency: 8K'; switching features: 'PWM frequency at OUT port Fpwm1 8 KHz'"
+  data.clocked:
+    url: https://suntechlite.com/wp-content/uploads/2025/12/16bit-UCS8603-Specification-Datasheet-Free-Download.pdf
+    retrieved: '2026-12-11'
+    notes: 'Pin description: DIN (display data input), FDIN (auxiliary display data input), DOUT (display data cascade output); no clock pin'
+  data.channels:
+    url: https://suntechlite.com/wp-content/uploads/2025/12/16bit-UCS8603-Specification-Datasheet-Free-Download.pdf
+    retrieved: '2026-12-11'
+    notes: "Title '3-channel 65536-level grayscale LED Driver IC UCS8603'; pins OUTR, OUTG, OUTB"
+  data.bitrate:
+    url: https://suntechlite.com/wp-content/uploads/2025/12/16bit-UCS8603-Specification-Datasheet-Free-Download.pdf
+    retrieved: '2026-12-11'
+    notes: "'Data transmission frequency: 800K/S and1.6M/S (optional)'; switching features: 'Data transmission frequency Fd1 800 KHz, Fd2 1600 KHz'"
+  data.backup_line:
+    url: https://suntechlite.com/wp-content/uploads/2025/12/16bit-UCS8603-Specification-Datasheet-Free-Download.pdf
+    retrieved: '2026-12-11'
+    notes: "Pin 7 'FDIN Auxiliary display data input'; 'UCS8603 adopts defective pixel resumable data transfer function for dual channel input. When there is a fault point, the signal can skip the fault point and continue the transmission.'"
+  electrical.output_voltage:
+    url: https://suntechlite.com/wp-content/uploads/2025/12/16bit-UCS8603-Specification-Datasheet-Free-Download.pdf
+    retrieved: '2026-12-11'
+    notes: "'With built-in 5V voltage regulator in VDD of the chip, the withstand voltage of output port is 28V'; limit parameters: 'OUTR/G/B output port withstand voltage Vout 30 V'"
+  electrical.supply_voltage:
+    url: https://suntechlite.com/wp-content/uploads/2025/12/16bit-UCS8603-Specification-Datasheet-Free-Download.pdf
+    retrieved: '2026-12-11'
+    notes: "Recommended operating scope: 'Logic supply voltage Vdd 3 / 5 / 5.7 V' (min / typical / max); 'UCS8603 (800K/S) can operate above 2.5V, and UCS8603 (1.6M/S) can operate above 3.5V'; component value table RVDD 2.2K (24V), 750 (12V), 100 (5V)"
+  electrical.gpio:
+    url: https://suntechlite.com/wp-content/uploads/2025/12/16bit-UCS8603-Specification-Datasheet-Free-Download.pdf
+    retrieved: '2026-12-11'
+    notes: "Electrical parameters: Vih 0.7 Vdd min ('DIN high level'); limit parameters: 'Logic input voltage Vi −0.5～Vdd＋0.5 V'"
+  electrical.max_current:
+    url: https://suntechlite.com/wp-content/uploads/2025/12/16bit-UCS8603-Specification-Datasheet-Free-Download.pdf
+    retrieved: '2026-12-11'
+    notes: "'Each channel of RGB current can be set independently by software and divided into 16-level. 1.5mA-24mA'; electrical parameters: 'OUTR/G/B output current Iout 1.5 / 18 / 24 mA, Software settings'; the constant-current table runs from level 1 = 1.5mA to level 16 = 24mA"
+  electrical.quiescent_current:
+    url: https://suntechlite.com/wp-content/uploads/2025/12/16bit-UCS8603-Specification-Datasheet-Free-Download.pdf
+    retrieved: '2026-12-11'
+    notes: "Electrical parameters: 'Dynamic current loss IDDdyn 2 mA' (outputs and DO off)"
+  physical.packages:
+    url: https://suntechlite.com/wp-content/uploads/2025/12/16bit-UCS8603-Specification-Datasheet-Free-Download.pdf
+    retrieved: '2026-12-11'
+    notes: "Pin map 'UCS8603 SOP8（6*5）', 'UCS8603AD DFN8（2*2）'; package outline drawings SOP8 and DFN8"
+technical_notes:
+  - DIN and FDIN are decoded in parallel (the datasheet's 'dual decode engine') and the chip switches to the healthy input in real time; the next chip's FDIN is wired from the far side of the series resistor on the previous chip's DIN, and the controller's FDO port feeds the first chip's FDIN
+  - The outputs are off (black) at power-on
+  - 'A test program lights red when the main input is good and green when the auxiliary input is good, at 25% brightness, so single-input faults and shorted inputs show up in production'
+  - 'Stated cable length between points: 10 m or more at 800 kbps, more than 2 m at 1.6 Mbps'
+  - The datasheet asks for 500 ohm in series with DIN and FDIN and, at 12V and 24V, 120 ohm on DO
+  - The datasheet found is an English translation that shows no frame layout or bit timing
