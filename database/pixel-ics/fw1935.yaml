@@ -1,0 +1,123 @@
+name: FW1935
+status: active
+creator:
+  name: Shenzhen Fu Microelectronics
+  url: http://www.fuweidianzi.cn
+  page: http://www.fuweidianzi.cn/ProDetail.aspx?ProID=13
+notes: RGB driver with a fixed 14mA per output and a backup data input (FDIN) that keeps the string running past a failed chip
+color:
+  channel_bits: 8
+  pwm_frequency: 666Hz
+data:
+  type: WS2811/12
+  clocked: false
+  channels: 3
+  bitrate: 800kHz
+  bitrate_notes: Works with 0/1-code periods from 1.25 us (800 kHz) to 2.5 us (400 kHz)
+  pixel_size_bits: 24
+  backup_line: true
+datasheet:
+  url: http://www.fuweidianzi.cn/upload/202305291529412.pdf # Fuwei (深圳市富微电子有限公司) 'FW1935 用户手册' V1.1, Chinese, 7 pages; maker-hosted
+  discrepancies:
+    - 'The limit-parameter table gives the OUT port the same -0.4 to +9.0 V as VDD, while the features and the recommended conditions give the OUT port 24 V'
+    - 'The English V1.0 that strip vendors host says 15mA fixed current where this V1.1 says 14mA (13.3 / 14 / 14.7mA), and its ESD paragraph still names Titan Micro Electronics'
+  sources:
+    - url: https://www.superlightingled.com/PDF/SPEC/FW1935-Datasheet.pdf
+      host: community
+      notes: English V1.0, Superlighting LED copy (maker not named)
+    - url: https://suntechlite.com/wp-content/uploads/2023/11/FW1935-specification-sheet-download.pdf
+      host: community
+      notes: English V1.0, SuntechLite copy
+electrical:
+  output_voltage: 24V
+  supply_voltage: 4.5-8.5V
+  supply_voltage_notes: VDD pin, typ. 5 V, with a built-in 5 V regulator; 6-24V supplies go through a series resistor of (supply - 5.5 V) / 10 mA. The maker's product table lists the part as 5-24V
+  gpio:
+    min: 3.5V
+    notes: 'At VDD = 5 V: VIH 3.5 V to VDD, VIL 0 to 1.5 V'
+  max_current: 14mA
+  max_current_notes: Fixed constant current, 13.3 / 14 / 14.7mA (min / typ / max); ±3% between channels, ±5% between chips
+  current_programmable: false
+  quiescent_current: 1.2mA
+other_links:
+  - https://suntechlite.com/ws2818b-vs-fw1935-tm1934-vs-fw1834/
+physical:
+  packages:
+    - SOP-8
+related:
+  - type: compatible
+    ref: pixel-ics/tm1934
+    notes: SuntechLite treats the FW1935 and the TM1934 as one chip type; Fuwei lists a TM1934 in its own catalog as well
+    source:
+      url: https://suntechlite.com/ws2818b-vs-fw1935-tm1934-vs-fw1834/
+      retrieved: '2026-12-10'
+      notes: "'FW1935 pixel protocol is designed by China Fuwei Electronics, TM1934 pixel protocol is designed by China Titan Micro Electronics. Since FW1935 and TM1934 have essentially the same characteristics, the difference between them is smaller than the difference between WS2812 and WS2812B.'"
+sources:
+  status:
+    url: http://www.fuweidianzi.cn/Product.aspx?TypeID=4
+    retrieved: '2026-12-10'
+    notes: "Listed in the maker's current product table (灯饰类LED驱动IC): FW1935, working voltage 5-24V, package SOP8, with the datasheet download"
+  creator:
+    - url: http://www.fuweidianzi.cn/upload/202305291529412.pdf
+      retrieved: '2026-12-10'
+      notes: "Footer on every page '深圳市富微电子有限公司', watermark '富微电子' (Fuwei Electronics)"
+    - url: http://en.fuweidianzi.cn/
+      retrieved: '2026-12-11'
+      notes: "The maker's English site signs itself 'Shenzhen Fu Microelectronics Co., Ltd'"
+  data.type:
+    url: http://www.fuweidianzi.cn/upload/202305291529412.pdf
+    retrieved: '2026-12-10'
+    notes: "'采用归0 码，串行数据传输速率800KHz'; timing table T0H 310 / 360 / 410 ns, T1H 650 / 720 / 1000 ns, 0/1-code period 1.25 us, Reset low >200 us; frame D1 D2 ... Dn then Reset, each packet 24 bits 'R7 ... R0 G7 ... G0 B7 ... B0', MSB first ('每个显示数据包包含8×3bit数据位，高位先发'). The same single-wire 24-bit frame and timing as the TM1934 and FW1906."
+  data.channels:
+    url: http://www.fuweidianzi.cn/upload/202305291529412.pdf
+    retrieved: '2026-12-10'
+    notes: "'FW1935是一颗3 通道LED恒流驱动专用芯片' (3-channel LED constant-current driver); outputs OUTR, OUTG, OUTB"
+  data.bitrate:
+    url: http://www.fuweidianzi.cn/upload/202305291529412.pdf
+    retrieved: '2026-12-10'
+    notes: "Switching characteristics: data rate Fin 800 KHz; timing note (1): '0 码或1 码周期在1.25μs（频率800KHz）至2.5μs（频率400KHz）范围内，芯片均可正常工作'"
+  data.pixel_size_bits:
+    url: http://www.fuweidianzi.cn/upload/202305291529412.pdf
+    retrieved: '2026-12-10'
+    notes: "'每个显示数据包包含24bit数据位' (each display packet holds 24 data bits)"
+  data.backup_line:
+    url: http://www.fuweidianzi.cn/upload/202305291529412.pdf
+    retrieved: '2026-12-10'
+    notes: "Pin 7 FDIN '备用数据输入' (backup data input); '单线双通道串行级联接口 ... 信号不因某颗芯片异常而影响其他芯片正常工作'"
+  color.channel_bits:
+    url: http://www.fuweidianzi.cn/upload/202305291529412.pdf
+    retrieved: '2026-12-10'
+    notes: "'PWM辉度控制电路，256 级辉度可调' (256 brightness levels per output)"
+  color.pwm_frequency:
+    url: http://www.fuweidianzi.cn/upload/202305291529412.pdf
+    retrieved: '2026-12-10'
+    notes: 'Switching characteristics: OUT PWM output frequency Fout 666 Hz (typ.)'
+  electrical.output_voltage:
+    url: http://www.fuweidianzi.cn/upload/202305291529412.pdf
+    retrieved: '2026-12-10'
+    notes: "'采用功率CMOS工艺，OUT输出端口耐压24V'; recommended conditions, OUT port voltage 24.0 V max (OUT = OFF)"
+  electrical.supply_voltage:
+    url: http://www.fuweidianzi.cn/upload/202305291529412.pdf
+    retrieved: '2026-12-10'
+    notes: "Recommended conditions: VDD 4.5 / 5.0 / 8.5 V (min / typ / max). 'VDD内置5V稳压管，串接电阻后工作电压支持6～24V'; section 1.5: 'VDD 串接电阻R=（DC-5.5V）÷10mA', 5 V needs no resistor, 12 V 650 ohm, 24 V 1.8 kohm"
+  electrical.gpio:
+    url: http://www.fuweidianzi.cn/upload/202305291529412.pdf
+    retrieved: '2026-12-10'
+    notes: 'Electrical characteristics at VDD = 5.0 V: Vih 3.5 V min, VDD max; Vil 0 to 1.5 V'
+  electrical.max_current:
+    url: http://www.fuweidianzi.cn/upload/202305291529412.pdf
+    retrieved: '2026-12-10'
+    notes: "'固定恒流输出14mA'; electrical characteristics, OUT constant current Iout 13.3 / 14 / 14.7 mA at Vout = 3.0 V"
+  electrical.quiescent_current:
+    url: http://www.fuweidianzi.cn/upload/202305291529412.pdf
+    retrieved: '2026-12-10'
+    notes: 'Static current IDD 0.5 / 1.2 / 1.5 mA (VDD = 4.0 V, other ports floating)'
+  physical.packages:
+    url: http://www.fuweidianzi.cn/upload/202305291529412.pdf
+    retrieved: '2026-12-10'
+    notes: "'封装形式：SOP8'"
+technical_notes:
+  - 'The controller feeds DIN on the first chip; data on FDIN runs one 24-bit packet ahead (Dx D1 D2 ...), and a chip receiving on FDIN drops that first packet so the pattern does not shift'
+  - Without a reset, the low time between bytes must stay under 50 us or the chip may reset
+  - Outputs go into constant current from 0.3 V; the datasheet recommends 0.5-1.5 V across an output, with a series resistor to drop the rest
+  - "Fuwei's catalog also has an FW1935B (12mA, for 9-12V supplies) with its own datasheet"
