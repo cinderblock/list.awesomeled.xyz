@@ -1,0 +1,98 @@
+name: UCS5903
+creator: Lianxinke Microelectronics
+notes: Single-pixel RGB constant-current driver on the LPD6803 clock + data protocol (5-bit data per color), with a built-in 4.5V regulator; the UCS5903A outputs 32 levels, the UCS5903G gamma-corrects them onto 256
+aliases:
+  - UCS5903A
+  - UCS5903G
+color:
+  channel_bits: 5
+  channel_bits_notes: 32 input levels per color; the UCS5903G maps them through gamma correction onto up to 256 output levels
+data:
+  type: LPD6803
+  clocked: true
+  channels: 3
+  bitrate: 20MHz
+  bitrate_notes: Maximum serial clock; recommended 0-15MHz
+  pixel_size_bits: 16
+  backup_line: false
+  max_per_string: 1000
+  max_per_string_notes: Cascaded points at a 1MHz data rate
+datasheet:
+  url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS5903.pdf # '全彩点光源LED 驱动电路' UCS5903 (9 pages, maker not named); copy on the distributor icdemi.com (深圳市通络科技), which adds its own header; maker (szucs.cn) hosts no PDFs
+  version: V1.0
+  language: zh-CN
+electrical:
+  output_voltage: 12V
+  supply_voltage: 4.5-7.5V
+  supply_voltage_notes: Built-in LDO gives a 4.5V internal rail on VOUT; 9V absolute maximum
+  max_current: 45mA
+  max_current_notes: Per channel. With the FB pins floating the built-in feedback resistors give 17.5mA on OUT1 and OUT2 and 17mA on OUT3; an external resistor on each FB pin raises it (39 ohm for 36mA). 60mA absolute maximum
+  current_programmable: true
+physical:
+  packages:
+    - DIP-14
+    - SOP-14
+sources:
+  creator:
+    url: https://web.archive.org/web/20100717194832/http://www.szucs.cn:80/ter.asp
+    retrieved: '2026-12-11'
+    notes: "Application-notes list (应用信息) on the maker's site, 苏州联芯科微电子有限公司(广东分公司) (Lianxinke Microelectronics), 2010 capture: 'UCS5903在拇指灯上的应用', beside 'UCS6909在六段护栏管上的应用' and 'UCS6912在八段护栏管上的应用'. The datasheet itself names no maker; the distributor icdemi.com lists it with 厂商 'UCS' (https://www.icdemi.com/manual.aspx?id=405694)."
+  aliases:
+    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS5903.pdf
+    retrieved: '2026-12-11'
+    notes: "主要特点: 'UCS5903 分UCS5903A 和UCS5903G。UCS5903A 为32 级灰度可调，用于显示一般广告图案。UCS5903G 具有伽码校正功能，可用于要求显示效果较高的视频。串行输入时钟频率不低于1 MHz,可达256 级灰度'"
+  color.channel_bits:
+    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS5903.pdf
+    retrieved: '2026-12-11'
+    notes: "'可提供三路恒流驱动输出及32 级灰度调制输出'; 通讯协议和时序: '其格式包含起始位“1”和RGB 三组5 位的灰度值'; UCS5903G '可达256 级灰度'"
+  data.type:
+    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS5903.pdf
+    retrieved: '2026-12-11'
+    notes: "通讯协议和时序 (figure: '32位起始帧数据', '第1点的16位灰度数据', '第2点的16位灰度数据'): '前32 位“0”为起始帧，后移入的数据为数据帧，起始帧和数据帧都是高位先移入，在CIN 上升沿时打入'; '距离输入最近的LED 灯是第一个数据帧，其格式包含起始位“1”和RGB 三组5 位的灰度值'; '在数据依次移入各点以后，再发对应点数的附加脉冲，新数据开始生效'. That is the LPD6803 frame."
+  data.clocked:
+    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS5903.pdf
+    retrieved: '2026-12-11'
+    notes: "'电路采用双线传输方式（DATA 与CLK），内建再生'; pins DIN, CIN, DOUT, COUT"
+  data.channels:
+    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS5903.pdf
+    retrieved: '2026-12-11'
+    notes: "'三路驱动'; pins OUT1 (红灯), OUT2 (蓝灯), OUT3 (绿灯)"
+  data.bitrate:
+    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS5903.pdf
+    retrieved: '2026-12-11'
+    notes: "'最大串行输入数据时钟频率20 MHz'; 最大额定值 数据时钟频率 FCLK 20 MHz; 建议工作参数 FCLK 0～15 MHz"
+  data.pixel_size_bits:
+    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS5903.pdf
+    retrieved: '2026-12-11'
+    notes: "Timing figure: '第1点的16位灰度数据' (1 start bit + 3 x 5-bit gray per point)"
+  data.backup_line:
+    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS5903.pdf
+    retrieved: '2026-12-11'
+    notes: '引出端功能: one DIN and one CIN input, one DOUT and one COUT output'
+  data.max_per_string:
+    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS5903.pdf
+    retrieved: '2026-12-11'
+    notes: "'数据信号锁相再生，1 MHz 数据传输速度下级联点光源可达1000 个'"
+  electrical.output_voltage:
+    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS5903.pdf
+    retrieved: '2026-12-11'
+    notes: "'LED 驱动端口耐压12 V，可串接3 个LED'; 最大额定值 LED 灯电压 VLED 3～12 V"
+  electrical.supply_voltage:
+    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS5903.pdf
+    retrieved: '2026-12-11'
+    notes: "'输入电压4.5V～7.5V；内置LDO，4.5V稳压输出'; pin 9 'VCC 电源电压，4.5～7.5 V'; 最大额定值 电源电压 VCC 4.5～9 V"
+  electrical.max_current:
+    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS5903.pdf
+    retrieved: '2026-12-11'
+    notes: "'可选择内部固定恒流模式或外部反馈模式，三路驱动，每路驱动电流18 ～45 mA'; '内置反馈电阻，当反馈端悬空时，IC 自动选择OUT1/OUT2(17.5mA);OUT3(17mA)'; 'I ≈0.7 V/ [R×37.5 / (37.5 + R ) ] ... 电流需扩至36mA（每路18mA）时，按公式计算，外接电阻R ≈39Ω'; 最大额定值 最大LED 输出电流 IO−max. 60 mA"
+  physical.packages:
+    url: https://www.icdemi.com/CMIS/Center_Manuals/ecms2/UCS5903.pdf
+    retrieved: '2026-12-11'
+    notes: "'电路采用DIP−14 和SOP−14 封装'"
+technical_notes:
+  - 'Pins: DIN, CIN, DOUT, COUT, OUT1-OUT3 (red, blue, green) with one feedback pin each (FB1-FB3), MODE, VCC, VOUT (4.5V rail, 0.1 uF to ground) and GND; data and clock are regenerated for the next chip'
+  - 'Frame: 32 zero bits, then 16 bits per point (start bit 1 + 5-bit R, G, B), MSB first on the rising clock edge; after the last point, one extra clock pulse per point makes the new data take effect'
+  - MODE high or floating selects constant-current outputs; MODE low turns the outputs into logic drives for external NPN transistors with series resistors, for LED supplies above 12V
+  - A built-in 1.2MHz ring oscillator keeps the PWM running when the clock stops, so a still picture holds
+  - The UCS5903G needs a serial clock of at least 1MHz to reach its 256 gamma-corrected levels
+  - 'No maker is named in the datasheet. The 2012 T-1000S controller manual (https://www.nikom.biz/pdf/A404013.pdf) lists UCS5903 in its 32-gray-level UCS group with UCS6909, UCS6912 and UCS7009'
