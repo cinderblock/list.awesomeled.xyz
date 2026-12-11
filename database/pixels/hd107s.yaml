@@ -10,6 +10,8 @@ vendors:
   - name: Hida
     page: https://www.hd107s-led.com/product-category/hd107s-led-chip/
 notes: 5050 RGB LED built around Newstar's NS107S IC. Upgrade of APA107 with the APA102 protocol and 26 kHz PWM.
+aliases:
+  - HDS107S
 color:
   order: BGR
   channel_bits: 8
@@ -89,6 +91,10 @@ related:
       url: https://web.archive.org/web/20220216171018/https://www.rose-lighting.com/wp-content/uploads/sites/53/2019/10/0000155-1.pdf
       retrieved: '2026-11-18'
 sources:
+  aliases:
+    url: https://github.com/tinic/lightkraken2/blob/736b67571b8ca04eec4729b7202ef70d3e96db82/model.h
+    retrieved: '2026-12-11'
+    notes: "HDS107S: the Lightkraken firmware's spelling (strip type 'HDS107S (RGB)' in its web UI, HDS107S_RGB in tinic/lightkraken strip.h). The maker's own strip table in lightkraken2 model.h gives it the HD107S's figures: '{StripConfig::HDS107S, StripConfig::NATIVE_RGB8, 8, 4, 3, { 1, 0, 2 }, true, false, 1.0f, 1000, 40000000, 2000000 }' = 8 bits per component, 4 bytes per pixel, clocked, 40 MHz maximum clock (its SK9822 row has 15 MHz, its APA102 row 20 MHz). No part named HDS107S was found anywhere else."
   creator:
     url: https://www.ledstrip-newstar.com/hd107s-led-details/
     retrieved: '2026-11-18'
@@ -124,8 +130,20 @@ sources:
     - url: https://web.archive.org/web/20220216171258/http://www.newstar-ledstrip.com/product/20190710114547839.pdf
       retrieved: '2026-12-10'
       notes: "Newstar NS107S spec p5: 'Static power consumption IDD --- 0 --- mA'"
+  variants:
+    - url: https://web.archive.org/web/20190715051042/http://www.newstar-ledstrip.com:80/product/20181030153341730.pdf
+      retrieved: '2026-12-11'
+      notes: "NS107S-SA: Newstar 'NS107S-SA SPECIFICATION' (Document No. SPC/ NS107S-SA, Rev. No. 01; Wayback copy of the maker's file): cover 'The upgrade LED of NS-107S', 'Using High-End Square Chip Frame', '5.5x5.0x1.6mm Top SMD Type 0.2Watt Power tegrated light source Intelligent control LED'; p2 'The upgrade of NS107S with square frame', 6 pins SDI, CKI, GND, VCC, CKO, SDO. Newstar's Pixel LED Chip catalog (http://newstar-ledstrip.com/products.asp?sid=195&tid=274) lists it as 'NS107S-SA RGB Pixel LED Chip 5050' beside the 'NS107S HD107S' LEDs."
+    - url: https://web.archive.org/web/20210924031804/https://www.deskontrol.net/en/art-net-led-controller/362-art-net-led-controller-deskontroller-lite-16-universes.html
+      retrieved: '2026-12-11'
+      notes: "NS107SA: Deskontrol's 'LED types supported' list has the line 'NS107(S)(SA) , NS108(E)', all Newstar part names. NS107S-SA is the only Newstar part with an SA suffix, so 'NS107SA' is that LED."
 technical_notes:
   - High-speed 40MHz data rate - faster than APA102's 30MHz
   - 27kHz PWM frequency for flicker-free video
   - "No idle current is recorded: Rose Lighting's HD107S sheet and Newstar's NS107S sheet both print a static current of 0 mA, which no driver IC with a running oscillator draws. It needs a measurement."
   - APA102 protocol compatible
+variants:
+  - name: NS107S-SA
+    differences: "Newstar's 5050 NS107S LED on a square chip frame, with its own specification sheet: 'the upgrade of NS107S with square frame'"
+  - name: NS107SA
+    differences: "Deskontrol's spelling of the NS107S-SA: its supported-LED list reads 'NS107(S)(SA)'"
