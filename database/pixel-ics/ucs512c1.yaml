@@ -1,0 +1,108 @@
+name: UCS512C1
+creator: Lianxinke Microelectronics
+notes: 4-channel (RGBW) constant-current DMX512 decoder and driver with a differential A/B input, 65536-level output with gamma 2.2, a 16kHz port refresh, and a per-channel current set in software (16 steps up to 20.4mA) with no external resistor
+aliases:
+  - UCS512C1L
+color:
+  channel_bits: 8
+  channel_bits_notes: One 8-bit DMX512 field per channel, output at 65536 levels with gamma 2.2 correction
+  pwm_frequency: 16kHz
+data:
+  clocked: false
+  channels: 4
+  bitrate: 750kHz
+  bitrate_notes: Self-adapting 200-750 kbps (standard DMX512 is 250 kbps); the datasheet recommends not sending above 500 kbps
+  backup_line: false
+datasheet:
+  url: https://suntechlite.com/wp-content/uploads/2023/07/UCS512C-IC-Datasheet-SuntechLite.pdf # 'DMX512 Decoding and Drive IC UCS512C1 Series', maker imprint Shenzhen Lianxinke Micro-Electronic Co., Ltd.; SuntechLite copy, maker (szucs.cn) hosts no PDFs
+  version: V1.5
+  language: en
+  date: '2022-08-27'
+  editions:
+    - url: https://signliteled.com/wp-content/uploads/2024/08/UCS512C-Datasheet.pdf
+      version: V1.5
+      language: en
+      date: '2022-08-27'
+      host: community
+      notes: Same ver 1.5 document with the maker imprint, re-saved as a smaller file; Signlite copy
+    - url: https://media.ledyi.com/ucs512c1-datasheet_bf0cbe649f4744a7ff8d8961e28de2f69082162e22b48b4249e1d4db630fcc88.pdf
+      version: V1.5
+      language: en
+      date: '2022-08-27'
+      host: community
+      notes: Same ver 1.5 text with the maker's name and address removed; LEDYi copy
+electrical:
+  output_voltage: 30V
+  supply_voltage: 5V
+  supply_voltage_notes: Built-in 5V regulator on VDD; recommended VDD 3-5.7V
+  max_current: 20.4mA
+  max_current_notes: Per channel, set in software in 16 steps of 1.2mA (default 18mA); there is no current-setting resistor. Channels can be paralleled in 1- and 2-field modes for up to four times the current
+  current_programmable: true
+  current_range: 2.4-20.4mA
+  quiescent_current: 3mA
+other_links:
+  - https://www.advateklighting.com/pixel-protocols/dmx512-d
+physical:
+  packages:
+    - SOP-16
+    - SOP-10
+sources:
+  creator:
+    url: https://suntechlite.com/wp-content/uploads/2023/07/UCS512C-IC-Datasheet-SuntechLite.pdf
+    retrieved: '2026-12-11'
+    notes: "Page 1 imprint: 'Shenzhen Lianxinke Micro-Electronic Co., Ltd. Address: Room 301, Building 6, Anhua Industrial Zone, Chegongmiao, Futian District, Shenzhen Tel: +86-755-25866271'; every page is headed 'UCS512C1 Series ... ver 1.5' with 'Lianxinke Micro-Electronic'"
+  aliases:
+    url: https://suntechlite.com/wp-content/uploads/2023/07/UCS512C-IC-Datasheet-SuntechLite.pdf
+    retrieved: '2026-12-11'
+    notes: "UCS512C1L is the same chip in the 10-pin package. Pin Diagrams: '1. UCS512C1L/C2L(SOP10)', '3.UCS512C1/C2(SOP16)'; 'UCS512C1/C1L and 512CBL are gray scale level 65536, gamma correction 2.2'; the factory-default table has one column 'UCS512C1/C1L', and the rating and electrical tables are shared. Advatek's DMX512-D chip table lists UCS512C1 and UCS512C1L."
+  color.channel_bits:
+    url: https://suntechlite.com/wp-content/uploads/2023/07/UCS512C-IC-Datasheet-SuntechLite.pdf
+    retrieved: '2026-12-11'
+    notes: "Communication Data Protocol, Note1: 'The field has 11 bits in total, including 0 start bits, 8 data bits and 2 stop bits'; '4-field mode: 4 fields are intercepted to correspond to R, G, B and W, respectively'; 'UCS512C1/C1L and 512CBL are gray scale level 65536, gamma correction 2.2'"
+  color.pwm_frequency:
+    url: https://suntechlite.com/wp-content/uploads/2023/07/UCS512C-IC-Datasheet-SuntechLite.pdf
+    retrieved: '2026-12-11'
+    notes: "'Port refresh rate up to 16K, no streaks for mobile phone/camera shooting'; Switching Characteristics: Port refresh rate Fpwm 16 KHz (typical, IOUT=20mA)"
+  data.channels:
+    url: https://suntechlite.com/wp-content/uploads/2023/07/UCS512C-IC-Datasheet-SuntechLite.pdf
+    retrieved: '2026-12-11'
+    notes: "'The chip provides 4 high-precision constant current output channels'; 'R/G/B/W four-bit constant current output channel'; pins 2~5 'RGBW PWM output port'"
+  data.clocked:
+    url: https://suntechlite.com/wp-content/uploads/2023/07/UCS512C-IC-Datasheet-SuntechLite.pdf
+    retrieved: '2026-12-11'
+    notes: "'Control mode: UCS512C1/C1L/C2/C2L are differential parallel connection'; the data pins are AI ('Differential signal, positive') and BI ('Differential signal, negative'): asynchronous DMX512 on an RS-485 pair, no clock"
+  data.bitrate:
+    url: https://suntechlite.com/wp-content/uploads/2023/07/UCS512C-IC-Datasheet-SuntechLite.pdf
+    retrieved: '2026-12-11'
+    notes: "'accurately self-adaptively decodes DMX512 signals with a signal transmission rate of 200K ~ 750kbps'; Switching Characteristics: Data transfer rate 200 / 750 Kbps (min / max); Instructions for IC Receiving: 'it is recommended that the sending frequency should not exceed 500K'. The protocol table gives bit rate 200 / 250 / 500 Kbps (min / typ / max)."
+  data.backup_line:
+    url: https://suntechlite.com/wp-content/uploads/2023/07/UCS512C-IC-Datasheet-SuntechLite.pdf
+    retrieved: '2026-12-11'
+    notes: "Pin table: one AI/BI pair in, no data output or second input; chips are in parallel, so 'The abnormality of one chip does not affect the normal operation of other chips'"
+  electrical.output_voltage:
+    url: https://suntechlite.com/wp-content/uploads/2023/07/UCS512C-IC-Datasheet-SuntechLite.pdf
+    retrieved: '2026-12-11'
+    notes: "'A built-in 5V voltage regulator, RGBW output port withstand voltage 30V'; Maximum Rating: Output port withstand voltage Vout 30 V"
+  electrical.supply_voltage:
+    url: https://suntechlite.com/wp-content/uploads/2023/07/UCS512C-IC-Datasheet-SuntechLite.pdf
+    retrieved: '2026-12-11'
+    notes: "Pin 'VDD: Power terminal, built-in 5V voltage regulator'; Recommended Operating Range: Logic supply voltage Vdd 3 / 5 / 5.7 V (min / typ / max)"
+  electrical.max_current:
+    url: https://suntechlite.com/wp-content/uploads/2023/07/UCS512C-IC-Datasheet-SuntechLite.pdf
+    retrieved: '2026-12-11'
+    notes: "'Current: 2.4mA-20.4mA;16 tap positions settable'; Parameters Description: 'The current of each channel of RGBW can be independently set from 2.4mA to 20.4mA, with 16 levels', table 0 = 2.4 ... 13 = '18 (default value)' ... 15 = 20.4; Maximum Rating: RGBW output maximum current Iout 20.4 mA; '4 output pins of RGBW can be connected in parallel ... the maximum output current can reach 4 times the single-channel current'"
+  electrical.quiescent_current:
+    url: https://suntechlite.com/wp-content/uploads/2023/07/UCS512C-IC-Datasheet-SuntechLite.pdf
+    retrieved: '2026-12-11'
+    notes: 'Electrical Parameters: Dynamic current consumption IDDdyn 3 mA (typical, PO off)'
+  physical.packages:
+    url: https://suntechlite.com/wp-content/uploads/2023/07/UCS512C-IC-Datasheet-SuntechLite.pdf
+    retrieved: '2026-12-11'
+    notes: "Pin Diagrams: 'UCS512C1L/C2L(SOP10)', 'UCS512C1/C2(SOP16)'; 'Encapsulation Outline Drawing and Dimensions' shows SOP16 and SOP10"
+technical_notes:
+  - 'Addressing: up to 4096 channels. Address and parameters are written either chip by chip along a PI/PO line chained between chips (cascaded writing) or as one value to every chip on the bus (parallel writing, which works even with a broken PI/PO line)'
+  - 'Field modes 4, 3, 2 or 1: four DMX512 fields map to R, G, B, W; three to R, G, B with W off; two to RG and BW; one drives all four outputs (for paralleling outputs)'
+  - 'Stored parameters: the power-on colour (any grey combination of the four outputs), whether to hold the last frame or return to the power-on colour after 1.5 s without signal, the field mode and the current step. Factory default is blue at 22%, hold last frame, 4-field mode, 18mA'
+  - 'DMX512 framing per the datasheet - break 88 us min, mark after break 8 us min, 11-bit fields (1 start, 8 data, 2 stop); the first field is the 0 start code'
+  - 'The same datasheet covers the UCS512C2 and UCS512C2L (the same pinouts with 256-level output) and the UCS512CBL (SOP10, single-wire DMX512 input, 65536 levels)'
+  - Advatek lists the UCS512C1 and UCS512C1L among the chips of its DMX512-D (differential DMX512) pixel protocol
