@@ -1,0 +1,122 @@
+name: MBI6033
+status: active
+release_year: 2014
+creator:
+  name: Macroblock
+  page: https://www.mblock.com.tw/en/Driver_ICs/LED_Driver_ICs/detail/50
+notes: 3x4-channel (four RGB pixels) 16-bit S-PWM driver on a clock + data interface, with 28V outputs, a built-in LDO for 6-24V supplies and a 7-bit current gain per colour group
+color:
+  channel_bits: 16
+  brightness_control:
+    bits: 7
+    method: current
+    scope: per_channel
+    notes: One 7-bit current gain per output group (OUTA, OUTB, OUTC), sent only in the "current gain" packet type
+  pwm_frequency: 11.72kHz
+  pwm_frequency_notes: Visual refresh rate of 16-bit S-PWM (64 segments) as the datasheet works it out from a 12MHz gray scale clock; its tables give the internal oscillator as 10MHz typ, and the clock can be divided down by configuration
+data:
+  clocked: true
+  channels: 12
+  bitrate: 10MHz
+  bitrate_notes: CKI 0.2-10MHz
+  pixel_size_bits: 48
+  backup_line: false
+datasheet:
+  url: https://datasheet4u.com/pdf/939300/MBI6033.pdf # Macroblock MBI6033 Preliminary Datasheet V1.00 (May 2014), English; datasheet4u copy, Macroblock's product page links no PDF
+  discrepancies:
+    - "Gray Scale Control says 'the default PWM clock frequency is 12MHz' (giving 11.72kHz), but the switching characteristics and the configuration table give the internal oscillator as 10MHz typ (8-12MHz)"
+electrical:
+  output_voltage: 28V
+  supply_voltage: 3-24V
+  supply_voltage_notes: 6-24V on VDD through the internal 5V LDO, or 3.3V (3.0-3.6V) or 5V (4.5-5.5V) fed directly to VDD and CA
+  gpio:
+    min: 2V
+    notes: 'VIH 2.0V to VCA, VIL 0.8V max on CKI and SDI (VCA is the 5V LDO output, or the 3.3V/5V supply)'
+  max_current: 45mA
+  max_current_notes: Per channel, 3-45mA (3-30mA on a 3.3V supply); one external resistor sets all outputs and the 7-bit current gains scale each colour group
+  current_programmable: true
+  current_range: 3-45mA
+physical:
+  packages:
+    - SSOP-24
+    - TSSOP-24
+    - QFN-24
+related:
+  - type: related
+    ref: pixel-ics/mbi6023
+    notes: Macroblock's other 3x4-channel two-wire strip drivers (MBI6023, MBI6024) sustain 17V and run from 3-5.5V; the MBI6033 packet uses a different header (8-bit commands), so it is not driven as an MBI6023
+    source:
+      url: https://www.mblock.com.tw/en/Driver_ICs/LED_Driver_ICs/2?sub
+      retrieved: '2026-12-10'
+      notes: "Macroblock's RGB lighting table: MBI6033 '3x4, 28V, 2-Wire, Clock Inversion, 3~45mA' next to MBI6024 and MBI6023 '3x4, 17V, 2-Wire, Clock Inversion, 3~45mA'. Headers compared in the two datasheets: MBI6033 'Command H[7:0]' 8'b11010101 / 8'b11110011, MBI6023 (VB.01) 'Command H[5:0]' 6'b111111 / 6'b101011."
+sources:
+  status:
+    url: https://www.mblock.com.tw/en/Driver_ICs/LED_Driver_ICs/2?sub
+    retrieved: '2026-12-10'
+    notes: "Macroblock's current RGB lighting product list shows MBI6030, MBI6034, MBI6033, MBI6024 and MBI6023; the MBI6033 product page is live"
+  release_year:
+    url: https://datasheet4u.com/pdf/939300/MBI6033.pdf
+    retrieved: '2026-12-10'
+    notes: "Preliminary datasheet footer 'Macroblock, Inc. 2014', 'May 2014, V1.00'"
+  creator:
+    url: https://www.mblock.com.tw/en/Driver_ICs/LED_Driver_ICs/detail/50
+    retrieved: '2026-12-10'
+    notes: "Macroblock product page: 'MBI6033, PWM-Embedded 3x4-Channel Constant-Current Sink Driver for LED Strips'"
+  color.channel_bits:
+    url: https://datasheet4u.com/pdf/939300/MBI6033.pdf
+    retrieved: '2026-12-10'
+    notes: "'Embedded 16-bit PWM generator'; 'MBI6033 provides 16-bit gray scale which provides 65,536 gray scales for each LED'"
+  color.brightness_control:
+    url: https://datasheet4u.com/pdf/939300/MBI6033.pdf
+    retrieved: '2026-12-10'
+    notes: "'3 independent 7-bit current gain settings are built-in MBI6033, so the user can set independent output current for R/G/B LED by a single current set resistor and current gain'; IOUTA = (VREXT / Rext) x 23 x CGA / 127"
+  color.pwm_frequency:
+    url: https://datasheet4u.com/pdf/939300/MBI6033.pdf
+    retrieved: '2026-12-10'
+    notes: "'MBI6033 provides 16-bit S-PWM gray scale mode to 64 segments ... the default PWM clock frequency is 12MHz, so, the visual refresh rate of 16-bit gray scale mode will be increased to 12MHz/65,536x64=11.72KHz'"
+  data.clocked:
+    url: https://datasheet4u.com/pdf/939300/MBI6033.pdf
+    retrieved: '2026-12-10'
+    notes: "'MBI6033 adopts the SPI-like interface (CKI/SDI) ... samples the data (SDI) at the falling edge of the clock (CKI)'"
+  data.channels:
+    url: https://datasheet4u.com/pdf/939300/MBI6033.pdf
+    retrieved: '2026-12-10'
+    notes: "'3x4-channel constant-current sink driver for LED strips' (OUTA0-3, OUTB0-3, OUTC0-3)"
+  data.bitrate:
+    url: https://datasheet4u.com/pdf/939300/MBI6033.pdf
+    retrieved: '2026-12-10'
+    notes: 'Switching characteristics, CKI frequency FCKI 0.2-10 MHz (flat AWG26 cable, 50 cm), at 5V and at 3.3V'
+  data.pixel_size_bits:
+    url: https://datasheet4u.com/pdf/939300/MBI6033.pdf
+    retrieved: '2026-12-10'
+    notes: "'192-bit gray scale data ... 16-bit x 12 channels'; 'Each driver 4x3x16 bits' (48 bits per RGB group), plus 24 bits of current gain per driver in current gain mode and one 48-bit header per packet"
+  data.backup_line:
+    url: https://datasheet4u.com/pdf/939300/MBI6033.pdf
+    retrieved: '2026-12-10'
+    notes: 'Terminal description: one serial data input (SDI) and one clock input (CKI), SDO and CKO outputs; no second data input'
+  electrical.output_voltage:
+    url: https://datasheet4u.com/pdf/939300/MBI6033.pdf
+    retrieved: '2026-12-10'
+    notes: "'Sustaining voltage at output channels: 28V (max.)'; Macroblock's product page: 'Sustaining Output Voltage 28V'"
+  electrical.supply_voltage:
+    url: https://datasheet4u.com/pdf/939300/MBI6033.pdf
+    retrieved: '2026-12-10'
+    notes: "'Supply voltage - 6V~24V by internal LDO - 3.3V/5V direct input'; electrical characteristics VDD 6-24V, VDD=VCA 4.5-5.5V or 3.0-3.6V; product page 'Supply Voltage 3~5.5V / 6~24V'"
+  electrical.gpio:
+    url: https://datasheet4u.com/pdf/939300/MBI6033.pdf
+    retrieved: '2026-12-10'
+    notes: "Electrical characteristics: input voltage of CKI and SDI pins, 'H' level 2.0V to VCA, 'L' level GND to 0.8V"
+  electrical.max_current:
+    url: https://datasheet4u.com/pdf/939300/MBI6033.pdf
+    retrieved: '2026-12-10'
+    notes: "'Constant current range: 3~45mA @ VDD=6~24V or VDD=VCA=5V, 3~30mA @ VDD=VCA=3.3V'; 'adjustable through only single external resistor and corresponding current gain settings'"
+  physical.packages:
+    url: https://datasheet4u.com/pdf/939300/MBI6033.pdf
+    retrieved: '2026-12-10'
+    notes: "'RoHS-compliant packages - SSOP-24 - TSSOP-24 - QFN-24' (GP SSOP24L-150-0.64, GTS TSSOP24L-173-0.65, GFN QFN24L-4*4-0.5); product page 'SSOP24 QFN24 TSSOP24'"
+technical_notes:
+  - 'Protocol: packet = prefix (a time-out with CKI low, one CKI pulse, another time-out; at least 21 µs each), a 48-bit header, then the data for each IC, last IC first, MSB first. Header: 8-bit command, 14-bit wait counter (all 0), 14 bits holding the number of ICs minus 1 (10 bits used), 8 configuration bits, 4 reserved bits'
+  - "Commands: 8'b11110011 gray scale without current gain (192 bits per IC, OUTC3 first down to OUTA0), 8'b11010101 gray scale with current gain (24 bits of gain for OUTC, OUTB, OUTA, then the 192 bits), 8'b11000001 software reset"
+  - This header differs from the MBI6023 / MBI6024 one (6-bit commands), so a controller set for those parts does not drive it
+  - Phase-inverted clock output (CKO) to stop pulse-width distortion accumulating along the chain; there is no latch signal, a recognised packet restarts the PWM cycle with the new data
+  - 'Configuration bits select the gray scale clock (internal oscillator divided by 1 to 256) and switch all outputs on or off'
