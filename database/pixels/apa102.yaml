@@ -14,7 +14,7 @@ color:
     method: pwm
     scope: global
     notes: a 400 Hz PWM overlaid on the LEDs
-  pwm_frequency: 19.2kHz
+  pwm_frequency: 20kHz
 data:
   type: APA102
   clocked: true
@@ -37,7 +37,7 @@ datasheet:
     - url: https://cdn-shop.adafruit.com/datasheets/APA102.pdf
       host: distributor
       notes: iPixel LED (Shiji Lighting) sheet titled APA102C, Adafruit copy
-  third_party_testing: http://neon-world.com/en/product_detail.php?cid=59&id=167
+  third_party_testing: https://cpldcpu.com/2014/08/27/apa102/
 electrical:
   led_voltage: 5V
   led_voltage_notes: Datasheet claims "26V Vds, Max" but LEDs are built-in and share power with 5V VDD
@@ -45,14 +45,22 @@ electrical:
   gpio:
     min: 3.5V
     max: 5V
-  channel_current: 22mA
-  channel_current_notes: 19-22mA in 5050 package, 10mA for 2020 package; extra 5 bits control PWM, not current
+  channel_current: 18mA
+  channel_current_notes: Each of the three constant-current drives, also the maximum LED output current; the extra 5 bits control PWM, not current
   quiescent_current: 1mA
   wattage: 200mW
 images:
   - file: apa102.webp
     source: https://www.adafruit.com/product/2343
     credit: Adafruit Industries
+measurements:
+  color.pwm_frequency:
+    - value: 19.2kHz
+      conditions: Oscilloscope on the supply rails, RGB 128,128,128 at global brightness 16 of 31
+      by: cpldcpu
+      date: '2014-08-27'
+      url: https://cpldcpu.com/2014/08/27/apa102/
+      notes: '"The global brightness is still modulated at ~582 Hz, while RGB value is modulated at an approximately 32 times higher frequency, 19.2 kHz."'
 other_links:
   - https://www.advateklighting.com/pixel-protocols/apa102
 physical:
@@ -92,6 +100,21 @@ sources:
     - url: https://learn.adafruit.com/adafruit-sparkle-motion/dotstar-apa102-leds
       retrieved: '2026-11-18'
       notes: "'4-wire RGB LEDs commonly known as APA102-compatible (DotStar, in Adafruit jargon)'"
+  color.pwm_frequency:
+    url: https://neon-world.com/uploads/soft/20200310/1583823021.pdf
+    retrieved: '2026-12-10'
+    notes: "APA-102-256 sheet (2018-07-20) p4, Characteristics: 'PWM:20KHZ'"
+  electrical.channel_current:
+    - url: https://neon-world.com/uploads/soft/20200310/1583823021.pdf
+      retrieved: '2026-12-10'
+      notes: "APA-102-256 sheet p4: 'three-way drive ... each drive current is 18mA'; p6 limit parameters 'Maximum LED output current Iomax 18 mA'"
+    - url: https://cdn-shop.adafruit.com/product-files/3341/APA102-2020-8A+LED+Datasheet.pdf
+      retrieved: '2026-12-10'
+      notes: 'APA 102-2020 sheet (Shenzhen Normand letterhead, Adafruit copy): optical characteristics at IF=18mA, so the 2020 package is rated the same'
+  datasheet.third_party_testing:
+    url: https://cpldcpu.com/2014/08/27/apa102/
+    retrieved: '2026-12-10'
+    notes: "cpldcpu's 2014 bench look at the APA102 (protocol, PWM, brightness bits). The link it replaces was APA's APA-109-RGBW product page."
   electrical.wattage:
     url: https://cdn-shop.adafruit.com/datasheets/APA102.pdf
     retrieved: '2026-11-18'
@@ -99,4 +122,3 @@ sources:
 technical_notes:
   - Clock signal degrades with each pixel - see https://www.pjrc.com/why-apa102-leds-have-trouble-at-24-mhz/
   - Extra 5-bit brightness control is PWM-based, not current control
-  - 19-22mA per channel in 5050 package, 10mA for 2020 package

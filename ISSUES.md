@@ -246,10 +246,12 @@ What belongs to other streams is under "Hand-offs from the database review".
 - **Maker-first datasheet pass, 2026-11-27** (pass 3: values from the makers'
   own sheets that differ from the entries; spec fields not edited):
   - [pass3-vendor-cdn.md](plans/assets-research/pass3-vendor-cdn.md):
-    apa102/apa102c (APA: 18 mA per
+    apa102c (APA: 18 mA per
     channel vs 22 mA, 20 kHz PWM), sk9822 (~4.6 kHz PWM vs 1.2 kHz, uncertain),
-    apa102's `third_party_testing` is APA's APA-109-RGBW product page, and the
-    LPD entries' `creator: Greeled Electronic` looks doubtful.
+    and the LPD entries' `creator: Greeled Electronic` looks doubtful.
+    - **Fixed:** apa102 follows APA's own sheet: 18 mA per channel, 20 kHz
+      PWM. cpldcpu's 19.2 kHz is now a measurement beside it, and his 2014
+      article replaces the APA-109-RGBW page as `third_party_testing`.
     - **Fixed:** ws2811. WorldSemi's current English sheet (V1.52): 20 V on
       OUTR/G/B and DOUT (12 V in the original), a fixed 16.5 mA (18.5 mA in
       the original) and 0.6 mA quiescent. The entry's "current set by an
@@ -391,8 +393,8 @@ in the named file under [plans/database-review-fixes/](plans/database-review-fix
   are series parts too; recording `electrical.wattage` settles each one.
 - Stream 5 (datasheets, images):
   - `pixels/apa102`: its image's source page (Adafruit 2343) now sells the
-    SK9822; `datasheet.third_party_testing` links APA's page for another
-    part (cpldcpu's APA102 measurements fit) (pixels.yaml, stream5-parts.yaml).
+    SK9822 (pixels.yaml, stream5-parts.yaml). Its `third_party_testing`
+    link is fixed (cpldcpu's 2014 APA102 article).
   - `pixels/sk6818`: `datasheet.url` is a strip's one-page spec sheet, not
     the part's (pixels.yaml).
 - Stream 6 (prices, statuses, product links):
