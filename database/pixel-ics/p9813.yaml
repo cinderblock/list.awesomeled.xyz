@@ -2,6 +2,9 @@ name: P9813
 release_year: 2010
 creator: DMS Microelectronics
 notes: old but fast, still used in strings such as TCL
+aliases:
+  - P9816
+  - DMS9813
 color:
   channel_bits: 8
   pwm_frequency: 4.687kHz
@@ -41,6 +44,13 @@ physical:
     - SOP-14
     - DIP-14
 sources:
+  aliases:
+    - url: https://files.seeedstudio.com/wiki/Grove-Chainable_RGB_LED/res/P9813_datasheet.pdf
+      retrieved: '2026-12-11'
+      notes: "P9816: the DMS Microelectronics P9813 datasheet's 'Pins map' (page 1) draws two packages side by side, captioned 'P9813-SOP14 package' and 'P9816-SSOP16 package'. The P9816 drawing has the P9813's 14 signals in the same order (DIN, CIN, JEN, GND, R, G, B, R-EXT, VCC, VOUT, CLKSEL, MODE, COUT, DOUT) on pins 2-15, with pins 1 and 16 marked NC: the P9816 is the P9813 in a 16-pin SSOP."
+    - url: https://web.archive.org/web/20250805041228/https://www.germanlightproducts.com/product/pp4-pixel-led-tape-drivers/
+      retrieved: '2026-12-11'
+      notes: "DMS9813: GLP's spelling on its Scenex PP4 page: 'Supported pixels include: LPD6803, LPD880x, WS2801, TM180x, TLS3001, CYT3005, DMS9813, WS2811, 1903, 9813, WS2801'. No document spells out the name; it reads as maker plus number, and the P9813 (datasheet header 'DMS MICROELECTRONICS LTD., P9813') is the only DMS part numbered 9813. GLP's own PP4 operating manual (https://www.germanlightproducts.com/wp-content/uploads/2016/01/PP4-Controller-Operating-Manual_08_2015.pdf) gives the list as 'LPD6803 , LPD880X, WS2801, WS2811, TLS3001, 1903, 9813'."
   data.type:
     url: https://www.electrokit.com/upload/product/41011/41011147/P9813_datasheet.pdf
     retrieved: '2026-11-18'
