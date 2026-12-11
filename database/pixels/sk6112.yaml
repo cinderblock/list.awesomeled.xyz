@@ -1,0 +1,169 @@
+name: SK6112
+status: active
+release_year: 2019
+creator:
+  name: Opsco Optoelectronics
+  url: https://www.opscoled.com
+  page: https://www.opscoled.com/en/product/details.html?id=58
+notes: >-
+  Opsco's "Gen 2" RGB LED with a built-in single-wire driver. In normal mode it takes 24-bit GRB
+  frames at 800kbps; special commands add a feedback mode that reports the number of LEDs back
+  to the controller, 32-step current gain per colour, a PWM selectable up to 20kHz, a 5µA sleep
+  mode and IDs for up to 15 strips wired in parallel.
+color:
+  order: GRB
+  channel_bits: 8
+  brightness_control:
+    bits: 5
+    method: current
+    scope: per_channel
+    notes: Set in the high-level setup mode, not in the display frame; full current by default
+  pwm_frequency: 20kHz
+  pwm_frequency_notes: Default; the setup mode selects 1.25kHz, 2.5kHz, 10kHz or 20kHz
+data:
+  type: WS2811/12
+  clocked: false
+  bitrate: 800kHz
+  pixel_size_bits: 24
+  backup_line: false
+datasheet:
+  url: https://datasheet.lcsc.com/datasheet/pdf/d0734eefd5cc0a91b75c53001a8a03d2.pdf # Dongguan OPSCO specification SK6112-RG-002 (the 5050 part), on LCSC (C5440833)
+  version: Rev B/2
+  language:
+    - zh-CN
+    - en
+  date: '2025-11-20'
+electrical:
+  led_voltage: 5V
+  supply_voltage: 3.7-5.5V
+  gpio:
+    min: 3.25V
+    min_notes: VIH is 0.65 x VDD, so 3.25V at VDD 5V
+  channel_current: 13.5mA
+  channel_current_notes: Typical for the "12mA current version" (11.5mA minimum, 15.5mA maximum); the datasheet asks for no more than 70% grey level when all three colours are lit
+  quiescent_current: 0.5mA
+images:
+  - file: sk6112.webp
+    source: https://www.opscoled.com/en/product/details.html?id=58
+    credit: Opsco Optoelectronics
+physical:
+  packages:
+    - '5050'
+    - '3535'
+    - '4020'
+    - '3210'
+  pin_count: 4
+price:
+  - qty: 5
+    price: 0.1464
+    sku: SK6112-RG
+  - qty: 1000
+    price: 0.0889
+    sku: SK6112-RG
+  - qty: 5000
+    price: 0.0751
+    sku: SK6112-RG
+price_source:
+  part: C5440833
+  retrieved: '2026-12-11'
+  url: https://www.lcsc.com/product-detail/C5440833.html
+  vendor: LCSC
+sources:
+  status:
+    url: https://www.lcsc.com/product-detail/C5440833.html
+    retrieved: '2026-12-11'
+    notes: OPSCO SK6112-RG listed, 750 in stock
+  release_year:
+    url: https://datasheet.lcsc.com/datasheet/pdf/d0734eefd5cc0a91b75c53001a8a03d2.pdf
+    retrieved: '2026-12-11'
+    notes: "p21, change history: '2019-02-16 A/0 first issue'"
+  creator:
+    - url: https://datasheet.lcsc.com/datasheet/pdf/d0734eefd5cc0a91b75c53001a8a03d2.pdf
+      retrieved: '2026-12-11'
+      notes: "p1: 'The copyright and final interpretation rights of the product belong to Dongguan OPSCO Optoelectronic Technology Co., Ltd.'; footer www.opscoled.com"
+    - url: https://www.opscoled.com/en/product/details.html?id=58
+      retrieved: '2026-12-11'
+      notes: "Opsco product page 'SK6112-RG' in its 'GEN2 series': 'SK6112-RG-002 is a single line bidirectional transmission LED constant current drive control chip'"
+  color.order:
+    url: https://datasheet.lcsc.com/datasheet/pdf/d0734eefd5cc0a91b75c53001a8a03d2.pdf
+    retrieved: '2026-12-11'
+    notes: "p7, protocol data format: '24bit grayscale data structure: high bit first, sent in order of G, R, B'"
+  color.channel_bits:
+    url: https://datasheet.lcsc.com/datasheet/pdf/d0734eefd5cc0a91b75c53001a8a03d2.pdf
+    retrieved: '2026-12-11'
+    notes: "p3: 'Grayscale adjustment: 256 levels'"
+  color.brightness_control:
+    url: https://datasheet.lcsc.com/datasheet/pdf/d0734eefd5cc0a91b75c53001a8a03d2.pdf
+    retrieved: '2026-12-11'
+    notes: "p3: 'current gain adjustment: 32 levels'; p8: 'SK6112 also features the current gain control function for the individual R/G/B channel for every single LED on the strip'; p11: 'Io=Im*(15.5+0.5*G[0]+1*G[1]+2*G[2]+4*G[3]+8*G[4])/31', 'In default state: G<4:0>=1F; R<4:0>=1F; B<4:0>=1F'"
+  color.pwm_frequency:
+    url: https://datasheet.lcsc.com/datasheet/pdf/d0734eefd5cc0a91b75c53001a8a03d2.pdf
+    retrieved: '2026-12-11'
+    notes: "p3: 'PWM 1.2-20KHz adjustment, default: 20KHz'; p11, setup command bits: 'Display data update setting: 00:1.25kHz; 01:2.5khz; 10: 10kHz; 11: 20khz (Default value 11)'"
+  data.type:
+    url: https://datasheet.lcsc.com/datasheet/pdf/d0734eefd5cc0a91b75c53001a8a03d2.pdf
+    retrieved: '2026-12-11'
+    notes: "p3: 'Single-line zero code transmission protocol, can be infinite cascade', 800Kbps; p7: symbol period 1.20us minimum, T0H 0.25 / 0.32 / 0.40 us, T1H 0.75 / 0.90 / 1.00 us, reset low over 250us; 'Trst+first chip 24bit data+second chip 24bit data+...+ Nth chip 24bit data+Trst'. The feedback, setup, sleep and ID modes need extra commands on top of this frame"
+  data.backup_line:
+    url: https://datasheet.lcsc.com/datasheet/pdf/d0734eefd5cc0a91b75c53001a8a03d2.pdf
+    retrieved: '2026-12-11'
+    notes: 'p4, pin function description: four pins, GND, DIN, VDD and DOUT (one data input)'
+  electrical.led_voltage:
+    url: https://datasheet.lcsc.com/datasheet/pdf/d0734eefd5cc0a91b75c53001a8a03d2.pdf
+    retrieved: '2026-12-11'
+    notes: "p3: 'Forward voltage: 5V@12mA (OUT GRB)'"
+  electrical.supply_voltage:
+    url: https://datasheet.lcsc.com/datasheet/pdf/d0734eefd5cc0a91b75c53001a8a03d2.pdf
+    retrieved: '2026-12-11'
+    notes: "p6, IC electrical parameters: 'Chip input voltage VDD' 3.7 / 5 / 5.5 V"
+  electrical.gpio:
+    url: https://datasheet.lcsc.com/datasheet/pdf/d0734eefd5cc0a91b75c53001a8a03d2.pdf
+    retrieved: '2026-12-11'
+    notes: "p6: 'Signal input flip threshold' VIH 0.65*VDD minimum (VDD+0.4 maximum), VIL 0.2*VDD maximum"
+  electrical.channel_current:
+    url: https://datasheet.lcsc.com/datasheet/pdf/d0734eefd5cc0a91b75c53001a8a03d2.pdf
+    retrieved: '2026-12-11'
+    notes: "p6: 'G/R/B output drive current IDOUT' 11.5 / 13.5 / 15.5 mA; p4, product naming: 'Refers to the 6112 series IC, 12mA current version'; p3: 'When illuminating the tricolor light, use 70% grayscale'"
+  electrical.quiescent_current:
+    url: https://datasheet.lcsc.com/datasheet/pdf/d0734eefd5cc0a91b75c53001a8a03d2.pdf
+    retrieved: '2026-12-11'
+    notes: "p6: 'Operation Current IDD' 0.5 mA typical, 0.75 mA maximum (GRB no load); p3: 'Sleep mode, static current in sleep mode: 5uA'"
+  physical.packages:
+    - url: https://www.opscoled.com/en/product/details.html?id=58
+      retrieved: '2026-12-11'
+      notes: "SK6112-RG: 'The control circuit and chip are integrated into the SMD 5050 component', 'Product size: 5.4x5.0x1.6mm'"
+    - url: https://www.opscoled.com/en/product/details.html?id=59
+      retrieved: '2026-12-11'
+      notes: "SK6112MINI-RG: 'Product size: 3.5x3.7x1.1mm'"
+    - url: https://www.opscoled.com/en/product/details.html?id=60
+      retrieved: '2026-12-11'
+      notes: "SK6112SIDE-RG-A: 'Product size: 4.0x2.0x1.6mm'"
+    - url: https://www.opscoled.com/en/product/details.html?id=61
+      retrieved: '2026-12-11'
+      notes: "SK6112D-EC3210R: 'Product size: 3.2x1.0x1.48mm'"
+  variants:
+    - url: https://www.opscoled.com/en/product/index.html?sid=16
+      retrieved: '2026-12-11'
+      notes: "Opsco's product list, 'GEN2 series': SK6112-RG, SK6112MINI-RG, SK6112SIDE-RG-A, SK6112D-EC3210R; each product page opens '... is a single line bidirectional transmission LED constant current drive control chip'"
+    - url: https://datasheet.lcsc.com/datasheet/pdf/d0734eefd5cc0a91b75c53001a8a03d2.pdf
+      retrieved: '2026-12-11'
+      notes: "SK6112-RG: product naming 'SK 6112-RG-002': '6112: 6112 IC, 12mA / Refers to the 6112 series IC, 12mA current version', 'RG-002: Internal code'"
+technical_notes:
+  - 'Normal mode: reset (low for over 250us), then 24 bits per LED in G, R, B order, most significant bit first'
+  - 'Feedback mode (Trst + a 50us pulse): each LED answers with a pulse on its data input, so the controller can count the LEDs on the line; the pulse width tells the channel current version (20us for 12mA, 10us for 5mA)'
+  - 'Setup mode (a 20us pulse, reset, then 24 bits per LED): 5 bits of current gain per colour, PWM rate (1.25, 2.5, 10 or 20kHz) and synchronous or immediate update'
+  - 'Sleep: 24 zero bits followed by the byte 0x5A and a reset put an LED to sleep (about 5µA); a rising edge on the data input wakes it within 1ms'
+  - Up to 15 strips wired in parallel on one data line can be given IDs and addressed one at a time
+variants:
+  - name: SK6112-RG
+    suffix: -RG
+    differences: 5.4x5.0x1.6mm (5050) top-emitting package
+  - name: SK6112MINI-RG
+    suffix: MINI-RG
+    differences: 3.5x3.7x1.1mm package
+  - name: SK6112SIDE-RG-A
+    suffix: SIDE-RG-A
+    differences: 4.0x2.0x1.6mm side-emitting package
+  - name: SK6112D-EC3210R
+    suffix: D-EC3210R
+    differences: 3.2x1.0x1.48mm package
