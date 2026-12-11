@@ -3,6 +3,8 @@ status: discontinued
 release_year: 2017
 creator: WorldSemi
 notes: 5V version of the dual-signal WS2818
+aliases:
+  - WS2818M
 color:
   channel_bits: 8
   pwm_frequency: 2kHz
@@ -85,3 +87,10 @@ sources:
     url: https://www.ledyilighting.com/wp-content/uploads/2022/02/WS2818A-specification.pdf
     retrieved: '2026-11-18'
     notes: "'SOP8 and CPC8 packaging available for sale'"
+  aliases:
+    - url: https://web.archive.org/web/20171214195817/http://www.world-semi.com:80/technology/details-124-3.html
+      retrieved: '2026-12-11'
+      notes: "WS2818M: WorldSemi product page (2017): 'WS2818M / Double signal,one pixel failure.others will work normally; / 1. P/N.:WS2818M----CPC8 Package / 2.Apply to products working under DC5V / 3. Programmable constant current led driver ic; / 4. RGB Current adjusting ranges is 16mA.' The WS2818A page of the same site (details-105-4) has these exact lines with 'P/N.:WS2818A'; the site's other dual-signal parts are for other voltages (WS2818C page: 'Apply to products working under DC24V'). No WorldSemi document says in words that WS2818M is the WS2818A; the match is these page lines and the CPC8 package below"
+    - url: https://www.ledyilighting.com/wp-content/uploads/2022/02/WS2818A-specification.pdf
+      retrieved: '2026-12-11'
+      notes: "WS2818M: the WS2818A datasheet (V1.0, 20170523) is the 5V dual-signal sheet that offers that package: 'SOP8 and CPC8 packaging available for sale', with a 'CPC8 Package' drawing under Packaging Information"
