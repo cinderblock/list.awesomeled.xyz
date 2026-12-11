@@ -20,7 +20,7 @@ fast-forward.
 - [x] Missing parts: [missing-parts.md](missing-parts.md) (64 new entries, aliases on 22; unresolved names 191 → 81); five owner questions there, relayed 2026-12-11
 - [ ] Designer upgrades: [designer.md](designer.md)
 - [ ] Datasheet editions: [assets.md](assets.md) (open question 3)
-- [x] Site audit: [site-audit.md](site-audit.md) (`47bbf278`; 45 defects, plus ideas). Cameron picks what to fix; #1 (wrong "Reviewed" dates in production) and #6 (`/undefined` links) are being fixed now as plain bugs
+- [x] Site audit: [site-audit.md](site-audit.md) (`47bbf278`; 45 defects, plus ideas). Cameron picks what to fix; #1 (wrong "Reviewed" dates in production) and #6 (`/undefined` links) fixed and verified on production (`cbf5d9b7`, `0e891577`)
 - [ ] Pixel protocols: walkthrough sent 2026-12-10; migration waits on his answers
 
 ## Open questions for the user
