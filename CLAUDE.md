@@ -48,3 +48,8 @@ prices, corrected values) or per-entry research commits.
 ## Simple mistakes
 
 The "Simple Browser" in VS Code doesn't support URL editing features.
+
+## Pushing
+
+Push `master` to origin without asking (Cameron, 2026-12-10). Watch the deploy
+afterwards (`deploy` skill). Force-pushes still need a yes each time.
