@@ -1,0 +1,101 @@
+name: BS0815
+creator: Ningbo Dongli Electronics
+notes: Three-channel constant-current LED driver with 12-bit PWM, fed over a single wire with Manchester-coded data
+color:
+  channel_bits: 12
+  pwm_frequency: 550Hz
+  pwm_frequency_notes: The datasheet calls it the picture refresh rate of the free-running PWM
+data:
+  clocked: false
+  channels: 3
+  bitrate: 1.1MHz
+  bitrate_notes: 'Serial data frequency 400 kHz to 1.1 MHz'
+  max_per_string: 1024
+electrical:
+  output_voltage: 18V
+  supply_voltage: 5-18V
+  gpio:
+    notes: 'SDI input range -0.5 V to VDD + 0.5 V, where VDD is the logic voltage (2.7-3.3 V, typically 3 V)'
+  max_current: 30mA
+  max_current_notes: 'Per channel; one external resistor on the IR pin sets all three outputs (12.4 mA with 2 kohm)'
+  current_programmable: true
+  current_range: 5-25mA
+  quiescent_current: 10mA
+other_links:
+  - https://pdf1.alldatasheet.com/datasheet-pdf/view/1132103/ETC2/BS0815.html
+physical:
+  packages:
+    - SOP-8
+sources:
+  creator:
+    url: https://html.alldatasheet.net/html-pdf/1132103/ETC2/BS0815/110/1/BS0815.html
+    retrieved: '2026-12-11'
+    notes: "Datasheet page 1 letterhead: '宁波市东利电子有限公司' (Ningbo Dongli Electronics Co., Ltd.), '地址：宁波市鄞州区启运路 299 号', '网址：http://www.led-dl.com/'; the page 13 disclaimer speaks for '东利电子' and '它的经销商' (its distributors). The company's own home page (Wayback 2012-05-03, https://web.archive.org/web/20120503135123/http://www.led-dl.com/) describes it as an LED driver IC agent ('LED驱动IC代理商'), so the chip's designer may be another firm; none is named."
+  notes:
+    url: https://html.alldatasheet.net/html-pdf/1132103/ETC2/BS0815/110/1/BS0815.html
+    retrieved: '2026-12-11'
+    notes: "Page 1: 'BS0815 是一颗 3 通道 LED 恒流驱动芯片，内建灰阶脉冲调制'; features '单线驱动，恒流模式', '采用 Manchester 编码', '12bits PWM 灰阶调制'"
+  color.channel_bits:
+    url: https://html.alldatasheet.net/html-pdf/1132103/ETC2/BS0815/227/2/BS0815.html
+    retrieved: '2026-12-11'
+    notes: "Page 1 feature '12bits PWM 灰阶调制'; page 2 block diagram: three '12bits PWM 产生器' (R, G, B) fed from '36bits RGB data'"
+  color.pwm_frequency:
+    url: https://html.alldatasheet.net/html-pdf/1132103/ETC2/BS0815/695/6/BS0815.html
+    retrieved: '2026-12-11'
+    notes: "Page 1: '具 PWM 自由运行能力，画面刷新率达 550Hz'; page 6 AC characteristics: 画面刷新率 550 Hz, 内置振荡器频率 24 MHz"
+  data.clocked:
+    url: https://html.alldatasheet.net/html-pdf/1132103/ETC2/BS0815/929/8/BS0815.html
+    retrieved: '2026-12-11'
+    notes: "Page 8 '数据接口信号协议定义': '芯片采用曼彻斯特编码方案：0（0->1）,1(1->0)'; pins are SDI and SDO only (page 3), no clock pin"
+  data.channels:
+    url: https://html.alldatasheet.net/html-pdf/1132103/ETC2/BS0815/110/1/BS0815.html
+    retrieved: '2026-12-11'
+    notes: "Page 1: 'BS0815 包括了 3 个漏极开路的电流沉输出端' (three open-drain current-sink outputs, OUT1-OUT3)"
+  data.bitrate:
+    url: https://html.alldatasheet.net/html-pdf/1132103/ETC2/BS0815/695/6/BS0815.html
+    retrieved: '2026-12-11'
+    notes: "Page 1: '串行数据频率：400kHz－1.1MHz'; page 6: 输入数据频率 SDI 0.4 to 1.1 MHz"
+  data.max_per_string:
+    url: https://html.alldatasheet.net/html-pdf/1132103/ETC2/BS0815/110/1/BS0815.html
+    retrieved: '2026-12-11'
+    notes: "Page 1: '数据输出端内建缓冲，支持长串应用，单线级联最大像素点：1024'"
+  electrical.output_voltage:
+    url: https://html.alldatasheet.net/html-pdf/1132103/ETC2/BS0815/578/5/BS0815.html
+    retrieved: '2026-12-11'
+    notes: "Page 1: '最大输出承受电压：18V'; page 5 maximum ratings: 输出端耐受电压 VDS 18 V"
+  electrical.supply_voltage:
+    url: https://html.alldatasheet.net/html-pdf/1132103/ETC2/BS0815/578/5/BS0815.html
+    retrieved: '2026-12-11'
+    notes: "Page 1: '芯片工作电压：5V-18V'; page 5 DC characteristics: 电源电压 VCC 5 to 18 V"
+  electrical.gpio:
+    url: https://html.alldatasheet.net/html-pdf/1132103/ETC2/BS0815/578/5/BS0815.html
+    retrieved: '2026-12-11'
+    notes: 'Page 5: 输入逻辑电压 SDI -0.5～VDD+0.5 V; 逻辑电压 VDD 2.7 / 3 / 3.3 V (min / typical / max)'
+  electrical.max_current:
+    url: https://html.alldatasheet.net/html-pdf/1132103/ETC2/BS0815/812/7/BS0815.html
+    retrieved: '2026-12-11'
+    notes: "Page 1: '最大输出电流：30mA'; page 5: 输出端最大电流 IOUT 30 mA. Page 7: '三个通道的恒流值由外挂的电阻设定 ... 外接电阻为 2kohm 时，输出电流为 12.4mA'"
+  electrical.current_range:
+    url: https://html.alldatasheet.net/html-pdf/1132103/ETC2/BS0815/812/7/BS0815.html
+    retrieved: '2026-12-11'
+    notes: "Page 7: '改变该电阻值，可以在 5mA 到 25mA 范围内调节输出电流'"
+  electrical.quiescent_current:
+    url: https://html.alldatasheet.net/html-pdf/1132103/ETC2/BS0815/578/5/BS0815.html
+    retrieved: '2026-12-11'
+    notes: 'Page 5 DC characteristics: 静态电流 Ichip 10 mA; 消耗功率 Pd 150 mW'
+  physical.packages:
+    url: https://html.alldatasheet.net/html-pdf/1132103/ETC2/BS0815/110/1/BS0815.html
+    retrieved: '2026-12-11'
+    notes: "Page 1: 'BS0815 提供 SOP8 封装型式'; ordering table: BS0815, SOP8, 100 颗/条 or 5000 颗/盘"
+  technical_notes:
+    url: https://www.nikom.biz/pdf/A404013.pdf
+    retrieved: '2026-12-11'
+    notes: "T-1000S manual ('2012 T-1000S Operating manual'), chip table: 'BS0815 ... T-1000-0815 ... 2048 pixels'. The other notes are from the datasheet pages cited above (page 8 protocol, page 3 pins, page 6 and 10 timing, page 9 and 11 application notes)."
+technical_notes:
+  - 'No direct PDF of the datasheet was found; values are from the 13-page Chinese datasheet of 宁波市东利电子有限公司 as Alldatasheet shows it page by page (the maker site on its letterhead, www.led-dl.com, is gone)'
+  - 'Manchester coding: a 0 is a low-to-high transition, a 1 is high-to-low. The timing diagram names a reset frame, an address frame, a data frame and a display frame; each chip takes 36 bits of RGB data (three 12-bit values)'
+  - 'Data passes straight through each chip: the datasheet gives an update delay of at most 10 us across 500 pixels'
+  - 'Pins (SOP-8): VCC, GND, SDI, SDO, OUT1-OUT3 and IR (the current-setting resistor)'
+  - 'The three outputs switch on 70 ns apart to spread the current step'
+  - 'The datasheet asks for a 1 uF capacitor at VCC and at least 0.6 V on each output (about 2 V on average, set with series resistors) to stay in constant-current mode'
+  - 'The T-1000S controller drives it with its own T-1000-0815 mode'
