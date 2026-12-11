@@ -23,6 +23,9 @@ outputs:
   clocked: false # async pixel output
   current:
     max: 3
+  driver:
+    impedance: 249
+    buffered: true
 power:
   voltage:
     min: 5
@@ -67,4 +70,8 @@ sources:
     url: https://magwled.com/products/dgrz-led-cpd-36-1-mini
     retrieved: '2026-11-18'
     notes: '$29.90, available (Add to cart)'
+  outputs.driver:
+    url: https://magwled.com/pages/about-magwled-1
+    retrieved: '2026-12-11'
+    notes: "Excellent data signal integrity: 'A high performance level shifter, a 249Ω and an extremely low loss LDO ensures high quality data signals, even along long stretches of cable.' No IC named."
 wled_compatible: true
