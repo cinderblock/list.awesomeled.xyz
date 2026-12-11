@@ -436,6 +436,10 @@ a.entry-updated:hover {
 .datasheet-edition-where .entry-link-record-host {
   margin-left: 0;
 }
+/* "Our copy" sits in a line of text: a link there has to show by more than its colour */
+.datasheet-edition-where .entry-value-link {
+  text-decoration: underline;
+}
 .datasheet-edition-notes {
   font-size: 0.8125rem;
   line-height: 1.5;
