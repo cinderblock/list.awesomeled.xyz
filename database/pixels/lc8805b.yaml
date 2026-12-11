@@ -1,0 +1,167 @@
+name: LC8805B
+status: active
+creator:
+  name: Shenzhen LED Color
+  url: https://www.szledcolor.com
+  page: https://www.szledcolor.com/product/view/id/628
+notes: Small 5V RGB LED with a built-in single-wire driver set to 5mA per channel, made in 2020 (LC8805B-2020) and 1515 (LC8805B-1515) packages.
+color:
+  order: GRB
+  channel_bits: 8
+  pwm_frequency: 1.2kHz
+data:
+  type: WS2811/12
+  clocked: false
+  bitrate: 800kHz
+  pixel_size_bits: 24
+  backup_line: false
+datasheet:
+  url: https://www.led-color.com/upload/202210/LC8805B-2020%20EN.pdf # LED Color 'LC8805B-2020 Product specification', SPC-TOP-A/20701, English, maker host
+  version: A/20
+  language: en
+  date: '2020-09-01'
+  discrepancies:
+    - "The English A/20 sheets carry text left over from the 5050 LC8812 sheet: the cover says '0.2W' and the pin table lists 1 GND, 2 DIN, 3 DOUT, 4 VDD, against the pin drawing on the same page (1 DIN, 2 VDD, 3 DOUT, 4 GND). The Chinese A/20 sheets say 0.1W and give the pin table that matches the drawing"
+    - The English A/20 sheets give a quiescent current of 0.5mA, the Chinese A/20 sheets 0.3mA, and the 2018 rev 01 sheets 1mA
+    - 'The 2018 rev 01 sheets give input thresholds of 3.4V / 1.6V at VDD 5V; the A/20 sheets give 0.7×VDD / 0.3×VDD'
+  editions:
+    - url: https://www.led-color.com/upload/202210/LC8805B-1515%20EN.pdf
+      version: A/20
+      language: en
+      date: '2020-09-01'
+      host: manufacturer
+      notes: The LC8805B-1515 specification (1.5 x 1.5mm package)
+    - url: https://www.szledcolor.com/Public/editor/attached/file/20240226/LC8805B-2020.pdf
+      version: A/20
+      language: zh-CN
+      date: '2020-09-01'
+      host: manufacturer
+      notes: Chinese edition of the LC8805B-2020 specification; differs from the English one in wattage, quiescent current and the pin table
+    - url: https://www.szledcolor.com/Public/editor/attached/file/20240226/LC8805B-1515.pdf
+      version: A/20
+      language: zh-CN
+      date: '2020-09-01'
+      host: manufacturer
+      notes: Chinese edition of the LC8805B-1515 specification
+    - url: https://www.szledcolor.com/Public/editor/attached/file/20200602/LC8805B-2020%20LED.pdf
+      version: Rev 01
+      language: en
+      date: '2018-07-09'
+      host: manufacturer
+      notes: "Older 'LC8805B-2020 LED Series Specification'; has the application circuit with a capacitor at each LED"
+    - url: https://www.szledcolor.com/Public/editor/attached/file/20200602/LC8805B-1515%20LED.pdf
+      version: Rev 01
+      language: en
+      date: '2018-07-09'
+      host: manufacturer
+      notes: "Older 'LC8805B-1515 LED Series Specification'"
+electrical:
+  led_voltage: 5V
+  supply_voltage: 5V
+  supply_voltage_notes: VDD 5.0V typical; limit range +3.0 to +5.5V
+  gpio:
+    min: 3.5V
+    min_notes: VIH 0.7×VDD (3.5V at VDD 5V); the 2018 rev 01 sheets gave 3.4V at VDD 5.0V
+  channel_current: 5mA
+  channel_current_notes: Default constant current on each of OUTR/OUTG/OUTB
+  quiescent_current: 0.3mA
+  wattage: 0.1W
+images:
+  - file: lc8805b.webp
+    source: https://www.led-color.com/index.php/product/view/id/838.html
+    credit: Shenzhen LED Color
+physical:
+  packages:
+    - '2020'
+    - '1515'
+  pin_count: 4
+sources:
+  status:
+    - url: https://www.szledcolor.com/product/view/id/628
+      retrieved: '2026-12-11'
+      notes: "LED Color lists 'LC8805B 2020 LED' among its LED chips (inquiry, no price) and links the datasheet"
+    - url: https://www.szledcolor.com/product/view/id/617
+      retrieved: '2026-12-11'
+      notes: "LED Color lists 'LC8805B 1515 LED' among its LED chips (inquiry, no price) and links the datasheet"
+  creator:
+    url: https://www.led-color.com/upload/202210/LC8805B-2020%20EN.pdf
+    retrieved: '2026-12-11'
+    notes: "Cover: 'Shenzhen LED Color Co.,LTD', 'Product No. LC8805B-2020'; the 2018 sheet is headed 'Shenzhen LED Color Opto Electronic Co.,ltd'"
+  data.type:
+    url: https://www.led-color.com/upload/202210/LC8805B-2020%20EN.pdf
+    retrieved: '2026-12-11'
+    notes: "Single-wire return-to-zero code, 24 bits per LED sent G7..G0 R7..R0 B7..B0, 800 kHz; section 10 'Data transmission time (TH+TL=1.25us±600ns)': T0H 0.3us, T1H 0.9us, T0L 0.9us, T1L 0.3us, TRST 80us"
+  data.bitrate:
+    url: https://www.led-color.com/upload/202210/LC8805B-2020%20EN.pdf
+    retrieved: '2026-12-11'
+    notes: "'Single-wire data transmission, unlimited cascading, data sending rate 800Kbps'; dynamic parameters fDIN 800 KHz"
+  data.pixel_size_bits:
+    url: https://www.led-color.com/upload/202210/LC8805B-2020%20EN.pdf
+    retrieved: '2026-12-11'
+    notes: "Section 13 'Data structure': G7-G0, R7-R0, B7-B0 (24 bits)"
+  data.backup_line:
+    url: https://www.led-color.com/upload/202210/LC8805B-2020%20EN.pdf
+    retrieved: '2026-12-11'
+    notes: 'Pin drawing shows four pins only: DIN, VDD, DOUT, GND (one data input)'
+  color.order:
+    url: https://www.led-color.com/upload/202210/LC8805B-2020%20EN.pdf
+    retrieved: '2026-12-11'
+    notes: "'The high bit is sent first, and the data is sent in the order of GRB (G7 G6 ......B0)'"
+  color.channel_bits:
+    url: https://www.led-color.com/upload/202210/LC8805B-2020%20EN.pdf
+    retrieved: '2026-12-11'
+    notes: "'Grayscale adjustment circuit (256-level grayscale is adjustable)'"
+  color.pwm_frequency:
+    url: https://www.led-color.com/upload/202210/LC8805B-2020%20EN.pdf
+    retrieved: '2026-12-11'
+    notes: "Electrical characteristics: 'PWM Frequency fPWM 1.2 KHZ' (typical)"
+  electrical.led_voltage:
+    url: https://www.szledcolor.com/Public/editor/attached/file/20200602/LC8805B-2020%20LED.pdf
+    retrieved: '2026-12-11'
+    notes: "Pin table: 'VDD Power supply LED' (the one supply pin feeds the LEDs and the driver); typical application circuit shows 5V on VDD"
+  electrical.supply_voltage:
+    url: https://www.led-color.com/upload/202210/LC8805B-2020%20EN.pdf
+    retrieved: '2026-12-11'
+    notes: "Electrical characteristics: 'The chip supply Voltage VDD 5.0 V' (typical); limit parameters 'Voltage VDD +3.0~+5.5 V'"
+  electrical.gpio.min:
+    url: https://www.led-color.com/upload/202210/LC8805B-2020%20EN.pdf
+    retrieved: '2026-12-11'
+    notes: "'The Signal Input flip threshold VIH 0.7*VDD' (min), table conditions VDD=5V"
+  electrical.channel_current:
+    - url: https://www.led-color.com/upload/202210/LC8805B-2020%20EN.pdf
+      retrieved: '2026-12-11'
+      notes: "'the default output constant current value OUTR/OUTG/OUTB is 5mA'"
+    - url: https://www.szledcolor.com/Public/editor/attached/file/20200602/LC8805B-2020%20LED.pdf
+      retrieved: '2026-12-11'
+      notes: "Product naming: 'LC8805B-2020 mean white surface, 5ma/channel'"
+  electrical.quiescent_current:
+    url: https://www.szledcolor.com/Public/editor/attached/file/20240226/LC8805B-2020.pdf
+    retrieved: '2026-12-11'
+    notes: "Chinese A/20 sheet, section 8: 静态电流 IDD 0.3 mA typical (VDD=4.5V, IOUT off), same in the LC8805B-1515 sheet. The English A/20 sheet says 0.5 mA, the figure of the LC8812 sheet it was adapted from; the 2018 rev 01 sheet says 'Static power consumption IDD 1 mA'"
+  electrical.wattage:
+    url: https://www.szledcolor.com/Public/editor/attached/file/20240226/LC8805B-2020.pdf
+    retrieved: '2026-12-11'
+    notes: "Chinese A/20 cover: 产品描述 '2020SMD 型 0.1 瓦特智能外控光源' (the LC8805B-1515 cover: '1515SMD 型 0.1 瓦特'). The English A/20 cover says '2020 SMD 0.2W', the wording of the 5050 LC8812 sheet"
+  physical.packages:
+    - url: https://www.led-color.com/upload/202210/LC8805B-2020%20EN.pdf
+      retrieved: '2026-12-11'
+      notes: "'Its appearance is the same as a 2020 LED'; package drawing 2.0 x 2.0 x 0.78mm"
+    - url: https://www.led-color.com/upload/202210/LC8805B-1515%20EN.pdf
+      retrieved: '2026-12-11'
+      notes: "Cover 'Product No. LC8805B-1515', 'Description: 1515 SMD'; the 2018 sheet: '1.5x1.5x0.78mm Intelligent control SMD LED'"
+  physical.pin_count:
+    url: https://www.szledcolor.com/Public/editor/attached/file/20240226/LC8805B-2020.pdf
+    retrieved: '2026-12-11'
+    notes: 'Section 5 pin drawing and table: 1 DIN, 2 VDD, 3 DOUT, 4 GND (the English A/20 sheet has the same drawing)'
+  technical_notes:
+    - url: https://www.led-color.com/upload/202210/LC8805B-2020%20EN.pdf
+      retrieved: '2026-12-11'
+      notes: "Section 10 timing table; section 14: 'a value between 27-51 ohms is recommended. The recommended value is around 33 ohms'"
+    - url: https://www.szledcolor.com/Public/editor/attached/file/20200602/LC8805B-2020%20LED.pdf
+      retrieved: '2026-12-11'
+      notes: "Section 15 'The typical application circuit' draws a 'C 104' capacitor from VDD to ground at each LED; section 6 pin table 1 DIN, 2 VDD, 3 DOUT, 4 GND"
+technical_notes:
+  - 'Bit timing (1.25 µs period): T0H 0.3 µs, T0L 0.9 µs, T1H 0.9 µs, T1L 0.3 µs, each ±0.15 µs; reset low time 80 µs'
+  - 'Pins: 1 DIN, 2 VDD, 3 DOUT, 4 GND'
+  - The 2018 application circuit puts a 0.1 µF capacitor at each LED
+  - A 27-51 Ω series resistor (about 33 Ω) is recommended on the data input and output
