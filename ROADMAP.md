@@ -17,11 +17,16 @@ history. This is what's next.
   PNG with the design inside it, the whole design in the page's link, and a
   "Use in the designer" link on every part page it has a slot for. Since
   2026-12-11 the dev board under an adapter is the builder's choice (link
-  key `h`); left alone it is the first board still on sale.
+  key `h`); left alone it is the first board still on sale. Power supplies,
+  fuses and wire are database categories since the same day, and the power
+  plan picks real entries for them (link keys `s`, `fu`, `fh`, `wr`), each
+  one the builder's to change, and prices them in the parts list.
   What's next for it:
-  - **Power supplies, fuses and wire as database entries**: today they are
-    sized by the power plan but not priced, because the database has no such
-    categories
+  - **A wider set of power parts**: the starter set is 35 Mean Well
+    supplies, 6 blade-fuse series with 11 holders and blocks, and 20 wires.
+    There is no sealed 5 V supply yet, and no holder for the one fuse series
+    rated above 32 V, so outdoor 5 V designs and 48 V rails get a note in
+    place of a part
   - More adapters appear by themselves as they gain output counts and `host`
     links to /microboards (14 of 40 are offered today), and more checks
     sharpen as the facts in ISSUES.md ("Designer facts that depend on

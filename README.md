@@ -49,7 +49,8 @@ system out of the database, the way a parts picker does for a PC:
   whether the software can reach the controller.
 - A **power plan**: full-white draw from each pixel's channel current, supply
   sizing, where to inject power, fuse and wire gauge per feed, and warnings
-  from about 20 W and 200 W.
+  from about 20 W and 200 W. It names a power supply, a fuse series, fuse
+  holders and feed wire from the database, and each is yours to change.
 - A **parts list** with prices where the database has them (ranges stay
   ranges), exportable as CSV, Markdown or text.
 - A **diagram**, downloadable as SVG or PNG. The file carries the design
