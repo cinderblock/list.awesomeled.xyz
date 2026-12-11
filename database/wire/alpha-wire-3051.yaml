@@ -13,6 +13,11 @@ conductors: 1
 datasheet:
   url: https://www.alphawire.com/disteAPI/SpecPDF/DownloadProductSpecPdf?productPartNumber=3051
   language: en
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/wire/alpha-wire-3051-81ba4ba5.pdf
+    sha256: 81ba4ba509c82ef8080160a5b50059200d0119e7c4bc4212066abf2d431e771e
+    retrieved: '2026-12-11'
+    source: https://www.alphawire.com/disteAPI/SpecPDF/DownloadProductSpecPdf?productPartNumber=3051
 electrical:
   resistance: 53.15mΩ
   resistance_notes: 'Listed as 16.2 Ω per 1000 ft at 20 °C, nominal'

@@ -21,6 +21,11 @@ datasheet:
   version: Rev 0.513
   language: en
   date: '2026-02-20'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/wire/belden-5200ue-11ed619f.pdf
+    sha256: 11ed619f1c302752ce789a80acdcbd012625c09c9c1dc932dffb123ec344bb3d
+    retrieved: '2026-12-11'
+    source: https://catalog.belden.com/techdata/EN/5200UE_techdata.pdf
 electrical:
   resistance: 13.78mΩ
   resistance_notes: 'Listed as 4.2 Ω per 1000 ft, nominal; the datasheet gives no temperature'

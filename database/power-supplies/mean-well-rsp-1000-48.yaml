@@ -18,6 +18,11 @@ datasheet:
   url: https://www.meanwell.com/upload/pdf/RSP-1000/RSP-1000-SPEC.PDF
   language: en
   date: '2024-12-23'
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/power-supplies/mean-well-rsp-1000-48-81fbf00b.pdf
+    sha256: 81fbf00b0402e6def458229676765105bb58d24c94deb54307b1c2999d562d71
+    retrieved: '2026-12-11'
+    source: https://www.meanwell.com/upload/pdf/RSP-1000/RSP-1000-SPEC.PDF
 efficiency: 90
 efficiency_notes: Typical, at 230 V AC input, rated load and 25 °C
 environment:

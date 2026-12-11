@@ -22,6 +22,12 @@ datasheet:
   url: https://www.lumikit.com.br/firmware/hslc-tm/datasheets/TM1815A_V1.2.pdf # Titan Micro TM1815A V1.2 (Chinese); Lumikit copy, identical to Titan's current download apart from a leading BOM. Titan's own file is served only with a titanmec.com Referer
   version: V1.2
   language: zh-CN
+  mirror:
+    url: https://assets.awesomeled.xyz/datasheets/pixel-ics/tm1815a-dae8a3fd.pdf
+    sha256: dae8a3fd74bb8f063e7265c3114b1fe1af34a02596a0dbd14a22ad887f816583
+    retrieved: '2026-12-11'
+    source: https://www.lumikit.com.br/firmware/hslc-tm/datasheets/TM1815A_V1.2.pdf
+    fetched_from: https://datasheet.lcsc.com/datasheet/pdf/eaab146da367a16414bc18b40c7574cf.pdf
   sources:
     - url: https://datasheet.lcsc.com/datasheet/pdf/eaab146da367a16414bc18b40c7574cf.pdf
       host: distributor
