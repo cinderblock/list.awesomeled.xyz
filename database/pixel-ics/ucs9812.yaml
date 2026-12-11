@@ -1,5 +1,7 @@
 name: UCS9812
 creator: Lianxinke Microelectronics
+aliases:
+  - UCS9812S
 color:
   channel_bits: 16
   pwm_frequency: 1.024kHz
@@ -29,6 +31,10 @@ physical:
     - SSOP-16
     - QFN-16
 sources:
+  aliases:
+    url: http://szucs.cn/page151
+    retrieved: '2026-12-11'
+    notes: "The maker's product table for its DMX512 forwarding IC UCS512EH, column 转发支持型号 (models it forwards to): '单线65536级灰度：UCS9812S,UCS8903B,UCS8904B,UCS8904BL'. The maker's own table of 65536-level single-wire ICs (http://szucs.cn/page140) lists those same four parts as UCS8903B, UCS8904B, UCS8904BL and UCS9812 (12 channels, SOP16). No document says outright that the two names are one part; the match is drawn from the two tables listing the same family."
   data.type:
     url: https://www.ledyilighting.com/wp-content/uploads/2025/02/UCS9812-datasheet.pdf
     retrieved: '2026-11-18'
