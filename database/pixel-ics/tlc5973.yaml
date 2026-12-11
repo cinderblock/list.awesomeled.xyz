@@ -1,0 +1,100 @@
+name: TLC5973
+status: active
+release_year: 2013
+creator:
+  name: Texas Instruments
+  url: https://www.ti.com
+  page: https://www.ti.com/product/TLC5973
+notes: 3-channel, 12-bit constant-current driver on TI's single-wire EasySet interface, with a built-in shunt regulator so it can run from the LED supply
+color:
+  channel_bits: 12
+  pwm_frequency: 2.9kHz
+  pwm_frequency_notes: Display repeat rate (typ) from the internal 12MHz grayscale clock (8-16MHz across parts) divided by 4096
+data:
+  clocked: false
+  channels: 3
+  bitrate: 3MHz
+  bitrate_notes: Data transfer rate 100kbps to 3Mbps; each chip measures the bit period (tCYCLE) from the first two rising edges of a packet
+  pixel_size_bits: 48
+  backup_line: false
+datasheet:
+  url: https://www.ti.com/lit/ds/symlink/tlc5973.pdf # Texas Instruments TLC5973 datasheet SBVS225B (March 2013, revised May 2014), English, ti.com
+electrical:
+  output_voltage: 21V
+  supply_voltage: 3-6V
+  supply_voltage_notes: 3.0-5.5V supplied directly; with the internal shunt regulator (5.9V typ) VCC is fed from a higher LED supply through a series resistor
+  gpio:
+    notes: 'VIH 0.7 x VCC, VIL 0.3 x VCC; SDI has a 1 MΩ pull-down'
+  max_current: 50mA
+  max_current_notes: Per channel, 2-50mA above 4.0V VCC and 2-35mA at or below 4.0V; one resistor on IREF sets all three outputs
+  current_programmable: true
+  current_range: 2-50mA
+physical:
+  packages:
+    - SOIC-8
+sources:
+  status:
+    url: https://www.ti.com/lit/ds/symlink/tlc5973.pdf
+    retrieved: '2026-12-10'
+    notes: "Package option addendum at the end of the datasheet: TLC5973D and TLC5973DR 'Active', 'Production'; ti.com/product/TLC5973 also shows ACTIVE"
+  release_year:
+    url: https://www.ti.com/lit/ds/symlink/tlc5973.pdf
+    retrieved: '2026-12-10'
+    notes: "'SBVS225B - MARCH 2013 - REVISED MAY 2014'; revision history starts at 'Original (March 2013)'"
+  creator:
+    url: https://www.ti.com/lit/ds/symlink/tlc5973.pdf
+    retrieved: '2026-12-10'
+    notes: "'Copyright © 2013-2014, Texas Instruments Incorporated'"
+  color.channel_bits:
+    url: https://www.ti.com/lit/ds/symlink/tlc5973.pdf
+    retrieved: '2026-12-10'
+    notes: "'Grayscale (GS) Control with PWM: 12-Bit (4096 Steps)'"
+  color.pwm_frequency:
+    url: https://www.ti.com/lit/ds/symlink/tlc5973.pdf
+    retrieved: '2026-12-10'
+    notes: "'Internal GS Clock Oscillator: 12 MHz (typ)', 'Display Repeat Rate: 2.9 kHz (typ)'; switching characteristics fOSC 8 / 12 / 16 MHz (min / typ / max)"
+  data.clocked:
+    url: https://www.ti.com/lit/ds/symlink/tlc5973.pdf
+    retrieved: '2026-12-10'
+    notes: "'Single-Wire Interface (EasySet)'; section 8.4.2 'One-Wire Interface (EasySet) Data Writing Method'"
+  data.channels:
+    url: https://www.ti.com/lit/ds/symlink/tlc5973.pdf
+    retrieved: '2026-12-10'
+    notes: "'Three Constant Sink Current Channels' (OUT0, OUT1, OUT2)"
+  data.bitrate:
+    url: https://www.ti.com/lit/ds/symlink/tlc5973.pdf
+    retrieved: '2026-12-10'
+    notes: "'Data Transfer Maximum Rate: Bits per Second (bps): 3 Mbps'; recommended operating conditions, fCLK (SDI) data transfer rate 100-3000 kHz"
+  data.pixel_size_bits:
+    url: https://www.ti.com/lit/ds/symlink/tlc5973.pdf
+    retrieved: '2026-12-10'
+    notes: "'The 12-bit write command and 36-bit grayscale (GS) data for OUT0 to OUT2 (for a total of 48 bits of data) must be written to the device.'"
+  data.backup_line:
+    url: https://www.ti.com/lit/ds/symlink/tlc5973.pdf
+    retrieved: '2026-12-10'
+    notes: 'Pin functions (SO-8): one serial data input (SDI, pin 6) and one serial data output (SDO, pin 5); no second data input'
+  electrical.output_voltage:
+    url: https://www.ti.com/lit/ds/symlink/tlc5973.pdf
+    retrieved: '2026-12-10'
+    notes: "'OUT Pins Maximum Voltage: Up to 21 V'"
+  electrical.supply_voltage:
+    url: https://www.ti.com/lit/ds/symlink/tlc5973.pdf
+    retrieved: '2026-12-10'
+    notes: "'Power-Supply (VCC) Voltage Range: 3 V to 6 V'; recommended operating conditions: no internal shunt regulator mode 3.0-5.5 V, internal shunt regulator mode up to 6.0 V; 'Shunt regulator output voltage (VCC)' 5.9 V typ"
+  electrical.gpio:
+    url: https://www.ti.com/lit/ds/symlink/tlc5973.pdf
+    retrieved: '2026-12-10'
+    notes: "Recommended operating conditions: VIH 0.7 x VCC to VCC, VIL GND to 0.3 x VCC (SDI); 'This pin is internally pulled down to GND with a 1-MΩ (typ) resistor'"
+  electrical.max_current:
+    url: https://www.ti.com/lit/ds/symlink/tlc5973.pdf
+    retrieved: '2026-12-10'
+    notes: "'Current Capability: 2 mA to 35 mA per Channel (VCC ≤ 4.0 V), 2 mA to 50 mA per Channel (VCC > 4.0 V)'; 'All output sink constant currents can be set by an external resistor'"
+  physical.packages:
+    url: https://www.ti.com/lit/ds/symlink/tlc5973.pdf
+    retrieved: '2026-12-10'
+    notes: "Device information: 'TLC5973, SOIC (8), 4.9 mm × 3.91 mm' (D package, SO-8)"
+technical_notes:
+  - 'Protocol (EasySet): each chip takes a 48-bit packet, MSB first: a 12-bit write command 3AAh, then 12-bit grayscale for OUT0, OUT1 and OUT2. The first two bits of the command are 0 and their rising edges set the bit period tCYCLE'
+  - 'Bits are pulse-count coded: one rising edge per tCYCLE is a 0, a second rising edge within half of tCYCLE makes it a 1'
+  - "After each chip's 48 bits the line is held low for 3.5 to 5.5 tCYCLE (end of sequence), which locks that chip's shift register and makes it pass the following packets on; holding the line low for 8 tCYCLE or more after the last packet latches the data in every chip at once"
+  - Outputs switch on with a delay between channels to limit inrush current; cascading is unlimited because each chip regenerates the signal on SDO
