@@ -607,3 +607,41 @@ and date.
   `https://www.artleds.com/images/Specs/gs8208-datasheet.pdf` with eight
   downloads in flight. It matters because one slow host would fail the
   "Mirror datasheets to R2" workflow for every entry after it.
+
+## Power supplies, fuses and wire: schema notes (2026-12-11, designer power-parts thread)
+
+Three categories landed with their own schemas (`power-supply.json`,
+`fuse.json`, `wire.json`) and one new shared quantity, `resistance`
+(`common.json`; µΩ to kΩ, "ohm" spellings accepted, parsed to ohms by
+`app/lib/quantity.ts`). For other threads:
+
+- **`datasheet` on the new entries is the plain `{url}` block.** None carries
+  `editions` yet; the datasheets thread may add them. Littelfuse's datasheet
+  URLs are `/assetdocs/…?assetguid=…` and the site answered plain `curl` with
+  403 during research, so the datasheet mirror may not be able to fetch them.
+- **No `release_year` on any of the 72 entries**: the makers don't publish
+  one. `status: active` means the maker's current-series listing names the
+  model on 2026-12-11; entries whose maker gave no such listing have no status.
+- **Supply photos are series photos** from page 1 of the datasheet, so the
+  label in the picture can show a sibling voltage (the LRS-350-5 picture is
+  the LRS-350 series photo).
+- **Fuse prices are for one rating** of the series (10 A; 40 A for MAXI), with
+  the distributor's minimum quantity as the first tier. Wire prices are per
+  spool, and `spool_length` says how long that spool is.
+- **Belden's ampacity column is not monotonic** as printed (20 AWG 3 A,
+  22 AWG 6 A). The values are recorded as printed; the designer uses the lower
+  of the maker's figure and its own per-gauge rating.
+
+Fields the researchers wanted and the schemas don't have (not added: each
+needs a second example first): `output.mode` (constant voltage / constant
+current), `protections` detail such as hiccup vs latch-off, `input.dc_voltage`,
+notes fields beside `full_load_temperature` and `output.ripple`,
+`wiring.lead_gauges[]` for holders sold with several lead sizes,
+`features.sealed`, `insulation.jacket_material`, `electrical.ampacity_ambient`,
+and `variants[]` for colour and spool-length order codes.
+
+Looked at and left out of the starter set: Eaton's 15600 fuse block, Eaton's HHG
+and HHM holders (the maker's own sources disagree on their ratings), 5x20 mm
+cartridge fuse series, and Daburn and Southwire wire. A fuse block for a
+48 V rail is the visible gap: only Littelfuse's low-profile MINI series and
+the FHM holders are rated above 32 V.
