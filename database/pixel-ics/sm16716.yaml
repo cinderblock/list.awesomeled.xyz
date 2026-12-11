@@ -1,5 +1,7 @@
 name: SM16716
 creator: Shenzhen Sunmoon Microelectronics
+aliases:
+  - '16716'
 color:
   channel_bits: 8
   pwm_frequency: 2.5kHz
@@ -26,6 +28,13 @@ physical:
   packages:
     - SOP-16
 sources:
+  aliases:
+    - url: https://www.germanlightproducts.com/wp-content/uploads/2016/01/PP4-Controller-Operating-Manual_08_2015.pdf
+      retrieved: '2026-12-11'
+      notes: "Bare '16716': the Scenex Lighting PP4 manual drops every chip's maker prefix, 'the following pixel types are supported: 6803, 2801, GE Color Effects, 1804/2811, 16716, 880x, 981x and 3001'"
+    - url: https://sandevices.com/wp-content/uploads/2017/11/E682_Operating_Manual.pdf
+      retrieved: '2026-12-11'
+      notes: "The SanDevices E682 manual carries the same sentence word for word ('6803, 2801, GE Color Effects, 1804/2811, 16716, 880x, 981x and 3001') and names that type with its prefix in its 'Full Pixel Type List': WS2801, LPD6803, GE ColorEffects, TM1804 (fast mode), SM16716, LPD8806, P981x, TLS3001"
   data.type:
     url: https://media.ledyi.com/sm16716-datasheet_113cde8d9eb3ebef7dfbc0c43a943cb61b0f9cddca8580d353ae2dbc3ef95377.pdf
     retrieved: '2026-11-18'
