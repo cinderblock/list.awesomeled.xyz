@@ -18,6 +18,8 @@ const PAGES = [
   '/designer',
   '/designer?p=ws2812&x=8&n=500&c=falcon-f16v5&g=xlights',
   '/designer?p=ic-ws2811&x=16&n=400&c=falcon-f16v5&k=pigtails&g=xlights&b=30&o=1&t=House+outline',
+  '/designer?p=ws2812&x=8&n=300&c=falcon-f16v5&s=mean-well-lrs-600-5&fu=littelfuse-atof-287&fh=blue-sea-5026&wr=ancor-marine-grade-duplex-cable-14-2',
+  '/power-supplies/mean-well-lrs-350-5',
   // Pages whose content follows the query string hold it back until hydrated
   '/controllers?sort=price&f=wled_compatible:yes',
   '/controllers?q=falcon',
