@@ -1,0 +1,149 @@
+name: LC8812
+status: active
+release_year: 2018
+creator:
+  name: Shenzhen LED Color
+  url: https://www.szledcolor.com
+  page: https://www.szledcolor.com/product/view/id/632
+notes: 5050 RGB LED with a built-in single-wire driver and the decoupling capacitor inside the package, LED Color's take on the SK6812 / WS2812B. The LC8812B is the same LED without the capacitor.
+color:
+  order: GRB
+  channel_bits: 8
+  pwm_frequency: 1.2kHz
+data:
+  type: WS2811/12
+  clocked: false
+  bitrate: 800kHz
+  pixel_size_bits: 24
+  backup_line: false
+datasheet:
+  url: https://www.led-color.com/upload/202305/LC8812%20EN.pdf # LED Color 'LC8812 Product specification', SPC-TOP-A/20701 version A/20 (2020-9-1), English, maker host
+  sources:
+    - url: https://www.szledcolor.com/download/LC8812%20LED.pdf
+      host: manufacturer
+      notes: Older 'LC8812 LED Series Specification' rev 01 (2018-07-09), English; has the product naming table (LC8812 / LC8812B / -B)
+    - url: https://www.szledcolor.com/Public/editor/attached/file/20240226/LC8812.pdf
+      host: manufacturer
+      notes: Chinese edition of the A/20 (2020-9-1) specification
+electrical:
+  led_voltage: 5V
+  supply_voltage: 5V
+  supply_voltage_notes: VDD 5.0V typical; limit range +3.0 to +5.5V
+  gpio:
+    min: 3.5V
+    min_notes: VIH 0.7×VDD (3.5V at VDD 5V); the 2018 rev 01 sheet gave 3.4V at VDD 5.0V
+  channel_current: 12mA
+  channel_current_notes: Default constant current on each of OUTR/OUTG/OUTB; the 2018 rev 01 sheet says 12-13mA per channel
+  quiescent_current: 0.5mA
+  wattage: 0.2W
+physical:
+  packages:
+    - '5050'
+  pin_count: 4
+related:
+  - type: compatible
+    ref: pixels/sk6812
+    notes: LED Color says the LC8812 has the same function and is controlled the same way as the SK6812
+    source:
+      url: https://www.led-color.com/index.php/product/view/id/829.html
+      retrieved: '2026-12-10'
+      notes: "'LC8812 LED has same function and same control way with sk6812 led, you can regard it as upgrade led on the base of SK6812/WS2812B'"
+  - type: compatible
+    ref: pixels/ws2812
+    notes: LED Color calls the LC8812 an upgrade on the base of the SK6812 / WS2812B
+    source:
+      url: https://www.led-color.com/index.php/product/view/id/829.html
+      retrieved: '2026-12-10'
+      notes: "'LC8812 LED has same function and same control way with sk6812 led, you can regard it as upgrade led on the base of SK6812/WS2812B'"
+sources:
+  status:
+    url: https://www.szledcolor.com/product/view/id/632
+    retrieved: '2026-12-10'
+    notes: "LED Color lists '5050 LC8812 LC8812B LED' among its LED chips (inquiry, no price) and links both datasheets"
+  release_year:
+    - url: https://www.color-led.com/News/view/aid/358.html
+      retrieved: '2026-12-10'
+      notes: "LED Color news, release time 2018-07-11: 'Recently, we developed some new smart smd LEDs, such as LC8812, LC8813, LC8808 ... which packed capatitor and IC inside SMD LEDs'"
+    - url: https://www.szledcolor.com/download/LC8812%20LED.pdf
+      retrieved: '2026-12-10'
+      notes: "Modify Records: 'LC8812 RGB, Rev. 01, Initial Document, Andy Zhu, 2018-07-09'"
+  creator:
+    url: https://www.led-color.com/upload/202305/LC8812%20EN.pdf
+    retrieved: '2026-12-10'
+    notes: "Cover: 'Shenzhen LED Color Co.,LTD', 'Product No. LC8812'; the 2018 sheet is headed 'Shenzhen LED Color Opto Electronic Co.,ltd'"
+  data.type:
+    url: https://www.led-color.com/upload/202305/LC8812%20EN.pdf
+    retrieved: '2026-12-10'
+    notes: "Single-wire return-to-zero code, 24 bits per LED sent G7..G0 R7..R0 B7..B0, 800 kHz; section 10 'Data transmission time (TH+TL=1.25us±600ns)': T0H 0.3us, T1H 0.6us, T0L 0.9us, T1L 0.6us, TRST 80us. Maker's product page: 'same function and same control way with sk6812 led'"
+  data.bitrate:
+    url: https://www.led-color.com/upload/202305/LC8812%20EN.pdf
+    retrieved: '2026-12-10'
+    notes: "'Single-wire data transmission, unlimited cascading, data sending rate 800Kbps'; dynamic parameters fDIN 800 KHz"
+  data.pixel_size_bits:
+    url: https://www.led-color.com/upload/202305/LC8812%20EN.pdf
+    retrieved: '2026-12-10'
+    notes: "Section 13 'Data structure': G7-G0, R7-R0, B7-B0 (24 bits)"
+  data.backup_line:
+    url: https://www.led-color.com/upload/202305/LC8812%20EN.pdf
+    retrieved: '2026-12-10'
+    notes: 'Pin table lists four pins only: GND, DIN, DOUT, VDD (one data input)'
+  color.order:
+    url: https://www.led-color.com/upload/202305/LC8812%20EN.pdf
+    retrieved: '2026-12-10'
+    notes: "'The high bit is sent first, and the data is sent in the order of GRB (G7 G6 ......B0)'"
+  color.channel_bits:
+    url: https://www.led-color.com/upload/202305/LC8812%20EN.pdf
+    retrieved: '2026-12-10'
+    notes: "'Grayscale adjustment circuit (256-level grayscale is adjustable)'"
+  color.pwm_frequency:
+    url: https://www.led-color.com/upload/202305/LC8812%20EN.pdf
+    retrieved: '2026-12-10'
+    notes: "Electrical characteristics: 'PWM Frequency fPWM 1.2 KHZ' (typical)"
+  electrical.led_voltage:
+    url: https://www.szledcolor.com/download/LC8812%20LED.pdf
+    retrieved: '2026-12-10'
+    notes: "Pin table: 'VDD Power supply LED' (the one supply pin feeds the LEDs and the driver); typical application circuit shows 5V on VDD"
+  electrical.supply_voltage:
+    url: https://www.led-color.com/upload/202305/LC8812%20EN.pdf
+    retrieved: '2026-12-10'
+    notes: "Electrical characteristics: 'The chip supply Voltage VDD 5.0 V' (typical); limit parameters 'Voltage VDD +3.0~+5.5 V'"
+  electrical.gpio.min:
+    url: https://www.led-color.com/upload/202305/LC8812%20EN.pdf
+    retrieved: '2026-12-10'
+    notes: "'The Signal Input flip threshold VIH 0.7*VDD' (min), table conditions VDD=5V"
+  electrical.channel_current:
+    - url: https://www.led-color.com/upload/202305/LC8812%20EN.pdf
+      retrieved: '2026-12-10'
+      notes: "'the default output constant current value OUTR/OUTG/OUTB is 12MA'"
+    - url: https://www.szledcolor.com/download/LC8812%20LED.pdf
+      retrieved: '2026-12-10'
+      notes: "Product naming: 'LC8812 mean white surface, 12-13ma/channel, capacitor integrated in 5050 (standard version)'"
+  electrical.quiescent_current:
+    url: https://www.led-color.com/upload/202305/LC8812%20EN.pdf
+    retrieved: '2026-12-10'
+    notes: "'Quiescent Current IDD 0.5 mA' (typical, VDD=4.5V, IOUT off); the 2018 rev 01 sheet says 'Static power consumption IDD 1 mA'"
+  electrical.wattage:
+    url: https://www.led-color.com/upload/202305/LC8812%20EN.pdf
+    retrieved: '2026-12-10'
+    notes: "Cover: 'Description: 5050 SMD 0.2W intelligent external control LED'"
+  physical.packages:
+    url: https://www.led-color.com/upload/202305/LC8812%20EN.pdf
+    retrieved: '2026-12-10'
+    notes: "'5050 SMD'; the 2018 sheet: '5.5x5.0x1.6mm Intelligent control SMD LED', 'control circuit and light emitting circuit in one 5050 components'"
+  physical.pin_count:
+    url: https://www.led-color.com/upload/202305/LC8812%20EN.pdf
+    retrieved: '2026-12-10'
+    notes: 'Section 5 pin table: 1 GND, 2 DIN, 3 DOUT, 4 VDD'
+  technical_notes:
+    - url: https://www.szledcolor.com/download/LC8812%20LED.pdf
+      retrieved: '2026-12-10'
+      notes: "Section 4 'Product Naming' and the two application circuits ('LC8812 and LC8812-B' without, 'LC8812B and LC8812B-B' with a 104 capacitor per LED)"
+    - url: https://www.led-color.com/upload/202305/LC8812%20EN.pdf
+      retrieved: '2026-12-10'
+      notes: "Section 10 timing table; section 14: 'a value between 27-51 ohms is recommended'; feature list: 'No external components are required'"
+technical_notes:
+  - 'Bit timing (1.25 µs period): T0H 0.3 µs, T0L 0.9 µs, T1H 0.6 µs, T1L 0.6 µs, each ±0.15 µs; reset low time 80 µs'
+  - "Maker's naming: LC8812 has a white face and the capacitor inside the 5050 package (the standard version); LC8812B is the same without the capacitor; a -B suffix (LC8812-B, LC8812B-B) means a black face"
+  - No external parts are needed; the application circuit for the LC8812B adds a 0.1 µF capacitor at each LED
+  - 'Pins on the A/20 (2020) sheet: 1 GND, 2 DIN, 3 DOUT, 4 VDD; the 2018 rev 01 sheet numbers them 1 VDD, 2 DOUT, 3 VSS, 4 DIN'
+  - A 27-51 Ω series resistor (about 33 Ω) is recommended on the data input and output
