@@ -1,0 +1,54 @@
+name: DycoLED PC5
+creator:
+  name: KIRRON light components
+  page: https://web.archive.org/web/20181013001241/https://www.kirronlightcomponents.com/en/leds/dyco-led/data-facts
+notes: The 8-bit, two-wire version of KIRRON light components' DycoLED, an LED with an integrated control chip. It is clocked at up to 30MHz and runs from 5V.
+aliases:
+  - PC5XS301V0500
+color:
+  channel_bits: 8
+data:
+  clocked: true
+  bitrate: 30MHz
+electrical:
+  led_voltage: 5V
+sources:
+  name:
+    url: https://web.archive.org/web/20181013001241/https://www.kirronlightcomponents.com/en/leds/dyco-led/data-facts
+    retrieved: '2026-12-11'
+    notes: "Wayback capture (2018-10-13) of KIRRON light components' own page 'DycoLED - Data & facts', Product Versions: 'PC5 (8bit, 2 wire control, 30 MHz)'"
+  creator:
+    url: https://web.archive.org/web/20181013001241/https://www.kirronlightcomponents.com/en/leds/dyco-led/data-facts
+    retrieved: '2026-12-11'
+    notes: "Page title 'Data & Facts - KIRRON light components GmbH und Co KG'; the parent page describes DycoLED as a 'Functional LED with integrated control chip'"
+  aliases:
+    - url: https://web.archive.org/web/20181013001241/https://www.kirronlightcomponents.com/en/leds/dyco-led/data-facts
+      retrieved: '2026-12-11'
+      notes: "PC5XS301V0500 is the part number on KIRRON's datasheet for the PC5. Datasheets list: 'PC5 XS301V0500 5V 8bit … V1.4', file RD-TEDS-0040-PC5XS301V0500_v1.4.pdf; it is the only PC5 version on the page"
+    - url: https://www.digidot.eu/web/content/111291
+      retrieved: '2026-12-11'
+      notes: "Third party (DiGidot Performance Guide), IC overview: 'PC5XS301V0500, 5 [V], 8 [bit], Clock/Data'"
+  color.channel_bits:
+    url: https://web.archive.org/web/20181013001241/https://www.kirronlightcomponents.com/en/leds/dyco-led/data-facts
+    retrieved: '2026-12-11'
+    notes: "Product Versions: 'PC5 (8bit, 2 wire control, 30 MHz)'"
+  data.clocked:
+    - url: https://web.archive.org/web/20181013001241/https://www.kirronlightcomponents.com/en/leds/dyco-led/data-facts
+      retrieved: '2026-12-11'
+      notes: "'PC5 (8bit, 2 wire control, 30 MHz)'; 'DycoLED is connected with only 3 or 4 lines and gated by a data-protocol'"
+    - url: https://www.dmx4all.de/download/manuals_english/artnet_multi_pixxcontrol_english.pdf
+      retrieved: '2026-12-11'
+      notes: "Third party (DMX4ALL, ArtNet Multi PixxControl manual), control output assignment: 'Dyco LED PB3 / PC5: NC, CLK, GND, DATA'"
+  data.bitrate:
+    url: https://web.archive.org/web/20181013001241/https://www.kirronlightcomponents.com/en/leds/dyco-led/data-facts
+    retrieved: '2026-12-11'
+    notes: "Product Versions: 'PC5 (8bit, 2 wire control, 30 MHz)'"
+  electrical.led_voltage:
+    url: https://web.archive.org/web/20181013001241/https://www.kirronlightcomponents.com/en/leds/dyco-led/data-facts
+    retrieved: '2026-12-11'
+    notes: "Product Versions, PC5: '5 V RGB KLC190001'"
+technical_notes:
+  - No maker datasheet PDF was found; values are from the product table on KIRRON light components' 'DycoLED - Data & facts' page (Wayback capture). The page linked the PC5XS301V0500 datasheet (V1.4), but the file was not archived
+  - "KIRRON's order number for the 5V RGB PC5 is KLC190001"
+  - 'KIRRON gives all DycoLEDs a temperature range of -40 to +100°C and describes them as pre-binned and white light balanced'
+  - "DMX4ALL's DMX-MultiPixx Control manual gives the PC5 an LED-type setting of its own ('DycoLED PC5'), separate from 'DycoLED PB3 / APA-101 / LPD1101 / LPD6803' and from 'APA-102 / SK9822'"
